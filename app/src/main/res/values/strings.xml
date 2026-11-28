@@ -156,7 +156,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", go to section"</string>
     <string name="ui_help_3df4de" formatted="false">"Help"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"High contrast"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Hold a digit from 1 to 9 on the dial pad. The call opens in the system phone app and requires confirmation. You can also use Speed dial on the dial pad with any touch protection setting."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Hold buttons to activate"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Hold duration"</string>
     <string name="ui_home_70f8bb" formatted="false">"Home"</string>
@@ -245,7 +245,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"No number shared by multiple contacts."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"No telemetry, no accounts, no direct internet connection. External links open other apps."</string>
     <string name="ui_none_34bd5b" formatted="false">"None"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Not assigned"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Notification"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Notification access"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Notification settings"</string>
@@ -267,7 +267,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Open Maps to share your location"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Open phone"</string>
     <string name="ui_open_settings_797195" formatted="false">"Open settings"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Open Speed dial to choose a favorite."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Open the phone app?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Open WhatsApp chat"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Operation failed. Try again."</string>
@@ -320,7 +320,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Refresh album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Refresh contacts"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Remove"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Remove assignment"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Remove contact photo"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Remove from favorites"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Remove only the shortcut, not the app or website."</string>
@@ -358,7 +358,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Set as home screen"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Set contact "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Set timer"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Set up speed dial"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Settings"</string>
     <string name="ui_share_525fa6" formatted="false">"Share"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Share selected ("</string>
@@ -381,9 +381,9 @@
     <string name="ui_space_47169f" formatted="false">"Space"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Speak now"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Speak · on device"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Speed dial "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Speed dial"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Speed dial not assigned"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Stay here"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Switch keyboard or use an available voice input method"</string>
@@ -454,4 +454,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Your phone does not allow this permission. You can continue using other functions."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Zoom in"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Zoom out"</string>
+    <string name="ess_signal">Phone signal</string>
+    <string name="ess_no_service">No phone service</string>
+    <string name="ess_clear_calls">Clear call history</string>
+    <string name="ess_clear_calls_confirm">Delete the entire phone call history?</string>
+    <string name="ess_clear_notices">Clear notifications</string>
+    <string name="ess_clear_notices_confirm">Clear all removable notifications?</string>
+    <string name="ess_voice_favorites">Favorite requests</string>
+    <string name="ess_add_request">Add request</string>
+    <string name="ess_request_name">Button name</string>
+    <string name="ess_request">Request</string>
+    <string name="ess_place_assistant">Assistant</string>
+    <string name="ess_place_more">More functions</string>
+    <string name="ess_place_home">Home</string>
+    <string name="ess_save_request">Save request</string>
+    <string name="ess_search_request">Search the web?</string>
+    <string name="ess_manage_requests">Manage requests</string>
+    <string name="ess_remove_request">Delete request?</string>
 </resources>

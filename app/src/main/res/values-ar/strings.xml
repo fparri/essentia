@@ -159,7 +159,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">"، الانتقال إلى القسم"</string>
     <string name="ui_help_3df4de" formatted="false">"مساعدة"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"تباين عالٍ"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"اضغط مطولًا على رقم من 1 إلى 9 في لوحة الاتصال. ستُفتح المكالمة في تطبيق الهاتف الخاص بالنظام وتتطلب التأكيد. يمكنك أيضًا استخدام الاتصال السريع مع أي إعداد للحماية من اللمس."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"الضغط المطول على الأزرار للتفعيل"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"مدة الضغط المطول"</string>
     <string name="ui_home_70f8bb" formatted="false">"الرئيسية"</string>
@@ -248,7 +248,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"لا يوجد رقم مشترك بين عدة جهات اتصال."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"لا جمع لبيانات الاستخدام ولا حسابات ولا اتصال مباشر بالإنترنت. تفتح الروابط الخارجية تطبيقات أخرى."</string>
     <string name="ui_none_34bd5b" formatted="false">"لا شيء"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"غير معيّن"</string>
+
     <string name="ui_notification_2def34" formatted="false">"إشعار"</string>
     <string name="ui_notification_access_d61940" formatted="false">"الوصول إلى الإشعارات"</string>
     <string name="ui_notification_settings_270283" formatted="false">"إعدادات الإشعارات"</string>
@@ -270,7 +270,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"فتح الخرائط لمشاركة موقعك"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"فتح الهاتف"</string>
     <string name="ui_open_settings_797195" formatted="false">"فتح الإعدادات"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"افتح الاتصال السريع لاختيار جهة اتصال مفضلة."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"فتح تطبيق الهاتف؟"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"فتح محادثة WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"فشلت العملية. حاول مرة أخرى."</string>
@@ -323,7 +323,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"تحديث الألبوم"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"تحديث جهات الاتصال"</string>
     <string name="ui_remove_9b4acd" formatted="false">"إزالة"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"إلغاء التعيين"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"إزالة صورة جهة الاتصال"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"إزالة من المفضلة"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"أزل الاختصار فقط، وليس التطبيق أو الموقع."</string>
@@ -361,7 +361,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"تعيين كشاشة رئيسية"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"تعيين جهة اتصال "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"ضبط المؤقت"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"إعداد الاتصال السريع"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"الإعدادات"</string>
     <string name="ui_share_525fa6" formatted="false">"مشاركة"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"مشاركة العناصر المحددة ("</string>
@@ -384,9 +384,9 @@
     <string name="ui_space_47169f" formatted="false">"مسافة"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"تحدث الآن"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"تحدث · على الجهاز"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"الاتصال السريع "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"الاتصال السريع"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"الاتصال السريع غير معيّن"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"قياسي"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"البقاء هنا"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"بدّل لوحة المفاتيح أو استخدم طريقة إدخال صوتية متاحة"</string>
@@ -457,4 +457,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"لا يسمح هاتفك بهذا الإذن. يمكنك متابعة استخدام الوظائف الأخرى."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"تكبير"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"تصغير"</string>
+    <string name="ess_signal">إشارة الهاتف</string>
+    <string name="ess_no_service">لا توجد خدمة هاتفية</string>
+    <string name="ess_clear_calls">مسح سجل المكالمات</string>
+    <string name="ess_clear_calls_confirm">هل تريد حذف سجل المكالمات بالكامل؟</string>
+    <string name="ess_clear_notices">مسح الإشعارات</string>
+    <string name="ess_clear_notices_confirm">هل تريد مسح كل الإشعارات القابلة للإزالة؟</string>
+    <string name="ess_voice_favorites">الطلبات المفضلة</string>
+    <string name="ess_add_request">إضافة طلب</string>
+    <string name="ess_request_name">اسم الزر</string>
+    <string name="ess_request">الطلب</string>
+    <string name="ess_place_assistant">المساعد</string>
+    <string name="ess_place_more">المزيد من الوظائف</string>
+    <string name="ess_place_home">الرئيسية</string>
+    <string name="ess_save_request">حفظ الطلب</string>
+    <string name="ess_search_request">البحث في الإنترنت؟</string>
+    <string name="ess_manage_requests">إدارة الطلبات</string>
+    <string name="ess_remove_request">حذف الطلب؟</string>
 </resources>

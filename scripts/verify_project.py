@@ -5,7 +5,7 @@ main = root / 'app/src/main'
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = ET.parse(main / 'AndroidManifest.xml').getroot()
 permissions = {x.get(ns+'name') for x in manifest.findall('uses-permission')}
-assert not permissions.intersection({'android.permission.INTERNET','android.permission.CALL_PHONE','android.permission.SYSTEM_ALERT_WINDOW','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SCHEDULE_EXACT_ALARM','android.permission.RECEIVE_BOOT_COMPLETED'})
+assert not permissions.intersection({'android.permission.INTERNET','android.permission.SYSTEM_ALERT_WINDOW','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SCHEDULE_EXACT_ALARM','android.permission.RECEIVE_BOOT_COMPLETED'})
 assert not any('LOCATION' in x for x in permissions)
 assert manifest.find('application').get(ns+'allowBackup') == 'false'
 assert re.search(r'dependencies\s*\{\s*\}', (root/'app/build.gradle').read_text())
@@ -27,7 +27,7 @@ for p in main.rglob('*.java'):
     content=p.read_text()
     for x in re.findall(r'^import\s+([\w.]+)',content,re.M):
         assert x.startswith(('android.','java.','org.json.')), (p,x)
-    assert 'Intent.ACTION_CALL' not in content, p
+    if 'Intent.ACTION_CALL' in content: assert p.name == 'MainActivity.java'
     assert not re.search(r'\b(HttpURLConnection|URLConnection|openConnection)\b',content), p
     for x in re.findall(r'\bR\.drawable\.(\w+)',content):
         assert x in resources,(p,x)
@@ -37,3 +37,17 @@ for component in manifest.find('application'):
         name = component.get(ns+'name').split('.')[-1]
         assert list(main.rglob(name+'.java')), name
 print('OK: XML, manifest, resource references, component files, no runtime dependencies and privacy policy')
+
+# Colorful UI: verify gradient endpoints (all RGB channels interpolate monotonically).
+art=(main/'java/it/baldphone/nativeui/ColorfulArt.java').read_text()
+for a,b in re.findall(r'\{0xff([0-9A-Fa-f]{6}),0xff([0-9A-Fa-f]{6})\}',art):
+    def lum(rgb):
+        channels=[int(rgb[i:i+2],16)/255 for i in (0,2,4)]
+        return sum(w*(v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),channels))
+    brightest=''.join(f'{max(int(a[i:i+2],16),int(b[i:i+2],16)):02x}' for i in (0,2,4))
+    assert 1.05/(lum(brightest)+.05)>=4.5,(a,b)
+base=re.search(r'BASE=\{([^}]+)\}',art).group(1).split(',')
+images=re.search(r'ART=\{([^}]+)\}',art).group(1).split(',')
+colors=re.search(r'COLORS=\{(.*?)\};',art,re.S).group(1)
+assert len(base)==len(images)==len(re.findall(r'\{0xff',colors))
+print('OK: illustrated icon mapping and white text contrast >= 4.5:1 on colorful tile gradients')

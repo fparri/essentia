@@ -157,7 +157,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", перейти до розділу"</string>
     <string name="ui_help_3df4de" formatted="false">"Допомога"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"Висока контрастність"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Утримуйте цифру від 1 до 9 на клавіатурі набору. Дзвінок відкриється в системному застосунку телефона й потребуватиме підтвердження. Швидкий набір також доступний за будь-яких налаштувань захисту від дотиків."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Утримувати кнопки для активації"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Тривалість утримання"</string>
     <string name="ui_home_70f8bb" formatted="false">"Головна"</string>
@@ -246,7 +246,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Немає номерів, спільних для кількох контактів."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Без телеметрії, облікових записів і прямого доступу до Інтернету. Зовнішні посилання відкривають інші застосунки."</string>
     <string name="ui_none_34bd5b" formatted="false">"Немає"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Не призначено"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Сповіщення"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Доступ до сповіщень"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Налаштування сповіщень"</string>
@@ -268,7 +268,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Відкрити Карти, щоб поділитися місцезнаходженням"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Відкрити телефон"</string>
     <string name="ui_open_settings_797195" formatted="false">"Відкрити налаштування"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Відкрийте швидкий набір, щоб вибрати улюблений контакт."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Відкрити програму телефону?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Відкрити чат WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Операцію не виконано. Спробуйте ще раз."</string>
@@ -321,7 +321,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Оновити альбом"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Оновити контакти"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Прибрати"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Скасувати призначення"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Видалити фото контакту"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Видалити з обраного"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Видаляється лише ярлик, а не застосунок чи вебсайт."</string>
@@ -359,7 +359,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Установити як головний екран"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Призначити контакт "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Встановити таймер"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Налаштувати швидкий набір"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Налаштування"</string>
     <string name="ui_share_525fa6" formatted="false">"Поділитися"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Поділитися вибраним ("</string>
@@ -382,9 +382,9 @@
     <string name="ui_space_47169f" formatted="false">"Пробіл"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Говоріть"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Говорити · На пристрої"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Швидкий набір "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Швидкий набір"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Швидкий набір не призначено"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Стандартний"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Залишитися тут"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Змініть клавіатуру або скористайтеся доступним голосовим введенням"</string>
@@ -455,4 +455,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Телефон не дозволяє цей доступ. Інші функції залишаються доступними."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Збільшити"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Зменшити"</string>
+    <string name="ess_signal">Сигнал телефону</string>
+    <string name="ess_no_service">Немає телефонної мережі</string>
+    <string name="ess_clear_calls">Очистити журнал викликів</string>
+    <string name="ess_clear_calls_confirm">Видалити всю історію викликів?</string>
+    <string name="ess_clear_notices">Очистити сповіщення</string>
+    <string name="ess_clear_notices_confirm">Видалити всі сповіщення, які можна видалити?</string>
+    <string name="ess_voice_favorites">Улюблені запити</string>
+    <string name="ess_add_request">Додати запит</string>
+    <string name="ess_request_name">Назва кнопки</string>
+    <string name="ess_request">Запит</string>
+    <string name="ess_place_assistant">Помічник</string>
+    <string name="ess_place_more">Інші функції</string>
+    <string name="ess_place_home">Головна</string>
+    <string name="ess_save_request">Зберегти запит</string>
+    <string name="ess_search_request">Шукати в інтернеті?</string>
+    <string name="ess_manage_requests">Керувати запитами</string>
+    <string name="ess_remove_request">Видалити запит?</string>
 </resources>

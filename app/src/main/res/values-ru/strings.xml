@@ -157,7 +157,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", перейти к разделу"</string>
     <string name="ui_help_3df4de" formatted="false">"Помощь"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"Высокая контрастность"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Удерживайте цифру от 1 до 9 на клавиатуре набора. Звонок откроется в системном приложении телефона и потребует подтверждения. Быстрый набор также доступен при любых настройках защиты от касаний."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Удерживать кнопки для активации"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Длительность удержания"</string>
     <string name="ui_home_70f8bb" formatted="false">"Главная"</string>
@@ -246,7 +246,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Нет номеров, общих для нескольких контактов."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Без телеметрии, аккаунтов и прямого подключения к Интернету. Внешние ссылки открывают другие приложения."</string>
     <string name="ui_none_34bd5b" formatted="false">"Нет"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Не назначено"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Уведомление"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Доступ к уведомлениям"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Настройки уведомлений"</string>
@@ -268,7 +268,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Открыть карты, чтобы поделиться местоположением"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Открыть телефон"</string>
     <string name="ui_open_settings_797195" formatted="false">"Открыть настройки"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Откройте быстрый набор, чтобы выбрать избранный контакт."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Открыть приложение телефона?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Открыть чат WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Операция не выполнена. Попробуйте снова."</string>
@@ -321,7 +321,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Обновить альбом"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Обновить контакты"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Убрать"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Снять назначение"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Удалить фото контакта"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Удалить из избранного"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Удаляется только ярлык, а не приложение или сайт."</string>
@@ -359,7 +359,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Установить как главный экран"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Назначить контакт "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Установить таймер"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Настроить быстрый набор"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Настройки"</string>
     <string name="ui_share_525fa6" formatted="false">"Поделиться"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Поделиться выбранным ("</string>
@@ -382,9 +382,9 @@
     <string name="ui_space_47169f" formatted="false">"Пробел"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Говорите"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Говорить · На устройстве"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Быстрый набор "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Быстрый набор"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Быстрый набор не назначен"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Стандартный"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Остаться здесь"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Смените клавиатуру или используйте доступный голосовой ввод"</string>
@@ -455,4 +455,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Телефон не разрешает этот доступ. Другие функции остаются доступными."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Увеличить"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Уменьшить"</string>
+    <string name="ess_signal">Сигнал телефона</string>
+    <string name="ess_no_service">Нет телефонной сети</string>
+    <string name="ess_clear_calls">Очистить журнал вызовов</string>
+    <string name="ess_clear_calls_confirm">Удалить всю историю вызовов?</string>
+    <string name="ess_clear_notices">Очистить уведомления</string>
+    <string name="ess_clear_notices_confirm">Удалить все доступные для удаления уведомления?</string>
+    <string name="ess_voice_favorites">Избранные запросы</string>
+    <string name="ess_add_request">Добавить запрос</string>
+    <string name="ess_request_name">Название кнопки</string>
+    <string name="ess_request">Запрос</string>
+    <string name="ess_place_assistant">Помощник</string>
+    <string name="ess_place_more">Другие функции</string>
+    <string name="ess_place_home">Главная</string>
+    <string name="ess_save_request">Сохранить запрос</string>
+    <string name="ess_search_request">Искать в интернете?</string>
+    <string name="ess_manage_requests">Управление запросами</string>
+    <string name="ess_remove_request">Удалить запрос?</string>
 </resources>

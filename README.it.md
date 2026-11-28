@@ -1,5 +1,8 @@
 # Essentia
 
+
+La Colorful UI usa icone vettoriali illustrate originali, colori stabili per funzione, tema blu scuro predefinito e controlli grandi. Restano disponibili i temi chiaro, di sistema e ad alto contrasto. L’icona meteo apre il servizio installato: non mostra dati meteo in tempo reale.
+
 **Il tuo smartphone, in semplicità.**
 
 [English](README.md) · [Privacy](PRIVACY.md) · [Licenza](LICENSE)
@@ -8,18 +11,20 @@ Essentia è una schermata Home gratuita e open source per Android, pensata per c
 
 ## Tutto quello che serve, a portata di mano
 
-- **Home semplice:** pulsanti grandi con testi chiari, nessuno scorrimento verticale e accesso alle altre funzioni. Scegli quali pulsanti vedere per primi.
+- **Home semplice:** pulsanti grandi con icone e testi brevi, nessuno scorrimento verticale e accesso alle altre funzioni. Scegli quali pulsanti vedere per primi.
 - **Resta in contatto:** telefonate, contatti preferiti, WhatsApp, SMS e rubrica con indice alfabetico. Tocca una lettera per raggiungere direttamente i nomi corrispondenti.
-- **Le informazioni importanti:** chiamate perse, notifiche, batteria, modalità suoneria e informazioni di rete disponibili.
+- **Le informazioni importanti:** chiamate perse, notifiche, batteria, modalità suoneria e tacche del segnale telefonico.
 - **Foto e ricordi:** scatta fotografie con la fotocamera del telefono, guarda foto e video, condividili e gestisci album e cestino quando Android lo consente.
 - **Strumenti quotidiani:** meteo tramite l’assistente del telefono, torcia, orologio, mappe e regolazioni rapide di luminosità e audio.
 - **Il tuo stile:** temi chiaro, scuro e ad alto contrasto, caratteri più grandi, collegamenti personalizzati e protezione facoltativa dai tocchi accidentali.
+
+Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni avanzate. Il pulsante si attiva automaticamente dopo il tempo scelto e vibra se il feedback è attivo. La protezione riguarda Essentia e la sua tastiera, non le altre app. Puoi salvare le richieste preferite nell’assistente o spostarle nella Home e in Altre funzioni.
 
 Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica e altre funzioni esterne; non sostituisce il telefono di sistema né i servizi di emergenza.
 
 ## Come installarlo
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.10 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.12 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -32,7 +37,7 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 450 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 459 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
 
 ## Rispetto della tua privacy
 

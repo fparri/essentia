@@ -154,7 +154,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">"，跳转到分组"</string>
     <string name="ui_help_3df4de" formatted="false">"帮助"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"高对比度"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"长按拨号键盘上的 1 至 9。通话会在系统电话应用中打开，并需要确认。无论使用何种触摸保护设置，也可以使用拨号键盘中的快速拨号。"</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"长按按钮以启用功能"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"长按时长"</string>
     <string name="ui_home_70f8bb" formatted="false">"主页"</string>
@@ -243,7 +243,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"没有多个联系人共用的号码。"</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"无遥测、无账户、无直接互联网连接。外部链接会打开其他应用。"</string>
     <string name="ui_none_34bd5b" formatted="false">"无"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"未分配"</string>
+
     <string name="ui_notification_2def34" formatted="false">"通知"</string>
     <string name="ui_notification_access_d61940" formatted="false">"通知访问权限"</string>
     <string name="ui_notification_settings_270283" formatted="false">"通知设置"</string>
@@ -265,7 +265,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"打开地图以分享您的位置"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"打开电话"</string>
     <string name="ui_open_settings_797195" formatted="false">"打开设置"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"打开快速拨号以选择收藏联系人。"</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"打开电话应用？"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"打开 WhatsApp 聊天"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"操作失败。请重试。"</string>
@@ -318,7 +318,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"刷新相册"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"刷新联系人"</string>
     <string name="ui_remove_9b4acd" formatted="false">"移除"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"取消分配"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"移除联系人照片"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"取消收藏"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"仅移除快捷方式，不删除应用或网站。"</string>
@@ -356,7 +356,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"设为主屏幕"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"设置联系人 "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"设置计时器"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"设置快速拨号"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"设置"</string>
     <string name="ui_share_525fa6" formatted="false">"分享"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"分享选中项目（"</string>
@@ -379,9 +379,9 @@
     <string name="ui_space_47169f" formatted="false">"空格"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"请讲话"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"说话 · 设备端"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"快速拨号 "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"快速拨号"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"未设置快速拨号"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"标准"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"留在此处"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"切换键盘或使用可用的语音输入方式"</string>
@@ -452,4 +452,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"您的手机不允许此权限。您可以继续使用其他功能。"</string>
     <string name="ui_zoom_in_216c73" formatted="false">"放大"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"缩小"</string>
+    <string name="ess_signal">电话信号</string>
+    <string name="ess_no_service">无电话服务</string>
+    <string name="ess_clear_calls">清除通话记录</string>
+    <string name="ess_clear_calls_confirm">删除全部通话记录？</string>
+    <string name="ess_clear_notices">清除通知</string>
+    <string name="ess_clear_notices_confirm">清除所有可移除的通知？</string>
+    <string name="ess_voice_favorites">常用请求</string>
+    <string name="ess_add_request">添加请求</string>
+    <string name="ess_request_name">按钮名称</string>
+    <string name="ess_request">请求</string>
+    <string name="ess_place_assistant">助手</string>
+    <string name="ess_place_more">更多功能</string>
+    <string name="ess_place_home">主页</string>
+    <string name="ess_save_request">保存请求</string>
+    <string name="ess_search_request">在网上搜索？</string>
+    <string name="ess_manage_requests">管理请求</string>
+    <string name="ess_remove_request">删除请求？</string>
 </resources>

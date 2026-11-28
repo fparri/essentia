@@ -30,4 +30,4 @@ I test automatizzati di avvio non coprono le operazioni con provider e permessi 
 
 - [ ] Verificare griglia Pareto con preferiti e molte app, modalità audio, avvisi sovrapposti, filtro chiamate perse e accesso a Tutte le app.
 
-- [ ] Verificare pagine secondarie fisse, ripristino liste/ricerche, chiamate rapide senza chiamare numeri reali, accesso a tutte le funzioni, rete sconosciuta e protezione bordi.
+- [ ] Verificare pagine secondarie fisse, ripristino liste/ricerche, composizione senza chiamare numeri reali, accesso a tutte le funzioni, rete sconosciuta e protezione bordi.

@@ -155,7 +155,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", vai alla sezione"</string>
     <string name="ui_help_3df4de" formatted="false">"Aiuto"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"Contrasto elevato"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Tieni premuto un numero da 1 a 9 nel tastierino. La chiamata si apre nel telefono di sistema; dovrai confermarla. Puoi anche usare il pulsante Chiamate rapide del tastierino, con qualunque impostazione di protezione."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Pressione prolungata pulsanti"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Durata pressione"</string>
     <string name="ui_home_70f8bb" formatted="false">"Home"</string>
@@ -244,7 +244,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Nessun numero condiviso da più contatti."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Nessuna telemetria, nessun account, nessuna connessione Internet diretta. I collegamenti esterni aprono altre app."</string>
     <string name="ui_none_34bd5b" formatted="false">"Nessuno"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Non assegnato"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Notifica"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Accesso alle notifiche"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Impostazioni notifiche"</string>
@@ -266,7 +266,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Apri Mappe per condividere la posizione"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Apri telefono"</string>
     <string name="ui_open_settings_797195" formatted="false">"Apri impostazioni"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Apri Chiamate rapide per scegliere un preferito."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Aprire il telefono di sistema?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Apri chat WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Operazione non riuscita. Riprova."</string>
@@ -319,7 +319,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Aggiorna album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Aggiorna rubrica"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Rimuovi"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Rimuovi assegnazione"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Rimuovi foto dalla scheda"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Rimuovi dai preferiti"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Rimuovi solo il collegamento, non l’app o il sito."</string>
@@ -357,7 +357,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Imposta come schermata Home"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Imposta contatto "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Imposta timer"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Configura chiamate rapide"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Impostazioni"</string>
     <string name="ui_share_525fa6" formatted="false">"Condividi"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Condividi selezionati ("</string>
@@ -380,9 +380,9 @@
     <string name="ui_space_47169f" formatted="false">"Spazio"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Parla ora"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Parla · sul dispositivo"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Chiamata rapida "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Chiamate rapide"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Chiamata rapida non assegnata"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Resta qui"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Cambia tastiera o usa un metodo vocale disponibile"</string>
@@ -453,4 +453,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Il telefono non consente questa autorizzazione. Puoi continuare a usare le altre funzioni."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Ingrandisci"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Riduci"</string>
+    <string name="ess_signal">Segnale telefonico</string>
+    <string name="ess_no_service">Nessun servizio telefonico</string>
+    <string name="ess_clear_calls">Cancella cronologia</string>
+    <string name="ess_clear_calls_confirm">Cancellare tutta la cronologia delle chiamate?</string>
+    <string name="ess_clear_notices">Cancella notifiche</string>
+    <string name="ess_clear_notices_confirm">Cancellare tutte le notifiche rimovibili?</string>
+    <string name="ess_voice_favorites">Richieste preferite</string>
+    <string name="ess_add_request">Aggiungi richiesta</string>
+    <string name="ess_request_name">Nome del pulsante</string>
+    <string name="ess_request">Richiesta</string>
+    <string name="ess_place_assistant">Assistente</string>
+    <string name="ess_place_more">Altre funzioni</string>
+    <string name="ess_place_home">Home</string>
+    <string name="ess_save_request">Salva richiesta</string>
+    <string name="ess_search_request">Cercare sul web?</string>
+    <string name="ess_manage_requests">Gestisci richieste</string>
+    <string name="ess_remove_request">Eliminare la richiesta?</string>
 </resources>

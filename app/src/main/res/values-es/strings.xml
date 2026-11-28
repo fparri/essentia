@@ -155,7 +155,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", ir a la sección"</string>
     <string name="ui_help_3df4de" formatted="false">"Ayuda"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"Alto contraste"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Mantén pulsado un dígito del 1 al 9 en el teclado numérico. La llamada se abre en la aplicación de teléfono del sistema y requiere confirmación. También puedes usar Marcación rápida con cualquier ajuste de protección táctil."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Mantener pulsados los botones para activarlos"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Duración de pulsación"</string>
     <string name="ui_home_70f8bb" formatted="false">"Inicio"</string>
@@ -244,7 +244,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Ningún número está compartido por varios contactos."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Sin telemetría, cuentas ni conexión directa a Internet. Los enlaces externos abren otras aplicaciones."</string>
     <string name="ui_none_34bd5b" formatted="false">"Ninguno"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Sin asignar"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Notificación"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Acceso a notificaciones"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Ajustes de notificaciones"</string>
@@ -266,7 +266,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Abrir Mapas para compartir tu ubicación"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Abrir teléfono"</string>
     <string name="ui_open_settings_797195" formatted="false">"Abrir ajustes"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Abre Marcación rápida para elegir un favorito."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"¿Abrir la app Teléfono?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Abrir chat de WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"No se pudo realizar la operación. Inténtalo de nuevo."</string>
@@ -319,7 +319,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Actualizar álbum"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Actualizar contactos"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Quitar"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Quitar asignación"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Quitar foto del contacto"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Quitar de favoritos"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Quita solo el acceso directo, no la aplicación ni el sitio web."</string>
@@ -357,7 +357,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Establecer como pantalla de inicio"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Asignar contacto "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Configurar temporizador"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Configurar marcación rápida"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Ajustes"</string>
     <string name="ui_share_525fa6" formatted="false">"Compartir"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Compartir selección ("</string>
@@ -380,9 +380,9 @@
     <string name="ui_space_47169f" formatted="false">"Espacio"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Habla ahora"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Hablar · En el dispositivo"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Marcación rápida "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Marcación rápida"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Marcación rápida sin asignar"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Estándar"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Permanecer aquí"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Cambia de teclado o utiliza un método de entrada por voz disponible"</string>
@@ -453,4 +453,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Tu teléfono no permite este permiso. Puedes seguir usando otras funciones."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Ampliar"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Reducir"</string>
+    <string name="ess_signal">Señal telefónica</string>
+    <string name="ess_no_service">Sin servicio telefónico</string>
+    <string name="ess_clear_calls">Borrar historial de llamadas</string>
+    <string name="ess_clear_calls_confirm">¿Borrar todo el historial de llamadas?</string>
+    <string name="ess_clear_notices">Borrar notificaciones</string>
+    <string name="ess_clear_notices_confirm">¿Borrar todas las notificaciones que se pueden quitar?</string>
+    <string name="ess_voice_favorites">Solicitudes favoritas</string>
+    <string name="ess_add_request">Añadir solicitud</string>
+    <string name="ess_request_name">Nombre del botón</string>
+    <string name="ess_request">Solicitud</string>
+    <string name="ess_place_assistant">Asistente</string>
+    <string name="ess_place_more">Más funciones</string>
+    <string name="ess_place_home">Inicio</string>
+    <string name="ess_save_request">Guardar solicitud</string>
+    <string name="ess_search_request">¿Buscar en Internet?</string>
+    <string name="ess_manage_requests">Gestionar solicitudes</string>
+    <string name="ess_remove_request">¿Eliminar solicitud?</string>
 </resources>

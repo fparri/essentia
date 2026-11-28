@@ -1,7 +1,7 @@
 # Piano collaudo 0.9.8 Beta
 
 ## CI obbligatoria
-- `python3 scripts/verify_project.py` (manifest, risorse, no runtime libs dichiarate, no INTERNET, no ACTION_CALL).
+- `python3 scripts/verify_project.py` (manifest, risorse, no runtime libs dichiarate, no INTERNET, ACTION_CALL only in MainActivity).
 - Java 17 / AGP 8.13.0 / SDK 36: assembleDebug, assembleRelease (R8 + shrinkResources), firma debug. Conservare report in artifacts.
 - Controllare JSON dimensione/SHA-256 e assenza di librerie native; verificare runtime-dependencies.txt. Nessuna soglia dimensionale imposta.
 - Test anche dell'APK release dopo firma stabile; R8 può introdurre differenze rispetto al debug.
@@ -97,7 +97,7 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - Rubrica con >120 numeri, ricerca, apertura dettaglio e ritorno, pagine successive e precedenti, modifica e aggiunta di preferiti. Verificare assenza di foto attribuite alla riga errata durante scroll rapido e riciclo.
 - Registro con >120 chiamate, filtro perse, storico del contatto, ritorno da telefono, modifica dei dati dall'esterno; revoca dei permessi.
 - App: ricerca, cambio app, aggiornamento lista, iconografia corretta, posizione e filtro conservati. Album: ritorno al medesimo album e scroll, ricerca e selezione multipla; notifiche: eventi mentre si scorre.
-- Configurare chiamate rapide sui preferiti, provare pressione prolungata e annullare l'apertura del telefono; testare con protezione attiva; non chiamare numeri reali. Tastierino: formattazione internazionale, cancellazione singola e totale, inserimento in mezzo al numero.
+- Tastierino: formattazione internazionale, cancellazione singola e inserimento in mezzo al numero. Verificare che le chiamate rapide e Cancella tutto non siano presenti. Non chiamare numeri reali.
 - Rete Wi-Fi/mobile, modalità aereo, senza SIM, segnale sconosciuto; nessun permesso aggiuntivo a runtime. Verificare che la rete non sottragga eccessivo spazio alla Home.
 - Inserire e rimuovere una scorciatoia web HTTP/HTTPS, rifiutare URI con schemi diversi o credenziali; nessun accesso alla rete da BaldPhone.
 - Protezione bordi on/off, verifica nav e tocchi intenzionali; controllare avviso batteria in primo piano e ritorno alle operazioni.
@@ -110,7 +110,7 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - Verificare caratteri grandi, schermo piccolo, orizzontale e rientro da app esterna. Nessuna tessera tagliata; accesso a tutte le funzioni anche con il selettore di emergenza.
 - Verificare conteggi con notifiche di prova, apertura e rimozione, notifica non eliminabile e aggiornamenti simultanei; ancoraggio alla riga se ancora presente.
 - Verificare segnale sconosciuto, Wi-Fi, mobile, offline, batteria scarica/in carica e modalità audio. Verificare accesso ai dettagli in Controlli rapidi.
-- Impostare protezione a pressione prolungata e verificare chiamate rapide via pulsante esplicito (aprire solo il dialer, non effettuare chiamate).
+- Impostare protezione a pressione prolungata e verificare che il comando parta allo scadere, una sola volta. Non effettuare chiamate.
 - Verificare le spiegazioni dei permessi negati e la navigazione di recupero.
 
 ## 0.9.9 — International beta

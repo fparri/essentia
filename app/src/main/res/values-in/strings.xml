@@ -154,7 +154,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", buka bagian"</string>
     <string name="ui_help_3df4de" formatted="false">"Bantuan"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"Kontras tinggi"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Tekan lama angka 1 sampai 9 pada tombol nomor. Panggilan dibuka di aplikasi telepon sistem dan perlu konfirmasi. Anda juga dapat menggunakan Panggilan cepat dengan pengaturan perlindungan sentuhan apa pun."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Tekan lama tombol untuk mengaktifkan"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"Durasi tekan lama"</string>
     <string name="ui_home_70f8bb" formatted="false">"Beranda"</string>
@@ -243,7 +243,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Tidak ada nomor yang digunakan beberapa kontak."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Tanpa telemetri, akun, atau koneksi internet langsung. Tautan eksternal membuka aplikasi lain."</string>
     <string name="ui_none_34bd5b" formatted="false">"Tidak ada"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"Belum ditetapkan"</string>
+
     <string name="ui_notification_2def34" formatted="false">"Notifikasi"</string>
     <string name="ui_notification_access_d61940" formatted="false">"Akses notifikasi"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Pengaturan notifikasi"</string>
@@ -265,7 +265,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Buka Peta untuk berbagi lokasi Anda"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"Buka telepon"</string>
     <string name="ui_open_settings_797195" formatted="false">"Buka pengaturan"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Buka Panggilan cepat untuk memilih favorit."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Buka aplikasi telepon?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Buka chat WhatsApp"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Operasi gagal. Coba lagi."</string>
@@ -318,7 +318,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"Segarkan album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Segarkan kontak"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Hapus"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"Hapus penetapan"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"Hapus foto kontak"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"Hapus dari favorit"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Hanya hapus pintasan, bukan aplikasi atau situs web."</string>
@@ -356,7 +356,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Jadikan layar utama"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Tetapkan kontak "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"Atur pengatur waktu"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"Atur panggilan cepat"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"Pengaturan"</string>
     <string name="ui_share_525fa6" formatted="false">"Bagikan"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"Bagikan pilihan ("</string>
@@ -379,9 +379,9 @@
     <string name="ui_space_47169f" formatted="false">"Spasi"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Bicara sekarang"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"Bicara · Di perangkat"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"Panggilan cepat "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"Panggilan cepat"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Panggilan cepat belum ditetapkan"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"Standar"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Tetap di sini"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Ganti papan ketik atau gunakan metode masukan suara yang tersedia"</string>
@@ -452,4 +452,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Ponsel Anda tidak mengizinkan izin ini. Anda dapat terus menggunakan fungsi lain."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"Perbesar"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"Perkecil"</string>
+    <string name="ess_signal">Sinyal telepon</string>
+    <string name="ess_no_service">Tidak ada layanan telepon</string>
+    <string name="ess_clear_calls">Hapus riwayat panggilan</string>
+    <string name="ess_clear_calls_confirm">Hapus seluruh riwayat panggilan?</string>
+    <string name="ess_clear_notices">Hapus notifikasi</string>
+    <string name="ess_clear_notices_confirm">Hapus semua notifikasi yang dapat dihapus?</string>
+    <string name="ess_voice_favorites">Permintaan favorit</string>
+    <string name="ess_add_request">Tambah permintaan</string>
+    <string name="ess_request_name">Nama tombol</string>
+    <string name="ess_request">Permintaan</string>
+    <string name="ess_place_assistant">Asisten</string>
+    <string name="ess_place_more">Fitur lainnya</string>
+    <string name="ess_place_home">Beranda</string>
+    <string name="ess_save_request">Simpan permintaan</string>
+    <string name="ess_search_request">Cari di internet?</string>
+    <string name="ess_manage_requests">Kelola permintaan</string>
+    <string name="ess_remove_request">Hapus permintaan?</string>
 </resources>

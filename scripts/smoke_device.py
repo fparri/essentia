@@ -34,6 +34,12 @@ def tap(label, attr='text'):
     x1,y1,x2,y2 = map(int,re.findall(r'\d+',node.attrib['bounds']))
     adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
 
+def hold(label, duration=1200, attr='text'):
+    node=wait_node(label,attr)
+    x1,y1,x2,y2=map(int,re.findall(r'\d+',node.attrib['bounds']))
+    x,y=str((x1+x2)//2),str((y1+y2)//2)
+    adb('shell','input','swipe',x,y,x,y,str(duration))
+
 def assert_fixed_home():
     root = tree()
     nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE]
@@ -90,8 +96,9 @@ def main():
         tap('Back to previous screen','content-desc');wait_node('Settings','content-desc')
         tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
         tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
-        tap('Delete digit');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'
-        tap('Clear all');assert wait_node('Phone number','content-desc').get('text') in ('','Phone number'), 'Dialer clear mismatch'
+        tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'
+        tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text') in ('','Phone number'), 'Dialer erase mismatch'
+        assert not any(n.get('text') in ('Clear all','Speed dial') for n in tree().iter('node')), 'Removed dialer actions still visible'
         # No call, no SOS action, no permission grant, no media/contact modification.
         adb('shell','input','keyevent','4');wait_node('Settings','content-desc')
         adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)

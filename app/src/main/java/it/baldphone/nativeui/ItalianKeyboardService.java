@@ -56,13 +56,13 @@ public class ItalianKeyboardService extends InputMethodService {
     }
     
     private void palette() {
-        String mode=getSharedPreferences("local",MODE_PRIVATE).getString("theme","system");
+        String mode=getSharedPreferences("local",MODE_PRIVATE).getString("theme","dark");
         boolean dark = "dark".equals(mode)||"contrast".equals(mode)||("system".equals(mode)&&(getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
-        fg = Color.parseColor(dark ? "#F1F7F4" : "#142923");
-        fill = Color.parseColor(dark ? "#263A33" : "#FFFFFF");
-        base = Color.parseColor(dark ? "#101B19" : "#E5EDE8");
-        accent = Color.parseColor(dark ? "#A1DFC7" : "#176653");
-        onAccent = Color.parseColor(dark ? "#102D24" : "#FFFFFF");
+        fg = Color.parseColor(dark ? "#F5F9FF" : "#142C4A");
+        fill = Color.parseColor(dark ? "#24476B" : "#FFFFFF");
+        base = Color.parseColor(dark ? "#081D35" : "#DCEAF8");
+        accent = Color.parseColor(dark ? "#B8DFFF" : "#12589B");
+        onAccent = Color.parseColor(dark ? "#102C4D" : "#FFFFFF");
         if("contrast".equals(mode)){fg=Color.WHITE;fill=Color.BLACK;base=Color.BLACK;accent=Color.YELLOW;onAccent=Color.BLACK;}
     }
     
@@ -142,12 +142,13 @@ public class ItalianKeyboardService extends InputMethodService {
         b.setPadding(dp(1), 0, dp(1), 0);
         b.setStateListAnimator(null);
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(special ? accent : fill);
+        shape.setColor(special ? accent : fill);if(!"contrast".equals(getSharedPreferences("local",MODE_PRIVATE).getString("theme","dark"))&&!special){shape.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);shape.setColors(fg==Color.parseColor("#F5F9FF")?new int[]{0xff24476B,0xff142F4D}:new int[]{0xffffffff,0xffDCEAF8});}
         shape.setCornerRadius(dp(9));
         android.content.SharedPreferences prefs=getSharedPreferences("local",MODE_PRIVATE);
         b.setBackground(prefs.getBoolean("reduce_motion",false)?shape:new RippleDrawable(ColorStateList.valueOf(864070042), shape, null));
         b.setSoundEffectsEnabled(prefs.getBoolean("keyboard_sound",false));
         b.setOnClickListener((v)->{if(prefs.getBoolean("keyboard_haptic",false))v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);click.run();});
+        HoldPress.bind(b,()->prefs.getInt("hold_ms",0),accent);
         if (longClick != null) b.setOnLongClickListener((v)->{
             longClick.run();
             return true;

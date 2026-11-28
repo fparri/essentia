@@ -154,7 +154,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", 구역으로 이동"</string>
     <string name="ui_help_3df4de" formatted="false">"도움말"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"고대비"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"다이얼에서 1~9 숫자를 길게 누르세요. 시스템 전화 앱이 열리고 확인이 필요합니다. 터치 보호 설정과 관계없이 다이얼의 단축 다이얼을 사용할 수도 있습니다."</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"버튼을 길게 눌러 활성화"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"길게 누르는 시간"</string>
     <string name="ui_home_70f8bb" formatted="false">"홈"</string>
@@ -243,7 +243,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"여러 연락처가 공유하는 번호가 없습니다."</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"사용 데이터 수집, 계정, 직접 인터넷 연결이 없습니다. 외부 링크는 다른 앱에서 열립니다."</string>
     <string name="ui_none_34bd5b" formatted="false">"없음"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"지정되지 않음"</string>
+
     <string name="ui_notification_2def34" formatted="false">"알림"</string>
     <string name="ui_notification_access_d61940" formatted="false">"알림 접근"</string>
     <string name="ui_notification_settings_270283" formatted="false">"알림 설정"</string>
@@ -265,7 +265,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"지도를 열어 위치 공유"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"전화 열기"</string>
     <string name="ui_open_settings_797195" formatted="false">"설정 열기"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"단축 다이얼을 열어 즐겨찾기를 선택하세요."</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"전화 앱을 열까요?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"WhatsApp 채팅 열기"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"작업에 실패했습니다. 다시 시도하세요."</string>
@@ -318,7 +318,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"앨범 새로 고침"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"연락처 새로 고침"</string>
     <string name="ui_remove_9b4acd" formatted="false">"제거"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"지정 해제"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"연락처 사진 제거"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"즐겨찾기에서 제거"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"바로가기만 제거합니다. 앱이나 웹사이트는 제거하지 않습니다."</string>
@@ -356,7 +356,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"홈 화면으로 설정"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"연락처 지정 "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"타이머 설정"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"단축 다이얼 설정"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"설정"</string>
     <string name="ui_share_525fa6" formatted="false">"공유"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"선택 항목 공유 ("</string>
@@ -379,9 +379,9 @@
     <string name="ui_space_47169f" formatted="false">"공백"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"지금 말하세요"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"말하기 · 기기 내 처리"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"단축 다이얼 "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"단축 다이얼"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"단축 다이얼이 지정되지 않음"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"기본"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"여기에 머무르기"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"키보드를 변경하거나 사용 가능한 음성 입력 방법을 사용하세요"</string>
@@ -452,4 +452,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"휴대전화에서 이 권한을 허용하지 않습니다. 다른 기능은 계속 사용할 수 있습니다."</string>
     <string name="ui_zoom_in_216c73" formatted="false">"확대"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"축소"</string>
+    <string name="ess_signal">전화 신호</string>
+    <string name="ess_no_service">전화 서비스 없음</string>
+    <string name="ess_clear_calls">통화 기록 지우기</string>
+    <string name="ess_clear_calls_confirm">모든 통화 기록을 삭제할까요?</string>
+    <string name="ess_clear_notices">알림 지우기</string>
+    <string name="ess_clear_notices_confirm">지울 수 있는 모든 알림을 삭제할까요?</string>
+    <string name="ess_voice_favorites">즐겨찾는 요청</string>
+    <string name="ess_add_request">요청 추가</string>
+    <string name="ess_request_name">버튼 이름</string>
+    <string name="ess_request">요청</string>
+    <string name="ess_place_assistant">어시스턴트</string>
+    <string name="ess_place_more">더 많은 기능</string>
+    <string name="ess_place_home">홈</string>
+    <string name="ess_save_request">요청 저장</string>
+    <string name="ess_search_request">웹에서 검색할까요?</string>
+    <string name="ess_manage_requests">요청 관리</string>
+    <string name="ess_remove_request">요청을 삭제할까요?</string>
 </resources>

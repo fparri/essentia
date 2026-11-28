@@ -1,4 +1,4 @@
-# Developer notes — Essentia 0.9.10
+# Developer notes — Essentia 0.9.12
 
 The application ID remains `it.baldphone.nativeui` for upgrade continuity, provided the signing key is unchanged. The public application label and release artifacts are renamed Essentia. Java 17, Android SDK 36, minimum SDK 26. No application dependencies. The public README is written for end users.
 

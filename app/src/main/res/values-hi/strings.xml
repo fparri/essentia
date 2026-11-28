@@ -155,7 +155,7 @@
     <string name="ui_go_to_section_d7a7cc" formatted="false">", अनुभाग पर जाएँ"</string>
     <string name="ui_help_3df4de" formatted="false">"मदद"</string>
     <string name="ui_high_contrast_2c657a" formatted="false">"उच्च कंट्रास्ट"</string>
-    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"डायल पैड पर 1 से 9 तक कोई अंक दबाकर रखें। कॉल सिस्टम के फ़ोन ऐप में खुलेगी और पुष्टि माँगेगी। किसी भी स्पर्श सुरक्षा सेटिंग में डायल पैड से तेज़ डायल भी उपयोग कर सकते हैं।"</string>
+
     <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"सक्रिय करने के लिए बटन दबाकर रखें"</string>
     <string name="ui_hold_duration_a0ee71" formatted="false">"दबाकर रखने की अवधि"</string>
     <string name="ui_home_70f8bb" formatted="false">"होम"</string>
@@ -244,7 +244,7 @@
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"कई संपर्कों में साझा कोई नंबर नहीं है।"</string>
     <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"कोई उपयोग डेटा संग्रह, खाता या सीधा इंटरनेट कनेक्शन नहीं। बाहरी लिंक दूसरे ऐप खोलते हैं।"</string>
     <string name="ui_none_34bd5b" formatted="false">"कोई नहीं"</string>
-    <string name="ui_not_assigned_9aa9f4" formatted="false">"निर्धारित नहीं"</string>
+
     <string name="ui_notification_2def34" formatted="false">"सूचना"</string>
     <string name="ui_notification_access_d61940" formatted="false">"सूचनाओं तक पहुँच"</string>
     <string name="ui_notification_settings_270283" formatted="false">"सूचना सेटिंग्स"</string>
@@ -266,7 +266,7 @@
     <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"अपना स्थान साझा करने के लिए मैप खोलें"</string>
     <string name="ui_open_phone_5f3bbc" formatted="false">"फ़ोन खोलें"</string>
     <string name="ui_open_settings_797195" formatted="false">"सेटिंग्स खोलें"</string>
-    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"पसंदीदा संपर्क चुनने के लिए तेज़ डायल खोलें।"</string>
+
     <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"फ़ोन ऐप खोलें?"</string>
     <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"WhatsApp चैट खोलें"</string>
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"कार्रवाई विफल रही। फिर प्रयास करें।"</string>
@@ -319,7 +319,7 @@
     <string name="ui_refresh_album_6dc843" formatted="false">"एल्बम रीफ़्रेश करें"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"संपर्क रीफ़्रेश करें"</string>
     <string name="ui_remove_9b4acd" formatted="false">"हटाएँ"</string>
-    <string name="ui_remove_assignment_607dc4" formatted="false">"निर्धारण हटाएँ"</string>
+
     <string name="ui_remove_contact_photo_e26903" formatted="false">"संपर्क की फ़ोटो हटाएँ"</string>
     <string name="ui_remove_from_favorites_7f61db" formatted="false">"पसंदीदा से हटाएँ"</string>
     <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"केवल शॉर्टकट हटाएँ, ऐप या वेबसाइट नहीं।"</string>
@@ -357,7 +357,7 @@
     <string name="ui_set_as_home_screen_68f796" formatted="false">"होम स्क्रीन बनाएँ"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"संपर्क निर्धारित करें "</string>
     <string name="ui_set_timer_f74eb8" formatted="false">"टाइमर सेट करें"</string>
-    <string name="ui_set_up_speed_dial_005836" formatted="false">"तेज़ डायल सेट करें"</string>
+
     <string name="ui_settings_8f710a" formatted="false">"सेटिंग्स"</string>
     <string name="ui_share_525fa6" formatted="false">"साझा करें"</string>
     <string name="ui_share_selected_21d9a6" formatted="false">"चुने गए आइटम साझा करें ("</string>
@@ -380,9 +380,9 @@
     <string name="ui_space_47169f" formatted="false">"स्पेस"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"अब बोलें"</string>
     <string name="ui_speak_on_device_8e0f45" formatted="false">"बोलें · डिवाइस पर"</string>
-    <string name="ui_speed_dial_05fc4a" formatted="false">"स्पीड डायल "</string>
-    <string name="ui_speed_dial_2101dc" formatted="false">"स्पीड डायल"</string>
-    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"तेज़ डायल निर्धारित नहीं"</string>
+
+
+
     <string name="ui_standard_2dfa66" formatted="false">"मानक"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"यहीं रहें"</string>
     <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"कीबोर्ड बदलें या उपलब्ध आवाज़ इनपुट का उपयोग करें"</string>
@@ -453,4 +453,21 @@
     <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"आपका फ़ोन यह अनुमति नहीं देता। अन्य फ़ंक्शन इस्तेमाल कर सकते हैं।"</string>
     <string name="ui_zoom_in_216c73" formatted="false">"बड़ा करें"</string>
     <string name="ui_zoom_out_bde111" formatted="false">"छोटा करें"</string>
+    <string name="ess_signal">फ़ोन सिग्नल</string>
+    <string name="ess_no_service">फ़ोन सेवा नहीं है</string>
+    <string name="ess_clear_calls">कॉल इतिहास मिटाएँ</string>
+    <string name="ess_clear_calls_confirm">क्या पूरा कॉल इतिहास मिटाएँ?</string>
+    <string name="ess_clear_notices">सूचनाएँ हटाएँ</string>
+    <string name="ess_clear_notices_confirm">क्या हटाई जा सकने वाली सभी सूचनाएँ हटाएँ?</string>
+    <string name="ess_voice_favorites">पसंदीदा अनुरोध</string>
+    <string name="ess_add_request">अनुरोध जोड़ें</string>
+    <string name="ess_request_name">बटन का नाम</string>
+    <string name="ess_request">अनुरोध</string>
+    <string name="ess_place_assistant">सहायक</string>
+    <string name="ess_place_more">और सुविधाएँ</string>
+    <string name="ess_place_home">होम</string>
+    <string name="ess_save_request">अनुरोध सहेजें</string>
+    <string name="ess_search_request">इंटरनेट पर खोजें?</string>
+    <string name="ess_manage_requests">अनुरोध प्रबंधित करें</string>
+    <string name="ess_remove_request">अनुरोध हटाएँ?</string>
 </resources>

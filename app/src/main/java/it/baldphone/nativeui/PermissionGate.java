@@ -13,6 +13,8 @@ final class PermissionGate {
     boolean has(String permission){return a.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
     private String purpose(String permission){
         if(Manifest.permission.READ_CONTACTS.equals(permission))return a.getString(R.string.ui_to_display_contacts_and_search_for_numbers_a874c8);
+        if(Manifest.permission.WRITE_CALL_LOG.equals(permission))return a.getString(R.string.ess_clear_calls_confirm);
+        if(Manifest.permission.READ_PHONE_STATE.equals(permission))return a.getString(R.string.ess_signal);
         if(Manifest.permission.READ_CALL_LOG.equals(permission))return a.getString(R.string.ui_to_show_recent_and_missed_calls_you_can_st_3048cb);
         if(Manifest.permission.RECORD_AUDIO.equals(permission))return a.getString(R.string.ui_to_listen_to_the_voice_commands_you_choose_db722c);
         if(Manifest.permission.CAMERA.equals(permission))return a.getString(R.string.ui_to_turn_the_flashlight_on_or_off_082921);
