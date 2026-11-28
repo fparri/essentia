@@ -18,6 +18,14 @@ final class NativeDesign {
     TextView text(String value,float size,int color,boolean bold){TextView t=new TextView(a);t.setText(value);t.setTextSize(size*a.scale);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));return t;}
     Button button(String label,int fill,int fg,Runnable run){Button b=new Button(a);b.setText(label);b.setAllCaps(false);b.setTextSize(20*a.scale);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setTextColor(fg);b.setMinHeight(a.dp(64));b.setMinimumHeight(a.dp(64));b.setPadding(a.dp(15),a.dp(12),a.dp(15),a.dp(12));b.setGravity(Gravity.CENTER);background(b,fill,fill==a.surface?a.line:0,18);b.setStateListAnimator(null);b.setSoundEffectsEnabled(a.prefs.getBoolean("sound",false));bind(b,run);if(a.prefs.getInt("hold_ms",0)>0)a.installHold(b);return b;}
     void bind(Button b,Runnable run){b.setOnClickListener(v->{if(a.prefs.getBoolean("haptic",true))v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);run.run();});}
+    /** Detached TextViews need LayoutParams before manual measurement. Once measured,
+     *  subsequent text/style updates may invoke TextView.checkForRelayout(). */
+    int measureTileHeight(Button b,int width){
+        if(b.getParent()!=null)throw new IllegalStateException("Measure detached tile only");
+        b.setLayoutParams(new LinearLayout.LayoutParams(width,ViewGroup.LayoutParams.WRAP_CONTENT));
+        b.measure(View.MeasureSpec.makeMeasureSpec(width,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));
+        return b.getMeasuredHeight();
+    }
     void compactTile(Button b){b.setCompoundDrawablesRelative(null,null,null,null);b.setMinHeight(a.dp(48));b.setMinimumHeight(a.dp(48));b.setPadding(a.dp(4),a.dp(4),a.dp(4),a.dp(4));b.setTextSize(17*a.scale);}
     void input(EditText e){e.setTextColor(a.ink);e.setHintTextColor(a.muted);e.setTextSize(18*a.scale);e.setMinHeight(a.dp(56));e.setPadding(a.dp(14),a.dp(10),a.dp(14),a.dp(10));e.setBackground(shape(a.surface,a.line,14));}
 }

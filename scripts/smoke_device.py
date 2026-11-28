@@ -81,7 +81,9 @@ def main():
         adb('shell','wm','size','1080x2160');adb('shell','wm','density','440');adb('shell','settings','put','system','font_scale','1.0')
         adb('shell','am','force-stop',PACKAGE)
         adb('shell','am','start','-W','-n',COMPONENT)
-        wait_node('Settings','content-desc');wait_node('More functions','content-desc');assert_fixed_home();snapshot(args.out/'home.png')
+        wait_node('Settings','content-desc');wait_node('More functions','content-desc')
+        # A header alone is not proof that the asynchronously measured tiles rendered.
+        wait_node('Phone');wait_node('Contacts');assert_fixed_home();snapshot(args.out/'home.png')
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
         tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back to previous screen','content-desc');wait_node('Custom home apps');tap('Back to previous screen','content-desc');wait_node('Appearance')

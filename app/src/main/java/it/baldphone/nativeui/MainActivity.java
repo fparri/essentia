@@ -417,7 +417,7 @@ public class MainActivity extends Activity {
         grid.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
             if(body!=host||!"home".equals(screen)||(r-l)==0||(b-t)<0)return;
             if((r-l)==lastSize[0]&&(b-t)==lastSize[1])return;lastSize[0]=r-l;lastSize[1]=b-t;
-            grid.post(()->{if(body==host&&"home".equals(screen))renderHomeGrid(grid,keys,favorites);});
+            grid.post(()->{if(body==host&&"home".equals(screen)&&grid.isAttachedToWindow()&&!isFinishing()&&!isDestroyed())renderHomeGrid(grid,keys,favorites);});
         });
         people.refreshMissed();
     }
@@ -434,10 +434,10 @@ public class MainActivity extends Activity {
         for(int i=0;i<candidates.size();i++){
             Button b=candidates.get(i);CharSequence original=b.getText();
             if(i<keys.size()){String key=keys.get(i);if("recent".equals(key))b.setText(getString(R.string.ui_calls_99_25bbd2));else if("notifications".equals(key)||appBadges.containsKey(b))b.setText(tileLabel(key)+" · 99+");}
-            b.measure(View.MeasureSpec.makeMeasureSpec(cellWidth,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));heights[i]=Math.max(dp(84),b.getMeasuredHeight());b.setText(original);
+            heights[i]=Math.max(dp(84),design.measureTileHeight(b,cellWidth));if(!original.equals(b.getText()))b.setText(original);
         }
         int count=NativeLogic.fittingPrefix(height,cols,gap,heights);
-        if(count==0&&height>=dp(48)){for(int i=0;i<candidates.size();i++){Button b=candidates.get(i);design.compactTile(b);b.measure(View.MeasureSpec.makeMeasureSpec(cellWidth,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED));heights[i]=Math.max(dp(48),b.getMeasuredHeight());}count=NativeLogic.fittingPrefix(height,cols,gap,heights);}
+        if(count==0&&height>=dp(48)){for(int i=0;i<candidates.size();i++){Button b=candidates.get(i);design.compactTile(b);heights[i]=Math.max(dp(48),design.measureTileHeight(b,cellWidth));}count=NativeLogic.fittingPrefix(height,cols,gap,heights);}
         int[] rowHeights=NativeLogic.rowHeights(height,cols,gap,dp(40),heights,count);
         notificationTile=null;recentTile=null;
         for(int i=0;i<count;i+=cols){
