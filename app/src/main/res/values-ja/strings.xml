@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="missed_calls_count">
+        <item quantity="other">"不在着信: %1$d"</item>
+    </plurals>
+    <string name="call_prefix" formatted="false">"電話する"</string>
+    <string name="confirm_tiles" formatted="false">"機能を開く前に確認する"</string>
+    <string name="ime_language" formatted="false">"簡易ラテン文字キーボード"</string>
+    <string name="ime_name" formatted="false">"Essentia キーボード"</string>
+    <string name="notice_name" formatted="false">"Essentia の通知"</string>
+    <string name="open_prefix" formatted="false">"開く"</string>
+    <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 秒"</string>
+    <string name="ui_1_5_seconds_07055e" formatted="false">"1.5 秒"</string>
+    <string name="ui_1_second_4bd971" formatted="false">"1 秒"</string>
+    <string name="ui_about_and_license_4c2dd2" formatted="false">"アプリ情報とライセンス"</string>
+    <string name="ui_access_denied_ac924d" formatted="false">"アクセスが拒否されました"</string>
+    <string name="ui_access_unavailable_639379" formatted="false">"アクセスできません"</string>
+    <string name="ui_accessibility_level_3d583c" formatted="false">"ユーザー補助：レベル"</string>
+    <string name="ui_add_a_favorite_95fd70" formatted="false">"お気に入りを1件追加"</string>
+    <string name="ui_add_an_app_34a9e9" formatted="false">"アプリを追加"</string>
+    <string name="ui_add_favorite_0c0618" formatted="false">"お気に入りを追加"</string>
+    <string name="ui_add_favorites_4b62e7" formatted="false">"お気に入りを追加"</string>
+    <string name="ui_add_to_favorites_b5037a" formatted="false">"お気に入りに追加"</string>
+    <string name="ui_add_website_ea91e7" formatted="false">"ウェブサイトを追加"</string>
+    <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"調整できません"</string>
+    <string name="ui_advanced_settings_17abc6" formatted="false">"詳細設定"</string>
+    <string name="ui_alarms_2d4937" formatted="false">"アラーム"</string>
+    <string name="ui_alarms_and_timers_are_managed_by_the_andro_66661a" formatted="false">"アラームとタイマーは Android の時計アプリで管理されます。"</string>
+    <string name="ui_alerts_to_review_b162f3" formatted="false">" 件の確認待ちのお知らせ"</string>
+    <string name="ui_all_apps_3e2c98" formatted="false">"すべてのアプリ"</string>
+    <string name="ui_all_f89ce8" formatted="false">"すべて"</string>
+    <string name="ui_all_items_8d6302" formatted="false">"すべての項目"</string>
+    <string name="ui_all_items_e7a30e" formatted="false">"すべての項目 · "</string>
+    <string name="ui_allow_access_cc99cb" formatted="false">"アクセスを許可"</string>
+    <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"連絡先を編集する前に、連絡先へのアクセスを許可してください。"</string>
+    <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"連絡先へのアクセスを許可してください。"</string>
+    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"連絡先の検索を許可"</string>
+    <string name="ui_allow_gallery_access_f42064" formatted="false">"ギャラリーへのアクセスを許可"</string>
+    <string name="ui_allow_notification_access_2fd097" formatted="false">"通知へのアクセスを許可"</string>
+    <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"連絡先の読み取りを許可してください。"</string>
+    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"システムの画面の明るさの調整を許可"</string>
+    <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"この機能を使用するには、要求されたアクセスを許可してください。"</string>
+    <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android のユーザー補助設定"</string>
+    <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android のダイナミックカラー"</string>
+    <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android ではサイレントモードへのアクセス権限が必要な場合があります。端末の音設定でモードを変更できます。"</string>
+    <string name="ui_android_settings_5fd471" formatted="false">"Android の設定"</string>
+    <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">"。Android は元の連絡先データを削除せずに表示をまとめます。"</string>
+    <string name="ui_app_unavailable_d1ace4" formatted="false">"アプリを利用できません"</string>
+    <string name="ui_appearance_2e7c5b" formatted="false">"外観"</string>
+    <string name="ui_assistant_4bd9b3" formatted="false">"アシスタント"</string>
+    <string name="ui_assistant_unavailable_9b3ad5" formatted="false">"アシスタントを利用できません"</string>
+    <string name="ui_automatic_brightness_11b580" formatted="false">"明るさの自動調整"</string>
+    <string name="ui_az_20ec7e" formatted="false">"索引"</string>
+    <string name="ui_back_83c968" formatted="false">"戻る"</string>
+    <string name="ui_back_to_albums_ab67cd" formatted="false">"アルバムに戻る"</string>
+    <string name="ui_back_to_contacts_b94d37" formatted="false">"連絡先に戻る"</string>
+    <string name="ui_back_to_gallery_530591" formatted="false">"ギャラリーに戻る"</string>
+    <string name="ui_back_to_home_5b9dca" formatted="false">"ホーム"</string>
+    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"前の画面に戻る"</string>
+    <string name="ui_battery_530c1c" formatted="false">"バッテリー "</string>
+    <string name="ui_battery_a1c868" formatted="false">"バッテリー： "</string>
+    <string name="ui_battery_information_unavailable_491b2a" formatted="false">"バッテリー：情報を取得できません"</string>
+    <string name="ui_bluetooth_c3b414" formatted="false">"Bluetooth"</string>
+    <string name="ui_brightness_bcb582" formatted="false">"明るさ"</string>
+    <string name="ui_button_sound_37d2cd" formatted="false">"ボタン操作音"</string>
+    <string name="ui_button_vibration_266025" formatted="false">"ボタンの振動"</string>
+    <string name="ui_call_4ca746" formatted="false">"電話する "</string>
+    <string name="ui_call_727b37" formatted="false">"電話する"</string>
+    <string name="ui_call_92ebbf" formatted="false">"電話する "</string>
+    <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"この連絡先の通話履歴"</string>
+    <string name="ui_calls_822820" formatted="false">"通話"</string>
+    <string name="ui_calls_99_25bbd2" formatted="false">"通話 · 99+"</string>
+    <string name="ui_calls_e305cd" formatted="false">"通話 · "</string>
+    <string name="ui_camera_28dd22" formatted="false">"カメラ"</string>
+    <string name="ui_cancel_6c3de5" formatted="false">"キャンセル"</string>
+    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"端末のアシスタントを開けません。ブラウザで天気予報を検索できます。"</string>
+    <string name="ui_cannot_play_this_video_049057" formatted="false">"この動画を再生できません。"</string>
+    <string name="ui_change_not_allowed_2c57aa" formatted="false">"変更できません"</string>
+    <string name="ui_change_photo_9c78b0" formatted="false">"写真を変更"</string>
+    <string name="ui_charging_dfc82a" formatted="false">" · 充電中"</string>
+    <string name="ui_check_number_1d216a" formatted="false">"電話番号を確認"</string>
+    <string name="ui_check_the_contact_cards_before_editing_you_e6d396" formatted="false">"編集前に連絡先カードを確認してください。元のデータを削除せずに2枚のカードをリンクできます。"</string>
+    <string name="ui_check_the_details_8b876b" formatted="false">"内容を確認してください"</string>
+    <string name="ui_choose_a_function_8b0892" formatted="false">"機能を選ぶ"</string>
+    <string name="ui_choose_a_letter_7b69ab" formatted="false">"文字を選ぶ"</string>
+    <string name="ui_choose_a_photo_0f8271" formatted="false">"写真を選ぶ"</string>
+    <string name="ui_choose_a_video_4f3f01" formatted="false">"動画を選択"</string>
+    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"使用するキーボードを選択"</string>
+    <string name="ui_choose_from_contacts_ea530f" formatted="false">"連絡先から選択"</string>
+    <string name="ui_choose_home_functions_c74fc7" formatted="false">"ホームの機能を選択"</string>
+    <string name="ui_choose_photo_b95885" formatted="false">"写真を選択"</string>
+    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Essentia に表示を許可するデータを選択してください。アクセスを拒否しても、他の機能は使用できます。"</string>
+    <string name="ui_clear_all_bc457e" formatted="false">"すべて消去"</string>
+    <string name="ui_clock_abe3a9" formatted="false">"時計"</string>
+    <string name="ui_close_a3be8a" formatted="false">"閉じる"</string>
+    <string name="ui_close_keyboard_e54a8b" formatted="false">"キーボードを閉じる"</string>
+    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"コマンドを認識できません。例のいずれかをお試しください。"</string>
+    <string name="ui_contact_index_374cfd" formatted="false">"索引"</string>
+    <string name="ui_contact_photo_size_2a4a48" formatted="false">"連絡先の写真の大きさ"</string>
+    <string name="ui_contact_photos_b0f1ac" formatted="false">"連絡先の写真"</string>
+    <string name="ui_contacts_1afd65" formatted="false">"連絡先"</string>
+    <string name="ui_contacts_d7192d" formatted="false">"連絡先"</string>
+    <string name="ui_contacts_inaccessible_b91815" formatted="false">"連絡先にアクセスできません"</string>
+    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"連絡先、写真、マイクへのアクセス"</string>
+    <string name="ui_contacts_unavailable_49bc8f" formatted="false">"連絡先を利用できません"</string>
+    <string name="ui_continue_08ccec" formatted="false">"続ける"</string>
+    <string name="ui_continue_without_3108bd" formatted="false">"許可せず続ける"</string>
+    <string name="ui_controls_f0452e" formatted="false">"操作"</string>
+    <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"選択した画像を読み込めませんでした。"</string>
+    <string name="ui_custom_home_apps_1437b5" formatted="false">"ホームのカスタムアプリ"</string>
+    <string name="ui_dark_396cdd" formatted="false">"ダーク"</string>
+    <string name="ui_delete_5e9fdf" formatted="false">"削除"</string>
+    <string name="ui_delete_6b177b" formatted="false">"削除"</string>
+    <string name="ui_delete_digit_cbd489" formatted="false">"1桁削除"</string>
+    <string name="ui_delete_permanently_61353e" formatted="false">"完全に削除"</string>
+    <string name="ui_delete_permanently_e2b13e" formatted="false">"完全に削除しますか？"</string>
+    <string name="ui_delete_photo_or_video_1264f0" formatted="false">"写真または動画を削除"</string>
+    <string name="ui_delete_selected_eba439" formatted="false">"選択した項目を削除"</string>
+    <string name="ui_delete_this_item_548847" formatted="false">"この項目を削除しますか？"</string>
+    <string name="ui_deletion_not_authorized_select_the_item_fr_614d19" formatted="false">"削除が許可されていません。アルバムから項目を選択してください。"</string>
+    <string name="ui_deletion_unavailable_for_this_item_8c4eda" formatted="false">"この項目は削除できません。"</string>
+    <string name="ui_dial_pad_sound_dc01c4" formatted="false">"ダイヤルキーの音"</string>
+    <string name="ui_done_226d7e" formatted="false">"完了"</string>
+    <string name="ui_edit_contact_06cfca" formatted="false">"連絡先を編集"</string>
+    <string name="ui_edit_or_remove_contact_eb4b04" formatted="false">"連絡先を編集または削除 "</string>
+    <string name="ui_edit_the_selected_contact_card_existing_ot_1128d7" formatted="false">"選択した連絡先カードを編集します。既存の他の項目や電話番号は変更されません。"</string>
+    <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"設定でショートカットを編集してください。"</string>
+    <string name="ui_email_optional_0ccc79" formatted="false">"メールアドレス（任意）"</string>
+    <string name="ui_emergency_calls_7d1d8d" formatted="false">"緊急通報"</string>
+    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"簡易キーボードを有効にする"</string>
+    <string name="ui_enter_43313c" formatted="false">"改行"</string>
+    <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"名前と有効な HTTP または HTTPS のウェブアドレスを入力してください。"</string>
+    <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"名前と有効な電話番号を入力してください。2つ目の番号は任意で、1つ目と異なる必要があります。"</string>
+    <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"電話をかける前に電話番号を入力してください。"</string>
+    <string name="ui_enter_international_prefix_125c95" formatted="false">"国際電話の記号 + を入力"</string>
+    <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"電話アプリで現地の緊急通報番号を入力してください。"</string>
+    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 ベータ版"</string>
+    <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"シンプルホーム（8機能）"</string>
+    <string name="ui_ethernet_23946c" formatted="false">"イーサネット"</string>
+    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"例: 連絡先, WhatsApp, 写真, ライト, 通知, 天気, 不在着信, 操作, すべてのアプリ. 電話する + 電話番号."</string>
+    <string name="ui_extra_large_22dc66" formatted="false">"特大"</string>
+    <string name="ui_favorites_b6ac34" formatted="false">"お気に入り"</string>
+    <string name="ui_finish_selection_67b8a2" formatted="false">"選択を完了（"</string>
+    <string name="ui_first_card_57557e" formatted="false">"1枚目のカード"</string>
+    <string name="ui_fit_to_screen_f69733" formatted="false">"画面に合わせる"</string>
+    <string name="ui_flashlight_7cd933" formatted="false">"ライト"</string>
+    <string name="ui_flashlight_unavailable_089310" formatted="false">"ライトを利用できません。"</string>
+    <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"ライトを利用できません。もう一度お試しください。"</string>
+    <string name="ui_function_unavailable_2a6404" formatted="false">"機能を利用できません"</string>
+    <string name="ui_functions_458ab2" formatted="false">"機能"</string>
+    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"ギャラリーが変更されました · 更新"</string>
+    <string name="ui_general_android_settings_8aada8" formatted="false">"Android の一般設定"</string>
+    <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"連絡先のセクションに移動"</string>
+    <string name="ui_go_to_section_d7a7cc" formatted="false">"、セクションに移動"</string>
+    <string name="ui_help_3df4de" formatted="false">"ヘルプ"</string>
+    <string name="ui_high_contrast_2c657a" formatted="false">"高コントラスト"</string>
+    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"ダイヤルキーの1〜9を長押ししてください。システムの電話アプリが開き、確認が必要です。タッチ保護の設定に関係なく、ダイヤル画面の短縮ダイヤルも使用できます。"</string>
+    <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"ボタンを長押しして機能を有効にする"</string>
+    <string name="ui_hold_duration_a0ee71" formatted="false">"長押し時間"</string>
+    <string name="ui_home_70f8bb" formatted="false">"ホーム"</string>
+    <string name="ui_home_apps_bc1ae5" formatted="false">"ホームのアプリ"</string>
+    <string name="ui_home_buttons_b667b2" formatted="false">"ホームのボタン"</string>
+    <string name="ui_home_columns_b07060" formatted="false">"ホームの列数： "</string>
+    <string name="ui_home_columns_c6ec13" formatted="false">"ホームの列数"</string>
+    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"ホームはスクロールしません。収まりきらない機能は「その他の機能」にあります。優先表示するボタンを選んで並べ替えてください。クイック連絡先は残りのスペースを使い、連絡先とその他の機能から常に利用できます。"</string>
+    <string name="ui_home_functions_781a08" formatted="false">"ホームの機能"</string>
+    <string name="ui_how_many_contacts_da5dae" formatted="false">"連絡先の件数は？"</string>
+    <string name="ui_i_heard_411ea6" formatted="false">"認識した内容： "</string>
+    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"必要に応じて、今日と明日の天気予報を尋ねてください。"</string>
+    <string name="ui_incoming_96421c" formatted="false">"着信"</string>
+    <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Uriah Shaul Mandel の BaldPhone に着想を得た独立した再実装。Apache 2.0。外部アプリライブラリは使用していません。"</string>
+    <string name="ui_internet_66c06c" formatted="false">"インターネット"</string>
+    <string name="ui_item_fd1904" formatted="false">"項目"</string>
+    <string name="ui_items_37983e" formatted="false">"項目 "</string>
+    <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" 件の項目をごみ箱に移動します。利用可能な間は復元できます。"</string>
+    <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" 件の項目が完全に削除されます。復元できません。"</string>
+    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" 件の項目が、利用可能であればギャラリーに戻ります。"</string>
+    <string name="ui_keep_08be33" formatted="false">"保持する"</string>
+    <string name="ui_keyboard_d99ab9" formatted="false">"キーボード"</string>
+    <string name="ui_keyboard_sound_5774d7" formatted="false">"キーボードの音"</string>
+    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"キーボードの振動"</string>
+    <string name="ui_keyboard_voice_e6467d" formatted="false">"キーボード / 音声"</string>
+    <string name="ui_large_0b6d3b" formatted="false">"大"</string>
+    <string name="ui_large_4e81c7" formatted="false">"大"</string>
+    <string name="ui_last_name_4f8ad7" formatted="false">"姓"</string>
+    <string name="ui_level_227771" formatted="false">"レベル"</string>
+    <string name="ui_light_0e54e6" formatted="false">"ライト"</string>
+    <string name="ui_link_2671bb" formatted="false">"リンク"</string>
+    <string name="ui_link_contacts_a112be" formatted="false">"連絡先をリンクしますか？"</string>
+    <string name="ui_link_two_contact_cards_6910d3" formatted="false">"2枚の連絡先カードをリンク"</string>
+    <string name="ui_linking_failed_contact_cards_may_have_chan_a7404c" formatted="false">"リンクできませんでした。連絡先カードが変更された可能性があります。"</string>
+    <string name="ui_loading_album_7d0e29" formatted="false">"アルバムを読み込み中…"</string>
+    <string name="ui_loading_apps_ceeda5" formatted="false">"アプリを読み込み中…"</string>
+    <string name="ui_loading_calls_fac978" formatted="false">"通話履歴を読み込み中…"</string>
+    <string name="ui_loading_contact_bfb5bb" formatted="false">"連絡先を読み込み中…"</string>
+    <string name="ui_loading_contacts_f64c15" formatted="false">"連絡先を読み込み中…"</string>
+    <string name="ui_loading_photo_a3490d" formatted="false">"写真を読み込み中…"</string>
+    <string name="ui_low_198ad9" formatted="false">" 低残量"</string>
+    <string name="ui_low_68a8af" formatted="false">"、残量が少ない"</string>
+    <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · 残量が少ないため充電器に接続してください"</string>
+    <string name="ui_manage_60bf39" formatted="false">"管理"</string>
+    <string name="ui_manage_contacts_9e0313" formatted="false">"連絡先を管理"</string>
+    <string name="ui_manage_photo_access_cee304" formatted="false">"写真へのアクセスを管理"</string>
+    <string name="ui_maps_d85c4d" formatted="false">"地図"</string>
+    <string name="ui_media_82dabd" formatted="false">"メディア"</string>
+    <string name="ui_messages_1e554f" formatted="false">"メッセージ"</string>
+    <string name="ui_missed_0b6ad3" formatted="false">"不在着信"</string>
+    <string name="ui_missed_6c7447" formatted="false">" 件の不在着信"</string>
+    <string name="ui_missed_b558b2" formatted="false">"不在着信"</string>
+    <string name="ui_missed_calls_2d9a91" formatted="false">"、不在着信"</string>
+    <string name="ui_missed_calls_d578d2" formatted="false">"不在着信"</string>
+    <string name="ui_mobile_b1d702" formatted="false">"モバイル通信"</string>
+    <string name="ui_mobile_data_cd32d0" formatted="false">"モバイルデータ"</string>
+    <string name="ui_more_functions_13a8b4" formatted="false">"その他の機能"</string>
+    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"その他の機能 · お知らせ"</string>
+    <string name="ui_move_down_ed83b6" formatted="false">"下に移動"</string>
+    <string name="ui_move_to_trash_0ff368" formatted="false">"ゴミ箱に移動"</string>
+    <string name="ui_move_to_trash_c2aa83" formatted="false">"ゴミ箱に移動しますか？"</string>
+    <string name="ui_move_up_c3c3af" formatted="false">"上に移動"</string>
+    <string name="ui_name_13030d" formatted="false">"名"</string>
+    <string name="ui_network_ddb12c" formatted="false">"ネットワーク ?"</string>
+    <string name="ui_network_e82f8a" formatted="false">"ネットワーク"</string>
+    <string name="ui_new_contact_312b98" formatted="false">"新しい連絡先"</string>
+    <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"新しい写真を選択済み · 変更"</string>
+    <string name="ui_newest_first_a56cf1" formatted="false">"新しい順"</string>
+    <string name="ui_next_07f968" formatted="false">"次へ"</string>
+    <string name="ui_next_5d6a4e" formatted="false">"次へ"</string>
+    <string name="ui_next_5f6405" formatted="false">"次へ"</string>
+    <string name="ui_next_page_9c8c33" formatted="false">"次のページ"</string>
+    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"ごみ箱にアクセス可能な項目はありません。"</string>
+    <string name="ui_no_albums_found_cbd07b" formatted="false">"アルバムが見つかりません"</string>
+    <string name="ui_no_apps_found_987d1c" formatted="false">"アプリが見つかりません"</string>
+    <string name="ui_no_calls_5a9069" formatted="false">"通話履歴はありません"</string>
+    <string name="ui_no_command_recognized_4b87d7" formatted="false">"コマンドを認識できませんでした。"</string>
+    <string name="ui_no_contacts_77e1f6" formatted="false">"、連絡先なし"</string>
+    <string name="ui_no_contacts_found_6b7323" formatted="false">"連絡先がありません"</string>
+    <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"検索条件に一致する連絡先がありません。"</string>
+    <string name="ui_no_items_0afbcf" formatted="false">"項目がありません"</string>
+    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"このアルバムには項目がありません。"</string>
+    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"一致する連絡先がありません。"</string>
+    <string name="ui_no_missed_calls_5bddbf" formatted="false">"不在着信はありません"</string>
+    <string name="ui_no_notifications_to_display_b5b903" formatted="false">"通知はありません。"</string>
+    <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"複数の連絡先で共有されている番号はありません。"</string>
+    <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"利用状況の収集、アカウント、直接のインターネット接続はありません。外部リンクは他のアプリで開きます。"</string>
+    <string name="ui_none_34bd5b" formatted="false">"なし"</string>
+    <string name="ui_not_assigned_9aa9f4" formatted="false">"未設定"</string>
+    <string name="ui_notification_2def34" formatted="false">"通知"</string>
+    <string name="ui_notification_access_d61940" formatted="false">"通知へのアクセス"</string>
+    <string name="ui_notification_settings_270283" formatted="false">"通知設定"</string>
+    <string name="ui_notifications_4d0418" formatted="false">"通知"</string>
+    <string name="ui_notifications_to_review_918673" formatted="false">" 件の確認待ちの通知"</string>
+    <string name="ui_notifications_to_review_b801a1" formatted="false">"、確認待ちの通知"</string>
+    <string name="ui_number_on_home_58d60a" formatted="false">"ホームの表示件数： "</string>
+    <string name="ui_number_unavailable_8285b7" formatted="false">"番号を取得できません"</string>
+    <string name="ui_of_1c7910" formatted="false">" / "</string>
+    <string name="ui_off_7cb66d" formatted="false">"オフ"</string>
+    <string name="ui_offline_e01fa7" formatted="false">"オフライン"</string>
+    <string name="ui_ok_1896db" formatted="false">"OK"</string>
+    <string name="ui_oldest_first_9f703b" formatted="false">"古い順"</string>
+    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"端末内の音声認識を利用できません。Android の音声認識を使用できますが、音声がオンラインで処理される場合があります。"</string>
+    <string name="ui_one_column_55fe57" formatted="false">"1列"</string>
+    <string name="ui_open_65c3dd" formatted="false">"開く "</string>
+    <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"時計とストップウォッチを開く"</string>
+    <string name="ui_open_fbb92f" formatted="false">"開く"</string>
+    <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"地図を開いて現在地を共有"</string>
+    <string name="ui_open_phone_5f3bbc" formatted="false">"電話を開く"</string>
+    <string name="ui_open_settings_797195" formatted="false">"設定を開く"</string>
+    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"短縮ダイヤルを開き、お気に入りを選択してください。"</string>
+    <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"電話アプリを開きますか？"</string>
+    <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"WhatsAppチャットを開く"</string>
+    <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"操作に失敗しました。もう一度お試しください。"</string>
+    <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"操作に失敗しました。再試行するか、権限を確認してください。"</string>
+    <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"これらの項目にはこの操作を実行できません。"</string>
+    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"任意設定：近接センサーが障害物と繰り返しのタップを検知すると、ホーム画面のみでタップを一時的に無効にします。"</string>
+    <string name="ui_other_2cfd1e" formatted="false">"その他"</string>
+    <string name="ui_other_content_e8e6dc" formatted="false">"その他のコンテンツ"</string>
+    <string name="ui_other_ef204e" formatted="false">"その他"</string>
+    <string name="ui_other_fields_android_editor_548d8f" formatted="false">"その他の項目 · Android の編集画面"</string>
+    <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" 他の機能は引き続き使用できます。"</string>
+    <string name="ui_other_notifications_f1c9f6" formatted="false">"その他の通知"</string>
+    <string name="ui_other_number_optional_5d2082" formatted="false">"別の電話番号（任意）"</string>
+    <string name="ui_other_numbers_71e379" formatted="false">"その他の電話番号"</string>
+    <string name="ui_outgoing_04fc33" formatted="false">"発信"</string>
+    <string name="ui_page_10a28b" formatted="false">"ページ "</string>
+    <string name="ui_page_1_c61d2d" formatted="false">"1 ページ目"</string>
+    <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"権限が拒否されました。連絡先は変更されていません。"</string>
+    <string name="ui_permissions_c4c4ff" formatted="false">"権限"</string>
+    <string name="ui_phone_398dc6" formatted="false">"電話"</string>
+    <string name="ui_phone_brightness_access_d0c857" formatted="false">"端末の明るさへのアクセス"</string>
+    <string name="ui_phone_number_13d97f" formatted="false">"電話番号"</string>
+    <string name="ui_photo_f0a439" formatted="false">"写真"</string>
+    <string name="ui_photo_selected_2c5e43" formatted="false">"写真を選択済み"</string>
+    <string name="ui_photo_to_remove_choose_another_photo_739882" formatted="false">"削除する写真 · 別の写真を選択"</string>
+    <string name="ui_photo_unavailable_471f3c" formatted="false">"写真を利用できません"</string>
+    <string name="ui_photo_unavailable_f33215" formatted="false">"写真を利用できません"</string>
+    <string name="ui_photos_0f5e4f" formatted="false">"写真"</string>
+    <string name="ui_photos_5cfd00" formatted="false">"写真 · "</string>
+    <string name="ui_photos_and_videos_501fcb" formatted="false">"写真と動画"</string>
+    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"端末内の写真と動画。ギャラリーへのアクセスは任意です。"</string>
+    <string name="ui_play_pause_577a66" formatted="false">"再生 / 一時停止"</string>
+    <string name="ui_possible_duplicates_a0ea23" formatted="false">"重複の可能性"</string>
+    <string name="ui_previous_4dfefd" formatted="false">"前へ"</string>
+    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"一覧に前へ・次へボタンを表示"</string>
+    <string name="ui_previous_c4ae4b" formatted="false">"前へ"</string>
+    <string name="ui_previous_page_ce4de3" formatted="false">"前のページ"</string>
+    <string name="ui_privacy_cf0148" formatted="false">"プライバシー"</string>
+    <string name="ui_processing_2133d7" formatted="false">"処理中…"</string>
+    <string name="ui_protect_home_edges_5b2c1f" formatted="false">"ホームの端を保護"</string>
+    <string name="ui_protected_7c09ef" formatted="false">"保護中"</string>
+    <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"保護とユーザー補助"</string>
+    <string name="ui_quick_contacts_74b175" formatted="false">"クイック連絡先"</string>
+    <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"ホームのクイック連絡先"</string>
+    <string name="ui_quick_controls_68ffef" formatted="false">"クイック設定"</string>
+    <string name="ui_ready_eb72a6" formatted="false">"準備完了"</string>
+    <string name="ui_recent_calls_7b4daf" formatted="false">"最近の通話"</string>
+    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"認識できませんでした。再試行するか、コマンドを入力してください。"</string>
+    <string name="ui_reduce_animations_64ad5f" formatted="false">"アニメーションを減らす"</string>
+    <string name="ui_refresh_album_6dc843" formatted="false">"アルバムを更新"</string>
+    <string name="ui_refresh_contacts_485c0c" formatted="false">"連絡先を更新"</string>
+    <string name="ui_remove_9b4acd" formatted="false">"取り除く"</string>
+    <string name="ui_remove_assignment_607dc4" formatted="false">"割り当てを解除"</string>
+    <string name="ui_remove_contact_photo_e26903" formatted="false">"連絡先の写真を削除"</string>
+    <string name="ui_remove_from_favorites_7f61db" formatted="false">"お気に入りから削除"</string>
+    <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"ショートカットのみを削除します。アプリやウェブサイトは削除されません。"</string>
+    <string name="ui_remove_shortcut_da70b7" formatted="false">"ショートカットを削除しますか？"</string>
+    <string name="ui_reorder_favorites_7acfba" formatted="false">"お気に入りを並べ替え"</string>
+    <string name="ui_reorder_home_buttons_9a11c2" formatted="false">"ホームのボタンを並べ替え"</string>
+    <string name="ui_reorder_home_ca2ffb" formatted="false">"ホームを並べ替え"</string>
+    <string name="ui_restore_2f4de6" formatted="false">"復元"</string>
+    <string name="ui_restore_full_home_23a73c" formatted="false">"すべてのホーム機能を復元"</string>
+    <string name="ui_restore_items_8b883a" formatted="false">"項目を復元しますか？"</string>
+    <string name="ui_restore_selected_2abf4f" formatted="false">"選択した項目を復元"</string>
+    <string name="ui_restore_selected_b6512d" formatted="false">"選択した項目を復元（"</string>
+    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"これらの項目は復元できません。"</string>
+    <string name="ui_ringtone_13951e" formatted="false">"着信音"</string>
+    <string name="ui_ringtone_mode_48d404" formatted="false">"着信音モード"</string>
+    <string name="ui_ringtone_on_3fed78" formatted="false">"着信音オン"</string>
+    <string name="ui_rows_902e01" formatted="false">" 行"</string>
+    <string name="ui_run_command_2e4e13" formatted="false">"コマンドを実行"</string>
+    <string name="ui_save_c5965d" formatted="false">"保存"</string>
+    <string name="ui_save_contact_921501" formatted="false">"連絡先を保存"</string>
+    <string name="ui_save_failed_77ca39" formatted="false">"保存できませんでした"</string>
+    <string name="ui_save_shortcut_de0ebb" formatted="false">"ショートカットを保存"</string>
+    <string name="ui_search_albums_964e1f" formatted="false">"アルバムを検索"</string>
+    <string name="ui_search_apps_aabaa0" formatted="false">"アプリを検索"</string>
+    <string name="ui_search_forecast_417797" formatted="false">"天気予報を検索"</string>
+    <string name="ui_search_name_or_number_3ad478" formatted="false">"名前や番号を検索"</string>
+    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"天気予報を検索（外部アプリ）"</string>
+    <string name="ui_second_card_d4b864" formatted="false">"2枚目のカード"</string>
+    <string name="ui_select_multiple_items_4e141c" formatted="false">"複数の項目を選択"</string>
+    <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"異なる2枚のカードを選択してください。"</string>
+    <string name="ui_selected_phone_c4fc98" formatted="false">"選択した電話番号"</string>
+    <string name="ui_send_sms_76877a" formatted="false">"SMSを送信"</string>
+    <string name="ui_service_unavailable_f52a51" formatted="false">"サービスを利用できません。"</string>
+    <string name="ui_set_alarm_c9ffb5" formatted="false">"アラームを設定"</string>
+    <string name="ui_set_as_home_screen_68f796" formatted="false">"ホーム画面に設定"</string>
+    <string name="ui_set_contact_d3ce8f" formatted="false">"連絡先を設定 "</string>
+    <string name="ui_set_timer_f74eb8" formatted="false">"タイマーを設定"</string>
+    <string name="ui_set_up_speed_dial_005836" formatted="false">"短縮ダイヤルを設定"</string>
+    <string name="ui_settings_8f710a" formatted="false">"設定"</string>
+    <string name="ui_share_525fa6" formatted="false">"共有"</string>
+    <string name="ui_share_selected_21d9a6" formatted="false">"選択した項目を共有（"</string>
+    <string name="ui_shortcut_unavailable_900611" formatted="false">"ショートカットを利用できません"</string>
+    <string name="ui_show_alarms_95be32" formatted="false">"アラームを表示"</string>
+    <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"ホームに着信音モードを表示"</string>
+    <string name="ui_show_signal_and_connection_fec535" formatted="false">"電波と接続状態を表示"</string>
+    <string name="ui_show_sos_on_home_68a578" formatted="false">"ホームに SOS を表示"</string>
+    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"ホームに天気を表示"</string>
+    <string name="ui_signal_118fe6" formatted="false">"電波 "</string>
+    <string name="ui_signal_b005e4" formatted="false">"電波不明"</string>
+    <string name="ui_silent_9e59d6" formatted="false">"消音"</string>
+    <string name="ui_smart_touch_protection_home_75574e" formatted="false">"スマートタッチ保護（ホーム）"</string>
+    <string name="ui_sort_items_b26da8" formatted="false">"項目を並べ替え"</string>
+    <string name="ui_sort_recent_name_0128f6" formatted="false">"並び順：最近 / 名前"</string>
+    <string name="ui_sos_help_b82a5c" formatted="false">"SOS · ヘルプ"</string>
+    <string name="ui_sound_mode_1ff7ac" formatted="false">"音のモード： "</string>
+    <string name="ui_sound_settings_14ca65" formatted="false">"音の設定"</string>
+    <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"音と振動"</string>
+    <string name="ui_space_47169f" formatted="false">"スペース"</string>
+    <string name="ui_speak_now_b8e305" formatted="false">"話してください"</string>
+    <string name="ui_speak_on_device_8e0f45" formatted="false">"話す · 端末内処理"</string>
+    <string name="ui_speed_dial_05fc4a" formatted="false">"短縮ダイヤル "</string>
+    <string name="ui_speed_dial_2101dc" formatted="false">"短縮ダイヤル"</string>
+    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"短縮ダイヤル未設定"</string>
+    <string name="ui_standard_2dfa66" formatted="false">"標準"</string>
+    <string name="ui_stay_here_48a9a8" formatted="false">"ここに留まる"</string>
+    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"キーボードを切り替えるか、利用可能な音声入力を使用してください"</string>
+    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"文字と記号を切り替え"</string>
+    <string name="ui_system_c00416" formatted="false">"システム"</string>
+    <string name="ui_system_contacts_d134a2" formatted="false">"システムの連絡先"</string>
+    <string name="ui_system_voice_recognition_e290d4" formatted="false">"システムの音声認識"</string>
+    <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"名前の先頭文字をタップしてください。"</string>
+    <string name="ui_tap_to_change_f9652e" formatted="false">"。タップして変更。"</string>
+    <string name="ui_text_size_516474" formatted="false">"文字サイズ"</string>
+    <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"連絡先カードが変更されたか、読み取り専用の可能性があります。システムの編集機能を使用してください。"</string>
+    <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"ファイルにアクセスできないか、対応していない画像です。"</string>
+    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"インストール済みのサービスが音声をオンライン送信する場合があります。Essentia は音声を録音・保存しません。"</string>
+    <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"写真をまだ読み込み中です。"</string>
+    <string name="ui_theme_6a7797" formatted="false">"テーマ： "</string>
+    <string name="ui_theme_6ae1bc" formatted="false">"テーマ"</string>
+    <string name="ui_this_changes_brightness_only_in_essentia_t_5dafc4" formatted="false">"これは Essentia 内の明るさのみを変更します。端末全体を調整するにはシステム設定の変更を許可してください。"</string>
+    <string name="ui_this_item_cannot_be_deleted_here_open_it_f_04d0a0" formatted="false">"ここでは削除できません。ギャラリーまたはアルバムから開いてください。"</string>
+    <string name="ui_this_item_may_be_permanently_deleted_your_013902" formatted="false">"この項目は完全に削除される可能性があります。端末から再度確認を求められる場合があります。"</string>
+    <string name="ui_this_notification_must_stay_visible_and_ca_7cd2b8" formatted="false">"この通知は常に表示する必要があり、削除できません。"</string>
+    <string name="ui_three_columns_708c4b" formatted="false">"3列"</string>
+    <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"この Android バージョンで削除するには、書き込みを許可して再試行してください。"</string>
+    <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"確認後、選択した写真または動画を削除するため。"</string>
+    <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"連絡先を表示し、電話番号を検索するため。"</string>
+    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"話すことを選んだ音声コマンドを聞くため。"</string>
+    <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"編集することを選んだ連絡先のみを保存またはリンクするため。"</string>
+    <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Android が閲覧を許可した写真と動画を表示するため。"</string>
+    <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"最近の通話と不在着信を表示するため。システムの電話アプリは引き続き使えます。"</string>
+    <string name="ui_to_turn_the_flashlight_on_or_off_082921" formatted="false">"ライトを点灯または消灯するため。"</string>
+    <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"通話を表示するには、Essentia に通話履歴の読み取りを許可してください。"</string>
+    <string name="ui_trash_c5f731" formatted="false">"ゴミ箱"</string>
+    <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"このコンテンツではごみ箱を利用できません。"</string>
+    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"許可された権限で表示可能なごみ箱の項目。Android は一部のファイルのみを表示し、期限が切れると削除する場合があります。復元にはシステムの確認が必要です。"</string>
+    <string name="ui_trash_recover_items_845601" formatted="false">"ごみ箱 · 項目を復元"</string>
+    <string name="ui_trusted_people_00e246" formatted="false">"信頼できる人"</string>
+    <string name="ui_try_again_f36077" formatted="false">"再試行"</string>
+    <string name="ui_turn_off_flashlight_1735ae" formatted="false">"ライトをオフ"</string>
+    <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"ライトをオン"</string>
+    <string name="ui_two_columns_91e60d" formatted="false">"2列"</string>
+    <string name="ui_type_a_command_c4ace9" formatted="false">"コマンドを入力"</string>
+    <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"画面上部を覆っているものを取り除き、もう一度お試しください。"</string>
+    <string name="ui_unknown_number_33052e" formatted="false">"不明な番号"</string>
+    <string name="ui_unnamed_db7a26" formatted="false">"名前なし"</string>
+    <string name="ui_uppercase_f20f2f" formatted="false">"大文字"</string>
+    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Android の音声サービスを使用"</string>
+    <string name="ui_very_large_5a16c2" formatted="false">"特大"</string>
+    <string name="ui_very_large_e22f70" formatted="false">"特大"</string>
+    <string name="ui_vibration_5f261d" formatted="false">"バイブ"</string>
+    <string name="ui_videos_0fb517" formatted="false">"動画 · "</string>
+    <string name="ui_videos_bc17c1" formatted="false">"動画"</string>
+    <string name="ui_voice_assistant_f47ec7" formatted="false">"音声アシスタント"</string>
+    <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"連絡先の読み込みを待ってから、再試行してください。"</string>
+    <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"写真の読み込みを待つ"</string>
+    <string name="ui_weather_341cfb" formatted="false">"天気"</string>
+    <string name="ui_weather_forecast_a3a887" formatted="false">"天気 · 予報"</string>
+    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"天気：システムのアシスタントで今日と明日の天気予報を確認"</string>
+    <string name="ui_website_name_f83d88" formatted="false">"ウェブサイト名"</string>
+    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"今日と明日の天気予報は？"</string>
+    <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
+    <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp には国際電話の国番号付きの番号が必要です。"</string>
+    <string name="ui_which_contact_203c20" formatted="false">"どの連絡先ですか？"</string>
+    <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
+    <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"書き込み権限が拒否されました。システムの編集機能を使用できます。"</string>
+    <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"項目がごみ箱に残っている間は復元できます。"</string>
+    <string name="ui_you_can_replace_this_button_in_home_settin_a93f1c" formatted="false">"ホームの設定でこのボタンを置き換えられます。"</string>
+    <string name="ui_you_cannot_call_back_this_number_from_the_6f8c81" formatted="false">"通話履歴からこの番号に折り返し電話をかけることはできません。"</string>
+    <string name="ui_your_phone_cannot_open_this_function_you_c_96a89f" formatted="false">"端末でこの機能を開けません。戻って Essentia を引き続き使用できます。"</string>
+    <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"端末はこの権限を許可していません。他の機能は引き続き使用できます。"</string>
+    <string name="ui_zoom_in_216c73" formatted="false">"拡大"</string>
+    <string name="ui_zoom_out_bde111" formatted="false">"縮小"</string>
+</resources>

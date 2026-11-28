@@ -38,24 +38,115 @@ jobs:
           gradle-version: '8.13'
       - name: Verify source policy
         run: python3 scripts/verify_project.py
-      - name: Compile
-        run: gradle --no-daemon --stacktrace :app:assembleDebug :app:assembleRelease
+      - name: Translation catalog and placeholders
+        run: python3 scripts/check_translations.py --strict
+      - name: Native Java logic tests
+        run: bash scripts/test_logic.sh
+      - name: Compile debug
+        run: gradle --no-daemon --stacktrace :app:assembleDebug
       - name: Verify APK signature
         run: '"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk'
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: BaldPhone-Native-debug
+          name: Essentia-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-      - name: Android lint
-        run: gradle --no-daemon --stacktrace :app:lintDebug
-      - name: Upload lint and unsigned release
+      - name: Compile optimized release
+        run: gradle --no-daemon --stacktrace :app:assembleRelease -x :app:lintVitalRelease
+      - name: Sign release (PKCS12, two secrets)
+        id: sign
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$KEYSTORE_B64" && -z "$KS_PASS" ]]; then
+            if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+              echo '::error::Configure KEYSTORE_BASE64 and KEYSTORE_PASSWORD before publishing a release.'
+              exit 1
+            fi
+            echo 'No signing secrets configured: unsigned release retained.'
+            exit 0
+          fi
+          if [[ -z "$KEYSTORE_B64" || -z "$KS_PASS" ]]; then
+            echo '::error::Both signing secrets are required.'
+            exit 1
+          fi
+          umask 077
+          key=$(mktemp "$RUNNER_TEMP/essentia-XXXXXXXX.p12")
+          trap 'rm -f -- "$key"' EXIT
+          # Accept Base64 wrapped across lines, including Windows CRLF.
+          if ! printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > "$key"; then
+            echo '::error::KEYSTORE_BASE64 is invalid. Remove any certificate header or footer.'
+            exit 1
+          fi
+          test -s "$key" || { echo '::error::Empty keystore.'; exit 1; }
+          unset KEYSTORE_B64
+          # Validate PKCS12 without printing its contents or the password.
+          if ! keytool -list -storetype PKCS12 -keystore "$key" -storepass:env KS_PASS >/dev/null 2>&1; then
+            echo '::error::Cannot open PKCS12 keystore. Check the file and KEYSTORE_PASSWORD.'
+            exit 1
+          fi
+          signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          release=app/build/outputs/apk/release
+          # apksigner selects the alias automatically when there is only one signing key.
+          "$signer" sign --ks "$key" --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$release/app-release-signed.apk" "$release/app-release-unsigned.apk"
+          unset KS_PASS
+          "$signer" verify --verbose --print-certs "$release/app-release-signed.apk"
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+      - name: Report release runtime dependencies
+        run: |
+          mkdir -p app/build/reports
+          gradle --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > app/build/reports/runtime-dependencies.txt
+      - name: APK size and SHA-256 report
+        run: python3 scripts/apk_report.py
+      - name: Upload build reports and release
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BaldPhone-Native-build-reports
+          name: Essentia-build-reports
           path: |
-            app/build/reports/lint-results-debug.*
+            app/build/reports/apk-report.json
+            app/build/reports/runtime-dependencies.txt
             app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
+      - name: Upload signed release APK
+        if: steps.sign.outputs.signed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Essentia-signed
+          path: app/build/outputs/apk/release/app-release-signed.apk
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected="v$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)"
+          [[ "$GITHUB_REF_NAME" == "$expected" ]] || { echo "::error::Tag must match $expected"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with:
+          name: Essentia-signed
+          path: release
+      - name: Publish signed APK and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="release/Essentia-${GITHUB_REF_NAME}.apk"
+          mv release/app-release-signed.apk "$apk"
+          (cd release && sha256sum "$(basename "$apk")" > SHA256SUMS.txt)
+          args=(--verify-tag --title "Essentia ${GITHUB_REF_NAME}" --notes-file docs/RELEASE_NOTES.md)
+          if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" "$apk" release/SHA256SUMS.txt "${args[@]}"

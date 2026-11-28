@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="missed_calls_count">
+        <item quantity="other">"Panggilan tak terjawab: %1$d"</item>
+    </plurals>
+    <string name="call_prefix" formatted="false">"telepon"</string>
+    <string name="confirm_tiles" formatted="false">"Konfirmasi sebelum membuka fungsi"</string>
+    <string name="ime_language" formatted="false">"Papan ketik Latin sederhana"</string>
+    <string name="ime_name" formatted="false">"Papan ketik Essentia"</string>
+    <string name="notice_name" formatted="false">"Notifikasi Essentia"</string>
+    <string name="open_prefix" formatted="false">"buka"</string>
+    <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 detik"</string>
+    <string name="ui_1_5_seconds_07055e" formatted="false">"1,5 detik"</string>
+    <string name="ui_1_second_4bd971" formatted="false">"1 detik"</string>
+    <string name="ui_about_and_license_4c2dd2" formatted="false">"Tentang dan lisensi"</string>
+    <string name="ui_access_denied_ac924d" formatted="false">"Akses ditolak"</string>
+    <string name="ui_access_unavailable_639379" formatted="false">"Akses tidak tersedia"</string>
+    <string name="ui_accessibility_level_3d583c" formatted="false">"Aksesibilitas: tingkat"</string>
+    <string name="ui_add_a_favorite_95fd70" formatted="false">"Tambahkan satu favorit"</string>
+    <string name="ui_add_an_app_34a9e9" formatted="false">"Tambahkan aplikasi"</string>
+    <string name="ui_add_favorite_0c0618" formatted="false">"Tambahkan favorit"</string>
+    <string name="ui_add_favorites_4b62e7" formatted="false">"Tambahkan favorit"</string>
+    <string name="ui_add_to_favorites_b5037a" formatted="false">"Tambahkan ke favorit"</string>
+    <string name="ui_add_website_ea91e7" formatted="false">"Tambahkan situs web"</string>
+    <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"Penyesuaian tidak diizinkan"</string>
+    <string name="ui_advanced_settings_17abc6" formatted="false">"Pengaturan lanjutan"</string>
+    <string name="ui_alarms_2d4937" formatted="false">"Alarm"</string>
+    <string name="ui_alarms_and_timers_are_managed_by_the_andro_66661a" formatted="false">"Alarm dan pengatur waktu dikelola oleh jam Android."</string>
+    <string name="ui_alerts_to_review_b162f3" formatted="false">" peringatan untuk diperiksa"</string>
+    <string name="ui_all_apps_3e2c98" formatted="false">"Semua aplikasi"</string>
+    <string name="ui_all_f89ce8" formatted="false">"Semua"</string>
+    <string name="ui_all_items_8d6302" formatted="false">"Semua item"</string>
+    <string name="ui_all_items_e7a30e" formatted="false">"Semua item · "</string>
+    <string name="ui_allow_access_cc99cb" formatted="false">"Izinkan akses"</string>
+    <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Izinkan akses kontak sebelum mengedit kontak."</string>
+    <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Izinkan akses ke kontak Anda."</string>
+    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Izinkan pencarian kontak"</string>
+    <string name="ui_allow_gallery_access_f42064" formatted="false">"Izinkan akses galeri"</string>
+    <string name="ui_allow_notification_access_2fd097" formatted="false">"Izinkan akses notifikasi"</string>
+    <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Izinkan akses baca kontak."</string>
+    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"Izinkan pengaturan kecerahan sistem"</string>
+    <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Izinkan akses yang diminta untuk memakai fungsi ini."</string>
+    <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Pengaturan aksesibilitas Android"</string>
+    <string name="ui_android_dynamic_colors_caced9" formatted="false">"Warna dinamis Android"</string>
+    <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android mungkin memerlukan akses Jangan Ganggu. Anda dapat mengganti mode di pengaturan suara ponsel."</string>
+    <string name="ui_android_settings_5fd471" formatted="false">"Pengaturan Android"</string>
+    <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">". Android akan menggabungkan tampilan tanpa menghapus data kontak asli."</string>
+    <string name="ui_app_unavailable_d1ace4" formatted="false">"Aplikasi tidak tersedia"</string>
+    <string name="ui_appearance_2e7c5b" formatted="false">"Tampilan"</string>
+    <string name="ui_assistant_4bd9b3" formatted="false">"Asisten"</string>
+    <string name="ui_assistant_unavailable_9b3ad5" formatted="false">"Asisten tidak tersedia"</string>
+    <string name="ui_automatic_brightness_11b580" formatted="false">"Kecerahan otomatis"</string>
+    <string name="ui_az_20ec7e" formatted="false">"A–Z"</string>
+    <string name="ui_back_83c968" formatted="false">"Kembali"</string>
+    <string name="ui_back_to_albums_ab67cd" formatted="false">"Kembali ke album"</string>
+    <string name="ui_back_to_contacts_b94d37" formatted="false">"Kembali ke kontak"</string>
+    <string name="ui_back_to_gallery_530591" formatted="false">"Kembali ke galeri"</string>
+    <string name="ui_back_to_home_5b9dca" formatted="false">"Beranda"</string>
+    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"Kembali ke layar sebelumnya"</string>
+    <string name="ui_battery_530c1c" formatted="false">"Baterai "</string>
+    <string name="ui_battery_a1c868" formatted="false">"Baterai: "</string>
+    <string name="ui_battery_information_unavailable_491b2a" formatted="false">"Baterai: informasi tidak tersedia"</string>
+    <string name="ui_bluetooth_c3b414" formatted="false">"Bluetooth"</string>
+    <string name="ui_brightness_bcb582" formatted="false">"Kecerahan"</string>
+    <string name="ui_button_sound_37d2cd" formatted="false">"Bunyi tombol"</string>
+    <string name="ui_button_vibration_266025" formatted="false">"Getaran tombol"</string>
+    <string name="ui_call_4ca746" formatted="false">"Telepon "</string>
+    <string name="ui_call_727b37" formatted="false">"Telepon"</string>
+    <string name="ui_call_92ebbf" formatted="false">"Telepon "</string>
+    <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"Riwayat panggilan kontak ini"</string>
+    <string name="ui_calls_822820" formatted="false">"Panggilan"</string>
+    <string name="ui_calls_99_25bbd2" formatted="false">"Panggilan · 99+"</string>
+    <string name="ui_calls_e305cd" formatted="false">"Panggilan · "</string>
+    <string name="ui_camera_28dd22" formatted="false">"Kamera"</string>
+    <string name="ui_cancel_6c3de5" formatted="false">"Batal"</string>
+    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Asisten ponsel tidak dapat dibuka. Anda dapat mencari prakiraan cuaca di peramban."</string>
+    <string name="ui_cannot_play_this_video_049057" formatted="false">"Video ini tidak dapat diputar."</string>
+    <string name="ui_change_not_allowed_2c57aa" formatted="false">"Perubahan tidak diizinkan"</string>
+    <string name="ui_change_photo_9c78b0" formatted="false">"Ganti foto"</string>
+    <string name="ui_charging_dfc82a" formatted="false">" · Mengisi daya"</string>
+    <string name="ui_check_number_1d216a" formatted="false">"Periksa nomor"</string>
+    <string name="ui_check_the_contact_cards_before_editing_you_e6d396" formatted="false">"Periksa kartu kontak sebelum mengedit. Anda dapat menautkan dua kartu tanpa menghapus data asli."</string>
+    <string name="ui_check_the_details_8b876b" formatted="false">"Periksa rincian"</string>
+    <string name="ui_choose_a_function_8b0892" formatted="false">"Pilih fungsi"</string>
+    <string name="ui_choose_a_letter_7b69ab" formatted="false">"Pilih huruf"</string>
+    <string name="ui_choose_a_photo_0f8271" formatted="false">"Pilih foto"</string>
+    <string name="ui_choose_a_video_4f3f01" formatted="false">"Pilih video"</string>
+    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"Pilih papan ketik aktif"</string>
+    <string name="ui_choose_from_contacts_ea530f" formatted="false">"Pilih dari kontak"</string>
+    <string name="ui_choose_home_functions_c74fc7" formatted="false">"Pilih fungsi Beranda"</string>
+    <string name="ui_choose_photo_b95885" formatted="false">"Pilih foto"</string>
+    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Pilih data yang boleh ditampilkan Essentia. Jika akses ditolak, fungsi lain tetap dapat digunakan."</string>
+    <string name="ui_clear_all_bc457e" formatted="false">"Hapus semua"</string>
+    <string name="ui_clock_abe3a9" formatted="false">"Jam"</string>
+    <string name="ui_close_a3be8a" formatted="false">"Tutup"</string>
+    <string name="ui_close_keyboard_e54a8b" formatted="false">"Tutup papan ketik"</string>
+    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Perintah tidak dikenali. Coba salah satu contoh."</string>
+    <string name="ui_contact_index_374cfd" formatted="false">"Indeks kontak"</string>
+    <string name="ui_contact_photo_size_2a4a48" formatted="false">"Ukuran foto kontak"</string>
+    <string name="ui_contact_photos_b0f1ac" formatted="false">"Foto kontak"</string>
+    <string name="ui_contacts_1afd65" formatted="false">"Kontak"</string>
+    <string name="ui_contacts_d7192d" formatted="false">"Kontak"</string>
+    <string name="ui_contacts_inaccessible_b91815" formatted="false">"Kontak tidak dapat diakses"</string>
+    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"Akses kontak, foto, dan mikrofon"</string>
+    <string name="ui_contacts_unavailable_49bc8f" formatted="false">"Kontak tidak tersedia"</string>
+    <string name="ui_continue_08ccec" formatted="false">"Lanjutkan"</string>
+    <string name="ui_continue_without_3108bd" formatted="false">"Lanjut tanpa akses"</string>
+    <string name="ui_controls_f0452e" formatted="false">"Kontrol"</string>
+    <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"Gambar terpilih tidak dapat dibaca."</string>
+    <string name="ui_custom_home_apps_1437b5" formatted="false">"Aplikasi Beranda pilihan"</string>
+    <string name="ui_dark_396cdd" formatted="false">"Gelap"</string>
+    <string name="ui_delete_5e9fdf" formatted="false">"Hapus"</string>
+    <string name="ui_delete_6b177b" formatted="false">"Hapus"</string>
+    <string name="ui_delete_digit_cbd489" formatted="false">"Hapus angka"</string>
+    <string name="ui_delete_permanently_61353e" formatted="false">"Hapus permanen"</string>
+    <string name="ui_delete_permanently_e2b13e" formatted="false">"Hapus permanen?"</string>
+    <string name="ui_delete_photo_or_video_1264f0" formatted="false">"Hapus foto atau video"</string>
+    <string name="ui_delete_selected_eba439" formatted="false">"Hapus pilihan"</string>
+    <string name="ui_delete_this_item_548847" formatted="false">"Hapus item ini?"</string>
+    <string name="ui_deletion_not_authorized_select_the_item_fr_614d19" formatted="false">"Penghapusan tidak diizinkan. Pilih item dari album."</string>
+    <string name="ui_deletion_unavailable_for_this_item_8c4eda" formatted="false">"Item ini tidak dapat dihapus."</string>
+    <string name="ui_dial_pad_sound_dc01c4" formatted="false">"Bunyi tombol nomor"</string>
+    <string name="ui_done_226d7e" formatted="false">"Selesai"</string>
+    <string name="ui_edit_contact_06cfca" formatted="false">"Edit kontak"</string>
+    <string name="ui_edit_or_remove_contact_eb4b04" formatted="false">"Edit atau hapus kontak "</string>
+    <string name="ui_edit_the_selected_contact_card_existing_ot_1128d7" formatted="false">"Edit kartu kontak terpilih. Kolom dan nomor lainnya yang sudah ada tidak berubah."</string>
+    <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"Edit pintasan di pengaturan."</string>
+    <string name="ui_email_optional_0ccc79" formatted="false">"Email (opsional)"</string>
+    <string name="ui_emergency_calls_7d1d8d" formatted="false">"Panggilan darurat"</string>
+    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"Aktifkan papan ketik sederhana"</string>
+    <string name="ui_enter_43313c" formatted="false">"Enter"</string>
+    <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"Masukkan nama dan alamat web HTTP atau HTTPS yang valid."</string>
+    <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"Masukkan nama dan nomor yang valid. Nomor kedua bersifat opsional dan harus berbeda dari yang pertama."</string>
+    <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Masukkan nomor telepon sebelum menelepon."</string>
+    <string name="ui_enter_international_prefix_125c95" formatted="false">"Masukkan awalan internasional +"</string>
+    <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"Masukkan nomor darurat setempat di aplikasi telepon."</string>
+    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 Beta"</string>
+    <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"Beranda sederhana (8 fungsi)"</string>
+    <string name="ui_ethernet_23946c" formatted="false">"Ethernet"</string>
+    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"Contoh: Kontak, WhatsApp, Foto, Senter, Notifikasi, Cuaca, Panggilan tak terjawab, Kontrol, Semua aplikasi. telepon + Nomor telepon."</string>
+    <string name="ui_extra_large_22dc66" formatted="false">"Sangat besar"</string>
+    <string name="ui_favorites_b6ac34" formatted="false">"Favorit"</string>
+    <string name="ui_finish_selection_67b8a2" formatted="false">"Selesaikan pilihan ("</string>
+    <string name="ui_first_card_57557e" formatted="false">"Kartu pertama"</string>
+    <string name="ui_fit_to_screen_f69733" formatted="false">"Sesuaikan dengan layar"</string>
+    <string name="ui_flashlight_7cd933" formatted="false">"Senter"</string>
+    <string name="ui_flashlight_unavailable_089310" formatted="false">"Senter tidak tersedia."</string>
+    <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"Senter tidak tersedia. Coba lagi."</string>
+    <string name="ui_function_unavailable_2a6404" formatted="false">"Fungsi tidak tersedia"</string>
+    <string name="ui_functions_458ab2" formatted="false">"Fungsi"</string>
+    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"Galeri berubah · Segarkan"</string>
+    <string name="ui_general_android_settings_8aada8" formatted="false">"Pengaturan umum Android"</string>
+    <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"Buka bagian kontak"</string>
+    <string name="ui_go_to_section_d7a7cc" formatted="false">", buka bagian"</string>
+    <string name="ui_help_3df4de" formatted="false">"Bantuan"</string>
+    <string name="ui_high_contrast_2c657a" formatted="false">"Kontras tinggi"</string>
+    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Tekan lama angka 1 sampai 9 pada tombol nomor. Panggilan dibuka di aplikasi telepon sistem dan perlu konfirmasi. Anda juga dapat menggunakan Panggilan cepat dengan pengaturan perlindungan sentuhan apa pun."</string>
+    <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Tekan lama tombol untuk mengaktifkan"</string>
+    <string name="ui_hold_duration_a0ee71" formatted="false">"Durasi tekan lama"</string>
+    <string name="ui_home_70f8bb" formatted="false">"Beranda"</string>
+    <string name="ui_home_apps_bc1ae5" formatted="false">"Aplikasi Beranda"</string>
+    <string name="ui_home_buttons_b667b2" formatted="false">"Tombol Beranda"</string>
+    <string name="ui_home_columns_b07060" formatted="false">"Kolom Beranda: "</string>
+    <string name="ui_home_columns_c6ec13" formatted="false">"Kolom Beranda"</string>
+    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"Beranda tidak bergulir. Fungsi yang tidak muat ada di Fungsi lainnya. Pilih dan urutkan tombol yang ingin ditampilkan dahulu. Kontak cepat memakai ruang tersisa dan selalu tersedia di Kontak dan Fungsi lainnya."</string>
+    <string name="ui_home_functions_781a08" formatted="false">"Fungsi Beranda"</string>
+    <string name="ui_how_many_contacts_da5dae" formatted="false">"Berapa banyak kontak?"</string>
+    <string name="ui_i_heard_411ea6" formatted="false">"Yang terdengar: "</string>
+    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Jika perlu, tanyakan prakiraan cuaca hari ini dan besok."</string>
+    <string name="ui_incoming_96421c" formatted="false">"Masuk"</string>
+    <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Implementasi ulang independen yang terinspirasi BaldPhone oleh Uriah Shaul Mandel. Apache 2.0. Tanpa pustaka aplikasi eksternal."</string>
+    <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
+    <string name="ui_item_fd1904" formatted="false">"Item"</string>
+    <string name="ui_items_37983e" formatted="false">"Item "</string>
+    <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" item akan dipindah ke sampah dan dapat dipulihkan selama masih tersedia."</string>
+    <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" item akan dihapus permanen. Anda tidak dapat memulihkannya."</string>
+    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" item akan kembali ke galeri jika masih tersedia."</string>
+    <string name="ui_keep_08be33" formatted="false">"Simpan"</string>
+    <string name="ui_keyboard_d99ab9" formatted="false">"Papan ketik"</string>
+    <string name="ui_keyboard_sound_5774d7" formatted="false">"Bunyi papan ketik"</string>
+    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"Getaran papan ketik"</string>
+    <string name="ui_keyboard_voice_e6467d" formatted="false">"Papan ketik / suara"</string>
+    <string name="ui_large_0b6d3b" formatted="false">"Besar"</string>
+    <string name="ui_large_4e81c7" formatted="false">"Besar"</string>
+    <string name="ui_last_name_4f8ad7" formatted="false">"Nama belakang"</string>
+    <string name="ui_level_227771" formatted="false">"Tingkat"</string>
+    <string name="ui_light_0e54e6" formatted="false">"Terang"</string>
+    <string name="ui_link_2671bb" formatted="false">"Tautkan"</string>
+    <string name="ui_link_contacts_a112be" formatted="false">"Tautkan kontak?"</string>
+    <string name="ui_link_two_contact_cards_6910d3" formatted="false">"Tautkan dua kartu kontak"</string>
+    <string name="ui_linking_failed_contact_cards_may_have_chan_a7404c" formatted="false">"Penautan gagal. Kartu kontak mungkin telah berubah."</string>
+    <string name="ui_loading_album_7d0e29" formatted="false">"Memuat album…"</string>
+    <string name="ui_loading_apps_ceeda5" formatted="false">"Memuat aplikasi…"</string>
+    <string name="ui_loading_calls_fac978" formatted="false">"Memuat panggilan…"</string>
+    <string name="ui_loading_contact_bfb5bb" formatted="false">"Memuat kontak…"</string>
+    <string name="ui_loading_contacts_f64c15" formatted="false">"Memuat kontak…"</string>
+    <string name="ui_loading_photo_a3490d" formatted="false">"Memuat foto…"</string>
+    <string name="ui_low_198ad9" formatted="false">" Rendah"</string>
+    <string name="ui_low_68a8af" formatted="false">", rendah"</string>
+    <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · Rendah, sambungkan pengisi daya"</string>
+    <string name="ui_manage_60bf39" formatted="false">"Kelola"</string>
+    <string name="ui_manage_contacts_9e0313" formatted="false">"Kelola kontak"</string>
+    <string name="ui_manage_photo_access_cee304" formatted="false">"Kelola akses foto"</string>
+    <string name="ui_maps_d85c4d" formatted="false">"Peta"</string>
+    <string name="ui_media_82dabd" formatted="false">"Media"</string>
+    <string name="ui_messages_1e554f" formatted="false">"Pesan"</string>
+    <string name="ui_missed_0b6ad3" formatted="false">"Tak terjawab"</string>
+    <string name="ui_missed_6c7447" formatted="false">" tak terjawab"</string>
+    <string name="ui_missed_b558b2" formatted="false">"Tak terjawab"</string>
+    <string name="ui_missed_calls_2d9a91" formatted="false">", panggilan tak terjawab"</string>
+    <string name="ui_missed_calls_d578d2" formatted="false">"Panggilan tak terjawab"</string>
+    <string name="ui_mobile_b1d702" formatted="false">"Jaringan seluler"</string>
+    <string name="ui_mobile_data_cd32d0" formatted="false">"Data seluler"</string>
+    <string name="ui_more_functions_13a8b4" formatted="false">"Fungsi lainnya"</string>
+    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"Fungsi lainnya · Peringatan"</string>
+    <string name="ui_move_down_ed83b6" formatted="false">"Pindah ke bawah"</string>
+    <string name="ui_move_to_trash_0ff368" formatted="false">"Pindah ke sampah"</string>
+    <string name="ui_move_to_trash_c2aa83" formatted="false">"Pindah ke sampah?"</string>
+    <string name="ui_move_up_c3c3af" formatted="false">"Pindah ke atas"</string>
+    <string name="ui_name_13030d" formatted="false">"Nama"</string>
+    <string name="ui_network_ddb12c" formatted="false">"Jaringan ?"</string>
+    <string name="ui_network_e82f8a" formatted="false">"Jaringan"</string>
+    <string name="ui_new_contact_312b98" formatted="false">"Kontak baru"</string>
+    <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"Foto baru dipilih · Ganti"</string>
+    <string name="ui_newest_first_a56cf1" formatted="false">"Terbaru dahulu"</string>
+    <string name="ui_next_07f968" formatted="false">"Berikutnya"</string>
+    <string name="ui_next_5d6a4e" formatted="false">"Berikutnya"</string>
+    <string name="ui_next_5f6405" formatted="false">"Berikutnya"</string>
+    <string name="ui_next_page_9c8c33" formatted="false">"Halaman berikutnya"</string>
+    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"Tidak ada item yang dapat diakses di sampah."</string>
+    <string name="ui_no_albums_found_cbd07b" formatted="false">"Album tidak ditemukan"</string>
+    <string name="ui_no_apps_found_987d1c" formatted="false">"Aplikasi tidak ditemukan"</string>
+    <string name="ui_no_calls_5a9069" formatted="false">"Tidak ada panggilan"</string>
+    <string name="ui_no_command_recognized_4b87d7" formatted="false">"Tidak ada perintah yang dikenali."</string>
+    <string name="ui_no_contacts_77e1f6" formatted="false">", tidak ada kontak"</string>
+    <string name="ui_no_contacts_found_6b7323" formatted="false">"Kontak tidak ditemukan"</string>
+    <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"Tidak ada kontak yang cocok dengan pencarian."</string>
+    <string name="ui_no_items_0afbcf" formatted="false">"Tidak ada item"</string>
+    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"Tidak ada item di album ini."</string>
+    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"Tidak ada kontak yang cocok."</string>
+    <string name="ui_no_missed_calls_5bddbf" formatted="false">"Tidak ada panggilan tak terjawab"</string>
+    <string name="ui_no_notifications_to_display_b5b903" formatted="false">"Tidak ada notifikasi."</string>
+    <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Tidak ada nomor yang digunakan beberapa kontak."</string>
+    <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Tanpa telemetri, akun, atau koneksi internet langsung. Tautan eksternal membuka aplikasi lain."</string>
+    <string name="ui_none_34bd5b" formatted="false">"Tidak ada"</string>
+    <string name="ui_not_assigned_9aa9f4" formatted="false">"Belum ditetapkan"</string>
+    <string name="ui_notification_2def34" formatted="false">"Notifikasi"</string>
+    <string name="ui_notification_access_d61940" formatted="false">"Akses notifikasi"</string>
+    <string name="ui_notification_settings_270283" formatted="false">"Pengaturan notifikasi"</string>
+    <string name="ui_notifications_4d0418" formatted="false">"Notifikasi"</string>
+    <string name="ui_notifications_to_review_918673" formatted="false">" notifikasi untuk diperiksa"</string>
+    <string name="ui_notifications_to_review_b801a1" formatted="false">", notifikasi untuk diperiksa"</string>
+    <string name="ui_number_on_home_58d60a" formatted="false">"Jumlah di Beranda: "</string>
+    <string name="ui_number_unavailable_8285b7" formatted="false">"Nomor tidak tersedia"</string>
+    <string name="ui_of_1c7910" formatted="false">" dari "</string>
+    <string name="ui_off_7cb66d" formatted="false">"Nonaktif"</string>
+    <string name="ui_offline_e01fa7" formatted="false">"Luring"</string>
+    <string name="ui_ok_1896db" formatted="false">"OK"</string>
+    <string name="ui_oldest_first_9f703b" formatted="false">"Terlama dahulu"</string>
+    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Pengenalan suara di perangkat tidak tersedia. Anda dapat memakai pengenalan suara Android yang mungkin memproses audio secara daring."</string>
+    <string name="ui_one_column_55fe57" formatted="false">"Satu kolom"</string>
+    <string name="ui_open_65c3dd" formatted="false">"Buka "</string>
+    <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Buka jam dan stopwatch"</string>
+    <string name="ui_open_fbb92f" formatted="false">"Buka"</string>
+    <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Buka Peta untuk berbagi lokasi Anda"</string>
+    <string name="ui_open_phone_5f3bbc" formatted="false">"Buka telepon"</string>
+    <string name="ui_open_settings_797195" formatted="false">"Buka pengaturan"</string>
+    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Buka Panggilan cepat untuk memilih favorit."</string>
+    <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Buka aplikasi telepon?"</string>
+    <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Buka chat WhatsApp"</string>
+    <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Operasi gagal. Coba lagi."</string>
+    <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"Operasi gagal. Coba lagi atau periksa izin."</string>
+    <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"Operasi tidak diizinkan pada item ini."</string>
+    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"Opsional: jika sensor jarak mendeteksi penghalang dan sentuhan berulang, sentuhan diblokir sebentar hanya di Beranda."</string>
+    <string name="ui_other_2cfd1e" formatted="false">"Lainnya"</string>
+    <string name="ui_other_content_e8e6dc" formatted="false">"Konten lainnya"</string>
+    <string name="ui_other_ef204e" formatted="false">"Lainnya"</string>
+    <string name="ui_other_fields_android_editor_548d8f" formatted="false">"Kolom lain · Editor Android"</string>
+    <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" Fungsi lain tetap tersedia."</string>
+    <string name="ui_other_notifications_f1c9f6" formatted="false">"Notifikasi lain"</string>
+    <string name="ui_other_number_optional_5d2082" formatted="false">"Nomor lain (opsional)"</string>
+    <string name="ui_other_numbers_71e379" formatted="false">"Nomor lain"</string>
+    <string name="ui_outgoing_04fc33" formatted="false">"Keluar"</string>
+    <string name="ui_page_10a28b" formatted="false">"Halaman "</string>
+    <string name="ui_page_1_c61d2d" formatted="false">"Halaman 1"</string>
+    <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"Izin ditolak. Tidak ada kontak yang diubah."</string>
+    <string name="ui_permissions_c4c4ff" formatted="false">"Izin"</string>
+    <string name="ui_phone_398dc6" formatted="false">"Telepon"</string>
+    <string name="ui_phone_brightness_access_d0c857" formatted="false">"Akses kecerahan ponsel"</string>
+    <string name="ui_phone_number_13d97f" formatted="false">"Nomor telepon"</string>
+    <string name="ui_photo_f0a439" formatted="false">"Foto"</string>
+    <string name="ui_photo_selected_2c5e43" formatted="false">"Foto dipilih"</string>
+    <string name="ui_photo_to_remove_choose_another_photo_739882" formatted="false">"Foto yang akan dihapus · Pilih foto lain"</string>
+    <string name="ui_photo_unavailable_471f3c" formatted="false">"Foto tidak tersedia"</string>
+    <string name="ui_photo_unavailable_f33215" formatted="false">"Foto tidak tersedia"</string>
+    <string name="ui_photos_0f5e4f" formatted="false">"Foto"</string>
+    <string name="ui_photos_5cfd00" formatted="false">"Foto · "</string>
+    <string name="ui_photos_and_videos_501fcb" formatted="false">"Foto dan video"</string>
+    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"Foto dan video di perangkat Anda. Akses galeri bersifat opsional."</string>
+    <string name="ui_play_pause_577a66" formatted="false">"Putar / Jeda"</string>
+    <string name="ui_possible_duplicates_a0ea23" formatted="false">"Kemungkinan duplikat"</string>
+    <string name="ui_previous_4dfefd" formatted="false">"Sebelumnya"</string>
+    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"Tombol Sebelumnya dan Berikutnya dalam daftar"</string>
+    <string name="ui_previous_c4ae4b" formatted="false">"Sebelumnya"</string>
+    <string name="ui_previous_page_ce4de3" formatted="false">"Halaman sebelumnya"</string>
+    <string name="ui_privacy_cf0148" formatted="false">"Privasi"</string>
+    <string name="ui_processing_2133d7" formatted="false">"Memproses…"</string>
+    <string name="ui_protect_home_edges_5b2c1f" formatted="false">"Lindungi tepi Beranda"</string>
+    <string name="ui_protected_7c09ef" formatted="false">"Dilindungi"</string>
+    <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"Perlindungan dan aksesibilitas"</string>
+    <string name="ui_quick_contacts_74b175" formatted="false">"Kontak cepat"</string>
+    <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"Kontak cepat di Beranda"</string>
+    <string name="ui_quick_controls_68ffef" formatted="false">"Kontrol cepat"</string>
+    <string name="ui_ready_eb72a6" formatted="false">"Siap"</string>
+    <string name="ui_recent_calls_7b4daf" formatted="false">"Panggilan terbaru"</string>
+    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Pengenalan gagal. Coba lagi atau ketik perintah."</string>
+    <string name="ui_reduce_animations_64ad5f" formatted="false">"Kurangi animasi"</string>
+    <string name="ui_refresh_album_6dc843" formatted="false">"Segarkan album"</string>
+    <string name="ui_refresh_contacts_485c0c" formatted="false">"Segarkan kontak"</string>
+    <string name="ui_remove_9b4acd" formatted="false">"Hapus"</string>
+    <string name="ui_remove_assignment_607dc4" formatted="false">"Hapus penetapan"</string>
+    <string name="ui_remove_contact_photo_e26903" formatted="false">"Hapus foto kontak"</string>
+    <string name="ui_remove_from_favorites_7f61db" formatted="false">"Hapus dari favorit"</string>
+    <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Hanya hapus pintasan, bukan aplikasi atau situs web."</string>
+    <string name="ui_remove_shortcut_da70b7" formatted="false">"Hapus pintasan?"</string>
+    <string name="ui_reorder_favorites_7acfba" formatted="false">"Urutkan ulang favorit"</string>
+    <string name="ui_reorder_home_buttons_9a11c2" formatted="false">"Urutkan ulang tombol Beranda"</string>
+    <string name="ui_reorder_home_ca2ffb" formatted="false">"Urutkan ulang Beranda"</string>
+    <string name="ui_restore_2f4de6" formatted="false">"Pulihkan"</string>
+    <string name="ui_restore_full_home_23a73c" formatted="false">"Pulihkan Beranda lengkap"</string>
+    <string name="ui_restore_items_8b883a" formatted="false">"Pulihkan item?"</string>
+    <string name="ui_restore_selected_2abf4f" formatted="false">"Pulihkan pilihan"</string>
+    <string name="ui_restore_selected_b6512d" formatted="false">"Pulihkan pilihan ("</string>
+    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"Pemulihan tidak tersedia untuk item ini."</string>
+    <string name="ui_ringtone_13951e" formatted="false">"Nada dering"</string>
+    <string name="ui_ringtone_mode_48d404" formatted="false">"Mode nada dering"</string>
+    <string name="ui_ringtone_on_3fed78" formatted="false">"Dering aktif"</string>
+    <string name="ui_rows_902e01" formatted="false">" baris"</string>
+    <string name="ui_run_command_2e4e13" formatted="false">"Jalankan perintah"</string>
+    <string name="ui_save_c5965d" formatted="false">"Simpan"</string>
+    <string name="ui_save_contact_921501" formatted="false">"Simpan kontak"</string>
+    <string name="ui_save_failed_77ca39" formatted="false">"Gagal menyimpan"</string>
+    <string name="ui_save_shortcut_de0ebb" formatted="false">"Simpan pintasan"</string>
+    <string name="ui_search_albums_964e1f" formatted="false">"Cari album"</string>
+    <string name="ui_search_apps_aabaa0" formatted="false">"Cari aplikasi"</string>
+    <string name="ui_search_forecast_417797" formatted="false">"Cari prakiraan cuaca"</string>
+    <string name="ui_search_name_or_number_3ad478" formatted="false">"Cari nama atau nomor"</string>
+    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Cari prakiraan cuaca (aplikasi eksternal)"</string>
+    <string name="ui_second_card_d4b864" formatted="false">"Kartu kedua"</string>
+    <string name="ui_select_multiple_items_4e141c" formatted="false">"Pilih beberapa item"</string>
+    <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Pilih dua kartu berbeda."</string>
+    <string name="ui_selected_phone_c4fc98" formatted="false">"Nomor telepon terpilih"</string>
+    <string name="ui_send_sms_76877a" formatted="false">"Kirim SMS"</string>
+    <string name="ui_service_unavailable_f52a51" formatted="false">"Layanan tidak tersedia."</string>
+    <string name="ui_set_alarm_c9ffb5" formatted="false">"Atur alarm"</string>
+    <string name="ui_set_as_home_screen_68f796" formatted="false">"Jadikan layar utama"</string>
+    <string name="ui_set_contact_d3ce8f" formatted="false">"Tetapkan kontak "</string>
+    <string name="ui_set_timer_f74eb8" formatted="false">"Atur pengatur waktu"</string>
+    <string name="ui_set_up_speed_dial_005836" formatted="false">"Atur panggilan cepat"</string>
+    <string name="ui_settings_8f710a" formatted="false">"Pengaturan"</string>
+    <string name="ui_share_525fa6" formatted="false">"Bagikan"</string>
+    <string name="ui_share_selected_21d9a6" formatted="false">"Bagikan pilihan ("</string>
+    <string name="ui_shortcut_unavailable_900611" formatted="false">"Pintasan tidak tersedia"</string>
+    <string name="ui_show_alarms_95be32" formatted="false">"Tampilkan alarm"</string>
+    <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Tampilkan mode nada dering di Beranda"</string>
+    <string name="ui_show_signal_and_connection_fec535" formatted="false">"Tampilkan sinyal dan koneksi"</string>
+    <string name="ui_show_sos_on_home_68a578" formatted="false">"Tampilkan SOS di Beranda"</string>
+    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Tampilkan Cuaca di Beranda"</string>
+    <string name="ui_signal_118fe6" formatted="false">"Sinyal "</string>
+    <string name="ui_signal_b005e4" formatted="false">"Sinyal tidak diketahui"</string>
+    <string name="ui_silent_9e59d6" formatted="false">"Senyap"</string>
+    <string name="ui_smart_touch_protection_home_75574e" formatted="false">"Perlindungan sentuhan pintar (Beranda)"</string>
+    <string name="ui_sort_items_b26da8" formatted="false">"Urutkan item"</string>
+    <string name="ui_sort_recent_name_0128f6" formatted="false">"Urutan: terbaru / nama"</string>
+    <string name="ui_sos_help_b82a5c" formatted="false">"SOS · Bantuan"</string>
+    <string name="ui_sound_mode_1ff7ac" formatted="false">"Mode suara: "</string>
+    <string name="ui_sound_settings_14ca65" formatted="false">"Pengaturan suara"</string>
+    <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Suara dan getaran"</string>
+    <string name="ui_space_47169f" formatted="false">"Spasi"</string>
+    <string name="ui_speak_now_b8e305" formatted="false">"Bicara sekarang"</string>
+    <string name="ui_speak_on_device_8e0f45" formatted="false">"Bicara · Di perangkat"</string>
+    <string name="ui_speed_dial_05fc4a" formatted="false">"Panggilan cepat "</string>
+    <string name="ui_speed_dial_2101dc" formatted="false">"Panggilan cepat"</string>
+    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Panggilan cepat belum ditetapkan"</string>
+    <string name="ui_standard_2dfa66" formatted="false">"Standar"</string>
+    <string name="ui_stay_here_48a9a8" formatted="false">"Tetap di sini"</string>
+    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Ganti papan ketik atau gunakan metode masukan suara yang tersedia"</string>
+    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"Beralih antara huruf dan simbol"</string>
+    <string name="ui_system_c00416" formatted="false">"Sistem"</string>
+    <string name="ui_system_contacts_d134a2" formatted="false">"Kontak sistem"</string>
+    <string name="ui_system_voice_recognition_e290d4" formatted="false">"Pengenalan suara sistem"</string>
+    <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"Ketuk huruf awal nama."</string>
+    <string name="ui_tap_to_change_f9652e" formatted="false">". Ketuk untuk mengubah."</string>
+    <string name="ui_text_size_516474" formatted="false">"Ukuran teks"</string>
+    <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"Kartu kontak mungkin telah berubah atau hanya dapat dibaca. Gunakan editor sistem."</string>
+    <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"Berkas tidak dapat diakses atau gambar tidak didukung."</string>
+    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"Layanan terpasang mungkin mengirim audio secara daring. Essentia tidak merekam atau menyimpan audio."</string>
+    <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"Foto masih dimuat."</string>
+    <string name="ui_theme_6a7797" formatted="false">"Tema: "</string>
+    <string name="ui_theme_6ae1bc" formatted="false">"Tema"</string>
+    <string name="ui_this_changes_brightness_only_in_essentia_t_5dafc4" formatted="false">"Ini hanya mengubah kecerahan di Essentia. Untuk menyesuaikan seluruh ponsel, izinkan perubahan pengaturan sistem."</string>
+    <string name="ui_this_item_cannot_be_deleted_here_open_it_f_04d0a0" formatted="false">"Item ini tidak dapat dihapus di sini. Buka dari galeri atau album."</string>
+    <string name="ui_this_item_may_be_permanently_deleted_your_013902" formatted="false">"Item ini mungkin dihapus secara permanen. Ponsel mungkin meminta konfirmasi lagi."</string>
+    <string name="ui_this_notification_must_stay_visible_and_ca_7cd2b8" formatted="false">"Notifikasi ini harus tetap terlihat dan tidak dapat dihapus."</string>
+    <string name="ui_three_columns_708c4b" formatted="false">"Tiga kolom"</string>
+    <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Untuk menghapus pada versi Android ini, izinkan akses tulis dan coba lagi."</string>
+    <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Untuk menghapus foto atau video yang dipilih, setelah konfirmasi."</string>
+    <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Untuk menampilkan kontak dan mencari nomor."</string>
+    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Untuk mendengarkan perintah suara yang Anda pilih untuk diucapkan."</string>
+    <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Untuk menyimpan atau menautkan hanya kontak yang Anda pilih untuk diedit."</string>
+    <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Untuk menampilkan foto dan video yang diizinkan Android untuk dilihat."</string>
+    <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Untuk menampilkan panggilan terbaru dan tak terjawab. Aplikasi telepon sistem tetap dapat digunakan."</string>
+    <string name="ui_to_turn_the_flashlight_on_or_off_082921" formatted="false">"Untuk menyalakan atau mematikan senter."</string>
+    <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"Untuk melihat panggilan, izinkan Essentia membaca riwayat panggilan."</string>
+    <string name="ui_trash_c5f731" formatted="false">"Sampah"</string>
+    <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"Sampah tidak tersedia untuk konten ini."</string>
+    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"Item sampah yang terlihat dengan izin yang diberikan. Android mungkin hanya menampilkan sebagian berkas dan menghapusnya saat kedaluwarsa. Pemulihan memerlukan konfirmasi sistem."</string>
+    <string name="ui_trash_recover_items_845601" formatted="false">"Sampah · Pulihkan item"</string>
+    <string name="ui_trusted_people_00e246" formatted="false">"Orang tepercaya"</string>
+    <string name="ui_try_again_f36077" formatted="false">"Coba lagi"</string>
+    <string name="ui_turn_off_flashlight_1735ae" formatted="false">"Matikan senter"</string>
+    <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"Nyalakan senter"</string>
+    <string name="ui_two_columns_91e60d" formatted="false">"Dua kolom"</string>
+    <string name="ui_type_a_command_c4ace9" formatted="false">"Ketik perintah"</string>
+    <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Singkirkan penghalang di bagian atas layar dan coba lagi."</string>
+    <string name="ui_unknown_number_33052e" formatted="false">"Nomor tidak dikenal"</string>
+    <string name="ui_unnamed_db7a26" formatted="false">"Tanpa nama"</string>
+    <string name="ui_uppercase_f20f2f" formatted="false">"Huruf kapital"</string>
+    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Gunakan layanan suara Android"</string>
+    <string name="ui_very_large_5a16c2" formatted="false">"Sangat besar"</string>
+    <string name="ui_very_large_e22f70" formatted="false">"Sangat besar"</string>
+    <string name="ui_vibration_5f261d" formatted="false">"Getar"</string>
+    <string name="ui_videos_0fb517" formatted="false">"Video · "</string>
+    <string name="ui_videos_bc17c1" formatted="false">"Video"</string>
+    <string name="ui_voice_assistant_f47ec7" formatted="false">"Asisten suara"</string>
+    <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Tunggu kontak dimuat, lalu coba lagi."</string>
+    <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Tunggu foto"</string>
+    <string name="ui_weather_341cfb" formatted="false">"Cuaca"</string>
+    <string name="ui_weather_forecast_a3a887" formatted="false">"Cuaca · Prakiraan"</string>
+    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Cuaca: prakiraan hari ini dan besok dengan asisten sistem"</string>
+    <string name="ui_website_name_f83d88" formatted="false">"Nama situs web"</string>
+    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Bagaimana prakiraan cuaca hari ini dan besok?"</string>
+    <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
+    <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp memerlukan nomor dengan kode internasional."</string>
+    <string name="ui_which_contact_203c20" formatted="false">"Kontak yang mana?"</string>
+    <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
+    <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"Akses tulis ditolak. Anda dapat menggunakan editor sistem."</string>
+    <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"Anda dapat memulihkan item dari sampah selama masih tersedia."</string>
+    <string name="ui_you_can_replace_this_button_in_home_settin_a93f1c" formatted="false">"Anda dapat mengganti tombol ini di pengaturan Beranda."</string>
+    <string name="ui_you_cannot_call_back_this_number_from_the_6f8c81" formatted="false">"Anda tidak dapat menelepon balik nomor ini dari riwayat panggilan."</string>
+    <string name="ui_your_phone_cannot_open_this_function_you_c_96a89f" formatted="false">"Ponsel Anda tidak dapat membuka fungsi ini. Anda dapat kembali dan terus menggunakan Essentia."</string>
+    <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Ponsel Anda tidak mengizinkan izin ini. Anda dapat terus menggunakan fungsi lain."</string>
+    <string name="ui_zoom_in_216c73" formatted="false">"Perbesar"</string>
+    <string name="ui_zoom_out_bde111" formatted="false">"Perkecil"</string>
+</resources>

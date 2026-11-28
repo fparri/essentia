@@ -10,4 +10,8 @@
         <item name="android:windowBackground">#101B19</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
+    <style name="AppThemeContrast" parent="AppThemeDark"><item name="android:colorAccent">#FFFF00</item><item name="android:windowBackground">#000000</item><item name="android:textColorPrimary">#FFFFFF</item><item name="android:textColorSecondary">#FFFFFF</item></style>
+    <style name="LightDialog" parent="android:style/Theme.Material.Light.Dialog.Alert"><item name="android:colorAccent">#176653</item></style>
+    <style name="DarkDialog" parent="android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#A1DFC7</item></style>
+    <style name="ContrastDialog" parent="android:style/Theme.Material.Dialog.Alert"><item name="android:colorAccent">#FFFF00</item><item name="android:textColorPrimary">#FFFFFF</item><item name="android:textColorSecondary">#FFFFFF</item><item name="android:colorBackground">#000000</item></style>
 </resources>

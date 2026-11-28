@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="ui_weather_341cfb" formatted="false">"Clima"</string>
+    <string name="ui_phone_398dc6" formatted="false">"Teléfono"</string>
+    <string name="ui_camera_28dd22" formatted="false">"Cámara"</string>
+</resources>

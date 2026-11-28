@@ -1,24 +1,127 @@
-# Piano di collaudo manuale
+# Piano collaudo 0.9.8 Beta
 
-Stato: tutti i test su dispositivo sono da eseguire; non segnati come superati.
+## CI obbligatoria
+- `python3 scripts/verify_project.py` (manifest, risorse, no runtime libs dichiarate, no INTERNET, no ACTION_CALL).
+- Java 17 / AGP 8.13.0 / SDK 36: assembleDebug, assembleRelease (R8 + shrinkResources), firma debug. Conservare report in artifacts.
+- Controllare JSON dimensione/SHA-256 e assenza di librerie native; verificare runtime-dependencies.txt. Nessuna soglia dimensionale imposta.
+- Test anche dell'APK release dopo firma stabile; R8 può introdurre differenze rispetto al debug.
 
-Testare almeno API 26, 29, 33 e 36, un dispositivo reale e un emulatore. Includere un dispositivo Samsung o altro OEM non AOSP.
+## Dispositivi
+Android 8/9, 10, 12, 13, 14/15, 16; almeno un telefono con Dual SIM e un dispositivo con restrizioni del produttore. Verificare grandezza font, schermo stretto, navigazione gestuale e pulsanti, tema chiaro/scuro/contrasto, rotazione, ritorno da app esterne.
 
-| Area | Procedura | Risultato atteso |
-|---|---|---|
-| Build | Eseguire GitHub Actions | APK debug generato, firma valida, lint senza errori |
-| Launcher | Installare, impostare come Home, tornare da un'app | Home visibile e navigazione stabile; possibilità di ripristinare launcher precedente |
-| Accessibilità | TalkBack attivo, navigazione lineare, font Android al 200%, tema chiaro e scuro | Etichette comprensibili, nessuna azione essenziale nascosta o troncata; SOS individuabile |
-| Layout | 320dp, 360dp, 600dp e orientamento orizzontale | Contenuto scrollabile, nessuna sovrapposizione con barre di sistema |
-| Telefono | Digitare, cancellare, chiamare un numero di test | Si apre il dialer con il numero corretto; nessuna chiamata automatica |
-| SOS | Premere 112 **senza confermare la chiamata** | Dialer di sistema con 112; nessuna chiamata involontaria |
-| Preferiti | Selezionare contatto, chiamare numero di test, rimuovere | Numero corretto, dati persistenti, cancellazione efficace |
-| Promemoria | Creare avviso a 2 min, concedere autorizzazioni, bloccare schermo | Notifica all'orario atteso; tap apre promemoria |
-| Promemoria | Modificare, eliminare, riavviare, cambiare fuso, revocare permessi | Riprogrammazione corretta; avvisi cancellati non ricompaiono; stato limitazioni chiaro |
-| Risparmio energia | Ripetere test promemoria con Doze e restrizioni OEM | Rilevare ritardi; documentare limitazioni, non garantire puntualità |
-| Tastiera | Attivare IME, scrivere in appunti e SMS, accenti, simboli, cancella, invio | Input corretto; nessuna memorizzazione; cambio tastiera funzionante |
-| Foto/video | Selezionare media locali, foto grandi, file non supportato, ruotare | Visualizzazione o errore comprensibile, nessun crash |
-| App esterne | Provare con WhatsApp assente e app predefinite diverse | Messaggio di indisponibilità quando necessario; nessun crash |
-| Privacy | Esaminare permessi e traffico attribuito al processo | Nessuna richiesta INTERNET o accesso globale a contatti e registro chiamate |
+## Matrice manuale
+1. Prima installazione: avvio senza richieste di permesso intrusive; selezione Home, fallback altro launcher, avvio da icona. Aggiornamento con stessa firma: preferiti conservati, vecchi appunti/promemoria rimossi, impostazioni Home migrate. Con firma differente: non forzare installazione.
+2. Home: aggiunta/rimozione e ordine tile, 1/2/3 colonne, modalità essenziale, contrasto, font, impostazioni. Pressione breve/lunga, scorrimento, cancellazione gesture, feedback, azioni da tastiera e controlli standard. Verificare ritardo/assenza attivazioni accidentali. Batteria/avviso aggiornato, carica.
+3. Rubrica: negare e concedere permesso, 0 e molti contatti, numeri duplicati, foto mancanti, ricerca, aggiungere e rimuovere preferiti, contatti modificati, SMS/chat. Registro: permesso negato/ristretto, chiamate private e perse, più SIM. Nessuna chiamata automatica. Verificare che non sia presente il pulsante dedicato alle videochiamate e che chiamate vocali, SMS e chat WhatsApp restino disponibili.
+4. SOS: verificare che sia assente nella Home al primo avvio, attivarlo da Impostazioni → Aspetto → Mostra pulsante SOS nella Home, tornare alla Home, riavviare il processo e verificare la persistenza; disattivarlo e verificare che scompaia senza spazio residuo. Quando abilitato, verificare solo apertura del compositore 112 e annullamento, **non effettuare chiamate di prova al numero di emergenza**. Provare contatti personali concordati. Verificare comportamento da Home e al ritorno dal dialer.
+5. Notifiche: negare/concedere accesso speciale, riavvio servizio, app con più notifiche, aperture/rimozioni, notifiche persistenti e contenuti sensibili; aggiornamento contatore, privacy, comportamento dopo revoca.
+6. Assistente: disponibilità servizio locale API31+, lingua italiana installata/non installata, permesso negato, assenza rete, comando non riconosciuto, chiama contatto/numero con conferma, fallback esterno solo dopo consenso; interrompere ascolto all'uscita.
+7. Galleria: Android 8–9 accesso storage, API29 conferma cancellazione, API30+ dialogo sistema, API33/34+ accesso immagini/video parziale e revoca. Album vuoti, moltissimi file, foto grandi, video non compatibili, zoom e trascinamento. Condivisione grant. Eliminare esclusivamente contenuti di prova; test annullamento e conferma, foto picker non cancellabile con URI selezionato, refresh lista.
+8. Controlli: torcia non presente/occupata, permesso negato, torcia attivata da altra app; luminosità globale/finestra, ripristino automatico, volume con DND, Wi-Fi/Bluetooth/pannelli, assenza di orologio di sistema.
+9. Tastiera: attivazione volontaria, italiano accentato, cifre, simboli, cancella emoji, invio azione, cambio input, temi, suono/vibrazione. Nessuna persistenza del testo, password, rotazione.
+10. Stabilità: sessioni prolungate, memoria con molte immagini, ritorni ripetuti da app esterne, permessi revocati in corsa, batteria e consumo. Verifica regressioni.
 
-Non eseguire chiamate reali al numero di emergenza per prova. Non utilizzare promemoria come unico supporto per terapie o emergenze.
+## Verifiche locali già effettuate
+Parser JDK per sintassi Java 17, XML, riferimenti drawable, componenti del manifest, policy permessi e dipendenze, sintassi YAML. Non equivalgono a compilazione o test funzionali; nessun emulatore/SDK disponibile nell'ambiente di generazione.
+
+## Regressioni 0.4.0
+
+- `bash scripts/test_logic.sh`: 28 asserzioni eseguite con Java puro, nessun framework di test.
+- Verificare che pressione troppo breve, trascinamento, multitouch e annullamento non attivino i pulsanti; verificare dialer, SOS, ritorno e controlli nativi.
+- Creare un contatto di prova con nome, cognome, numero ed email; modificare uno alla volta i campi, verificare che gli altri numeri, email e dati non cambino. Collegare due contatti di prova con lo stesso numero e controllare che entrambe le schede sorgente rimangano. Provare account di sola lettura. Negare/revocare WRITE_CONTACTS e READ_CONTACTS.
+- Impostare 0–6 preferiti, riordinarli, riavviare e controllare foto e indicatore chiamate perse.
+- Testare omonimi, accenti, prefissi e numero pronunciato; verificare sempre conferma prima del dialer.
+- Notifiche: process kill, nuovo post con la stessa chiave, aggiornamento della lista, rimozione permanente/non permanente.
+- Galleria: API 26/28/29/30/34/36, foto parziali, album grandi, ricerca/ordinamento, swipe a zoom normale e pinch, selezione multipla, annullamento eliminazione e cestino. Ripristinare solo immagini di prova, confermare/annullare il dialogo, verificare elementi scaduti e permessi parziali.
+- Torcia: attivazione e cambiamento in un'altra app, camera occupata, revoca permessi.
+- Temi chiaro/scuro/contrasto/dinamico, caratteri grandi, rotazione, tablet e foldable; verificare dialoghi e navigazione.
+- Firma: due build release con la stessa chiave e aggiornamento senza perdita dati.
+
+- Su schermi ampi verificare contenuto centrato, margini, font grandi, rotazione e transizioni disattivabili.
+- Verificare che una release non riuscita non impedisca il download del debug precedentemente generato.
+
+## Regressioni 0.9.1
+
+- Editor: aggiungere un secondo numero e verificare entrambi nella scheda; modificare singolarmente; provare duplicati, account di sola lettura e contatti aggregati. Scegliere una foto locale, annullare, cambiare, rimuovere e salvare. Controllare orientamento, foto grandi e revoca dei permessi. Verificare che modificare una scheda non alteri le altre.
+- Verificare gli alias vocali nuovi e il fallback su input testuale.
+- Verificare aggiornamenti notifiche mentre si sta nella Home e nella lista, e chiamate perse senza riavvio.
+- Controllare la schermata di avvio, icona adattiva, input, indietro, caricamenti, dialoghi e contrasto su schermi piccoli e font grandi.
+- Azione manuale `Android emulator smoke test`: API 26, 30, 36. Lo script `scripts/smoke_device.py` richiede un emulatore dedicato. Controlla avvio, impostazioni, schermata telefono, indietro, riavvio del processo, crash AndroidRuntime; non sostituisce i test delle funzioni. Conservare screenshot e log.
+- `bash scripts/test_logic.sh`: 222 asserzioni. Verificare anche APK release firmato su dispositivo.
+
+## Regressioni 0.9.3 — scorciatoia previsioni
+
+- Verificare pulsante Meteo accanto all’orologio, assenza di temperatura e riquadro corrente, SOS nascosto di default. Testare temi, font grandi e display stretti, pressione prolungata, visibilità salvata.
+- Premere Meteo con assistente Android impostato: verificare apertura, eventuale inoltro della domanda e risposta vocale; se la domanda non viene inoltrata, pronunciarla. Testare anche l’assenza di assistente e ricerca esterna, offline e assenza di browser.
+- Aggiornamento da 0.9.2: mantenere la preferenza di visibilità, rimuovere città e cache al primo avvio. Verificare assenza di permessi rete e posizione nel manifest finale.
+- Comando interno «previsioni meteo» deve aprire la stessa scorciatoia. Nessuna attivazione automatica in background.
+
+## Regressioni 0.9.4 — Home fissa e semplicità
+
+1. Su installazione pulita, Home non scorre; provare swipe verticale e verificare che la posizione non cambi. Controllare i pulsanti prioritari; quelli non visibili sono in Altre funzioni.
+2. Ripetere con schermi 320/360/400/600 dp, altezza corta, landscape, font Android 1.0/1.3/2.0 e testo app standard/extra grande. Nessun pulsante dovrebbe essere tagliato; il menu deve restare raggiungibile. Verificare anche 1–3 colonne, sei preferiti, tutte le funzioni, SOS e Meteo attivati/disattivati.
+3. Personalizzare l’ordine dei pulsanti e aggiornare con la stessa chiave; verificare che l’ordine esplicito resti invariato. Controllare il ritorno a Home da app esterne.
+4. Generare una notifica su emulatore e una chiamata persa simulata senza chiamare il 112; verificare colori, conteggi, azzeramento coerente e segnalazione nel menu se i pulsanti non sono visibili.
+5. Verificare tutti i temi, pressione breve/lunga, annullamento con scorrimento e feedback in modalità ridotta. Controllare la barra Indietro/Home con tastiera aperta.
+6. Verificare accessibilità delle impostazioni, permessi negati e revocati, assenza di blocchi con elenchi lunghi di app.
+7. Sessione con utenti target: chiamata a preferito, WhatsApp, foto, meteo, chiamate perse, ritorno a Home. Misurare passi, errori, richieste d’aiuto e comprensione; nessun risultato di test utente è presunto.
+
+Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di contenitori scorrevoli nella Home. Le prove sopra rimangono obbligatorie per la 1.0.
+
+## Regressioni 0.9.5 — Neo Inspired
+
+- Impostazioni Home: aggiungere un’app installata, riordinarla, nasconderla, ripristinarla; riavviare e verificare l’ordine. Disinstallare l’app e controllare che il collegamento sia rimuovibile senza crash.
+- Schermi piccoli e font grandi: verificare Home fissa, footer raggiungibile, suoneria attiva/spenta e SOS nascosto; ripetere con molte app personalizzate.
+- Notifiche: gruppi riepilogativi con/senza figli, notifiche permanenti, priorità, badge SMS/WhatsApp/app aggiunta, accesso negato/revocato; verificare le chiamate perse su più dialer.
+- Rubrica/cronologia: più di 120 righe, cambio ricerca durante caricamento, pagine successive, storico con numeri multipli, revoca permessi, ritorno alla scheda; non modificare contatti reali durante il test.
+- Galleria: aggiungere foto mentre si visualizzano album, durante ricerca e selezione; aggiornamento manuale disponibile; provare rientro da app esterna.
+- Sensore: senza sensore e con sensore libero, nessun blocco; ostacolo + 4 tocchi in 3 s, blocco breve e ripristino; non blocca la schermata SOS.
+- Audio: scelta suoneria/vibrazione/silenzioso, eventuale restrizione Non disturbare, aggiornamento al ritorno da impostazioni.
+- Verificare che gli observer e il sensore siano disattivati alla sospensione/chiusura.
+
+## Regressioni 0.9.6 — Pareto Edition
+
+- Home pulita: un solo footer Altre funzioni; Tutte le app nel menu; aggiungerla come tile e verificarne l’ordine. Provare swipe verticale.
+- Griglia: quattro righe se lo spazio lo consente, font grandi e corti, un pulsante personalizzato con etichetta lunga, 6 preferiti e 8 funzioni. I preferiti non devono spostare le funzioni; ridurre il numero di funzioni per mostrarli direttamente. Verificare SOS attivo e Meteo nascosto o spostato nel menu.
+- Suoneria: modalità normale, vibrazione, silenzioso; etichetta e colore aggiornati, nessuna ricostruzione della Home al cambio interno, nessun cambio di ordine.
+- Registro: chiamata persa simulata, filtro e ritorno a tutte le chiamate, apertura compositore senza telefonare; provare permesso negato o revocato e fallback alle notifiche.
+- Notifiche: avvisi sovrapposti, conteggio per app, aggiornamenti del centro; menu segnala gli avvisi se i pulsanti interessati non entrano nella griglia. Non confondere conteggio delle notifiche con messaggi non letti.
+- Tastierino: numeri, +, cancella, input non valido, schermi stretti; non effettuare chiamate reali nel test.
+- Contatti preferiti: chiamata rapida separata dalla scheda e conservazione dell’ordine.
+- Autorizzazioni: rifiutare, riprovare, revocare, verificare funzionamento delle altre funzioni.
+- Collaudo con utenti target: telefonare a un preferito, chiamata persa, WhatsApp, notifiche, foto, previsioni, suoneria, ritorno Home, recupero da errore. Registrare esito, passaggi, tempo e richieste d’aiuto senza guidare l’utente.
+
+## 0.9.7 BIG Inspired — regressioni aggiuntive
+
+- Aprire ogni pagina secondaria, verificare ordine, raggiungibilità di tutti i collegamenti e Home; provare font grandi e schermi corti, controllare che non esista scorrimento verticale nella Home né nelle pagine secondarie.
+- Rubrica con >120 numeri, ricerca, apertura dettaglio e ritorno, pagine successive e precedenti, modifica e aggiunta di preferiti. Verificare assenza di foto attribuite alla riga errata durante scroll rapido e riciclo.
+- Registro con >120 chiamate, filtro perse, storico del contatto, ritorno da telefono, modifica dei dati dall'esterno; revoca dei permessi.
+- App: ricerca, cambio app, aggiornamento lista, iconografia corretta, posizione e filtro conservati. Album: ritorno al medesimo album e scroll, ricerca e selezione multipla; notifiche: eventi mentre si scorre.
+- Configurare chiamate rapide sui preferiti, provare pressione prolungata e annullare l'apertura del telefono; testare con protezione attiva; non chiamare numeri reali. Tastierino: formattazione internazionale, cancellazione singola e totale, inserimento in mezzo al numero.
+- Rete Wi-Fi/mobile, modalità aereo, senza SIM, segnale sconosciuto; nessun permesso aggiuntivo a runtime. Verificare che la rete non sottragga eccessivo spazio alla Home.
+- Inserire e rimuovere una scorciatoia web HTTP/HTTPS, rifiutare URI con schemi diversi o credenziali; nessun accesso alla rete da BaldPhone.
+- Protezione bordi on/off, verifica nav e tocchi intenzionali; controllare avviso batteria in primo piano e ritorno alle operazioni.
+- Verificare su dispositivo il dimensionamento adattivo del tastierino e dei dialoghi; controllare che non avvengano cicli di layout, ANR o crash.
+
+## 0.9.8 — Final Pareto: verifiche manuali su emulatore/dispositivo di test
+
+- Creare contatti di prova con A, À, È, Z, numero, simbolo e almeno 65 schede prima di Z. Verificare A–Z, lettere disattivate, salto a Z, ritorno dalla scheda e prosecuzione verso #. Ripetere con ricerca attiva, ricerca senza risultati e permesso negato. Non creare dati su un telefono personale.
+- Ruotare mentre la rubrica è posizionata su una lettera con ricerca attiva; verificare il ripristino. Ripetere su preferiti, chiamate perse, applicazioni e notifiche.
+- Verificare caratteri grandi, schermo piccolo, orizzontale e rientro da app esterna. Nessuna tessera tagliata; accesso a tutte le funzioni anche con il selettore di emergenza.
+- Verificare conteggi con notifiche di prova, apertura e rimozione, notifica non eliminabile e aggiornamenti simultanei; ancoraggio alla riga se ancora presente.
+- Verificare segnale sconosciuto, Wi-Fi, mobile, offline, batteria scarica/in carica e modalità audio. Verificare accesso ai dettagli in Controlli rapidi.
+- Impostare protezione a pressione prolungata e verificare chiamate rapide via pulsante esplicito (aprire solo il dialer, non effettuare chiamate).
+- Verificare le spiegazioni dei permessi negati e la navigazione di recupero.
+
+## 0.9.9 — International beta
+- Switch between Italian, English, Spanish, Arabic, Urdu, Japanese and Chinese. Confirm automatic language changes, fallback, screen-reader labels, no clipped buttons at large font sizes and stable Home.
+- Exercise contact index with local names, Latin names, accented names and #. Verify direct section jumps and search restoration.
+- Check voice examples, local recognition and written commands; no calls in test. Confirm that the emergency button opens the dialer only, and that no unverified emergency number is prefilled.
+- Confirm license and NOTICE are readable from About.
+- Review all missing translations before claiming full language support.
+
+## 0.9.10 — Complete text catalogs
+- Run `python3 scripts/check_translations.py --strict --report` and confirm all 20 languages plus Traditional Chinese are complete.
+- Verify each supported language on Android at normal and large font sizes, including all dialogs, errors, permissions, deletion and restore confirmations.
+- Confirm regional resource inheritance (es-419, es-US, pt-PT), unsupported-language English fallback and RTL in Arabic/Urdu.
+- Verify localized voice commands and native keyboards; validate missed-call plural forms and number fragments. Native-speaker review is recommended.

@@ -1,0 +1,47 @@
+# Essentia
+
+**Il tuo smartphone, in semplicità.**
+
+[English](README.md) · [Privacy](PRIVACY.md) · [Licenza](LICENSE)
+
+Essentia è una schermata Home gratuita e open source per Android, pensata per chi desidera un telefono più chiaro, tranquillo e semplice da usare. È particolarmente adatta alle persone anziane e a chi trova complicate le interfacce tradizionali. Rimani sempre tu a decidere come usare il telefono.
+
+## Tutto quello che serve, a portata di mano
+
+- **Home semplice:** pulsanti grandi con testi chiari, nessuno scorrimento verticale e accesso alle altre funzioni. Scegli quali pulsanti vedere per primi.
+- **Resta in contatto:** telefonate, contatti preferiti, WhatsApp, SMS e rubrica con indice alfabetico. Tocca una lettera per raggiungere direttamente i nomi corrispondenti.
+- **Le informazioni importanti:** chiamate perse, notifiche, batteria, modalità suoneria e informazioni di rete disponibili.
+- **Foto e ricordi:** scatta fotografie con la fotocamera del telefono, guarda foto e video, condividili e gestisci album e cestino quando Android lo consente.
+- **Strumenti quotidiani:** meteo tramite l’assistente del telefono, torcia, orologio, mappe e regolazioni rapide di luminosità e audio.
+- **Il tuo stile:** temi chiaro, scuro e ad alto contrasto, caratteri più grandi, collegamenti personalizzati e protezione facoltativa dai tocchi accidentali.
+
+Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica e altre funzioni esterne; non sostituisce il telefono di sistema né i servizi di emergenza.
+
+## Come installarlo
+
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.10 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+
+1. Scarica l’APK firmato da una release attendibile, quando disponibile.
+2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
+3. Apri Essentia. Se desideri usarlo come Home predefinita, seleziona **Imposta come schermata Home** nelle impostazioni.
+4. Concedi soltanto gli accessi che ti servono, per esempio alla rubrica o alle fotografie. Puoi modificarli in ogni momento dalle impostazioni Android.
+
+Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di Android. Se aggiorni BaldPhone Native, usa un APK con la stessa firma senza disinstallare la versione esistente, per conservare le impostazioni.
+
+## Lingue
+
+La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
+
+Tutte le 450 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+
+## Rispetto della tua privacy
+
+Nessuna pubblicità, tracciamento, telemetria o registrazione di account. Essentia non ha accesso diretto a Internet. Le app esterne che scegli di aprire, compreso l’assistente vocale, possono invece usare Internet secondo le proprie impostazioni. [Informativa sulla privacy](PRIVACY.md).
+
+## Libero e open source
+
+Essentia è distribuito con licenza permissiva [Apache 2.0](LICENSE), che permette anche di studiarlo, modificarlo, ridistribuirlo e usarlo per fini commerciali nel rispetto dei termini. Le attribuzioni sono nel file [NOTICE](NOTICE). È un progetto indipendente ispirato a BaldPhone e BaldPhone Neo, non una loro distribuzione ufficiale.
+
+Per segnalare un problema usa la sezione Issues del repository, indicando modello del telefono, versione Android, lingua e operazioni che causano il problema. Non inserire dati personali.
+
+[Contribuisci alle traduzioni](docs/TRANSLATIONS.md) · [Informazioni tecniche](docs/DEVELOPER.md)

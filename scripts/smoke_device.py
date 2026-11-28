@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Non-destructive smoke test on a dedicated Android emulator. Standard Python only."""
+import argparse
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+PACKAGE = 'it.baldphone.nativeui'
+COMPONENT = PACKAGE + '/.MainActivity'
+
+def adb(*args):
+    return subprocess.check_output(['adb', *args], text=True, timeout=45).strip()
+
+def tree():
+    adb('shell', 'uiautomator', 'dump', '/sdcard/baldphone-smoke.xml')
+    return ET.fromstring(adb('shell', 'cat', '/sdcard/baldphone-smoke.xml'))
+
+def wait_node(label, attr='text', timeout=30):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            for node in tree().iter('node'):
+                if node.get(attr) == label:
+                    return node
+        except (subprocess.SubprocessError, ET.ParseError):
+            pass
+        time.sleep(1)
+    raise AssertionError(f'Element not found: {attr}={label}')
+
+def tap(label, attr='text'):
+    node = wait_node(label, attr)
+    x1,y1,x2,y2 = map(int,re.findall(r'\d+',node.attrib['bounds']))
+    adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
+
+def assert_fixed_home():
+    root = tree()
+    nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE]
+    assert nodes, 'No Essentia UI nodes'
+    assert not any(n.get('scrollable') == 'true' for n in nodes), 'Home contains a scrollable container'
+    assert any(n.get('content-desc','').startswith('More functions') for n in nodes), 'Overflow is not reachable'
+    assert not any('SOS' in n.get('text','') for n in nodes), 'SOS is visible by default'
+    assert not any(n.get('text') == 'All apps' for n in nodes), 'Duplicate all-apps button on default Home'
+
+def verify_secondary_pages():
+    found_apps = False
+    for _ in range(100):
+        root = tree()
+        nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE]
+        assert not any(n.get('scrollable') == 'true' for n in nodes), 'Secondary page scrolls'
+        assert any(n.get('content-desc') == 'Back to Home' for n in nodes), 'Home not reachable'
+        found_apps |= any(n.get('text') == 'All apps' for n in nodes)
+        if any(n.get('content-desc') == 'Choose a function' for n in nodes):
+            tap('Choose a function','content-desc')
+            wait_node('All apps')
+            adb('shell','input','keyevent','4')
+            return
+        next_nodes = [n for n in nodes if n.get('content-desc') == 'Next page' and n.get('enabled') == 'true']
+        if not next_nodes:
+            assert found_apps, 'All apps not reachable through pages'
+            return
+        tap('Next page','content-desc')
+    raise AssertionError('Secondary pages did not terminate')
+
+def snapshot(path):
+    with path.open('wb') as out:
+        subprocess.run(['adb','exec-out','screencap','-p'],stdout=out,check=True,timeout=20)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('apk',type=Path);p.add_argument('--out',type=Path,default=Path('smoke-results'));args=p.parse_args()
+    # Refuse physical phones: test clears logcat and stops the app, and assumes an empty test profile.
+    if adb('shell','getprop','ro.kernel.qemu')!='1':
+        raise SystemExit('Use a dedicated emulator, not a physical phone.')
+    args.out.mkdir(parents=True,exist_ok=True)
+    adb('install','-r',str(args.apk.resolve()))
+    adb('shell','pm','clear',PACKAGE)
+    old_font=adb('shell','settings','get','system','font_scale')
+    adb('logcat','-c')
+    try:
+        adb('shell','wm','size','1080x2160');adb('shell','wm','density','440');adb('shell','settings','put','system','font_scale','1.0')
+        adb('shell','am','force-stop',PACKAGE)
+        adb('shell','am','start','-W','-n',COMPONENT)
+        wait_node('Settings','content-desc');wait_node('More functions','content-desc');assert_fixed_home();snapshot(args.out/'home.png')
+        before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
+        tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
+        tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back to previous screen','content-desc');wait_node('Custom home apps');tap('Back to previous screen','content-desc');wait_node('Appearance')
+        tap('Back to previous screen','content-desc');wait_node('Settings','content-desc')
+        tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
+        tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
+        tap('Delete digit');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'
+        tap('Clear all');assert wait_node('Phone number','content-desc').get('text') in ('','Phone number'), 'Dialer clear mismatch'
+        # No call, no SOS action, no permission grant, no media/contact modification.
+        adb('shell','input','keyevent','4');wait_node('Settings','content-desc')
+        adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+        wait_node('Settings','content-desc')
+        wait_node('More functions','content-desc');tap('More functions','content-desc');wait_node('Back to Home','content-desc');verify_secondary_pages();wait_node('Back to Home','content-desc');tap('Back to Home','content-desc');wait_node('Settings','content-desc')
+        for label,size,density,font in [('compact','720x1280','320','1.3'),('wide-short','1280x720','320','1.0')]:
+            adb('shell','wm','size',size);adb('shell','wm','density',density);adb('shell','settings','put','system','font_scale',font)
+            adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+            wait_node('More functions','content-desc');assert_fixed_home();snapshot(args.out/('home-'+label+'.png'))
+            tap('More functions','content-desc');wait_node('Back to Home','content-desc');verify_secondary_pages();tap('Back to Home','content-desc');wait_node('Settings','content-desc')
+        print('PASS: launch, settings, navigation, dialer, restart, dialer input and erase, fixed Home after swipe, overflow in 3 viewports')
+    finally:
+        adb('shell','wm','size','reset');adb('shell','wm','density','reset')
+        if old_font=='null': adb('shell','settings','delete','system','font_scale')
+        else: adb('shell','settings','put','system','font_scale',old_font)
+        log=adb('logcat','-d','-s','AndroidRuntime:E');(args.out/'android-runtime.txt').write_text(log,encoding='utf-8')
+        adb('shell','rm','-f','/sdcard/baldphone-smoke.xml')
+        if re.search(r'Process:\s*'+re.escape(PACKAGE)+r'(?=\s|,|$)',log):
+            raise AssertionError('AndroidRuntime reported a crash in Essentia')
+
+if __name__=='__main__':main()

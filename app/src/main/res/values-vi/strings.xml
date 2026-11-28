@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="missed_calls_count">
+        <item quantity="other">"Cuộc gọi nhỡ: %1$d"</item>
+    </plurals>
+    <string name="call_prefix" formatted="false">"gọi"</string>
+    <string name="confirm_tiles" formatted="false">"Xác nhận trước khi mở chức năng"</string>
+    <string name="ime_language" formatted="false">"Bàn phím chữ Latinh đơn giản"</string>
+    <string name="ime_name" formatted="false">"Bàn phím Essentia"</string>
+    <string name="notice_name" formatted="false">"Thông báo Essentia"</string>
+    <string name="open_prefix" formatted="false">"mở"</string>
+    <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 giây"</string>
+    <string name="ui_1_5_seconds_07055e" formatted="false">"1,5 giây"</string>
+    <string name="ui_1_second_4bd971" formatted="false">"1 giây"</string>
+    <string name="ui_about_and_license_4c2dd2" formatted="false">"Giới thiệu và giấy phép"</string>
+    <string name="ui_access_denied_ac924d" formatted="false">"Truy cập bị từ chối"</string>
+    <string name="ui_access_unavailable_639379" formatted="false">"Không thể truy cập"</string>
+    <string name="ui_accessibility_level_3d583c" formatted="false">"Trợ năng: mức"</string>
+    <string name="ui_add_a_favorite_95fd70" formatted="false">"Thêm một liên hệ yêu thích"</string>
+    <string name="ui_add_an_app_34a9e9" formatted="false">"Thêm ứng dụng"</string>
+    <string name="ui_add_favorite_0c0618" formatted="false">"Thêm vào yêu thích"</string>
+    <string name="ui_add_favorites_4b62e7" formatted="false">"Thêm liên hệ yêu thích"</string>
+    <string name="ui_add_to_favorites_b5037a" formatted="false">"Thêm vào yêu thích"</string>
+    <string name="ui_add_website_ea91e7" formatted="false">"Thêm trang web"</string>
+    <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"Không được phép điều chỉnh"</string>
+    <string name="ui_advanced_settings_17abc6" formatted="false">"Cài đặt nâng cao"</string>
+    <string name="ui_alarms_2d4937" formatted="false">"Báo thức"</string>
+    <string name="ui_alarms_and_timers_are_managed_by_the_andro_66661a" formatted="false">"Báo thức và bộ hẹn giờ do ứng dụng Đồng hồ Android quản lý."</string>
+    <string name="ui_alerts_to_review_b162f3" formatted="false">" cảnh báo cần xem"</string>
+    <string name="ui_all_apps_3e2c98" formatted="false">"Tất cả ứng dụng"</string>
+    <string name="ui_all_f89ce8" formatted="false">"Tất cả"</string>
+    <string name="ui_all_items_8d6302" formatted="false">"Tất cả mục"</string>
+    <string name="ui_all_items_e7a30e" formatted="false">"Tất cả mục · "</string>
+    <string name="ui_allow_access_cc99cb" formatted="false">"Cho phép truy cập"</string>
+    <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Cho phép truy cập danh bạ trước khi sửa liên hệ."</string>
+    <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Cho phép truy cập danh bạ của bạn."</string>
+    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Cho phép tìm liên hệ"</string>
+    <string name="ui_allow_gallery_access_f42064" formatted="false">"Cho phép truy cập thư viện ảnh"</string>
+    <string name="ui_allow_notification_access_2fd097" formatted="false">"Cho phép truy cập thông báo"</string>
+    <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Cho phép đọc danh bạ."</string>
+    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"Cho phép điều chỉnh độ sáng hệ thống"</string>
+    <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Cho phép quyền truy cập được yêu cầu để dùng chức năng này."</string>
+    <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Cài đặt trợ năng Android"</string>
+    <string name="ui_android_dynamic_colors_caced9" formatted="false">"Màu động Android"</string>
+    <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android có thể yêu cầu quyền truy cập chế độ Không làm phiền. Bạn có thể đổi chế độ trong cài đặt âm thanh của điện thoại."</string>
+    <string name="ui_android_settings_5fd471" formatted="false">"Cài đặt Android"</string>
+    <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">". Android sẽ gộp cách hiển thị mà không xóa dữ liệu liên hệ gốc."</string>
+    <string name="ui_app_unavailable_d1ace4" formatted="false">"Ứng dụng không khả dụng"</string>
+    <string name="ui_appearance_2e7c5b" formatted="false">"Giao diện"</string>
+    <string name="ui_assistant_4bd9b3" formatted="false">"Trợ lý"</string>
+    <string name="ui_assistant_unavailable_9b3ad5" formatted="false">"Trợ lý không khả dụng"</string>
+    <string name="ui_automatic_brightness_11b580" formatted="false">"Độ sáng tự động"</string>
+    <string name="ui_az_20ec7e" formatted="false">"A–Z"</string>
+    <string name="ui_back_83c968" formatted="false">"Quay lại"</string>
+    <string name="ui_back_to_albums_ab67cd" formatted="false">"Quay lại album"</string>
+    <string name="ui_back_to_contacts_b94d37" formatted="false">"Quay lại danh bạ"</string>
+    <string name="ui_back_to_gallery_530591" formatted="false">"Quay lại thư viện ảnh"</string>
+    <string name="ui_back_to_home_5b9dca" formatted="false">"Trang chủ"</string>
+    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"Về màn hình trước"</string>
+    <string name="ui_battery_530c1c" formatted="false">"Pin "</string>
+    <string name="ui_battery_a1c868" formatted="false">"Pin: "</string>
+    <string name="ui_battery_information_unavailable_491b2a" formatted="false">"Pin: không có thông tin"</string>
+    <string name="ui_bluetooth_c3b414" formatted="false">"Bluetooth"</string>
+    <string name="ui_brightness_bcb582" formatted="false">"Độ sáng"</string>
+    <string name="ui_button_sound_37d2cd" formatted="false">"Âm thanh nút"</string>
+    <string name="ui_button_vibration_266025" formatted="false">"Rung khi bấm nút"</string>
+    <string name="ui_call_4ca746" formatted="false">"Gọi "</string>
+    <string name="ui_call_727b37" formatted="false">"Gọi"</string>
+    <string name="ui_call_92ebbf" formatted="false">"Gọi "</string>
+    <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"Lịch sử cuộc gọi của liên hệ này"</string>
+    <string name="ui_calls_822820" formatted="false">"Cuộc gọi"</string>
+    <string name="ui_calls_99_25bbd2" formatted="false">"Cuộc gọi · 99+"</string>
+    <string name="ui_calls_e305cd" formatted="false">"Cuộc gọi · "</string>
+    <string name="ui_camera_28dd22" formatted="false">"Máy ảnh"</string>
+    <string name="ui_cancel_6c3de5" formatted="false">"Hủy"</string>
+    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Không thể mở trợ lý điện thoại. Bạn có thể tìm dự báo thời tiết bằng trình duyệt."</string>
+    <string name="ui_cannot_play_this_video_049057" formatted="false">"Không thể phát video này."</string>
+    <string name="ui_change_not_allowed_2c57aa" formatted="false">"Không được phép thay đổi"</string>
+    <string name="ui_change_photo_9c78b0" formatted="false">"Đổi ảnh"</string>
+    <string name="ui_charging_dfc82a" formatted="false">" · Đang sạc"</string>
+    <string name="ui_check_number_1d216a" formatted="false">"Kiểm tra số điện thoại"</string>
+    <string name="ui_check_the_contact_cards_before_editing_you_e6d396" formatted="false">"Kiểm tra các thẻ liên hệ trước khi sửa. Bạn có thể liên kết hai thẻ mà không xóa dữ liệu gốc."</string>
+    <string name="ui_check_the_details_8b876b" formatted="false">"Kiểm tra thông tin"</string>
+    <string name="ui_choose_a_function_8b0892" formatted="false">"Chọn chức năng"</string>
+    <string name="ui_choose_a_letter_7b69ab" formatted="false">"Chọn chữ cái"</string>
+    <string name="ui_choose_a_photo_0f8271" formatted="false">"Chọn ảnh"</string>
+    <string name="ui_choose_a_video_4f3f01" formatted="false">"Chọn video"</string>
+    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"Chọn bàn phím đang dùng"</string>
+    <string name="ui_choose_from_contacts_ea530f" formatted="false">"Chọn từ danh bạ"</string>
+    <string name="ui_choose_home_functions_c74fc7" formatted="false">"Chọn chức năng màn hình chính"</string>
+    <string name="ui_choose_photo_b95885" formatted="false">"Chọn ảnh"</string>
+    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Chọn dữ liệu mà Essentia có thể hiển thị. Nếu từ chối truy cập, các chức năng khác vẫn hoạt động."</string>
+    <string name="ui_clear_all_bc457e" formatted="false">"Xóa hết"</string>
+    <string name="ui_clock_abe3a9" formatted="false">"Đồng hồ"</string>
+    <string name="ui_close_a3be8a" formatted="false">"Đóng"</string>
+    <string name="ui_close_keyboard_e54a8b" formatted="false">"Đóng bàn phím"</string>
+    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Không nhận ra lệnh. Hãy thử một trong các ví dụ."</string>
+    <string name="ui_contact_index_374cfd" formatted="false">"Chỉ mục danh bạ"</string>
+    <string name="ui_contact_photo_size_2a4a48" formatted="false">"Kích thước ảnh liên hệ"</string>
+    <string name="ui_contact_photos_b0f1ac" formatted="false">"Ảnh liên hệ"</string>
+    <string name="ui_contacts_1afd65" formatted="false">"Danh bạ"</string>
+    <string name="ui_contacts_d7192d" formatted="false">"Danh bạ"</string>
+    <string name="ui_contacts_inaccessible_b91815" formatted="false">"Không thể truy cập danh bạ"</string>
+    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"Truy cập danh bạ, ảnh và micrô"</string>
+    <string name="ui_contacts_unavailable_49bc8f" formatted="false">"Danh bạ không khả dụng"</string>
+    <string name="ui_continue_08ccec" formatted="false">"Tiếp tục"</string>
+    <string name="ui_continue_without_3108bd" formatted="false">"Tiếp tục không cấp quyền"</string>
+    <string name="ui_controls_f0452e" formatted="false">"Điều khiển"</string>
+    <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"Không đọc được ảnh đã chọn."</string>
+    <string name="ui_custom_home_apps_1437b5" formatted="false">"Ứng dụng tùy chỉnh trên màn hình chính"</string>
+    <string name="ui_dark_396cdd" formatted="false">"Tối"</string>
+    <string name="ui_delete_5e9fdf" formatted="false">"Xóa"</string>
+    <string name="ui_delete_6b177b" formatted="false">"Xóa"</string>
+    <string name="ui_delete_digit_cbd489" formatted="false">"Xóa chữ số"</string>
+    <string name="ui_delete_permanently_61353e" formatted="false">"Xóa vĩnh viễn"</string>
+    <string name="ui_delete_permanently_e2b13e" formatted="false">"Xóa vĩnh viễn?"</string>
+    <string name="ui_delete_photo_or_video_1264f0" formatted="false">"Xóa ảnh hoặc video"</string>
+    <string name="ui_delete_selected_eba439" formatted="false">"Xóa các mục đã chọn"</string>
+    <string name="ui_delete_this_item_548847" formatted="false">"Xóa mục này?"</string>
+    <string name="ui_deletion_not_authorized_select_the_item_fr_614d19" formatted="false">"Không có quyền xóa. Hãy chọn mục từ một album."</string>
+    <string name="ui_deletion_unavailable_for_this_item_8c4eda" formatted="false">"Không thể xóa mục này."</string>
+    <string name="ui_dial_pad_sound_dc01c4" formatted="false">"Âm thanh bàn phím số"</string>
+    <string name="ui_done_226d7e" formatted="false">"Xong"</string>
+    <string name="ui_edit_contact_06cfca" formatted="false">"Sửa liên hệ"</string>
+    <string name="ui_edit_or_remove_contact_eb4b04" formatted="false">"Sửa hoặc xóa liên hệ "</string>
+    <string name="ui_edit_the_selected_contact_card_existing_ot_1128d7" formatted="false">"Sửa thẻ liên hệ đã chọn. Các trường và số điện thoại hiện có khác không thay đổi."</string>
+    <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"Sửa lối tắt trong cài đặt."</string>
+    <string name="ui_email_optional_0ccc79" formatted="false">"Email (không bắt buộc)"</string>
+    <string name="ui_emergency_calls_7d1d8d" formatted="false">"Cuộc gọi khẩn cấp"</string>
+    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"Bật bàn phím đơn giản"</string>
+    <string name="ui_enter_43313c" formatted="false">"Enter"</string>
+    <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"Nhập tên và địa chỉ web HTTP hoặc HTTPS hợp lệ."</string>
+    <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"Nhập tên và số điện thoại hợp lệ. Số thứ hai không bắt buộc và phải khác số đầu tiên."</string>
+    <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Nhập số điện thoại trước khi gọi."</string>
+    <string name="ui_enter_international_prefix_125c95" formatted="false">"Nhập tiền tố quốc tế +"</string>
+    <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"Nhập số khẩn cấp địa phương trong ứng dụng điện thoại."</string>
+    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 Beta"</string>
+    <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"Màn hình chính cơ bản (8 chức năng)"</string>
+    <string name="ui_ethernet_23946c" formatted="false">"Ethernet"</string>
+    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"Ví dụ: Danh bạ, WhatsApp, Ảnh, Đèn pin, Thông báo, Thời tiết, Cuộc gọi nhỡ, Điều khiển, Tất cả ứng dụng. gọi + Số điện thoại."</string>
+    <string name="ui_extra_large_22dc66" formatted="false">"Rất lớn"</string>
+    <string name="ui_favorites_b6ac34" formatted="false">"Yêu thích"</string>
+    <string name="ui_finish_selection_67b8a2" formatted="false">"Hoàn tất lựa chọn ("</string>
+    <string name="ui_first_card_57557e" formatted="false">"Thẻ thứ nhất"</string>
+    <string name="ui_fit_to_screen_f69733" formatted="false">"Vừa màn hình"</string>
+    <string name="ui_flashlight_7cd933" formatted="false">"Đèn pin"</string>
+    <string name="ui_flashlight_unavailable_089310" formatted="false">"Đèn pin không khả dụng."</string>
+    <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"Đèn pin không khả dụng. Hãy thử lại."</string>
+    <string name="ui_function_unavailable_2a6404" formatted="false">"Chức năng không khả dụng"</string>
+    <string name="ui_functions_458ab2" formatted="false">"Chức năng"</string>
+    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"Thư viện đã thay đổi · Làm mới"</string>
+    <string name="ui_general_android_settings_8aada8" formatted="false">"Cài đặt chung Android"</string>
+    <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"Đến một nhóm liên hệ"</string>
+    <string name="ui_go_to_section_d7a7cc" formatted="false">", đến nhóm"</string>
+    <string name="ui_help_3df4de" formatted="false">"Trợ giúp"</string>
+    <string name="ui_high_contrast_2c657a" formatted="false">"Độ tương phản cao"</string>
+    <string name="ui_hold_a_digit_from_1_to_9_on_the_dial_pad_t_a5348e" formatted="false">"Nhấn giữ một số từ 1 đến 9 trên bàn phím số. Cuộc gọi sẽ mở trong ứng dụng điện thoại hệ thống và cần xác nhận. Bạn cũng có thể dùng Quay số nhanh với mọi cài đặt bảo vệ thao tác chạm."</string>
+    <string name="ui_hold_buttons_to_activate_e76353" formatted="false">"Nhấn giữ nút để kích hoạt"</string>
+    <string name="ui_hold_duration_a0ee71" formatted="false">"Thời gian nhấn giữ"</string>
+    <string name="ui_home_70f8bb" formatted="false">"Trang chủ"</string>
+    <string name="ui_home_apps_bc1ae5" formatted="false">"Ứng dụng màn hình chính"</string>
+    <string name="ui_home_buttons_b667b2" formatted="false">"Nút màn hình chính"</string>
+    <string name="ui_home_columns_b07060" formatted="false">"Số cột màn hình chính: "</string>
+    <string name="ui_home_columns_c6ec13" formatted="false">"Số cột màn hình chính"</string>
+    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"Màn hình chính không cuộn. Các chức năng không vừa nằm trong Chức năng khác. Chọn và sắp xếp các nút cần hiển thị trước. Liên hệ nhanh dùng chỗ còn lại và luôn có trong Danh bạ và Chức năng khác."</string>
+    <string name="ui_home_functions_781a08" formatted="false">"Chức năng màn hình chính"</string>
+    <string name="ui_how_many_contacts_da5dae" formatted="false">"Bao nhiêu liên hệ?"</string>
+    <string name="ui_i_heard_411ea6" formatted="false">"Đã nghe: "</string>
+    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Nếu cần, hãy hỏi dự báo thời tiết hôm nay và ngày mai."</string>
+    <string name="ui_incoming_96421c" formatted="false">"Cuộc gọi đến"</string>
+    <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Bản triển khai độc lập lấy cảm hứng từ BaldPhone của Uriah Shaul Mandel. Apache 2.0. Không có thư viện ứng dụng bên ngoài."</string>
+    <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
+    <string name="ui_item_fd1904" formatted="false">"Mục"</string>
+    <string name="ui_items_37983e" formatted="false">"Các mục "</string>
+    <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" mục sẽ được chuyển vào thùng rác và có thể khôi phục khi còn khả dụng."</string>
+    <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" mục sẽ bị xóa vĩnh viễn. Bạn không thể khôi phục."</string>
+    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" mục sẽ trở lại thư viện nếu còn khả dụng."</string>
+    <string name="ui_keep_08be33" formatted="false">"Giữ lại"</string>
+    <string name="ui_keyboard_d99ab9" formatted="false">"Bàn phím"</string>
+    <string name="ui_keyboard_sound_5774d7" formatted="false">"Âm thanh bàn phím"</string>
+    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"Rung bàn phím"</string>
+    <string name="ui_keyboard_voice_e6467d" formatted="false">"Bàn phím / giọng nói"</string>
+    <string name="ui_large_0b6d3b" formatted="false">"Lớn"</string>
+    <string name="ui_large_4e81c7" formatted="false">"Lớn"</string>
+    <string name="ui_last_name_4f8ad7" formatted="false">"Họ"</string>
+    <string name="ui_level_227771" formatted="false">"Mức"</string>
+    <string name="ui_light_0e54e6" formatted="false">"Sáng"</string>
+    <string name="ui_link_2671bb" formatted="false">"Liên kết"</string>
+    <string name="ui_link_contacts_a112be" formatted="false">"Liên kết liên hệ?"</string>
+    <string name="ui_link_two_contact_cards_6910d3" formatted="false">"Liên kết hai thẻ liên hệ"</string>
+    <string name="ui_linking_failed_contact_cards_may_have_chan_a7404c" formatted="false">"Liên kết thất bại. Thẻ liên hệ có thể đã thay đổi."</string>
+    <string name="ui_loading_album_7d0e29" formatted="false">"Đang tải album…"</string>
+    <string name="ui_loading_apps_ceeda5" formatted="false">"Đang tải ứng dụng…"</string>
+    <string name="ui_loading_calls_fac978" formatted="false">"Đang tải cuộc gọi…"</string>
+    <string name="ui_loading_contact_bfb5bb" formatted="false">"Đang tải liên hệ…"</string>
+    <string name="ui_loading_contacts_f64c15" formatted="false">"Đang tải danh bạ…"</string>
+    <string name="ui_loading_photo_a3490d" formatted="false">"Đang tải ảnh…"</string>
+    <string name="ui_low_198ad9" formatted="false">" Thấp"</string>
+    <string name="ui_low_68a8af" formatted="false">", pin yếu"</string>
+    <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · Pin yếu, hãy cắm sạc"</string>
+    <string name="ui_manage_60bf39" formatted="false">"Quản lý"</string>
+    <string name="ui_manage_contacts_9e0313" formatted="false">"Quản lý danh bạ"</string>
+    <string name="ui_manage_photo_access_cee304" formatted="false">"Quản lý quyền truy cập ảnh"</string>
+    <string name="ui_maps_d85c4d" formatted="false">"Bản đồ"</string>
+    <string name="ui_media_82dabd" formatted="false">"Nội dung đa phương tiện"</string>
+    <string name="ui_messages_1e554f" formatted="false">"Tin nhắn"</string>
+    <string name="ui_missed_0b6ad3" formatted="false">"Bị nhỡ"</string>
+    <string name="ui_missed_6c7447" formatted="false">" cuộc gọi nhỡ"</string>
+    <string name="ui_missed_b558b2" formatted="false">"Bị nhỡ"</string>
+    <string name="ui_missed_calls_2d9a91" formatted="false">", cuộc gọi nhỡ"</string>
+    <string name="ui_missed_calls_d578d2" formatted="false">"Cuộc gọi nhỡ"</string>
+    <string name="ui_mobile_b1d702" formatted="false">"Mạng di động"</string>
+    <string name="ui_mobile_data_cd32d0" formatted="false">"Dữ liệu di động"</string>
+    <string name="ui_more_functions_13a8b4" formatted="false">"Chức năng khác"</string>
+    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"Chức năng khác · Cảnh báo"</string>
+    <string name="ui_move_down_ed83b6" formatted="false">"Di chuyển xuống"</string>
+    <string name="ui_move_to_trash_0ff368" formatted="false">"Chuyển vào thùng rác"</string>
+    <string name="ui_move_to_trash_c2aa83" formatted="false">"Chuyển vào thùng rác?"</string>
+    <string name="ui_move_up_c3c3af" formatted="false">"Di chuyển lên"</string>
+    <string name="ui_name_13030d" formatted="false">"Tên"</string>
+    <string name="ui_network_ddb12c" formatted="false">"Mạng ?"</string>
+    <string name="ui_network_e82f8a" formatted="false">"Mạng"</string>
+    <string name="ui_new_contact_312b98" formatted="false">"Liên hệ mới"</string>
+    <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"Đã chọn ảnh mới · Đổi ảnh"</string>
+    <string name="ui_newest_first_a56cf1" formatted="false">"Mới nhất trước"</string>
+    <string name="ui_next_07f968" formatted="false">"Tiếp theo"</string>
+    <string name="ui_next_5d6a4e" formatted="false">"Tiếp theo"</string>
+    <string name="ui_next_5f6405" formatted="false">"Tiếp theo"</string>
+    <string name="ui_next_page_9c8c33" formatted="false">"Trang tiếp theo"</string>
+    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"Không có mục nào có thể truy cập trong thùng rác."</string>
+    <string name="ui_no_albums_found_cbd07b" formatted="false">"Không tìm thấy album"</string>
+    <string name="ui_no_apps_found_987d1c" formatted="false">"Không tìm thấy ứng dụng"</string>
+    <string name="ui_no_calls_5a9069" formatted="false">"Không có cuộc gọi"</string>
+    <string name="ui_no_command_recognized_4b87d7" formatted="false">"Không nhận ra lệnh nào."</string>
+    <string name="ui_no_contacts_77e1f6" formatted="false">", không có liên hệ"</string>
+    <string name="ui_no_contacts_found_6b7323" formatted="false">"Không tìm thấy liên hệ"</string>
+    <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"Không có liên hệ nào khớp tìm kiếm."</string>
+    <string name="ui_no_items_0afbcf" formatted="false">"Không có mục nào"</string>
+    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"Album này không có mục nào."</string>
+    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"Không tìm thấy liên hệ phù hợp."</string>
+    <string name="ui_no_missed_calls_5bddbf" formatted="false">"Không có cuộc gọi nhỡ"</string>
+    <string name="ui_no_notifications_to_display_b5b903" formatted="false">"Không có thông báo."</string>
+    <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Không có số nào được nhiều liên hệ dùng chung."</string>
+    <string name="ui_no_telemetry_no_accounts_no_direct_interne_40be84" formatted="false">"Không thu thập dữ liệu sử dụng, không có tài khoản hay kết nối Internet trực tiếp. Liên kết ngoài mở ứng dụng khác."</string>
+    <string name="ui_none_34bd5b" formatted="false">"Không có"</string>
+    <string name="ui_not_assigned_9aa9f4" formatted="false">"Chưa gán"</string>
+    <string name="ui_notification_2def34" formatted="false">"Thông báo"</string>
+    <string name="ui_notification_access_d61940" formatted="false">"Quyền truy cập thông báo"</string>
+    <string name="ui_notification_settings_270283" formatted="false">"Cài đặt thông báo"</string>
+    <string name="ui_notifications_4d0418" formatted="false">"Thông báo"</string>
+    <string name="ui_notifications_to_review_918673" formatted="false">" thông báo cần xem"</string>
+    <string name="ui_notifications_to_review_b801a1" formatted="false">", thông báo cần xem"</string>
+    <string name="ui_number_on_home_58d60a" formatted="false">"Số lượng trên màn hình chính: "</string>
+    <string name="ui_number_unavailable_8285b7" formatted="false">"Số điện thoại không khả dụng"</string>
+    <string name="ui_of_1c7910" formatted="false">" trên "</string>
+    <string name="ui_off_7cb66d" formatted="false">"Tắt"</string>
+    <string name="ui_offline_e01fa7" formatted="false">"Ngoại tuyến"</string>
+    <string name="ui_ok_1896db" formatted="false">"OK"</string>
+    <string name="ui_oldest_first_9f703b" formatted="false">"Cũ nhất trước"</string>
+    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Không có nhận dạng giọng nói trên thiết bị. Bạn có thể dùng nhận dạng giọng nói Android, dịch vụ có thể xử lý âm thanh trực tuyến."</string>
+    <string name="ui_one_column_55fe57" formatted="false">"Một cột"</string>
+    <string name="ui_open_65c3dd" formatted="false">"Mở "</string>
+    <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Mở đồng hồ và đồng hồ bấm giờ"</string>
+    <string name="ui_open_fbb92f" formatted="false">"Mở"</string>
+    <string name="ui_open_maps_to_share_your_location_b9f632" formatted="false">"Mở Bản đồ để chia sẻ vị trí"</string>
+    <string name="ui_open_phone_5f3bbc" formatted="false">"Mở điện thoại"</string>
+    <string name="ui_open_settings_797195" formatted="false">"Mở cài đặt"</string>
+    <string name="ui_open_speed_dial_to_choose_a_favorite_f3251f" formatted="false">"Mở Quay số nhanh để chọn liên hệ yêu thích."</string>
+    <string name="ui_open_the_phone_app_7cbeb8" formatted="false">"Mở ứng dụng điện thoại?"</string>
+    <string name="ui_open_whatsapp_chat_b05cb2" formatted="false">"Mở trò chuyện WhatsApp"</string>
+    <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Thao tác thất bại. Hãy thử lại."</string>
+    <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"Thao tác thất bại. Hãy thử lại hoặc kiểm tra quyền."</string>
+    <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"Không được phép thao tác với các mục này."</string>
+    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"Tùy chọn: khi cảm biến tiệm cận phát hiện vật cản và thao tác chạm lặp lại, tạm chặn thao tác chạm chỉ trên màn hình chính."</string>
+    <string name="ui_other_2cfd1e" formatted="false">"Khác"</string>
+    <string name="ui_other_content_e8e6dc" formatted="false">"Nội dung khác"</string>
+    <string name="ui_other_ef204e" formatted="false">"Khác"</string>
+    <string name="ui_other_fields_android_editor_548d8f" formatted="false">"Trường khác · Trình sửa Android"</string>
+    <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" Các chức năng khác vẫn khả dụng."</string>
+    <string name="ui_other_notifications_f1c9f6" formatted="false">"Thông báo khác"</string>
+    <string name="ui_other_number_optional_5d2082" formatted="false">"Số khác (không bắt buộc)"</string>
+    <string name="ui_other_numbers_71e379" formatted="false">"Các số khác"</string>
+    <string name="ui_outgoing_04fc33" formatted="false">"Cuộc gọi đi"</string>
+    <string name="ui_page_10a28b" formatted="false">"Trang "</string>
+    <string name="ui_page_1_c61d2d" formatted="false">"Trang 1"</string>
+    <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"Quyền bị từ chối. Không liên hệ nào bị thay đổi."</string>
+    <string name="ui_permissions_c4c4ff" formatted="false">"Quyền"</string>
+    <string name="ui_phone_398dc6" formatted="false">"Điện thoại"</string>
+    <string name="ui_phone_brightness_access_d0c857" formatted="false">"Quyền điều chỉnh độ sáng điện thoại"</string>
+    <string name="ui_phone_number_13d97f" formatted="false">"Số điện thoại"</string>
+    <string name="ui_photo_f0a439" formatted="false">"Ảnh"</string>
+    <string name="ui_photo_selected_2c5e43" formatted="false">"Đã chọn ảnh"</string>
+    <string name="ui_photo_to_remove_choose_another_photo_739882" formatted="false">"Ảnh cần xóa · Chọn ảnh khác"</string>
+    <string name="ui_photo_unavailable_471f3c" formatted="false">"Ảnh không khả dụng"</string>
+    <string name="ui_photo_unavailable_f33215" formatted="false">"Ảnh không khả dụng"</string>
+    <string name="ui_photos_0f5e4f" formatted="false">"Ảnh"</string>
+    <string name="ui_photos_5cfd00" formatted="false">"Ảnh · "</string>
+    <string name="ui_photos_and_videos_501fcb" formatted="false">"Ảnh và video"</string>
+    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"Ảnh và video trên thiết bị của bạn. Quyền truy cập thư viện là tùy chọn."</string>
+    <string name="ui_play_pause_577a66" formatted="false">"Phát / Tạm dừng"</string>
+    <string name="ui_possible_duplicates_a0ea23" formatted="false">"Liên hệ có thể trùng lặp"</string>
+    <string name="ui_previous_4dfefd" formatted="false">"Trước"</string>
+    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"Nút Trước và Sau trong danh sách"</string>
+    <string name="ui_previous_c4ae4b" formatted="false">"Trước"</string>
+    <string name="ui_previous_page_ce4de3" formatted="false">"Trang trước"</string>
+    <string name="ui_privacy_cf0148" formatted="false">"Quyền riêng tư"</string>
+    <string name="ui_processing_2133d7" formatted="false">"Đang xử lý…"</string>
+    <string name="ui_protect_home_edges_5b2c1f" formatted="false">"Bảo vệ mép màn hình chính"</string>
+    <string name="ui_protected_7c09ef" formatted="false">"Được bảo vệ"</string>
+    <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"Bảo vệ và trợ năng"</string>
+    <string name="ui_quick_contacts_74b175" formatted="false">"Liên hệ nhanh"</string>
+    <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"Liên hệ nhanh trên màn hình chính"</string>
+    <string name="ui_quick_controls_68ffef" formatted="false">"Điều khiển nhanh"</string>
+    <string name="ui_ready_eb72a6" formatted="false">"Sẵn sàng"</string>
+    <string name="ui_recent_calls_7b4daf" formatted="false">"Cuộc gọi gần đây"</string>
+    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Nhận dạng thất bại. Hãy thử lại hoặc nhập lệnh."</string>
+    <string name="ui_reduce_animations_64ad5f" formatted="false">"Giảm hiệu ứng chuyển động"</string>
+    <string name="ui_refresh_album_6dc843" formatted="false">"Làm mới album"</string>
+    <string name="ui_refresh_contacts_485c0c" formatted="false">"Làm mới danh bạ"</string>
+    <string name="ui_remove_9b4acd" formatted="false">"Gỡ bỏ"</string>
+    <string name="ui_remove_assignment_607dc4" formatted="false">"Bỏ gán"</string>
+    <string name="ui_remove_contact_photo_e26903" formatted="false">"Xóa ảnh liên hệ"</string>
+    <string name="ui_remove_from_favorites_7f61db" formatted="false">"Xóa khỏi yêu thích"</string>
+    <string name="ui_remove_only_the_shortcut_not_the_app_or_we_21d3c6" formatted="false">"Chỉ xóa lối tắt, không xóa ứng dụng hay trang web."</string>
+    <string name="ui_remove_shortcut_da70b7" formatted="false">"Xóa lối tắt?"</string>
+    <string name="ui_reorder_favorites_7acfba" formatted="false">"Sắp xếp lại yêu thích"</string>
+    <string name="ui_reorder_home_buttons_9a11c2" formatted="false">"Sắp xếp lại nút màn hình chính"</string>
+    <string name="ui_reorder_home_ca2ffb" formatted="false">"Sắp xếp lại màn hình chính"</string>
+    <string name="ui_restore_2f4de6" formatted="false">"Khôi phục"</string>
+    <string name="ui_restore_full_home_23a73c" formatted="false">"Khôi phục màn hình chính đầy đủ"</string>
+    <string name="ui_restore_items_8b883a" formatted="false">"Khôi phục các mục?"</string>
+    <string name="ui_restore_selected_2abf4f" formatted="false">"Khôi phục mục đã chọn"</string>
+    <string name="ui_restore_selected_b6512d" formatted="false">"Khôi phục mục đã chọn ("</string>
+    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"Không thể khôi phục các mục này."</string>
+    <string name="ui_ringtone_13951e" formatted="false">"Nhạc chuông"</string>
+    <string name="ui_ringtone_mode_48d404" formatted="false">"Chế độ nhạc chuông"</string>
+    <string name="ui_ringtone_on_3fed78" formatted="false">"Chuông bật"</string>
+    <string name="ui_rows_902e01" formatted="false">" hàng"</string>
+    <string name="ui_run_command_2e4e13" formatted="false">"Chạy lệnh"</string>
+    <string name="ui_save_c5965d" formatted="false">"Lưu"</string>
+    <string name="ui_save_contact_921501" formatted="false">"Lưu liên hệ"</string>
+    <string name="ui_save_failed_77ca39" formatted="false">"Lưu thất bại"</string>
+    <string name="ui_save_shortcut_de0ebb" formatted="false">"Lưu lối tắt"</string>
+    <string name="ui_search_albums_964e1f" formatted="false">"Tìm album"</string>
+    <string name="ui_search_apps_aabaa0" formatted="false">"Tìm ứng dụng"</string>
+    <string name="ui_search_forecast_417797" formatted="false">"Tìm dự báo"</string>
+    <string name="ui_search_name_or_number_3ad478" formatted="false">"Tìm tên hoặc số"</string>
+    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Tìm dự báo thời tiết (ứng dụng ngoài)"</string>
+    <string name="ui_second_card_d4b864" formatted="false">"Thẻ thứ hai"</string>
+    <string name="ui_select_multiple_items_4e141c" formatted="false">"Chọn nhiều mục"</string>
+    <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Chọn hai thẻ khác nhau."</string>
+    <string name="ui_selected_phone_c4fc98" formatted="false">"Số điện thoại đã chọn"</string>
+    <string name="ui_send_sms_76877a" formatted="false">"Gửi SMS"</string>
+    <string name="ui_service_unavailable_f52a51" formatted="false">"Dịch vụ không khả dụng."</string>
+    <string name="ui_set_alarm_c9ffb5" formatted="false">"Đặt báo thức"</string>
+    <string name="ui_set_as_home_screen_68f796" formatted="false">"Đặt làm màn hình chính"</string>
+    <string name="ui_set_contact_d3ce8f" formatted="false">"Gán liên hệ "</string>
+    <string name="ui_set_timer_f74eb8" formatted="false">"Đặt bộ hẹn giờ"</string>
+    <string name="ui_set_up_speed_dial_005836" formatted="false">"Thiết lập quay số nhanh"</string>
+    <string name="ui_settings_8f710a" formatted="false">"Cài đặt"</string>
+    <string name="ui_share_525fa6" formatted="false">"Chia sẻ"</string>
+    <string name="ui_share_selected_21d9a6" formatted="false">"Chia sẻ mục đã chọn ("</string>
+    <string name="ui_shortcut_unavailable_900611" formatted="false">"Lối tắt không khả dụng"</string>
+    <string name="ui_show_alarms_95be32" formatted="false">"Hiện báo thức"</string>
+    <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Hiện chế độ nhạc chuông trên màn hình chính"</string>
+    <string name="ui_show_signal_and_connection_fec535" formatted="false">"Hiện tín hiệu và kết nối"</string>
+    <string name="ui_show_sos_on_home_68a578" formatted="false">"Hiện SOS trên màn hình chính"</string>
+    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Hiện thời tiết trên màn hình chính"</string>
+    <string name="ui_signal_118fe6" formatted="false">"Tín hiệu "</string>
+    <string name="ui_signal_b005e4" formatted="false">"Tín hiệu không rõ"</string>
+    <string name="ui_silent_9e59d6" formatted="false">"Im lặng"</string>
+    <string name="ui_smart_touch_protection_home_75574e" formatted="false">"Bảo vệ thao tác chạm thông minh (màn hình chính)"</string>
+    <string name="ui_sort_items_b26da8" formatted="false">"Sắp xếp các mục"</string>
+    <string name="ui_sort_recent_name_0128f6" formatted="false">"Sắp xếp: gần đây / tên"</string>
+    <string name="ui_sos_help_b82a5c" formatted="false">"SOS · Trợ giúp"</string>
+    <string name="ui_sound_mode_1ff7ac" formatted="false">"Chế độ âm thanh: "</string>
+    <string name="ui_sound_settings_14ca65" formatted="false">"Cài đặt âm thanh"</string>
+    <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Âm thanh và rung"</string>
+    <string name="ui_space_47169f" formatted="false">"Dấu cách"</string>
+    <string name="ui_speak_now_b8e305" formatted="false">"Hãy nói"</string>
+    <string name="ui_speak_on_device_8e0f45" formatted="false">"Nói · Trên thiết bị"</string>
+    <string name="ui_speed_dial_05fc4a" formatted="false">"Gọi nhanh "</string>
+    <string name="ui_speed_dial_2101dc" formatted="false">"Gọi nhanh"</string>
+    <string name="ui_speed_dial_not_assigned_8e1089" formatted="false">"Chưa gán quay số nhanh"</string>
+    <string name="ui_standard_2dfa66" formatted="false">"Tiêu chuẩn"</string>
+    <string name="ui_stay_here_48a9a8" formatted="false">"Ở lại đây"</string>
+    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Đổi bàn phím hoặc sử dụng phương thức nhập giọng nói có sẵn"</string>
+    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"Chuyển giữa chữ cái và ký hiệu"</string>
+    <string name="ui_system_c00416" formatted="false">"Hệ thống"</string>
+    <string name="ui_system_contacts_d134a2" formatted="false">"Danh bạ hệ thống"</string>
+    <string name="ui_system_voice_recognition_e290d4" formatted="false">"Nhận dạng giọng nói hệ thống"</string>
+    <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"Chạm vào chữ cái đầu của tên."</string>
+    <string name="ui_tap_to_change_f9652e" formatted="false">". Chạm để thay đổi."</string>
+    <string name="ui_text_size_516474" formatted="false">"Cỡ chữ"</string>
+    <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"Thẻ liên hệ có thể đã thay đổi hoặc chỉ đọc. Hãy dùng trình sửa của hệ thống."</string>
+    <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"Không thể truy cập tệp hoặc ảnh không được hỗ trợ."</string>
+    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"Dịch vụ đã cài có thể gửi âm thanh trực tuyến. Essentia không ghi âm hay lưu âm thanh."</string>
+    <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"Ảnh vẫn đang tải."</string>
+    <string name="ui_theme_6a7797" formatted="false">"Giao diện: "</string>
+    <string name="ui_theme_6ae1bc" formatted="false">"Chủ đề"</string>
+    <string name="ui_this_changes_brightness_only_in_essentia_t_5dafc4" formatted="false">"Thao tác này chỉ thay đổi độ sáng trong Essentia. Để điều chỉnh cả điện thoại, hãy cho phép thay đổi cài đặt hệ thống."</string>
+    <string name="ui_this_item_cannot_be_deleted_here_open_it_f_04d0a0" formatted="false">"Không thể xóa mục này ở đây. Hãy mở mục từ thư viện hoặc album."</string>
+    <string name="ui_this_item_may_be_permanently_deleted_your_013902" formatted="false">"Mục này có thể bị xóa vĩnh viễn. Điện thoại có thể yêu cầu xác nhận lại."</string>
+    <string name="ui_this_notification_must_stay_visible_and_ca_7cd2b8" formatted="false">"Thông báo này phải luôn hiển thị và không thể xóa."</string>
+    <string name="ui_three_columns_708c4b" formatted="false">"Ba cột"</string>
+    <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Để xóa trên phiên bản Android này, hãy cho phép quyền ghi và thử lại."</string>
+    <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Để xóa ảnh hoặc video bạn đã chọn, sau khi xác nhận."</string>
+    <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Để hiển thị danh bạ và tìm số điện thoại."</string>
+    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Để nghe các lệnh giọng nói bạn chọn nói."</string>
+    <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Để lưu hoặc liên kết chỉ những liên hệ bạn chọn sửa."</string>
+    <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Để hiển thị ảnh và video Android cho phép bạn xem."</string>
+    <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Để hiển thị cuộc gọi gần đây và cuộc gọi nhỡ. Bạn vẫn có thể dùng ứng dụng điện thoại hệ thống."</string>
+    <string name="ui_to_turn_the_flashlight_on_or_off_082921" formatted="false">"Để bật hoặc tắt đèn pin."</string>
+    <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"Để xem cuộc gọi, hãy cho phép Essentia đọc nhật ký cuộc gọi."</string>
+    <string name="ui_trash_c5f731" formatted="false">"Thùng rác"</string>
+    <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"Không có thùng rác cho nội dung này."</string>
+    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"Các mục trong thùng rác hiển thị theo quyền đã cấp. Android có thể chỉ hiển thị một số tệp và xóa chúng khi hết hạn. Khôi phục cần xác nhận của hệ thống."</string>
+    <string name="ui_trash_recover_items_845601" formatted="false">"Thùng rác · Khôi phục mục"</string>
+    <string name="ui_trusted_people_00e246" formatted="false">"Người đáng tin cậy"</string>
+    <string name="ui_try_again_f36077" formatted="false">"Thử lại"</string>
+    <string name="ui_turn_off_flashlight_1735ae" formatted="false">"Tắt đèn pin"</string>
+    <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"Bật đèn pin"</string>
+    <string name="ui_two_columns_91e60d" formatted="false">"Hai cột"</string>
+    <string name="ui_type_a_command_c4ace9" formatted="false">"Nhập lệnh"</string>
+    <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Bỏ vật che phía trên màn hình rồi thử lại."</string>
+    <string name="ui_unknown_number_33052e" formatted="false">"Số không xác định"</string>
+    <string name="ui_unnamed_db7a26" formatted="false">"Không tên"</string>
+    <string name="ui_uppercase_f20f2f" formatted="false">"Chữ hoa"</string>
+    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Dùng dịch vụ giọng nói Android"</string>
+    <string name="ui_very_large_5a16c2" formatted="false">"Rất lớn"</string>
+    <string name="ui_very_large_e22f70" formatted="false">"Rất lớn"</string>
+    <string name="ui_vibration_5f261d" formatted="false">"Rung"</string>
+    <string name="ui_videos_0fb517" formatted="false">"Video · "</string>
+    <string name="ui_videos_bc17c1" formatted="false">"Video"</string>
+    <string name="ui_voice_assistant_f47ec7" formatted="false">"Trợ lý giọng nói"</string>
+    <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Đợi danh bạ tải xong rồi thử lại."</string>
+    <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Đợi ảnh tải"</string>
+    <string name="ui_weather_341cfb" formatted="false">"Thời tiết"</string>
+    <string name="ui_weather_forecast_a3a887" formatted="false">"Thời tiết · Dự báo"</string>
+    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Thời tiết: dự báo hôm nay và ngày mai qua trợ lý hệ thống"</string>
+    <string name="ui_website_name_f83d88" formatted="false">"Tên trang web"</string>
+    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Dự báo thời tiết hôm nay và ngày mai thế nào?"</string>
+    <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
+    <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp cần số điện thoại có mã quốc tế."</string>
+    <string name="ui_which_contact_203c20" formatted="false">"Liên hệ nào?"</string>
+    <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
+    <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"Quyền ghi bị từ chối. Bạn có thể dùng trình sửa hệ thống."</string>
+    <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"Bạn có thể khôi phục mục từ thùng rác khi mục còn khả dụng."</string>
+    <string name="ui_you_can_replace_this_button_in_home_settin_a93f1c" formatted="false">"Bạn có thể thay nút này trong cài đặt màn hình chính."</string>
+    <string name="ui_you_cannot_call_back_this_number_from_the_6f8c81" formatted="false">"Bạn không thể gọi lại số này từ nhật ký cuộc gọi."</string>
+    <string name="ui_your_phone_cannot_open_this_function_you_c_96a89f" formatted="false">"Điện thoại không thể mở chức năng này. Bạn có thể quay lại và tiếp tục dùng Essentia."</string>
+    <string name="ui_your_phone_does_not_allow_this_permission_df94ae" formatted="false">"Điện thoại không cho phép quyền này. Bạn vẫn có thể dùng các chức năng khác."</string>
+    <string name="ui_zoom_in_216c73" formatted="false">"Phóng to"</string>
+    <string name="ui_zoom_out_bde111" formatted="false">"Thu nhỏ"</string>
+</resources>
