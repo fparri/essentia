@@ -470,4 +470,16 @@
     <string name="ess_search_request">इंटरनेट पर खोजें?</string>
     <string name="ess_manage_requests">अनुरोध प्रबंधित करें</string>
     <string name="ess_remove_request">अनुरोध हटाएँ?</string>
+    <string name="senior_icon_style" formatted="false">"आइकन शैली"</string>
+    <string name="senior_illustrated" formatted="false">"चित्र वाले"</string>
+    <string name="senior_classic" formatted="false">"क्लासिक"</string>
+    <string name="senior_fav_first" formatted="false">"पसंदीदा पहले"</string>
+    <string name="senior_preview" formatted="false">"होम स्क्रीन का पूर्वावलोकन"</string>
+    <string name="senior_backup" formatted="false">"सेटिंग निर्यात करें"</string>
+    <string name="senior_restore" formatted="false">"सेटिंग आयात करें"</string>
+    <string name="senior_backup_warning" formatted="false">"फ़ाइल में नाम, फ़ोन नंबर और सहेजे गए अनुरोध हो सकते हैं। यह एन्क्रिप्ट नहीं है, इसे सुरक्षित रखें।"</string>
+    <string name="senior_restore_warning" formatted="false">"क्या स्पर्श सुरक्षा समेत सेटिंग को फ़ाइल की सेटिंग से बदलें?"</string>
+    <string name="senior_saved" formatted="false">"सेटिंग सहेजी गईं"</string>
+    <string name="senior_file_error" formatted="false">"सेटिंग फ़ाइल अमान्य है या पढ़ी नहीं जा सकती।"</string>
+    <string name="show_app_labels">ऐप के नाम दिखाएँ</string>
 </resources>

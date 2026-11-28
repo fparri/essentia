@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-javac --release 17 -d "$work" app/src/main/java/it/baldphone/nativeui/ContactMatch.java app/src/main/java/it/baldphone/nativeui/NativeLogic.java app/src/main/java/it/baldphone/nativeui/NeoLogic.java tests/ContactMatchTest.java tests/NativeLogicTest.java tests/NeoLogicTest.java tests/ParetoLogicTest.java app/src/main/java/it/baldphone/nativeui/BigLogic.java tests/BigLogicTest.java app/src/main/java/it/baldphone/nativeui/AlphabetLogic.java tests/AlphabetLogicTest.java app/src/main/java/it/baldphone/nativeui/HoldTiming.java tests/HoldTimingTest.java
+javac --release 17 -d "$work" app/src/main/java/it/baldphone/nativeui/ContactMatch.java app/src/main/java/it/baldphone/nativeui/NativeLogic.java app/src/main/java/it/baldphone/nativeui/NeoLogic.java tests/ContactMatchTest.java tests/NativeLogicTest.java tests/NeoLogicTest.java tests/ParetoLogicTest.java app/src/main/java/it/baldphone/nativeui/BigLogic.java tests/BigLogicTest.java app/src/main/java/it/baldphone/nativeui/AlphabetLogic.java tests/AlphabetLogicTest.java app/src/main/java/it/baldphone/nativeui/HoldTiming.java tests/HoldTimingTest.java tests/SeniorLayoutTest.java
 java -cp "$work" it.baldphone.nativeui.ContactMatchTest
 java -cp "$work" it.baldphone.nativeui.NativeLogicTest
 
@@ -16,3 +16,5 @@ java -cp "$work" it.baldphone.nativeui.BigLogicTest
 java -cp "$work" it.baldphone.nativeui.AlphabetLogicTest
 
 java -cp "$work" it.baldphone.nativeui.HoldTimingTest
+
+java -cp "$work" it.baldphone.nativeui.SeniorLayoutTest

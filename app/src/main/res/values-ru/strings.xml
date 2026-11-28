@@ -472,4 +472,16 @@
     <string name="ess_search_request">Искать в интернете?</string>
     <string name="ess_manage_requests">Управление запросами</string>
     <string name="ess_remove_request">Удалить запрос?</string>
+    <string name="senior_icon_style" formatted="false">"Стиль значков"</string>
+    <string name="senior_illustrated" formatted="false">"Иллюстрированные"</string>
+    <string name="senior_classic" formatted="false">"Классические"</string>
+    <string name="senior_fav_first" formatted="false">"Избранное первым"</string>
+    <string name="senior_preview" formatted="false">"Предпросмотр главного экрана"</string>
+    <string name="senior_backup" formatted="false">"Экспорт настроек"</string>
+    <string name="senior_restore" formatted="false">"Импорт настроек"</string>
+    <string name="senior_backup_warning" formatted="false">"Файл может содержать имена, номера телефонов и сохранённые запросы. Храните его в тайне: он не зашифрован."</string>
+    <string name="senior_restore_warning" formatted="false">"Заменить настройки, включая защиту от касаний, настройками из файла?"</string>
+    <string name="senior_saved" formatted="false">"Настройки сохранены"</string>
+    <string name="senior_file_error" formatted="false">"Недопустимый или нечитаемый файл настроек."</string>
+    <string name="show_app_labels">Показывать названия приложений</string>
 </resources>

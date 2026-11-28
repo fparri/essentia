@@ -472,4 +472,16 @@
     <string name="ess_search_request">Wyszukać w internecie?</string>
     <string name="ess_manage_requests">Zarządzaj poleceniami</string>
     <string name="ess_remove_request">Usunąć polecenie?</string>
+    <string name="senior_icon_style" formatted="false">"Styl ikon"</string>
+    <string name="senior_illustrated" formatted="false">"Ilustrowane"</string>
+    <string name="senior_classic" formatted="false">"Klasyczne"</string>
+    <string name="senior_fav_first" formatted="false">"Ulubione najpierw"</string>
+    <string name="senior_preview" formatted="false">"Podgląd ekranu głównego"</string>
+    <string name="senior_backup" formatted="false">"Eksportuj ustawienia"</string>
+    <string name="senior_restore" formatted="false">"Importuj ustawienia"</string>
+    <string name="senior_backup_warning" formatted="false">"Plik może zawierać imiona, numery telefonów i zapisane polecenia. Przechowuj go bezpiecznie: nie jest szyfrowany."</string>
+    <string name="senior_restore_warning" formatted="false">"Zastąpić ustawienia, w tym ochronę dotyku, ustawieniami z pliku?"</string>
+    <string name="senior_saved" formatted="false">"Ustawienia zapisane"</string>
+    <string name="senior_file_error" formatted="false">"Nieprawidłowy lub nieczytelny plik ustawień."</string>
+    <string name="show_app_labels">Pokaż nazwy aplikacji</string>
 </resources>

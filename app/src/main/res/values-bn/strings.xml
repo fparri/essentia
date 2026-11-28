@@ -470,4 +470,16 @@
     <string name="ess_search_request">ইন্টারনেটে খুঁজবেন?</string>
     <string name="ess_manage_requests">অনুরোধ পরিচালনা করুন</string>
     <string name="ess_remove_request">অনুরোধ মুছবেন?</string>
+    <string name="senior_icon_style" formatted="false">"আইকনের ধরন"</string>
+    <string name="senior_illustrated" formatted="false">"চিত্রিত"</string>
+    <string name="senior_classic" formatted="false">"ক্লাসিক"</string>
+    <string name="senior_fav_first" formatted="false">"প্রিয় আগে"</string>
+    <string name="senior_preview" formatted="false">"হোম স্ক্রিনের পূর্বরূপ"</string>
+    <string name="senior_backup" formatted="false">"সেটিংস রপ্তানি"</string>
+    <string name="senior_restore" formatted="false">"সেটিংস আমদানি"</string>
+    <string name="senior_backup_warning" formatted="false">"ফাইলে নাম, ফোন নম্বর ও সংরক্ষিত অনুরোধ থাকতে পারে। এটি এনক্রিপ্ট করা নয়, নিরাপদে রাখুন।"</string>
+    <string name="senior_restore_warning" formatted="false">"স্পর্শ সুরক্ষাসহ সেটিংস ফাইলের সেটিংস দিয়ে প্রতিস্থাপন করবেন?"</string>
+    <string name="senior_saved" formatted="false">"সেটিংস সংরক্ষিত হয়েছে"</string>
+    <string name="senior_file_error" formatted="false">"সেটিংস ফাইলটি অবৈধ বা পড়া যাচ্ছে না।"</string>
+    <string name="show_app_labels">অ্যাপের নাম দেখান</string>
 </resources>

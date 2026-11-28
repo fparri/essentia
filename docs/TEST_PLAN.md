@@ -125,3 +125,19 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - Verify each supported language on Android at normal and large font sizes, including all dialogs, errors, permissions, deletion and restore confirmations.
 - Confirm regional resource inheritance (es-419, es-US, pt-PT), unsupported-language English fallback and RTL in Arabic/Urdu.
 - Verify localized voice commands and native keyboards; validate missed-call plural forms and number fragments. Native-speaker review is recommended.
+
+
+## 0.9.13 Senior First — additional device acceptance checks
+
+- With 500/1000/1500 ms hold, test tap, slight movement, leaving the button, two fingers on separate controls, release after activation and a screen change while finger remains down. Check no duplicate command or vibration; repeat in native lists, dialogs and optional keyboard. Test ordinary drag scrolling and gallery pinch zoom.
+- Test favorites-first on/off with zero and six favorites, photos missing or permission revoked, narrow displays, enlarged text, landscape, and overflow. Confirm no duplicated or missing shortcuts; check numeric badge and spoken label with counts 0, 1, 99 and 100.
+- Plug/unplug charger and check low-battery indicator; test ringer state, permission denial and return from Android settings. Confirm dial text survives Activity recreation.
+- Test all theme/icon combinations, contrast and localized/RTL text. Preview represents configured order; check actual Home layout separately.
+- Export using a local document provider, import on an expendable test profile, verify protection setting/contacts/requests/shortcuts, check malformed/oversized/wrong-version files are rejected without preference changes. Check user cancellation and permission re-grant on another device. Do not use real SOS numbers for call testing.
+
+## 0.9.14 — Etichette app
+- Verificare che su aggiornamento l’opzione sia attiva; disattivarla e riattivarla da Pulsanti Home, anche con pressione prolungata.
+- Controllare Home, Altre funzioni e anteprima, schermi piccoli, 1–3 colonne, font grandi, tema classico e ad alto contrasto.
+- Ricevere chiamate perse e notifiche: i badge e i nomi accessibili si aggiornano senza far ricomparire le etichette.
+- Controllare che nomi di contatti, siti e richieste personalizzate restino leggibili; verificare il selettore testuale di emergenza delle pagine compatte.
+- Esportare e importare la preferenza; provare anche un file di versione precedente (etichette visibili).

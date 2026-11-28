@@ -469,4 +469,16 @@
     <string name="ess_search_request">Cari di internet?</string>
     <string name="ess_manage_requests">Kelola permintaan</string>
     <string name="ess_remove_request">Hapus permintaan?</string>
+    <string name="senior_icon_style" formatted="false">"Gaya ikon"</string>
+    <string name="senior_illustrated" formatted="false">"Ilustrasi"</string>
+    <string name="senior_classic" formatted="false">"Klasik"</string>
+    <string name="senior_fav_first" formatted="false">"Favorit dahulu"</string>
+    <string name="senior_preview" formatted="false">"Pratinjau tata letak beranda"</string>
+    <string name="senior_backup" formatted="false">"Ekspor pengaturan"</string>
+    <string name="senior_restore" formatted="false">"Impor pengaturan"</string>
+    <string name="senior_backup_warning" formatted="false">"Berkas dapat berisi nama, nomor telepon dan permintaan tersimpan. Simpan dengan aman: berkas tidak dienkripsi."</string>
+    <string name="senior_restore_warning" formatted="false">"Ganti pengaturan, termasuk perlindungan sentuhan, dengan pengaturan dari berkas?"</string>
+    <string name="senior_saved" formatted="false">"Pengaturan tersimpan"</string>
+    <string name="senior_file_error" formatted="false">"Berkas pengaturan tidak valid atau tidak dapat dibaca."</string>
+    <string name="show_app_labels">Tampilkan nama aplikasi</string>
 </resources>

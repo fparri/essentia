@@ -471,4 +471,16 @@
     <string name="ess_search_request">Search the web?</string>
     <string name="ess_manage_requests">Manage requests</string>
     <string name="ess_remove_request">Delete request?</string>
+    <string name="senior_icon_style" formatted="false">"Icon style"</string>
+    <string name="senior_illustrated" formatted="false">"Illustrated"</string>
+    <string name="senior_classic" formatted="false">"Classic"</string>
+    <string name="senior_fav_first" formatted="false">"Favorites first"</string>
+    <string name="senior_preview" formatted="false">"Home layout preview"</string>
+    <string name="senior_backup" formatted="false">"Export settings"</string>
+    <string name="senior_restore" formatted="false">"Import settings"</string>
+    <string name="senior_backup_warning" formatted="false">"The file may contain names, phone numbers and saved requests. Keep it private. It is not encrypted."</string>
+    <string name="senior_restore_warning" formatted="false">"Replace your settings, including touch protection, with those in this file?"</string>
+    <string name="senior_saved" formatted="false">"Settings saved"</string>
+    <string name="senior_file_error" formatted="false">"Invalid or unreadable settings file."</string>
+    <string name="show_app_labels">Show app names</string>
 </resources>

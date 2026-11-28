@@ -469,4 +469,16 @@
     <string name="ess_search_request">在网上搜索？</string>
     <string name="ess_manage_requests">管理请求</string>
     <string name="ess_remove_request">删除请求？</string>
+    <string name="senior_icon_style" formatted="false">"图标样式"</string>
+    <string name="senior_illustrated" formatted="false">"插图"</string>
+    <string name="senior_classic" formatted="false">"经典"</string>
+    <string name="senior_fav_first" formatted="false">"收藏优先"</string>
+    <string name="senior_preview" formatted="false">"主屏幕布局预览"</string>
+    <string name="senior_backup" formatted="false">"导出设置"</string>
+    <string name="senior_restore" formatted="false">"导入设置"</string>
+    <string name="senior_backup_warning" formatted="false">"文件可能包含姓名、电话号码和已保存的请求。文件未加密，请妥善保管。"</string>
+    <string name="senior_restore_warning" formatted="false">"是否使用文件中的设置替换当前设置（包括触摸保护）？"</string>
+    <string name="senior_saved" formatted="false">"设置已保存"</string>
+    <string name="senior_file_error" formatted="false">"设置文件无效或无法读取。"</string>
+    <string name="show_app_labels">显示应用名称</string>
 </resources>

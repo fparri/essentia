@@ -11,6 +11,7 @@ final class PermissionGate {
     private final MainActivity a;
     PermissionGate(MainActivity a){this.a=a;}
     boolean has(String permission){return a.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
+    String shortName(String p){if(Manifest.permission.READ_CONTACTS.equals(p))return a.getString(R.string.ui_contacts_1afd65);if(Manifest.permission.CALL_PHONE.equals(p))return a.getString(R.string.ui_phone_398dc6);if(Manifest.permission.READ_CALL_LOG.equals(p))return a.getString(R.string.ui_recent_calls_7b4daf);if(Manifest.permission.WRITE_CALL_LOG.equals(p))return a.getString(R.string.ess_clear_calls);if(Manifest.permission.READ_PHONE_STATE.equals(p))return a.getString(R.string.ess_signal);return a.getString(R.string.ui_assistant_4bd9b3);}
     private String purpose(String permission){
         if(Manifest.permission.READ_CONTACTS.equals(permission))return a.getString(R.string.ui_to_display_contacts_and_search_for_numbers_a874c8);
         if(Manifest.permission.WRITE_CALL_LOG.equals(permission))return a.getString(R.string.ess_clear_calls_confirm);
@@ -26,7 +27,7 @@ final class PermissionGate {
     void denied(int code,String[] requested){
         String permission=requested.length==0?"":requested[0];boolean retry=false;
         for(String p:requested)if(a.shouldShowRequestPermissionRationale(p))retry=true;
-        android.app.AlertDialog.Builder d=a.dialog().setTitle(a.getString(R.string.ui_access_denied_ac924d)).setMessage(purpose(permission)+a.getString(R.string.ui_other_functions_remain_available_b35a7b)).setNegativeButton(a.getString(R.string.ui_continue_without_3108bd),null);
+        android.app.AlertDialog.Builder d=a.dialog().setIcon(R.drawable.art_shield).setTitle(a.getString(R.string.ui_access_denied_ac924d)).setMessage(purpose(permission)+a.getString(R.string.ui_other_functions_remain_available_b35a7b)).setNegativeButton(a.getString(R.string.ui_continue_without_3108bd),null);
         if(retry)d.setPositiveButton(a.getString(R.string.ui_try_again_f36077),(dialog,which)->request(code,requested));
         else d.setPositiveButton(a.getString(R.string.ui_open_settings_797195),(dialog,which)->a.external(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+a.getPackageName()))));
         d.show();

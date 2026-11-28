@@ -469,4 +469,16 @@
     <string name="ess_search_request">Tìm trên mạng?</string>
     <string name="ess_manage_requests">Quản lý yêu cầu</string>
     <string name="ess_remove_request">Xóa yêu cầu?</string>
+    <string name="senior_icon_style" formatted="false">"Kiểu biểu tượng"</string>
+    <string name="senior_illustrated" formatted="false">"Minh họa"</string>
+    <string name="senior_classic" formatted="false">"Cổ điển"</string>
+    <string name="senior_fav_first" formatted="false">"Ưu tiên yêu thích"</string>
+    <string name="senior_preview" formatted="false">"Xem trước bố cục màn hình chính"</string>
+    <string name="senior_backup" formatted="false">"Xuất cài đặt"</string>
+    <string name="senior_restore" formatted="false">"Nhập cài đặt"</string>
+    <string name="senior_backup_warning" formatted="false">"Tệp có thể chứa tên, số điện thoại và yêu cầu đã lưu. Hãy giữ riêng tư vì tệp không được mã hóa."</string>
+    <string name="senior_restore_warning" formatted="false">"Thay thế cài đặt, kể cả bảo vệ thao tác chạm, bằng cài đặt trong tệp?"</string>
+    <string name="senior_saved" formatted="false">"Đã lưu cài đặt"</string>
+    <string name="senior_file_error" formatted="false">"Tệp cài đặt không hợp lệ hoặc không đọc được."</string>
+    <string name="show_app_labels">Hiển thị tên ứng dụng</string>
 </resources>

@@ -34,8 +34,9 @@ public class ItalianKeyboardService extends InputMethodService {
     
     @Override
     public View onCreateInputView() {
+        HoldPress.cancelAll();
         keyboard = new LinearLayout(this);
-        keyboard.setOrientation(LinearLayout.VERTICAL);
+        keyboard.setOrientation(LinearLayout.VERTICAL);keyboard.setMotionEventSplittingEnabled(false);
         keyboard.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         keyboard.setPadding(dp(4), dp(6), dp(4), dp(6));
         render();
@@ -55,6 +56,8 @@ public class ItalianKeyboardService extends InputMethodService {
         render();
     }
     
+    @Override public void onFinishInputView(boolean finishingInput){HoldPress.cancelAll();super.onFinishInputView(finishingInput);}
+    @Override public void onWindowHidden(){HoldPress.cancelAll();super.onWindowHidden();}
     private void palette() {
         String mode=getSharedPreferences("local",MODE_PRIVATE).getString("theme","dark");
         boolean dark = "dark".equals(mode)||"contrast".equals(mode)||("system".equals(mode)&&(getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES);
@@ -69,7 +72,7 @@ public class ItalianKeyboardService extends InputMethodService {
     private void render() {
         if (keyboard == null) return;
         palette();
-        keyboard.removeAllViews();
+        HoldPress.cancelAll();keyboard.removeAllViews();
         keyboard.setBackgroundColor(base);
         if (symbols) {
             row("1 2 3 4 5");
@@ -147,7 +150,7 @@ public class ItalianKeyboardService extends InputMethodService {
         android.content.SharedPreferences prefs=getSharedPreferences("local",MODE_PRIVATE);
         b.setBackground(prefs.getBoolean("reduce_motion",false)?shape:new RippleDrawable(ColorStateList.valueOf(864070042), shape, null));
         b.setSoundEffectsEnabled(prefs.getBoolean("keyboard_sound",false));
-        b.setOnClickListener((v)->{if(prefs.getBoolean("keyboard_haptic",false))v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);click.run();});
+        b.setOnClickListener((v)->{if(prefs.getBoolean("keyboard_haptic",false))HoldPress.feedback(v,HapticFeedbackConstants.KEYBOARD_TAP);click.run();});
         HoldPress.bind(b,()->prefs.getInt("hold_ms",0),accent);
         if (longClick != null) b.setOnLongClickListener((v)->{
             longClick.run();

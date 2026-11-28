@@ -1,3 +1,22 @@
+# Essentia 0.9.14 — Icon Labels (beta)
+
+- Optional app names on Home and More functions; larger, cell-bounded icons when hidden. Contact names and custom request and website labels remain visible.
+- Accessible names, badge updates, compact fallback picker, Home preview and settings transfer retain the preference.
+- No new permissions or dependencies; Android compilation and device validation pending.
+
+---
+
+# Essentia 0.9.13 — Senior First (beta)
+
+- Single protected gesture, full-button progress, bounded movement tolerance, lifecycle cancellation and deduplicated haptic feedback.
+- Refined native vector gradients, independently selectable classic icon style, consistent internal navigation, numeric badges and cropped favorite portraits.
+- Optional favorites-first Home, order preview, charging symbol and low-battery warning, compact layout adjustments and preserved dial number on recreation.
+- Permission status indicators and illustrated errors; manual JSON settings export/import with explicit privacy and replacement confirmations.
+- No new permissions or application dependencies. Android 8+ and same application ID and signing procedure.
+- 470 translated entries per full catalog. Java logic and source/resource checks are not a substitute for Android build and real-device testing.
+
+---
+
 # Essentia 0.9.10 — International Beta (complete text catalogs)
 
 - Completed 450 translatable resource keys in all 20 base languages, plus Traditional Chinese (21 full catalogs including English).

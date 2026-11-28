@@ -3,8 +3,11 @@ package it.baldphone.nativeui;
 final class NativeLogic {
     private NativeLogic(){}
     static final String FORECAST_QUERY="Quali sono le previsioni meteo di oggi e domani?";
+    static int iconOnlySize(int width,int height,int horizontalPadding,int verticalPadding,int cap){return Math.max(1,Math.min(cap,Math.min(width-horizontalPadding,height-verticalPadding)));}
     static int homeRows(int available,int rowHeight,int gap){if(available<=0||rowHeight<=0||gap<0)return 0;return (int)(available/((long)rowHeight+gap));}
-    // Preserve the configured order: shortcuts are never displaced by favorite contacts.
+    // Preserve the caller-provided order, including an optional favorites-first layout.
+    static int favoriteStart(int functionCount,boolean first){return first?0:functionCount;}
+    static int functionIndex(int slot,int favoriteStart,int favoriteCount){return slot<favoriteStart?slot:slot>=favoriteStart+favoriteCount?slot-favoriteCount:-1;}
     static int fittingPrefix(int available,int columns,int gap,int[] heights){
         if(available<=0||columns<=0||gap<0)return 0;
         long used=0;int rowMax=0,count=0;

@@ -470,4 +470,16 @@
     <string name="ess_search_request">İnternette aransın mı?</string>
     <string name="ess_manage_requests">İstekleri yönet</string>
     <string name="ess_remove_request">İstek silinsin mi?</string>
+    <string name="senior_icon_style" formatted="false">"Simge stili"</string>
+    <string name="senior_illustrated" formatted="false">"Resimli"</string>
+    <string name="senior_classic" formatted="false">"Klasik"</string>
+    <string name="senior_fav_first" formatted="false">"Önce favoriler"</string>
+    <string name="senior_preview" formatted="false">"Ana ekran düzeni önizlemesi"</string>
+    <string name="senior_backup" formatted="false">"Ayarları dışa aktar"</string>
+    <string name="senior_restore" formatted="false">"Ayarları içe aktar"</string>
+    <string name="senior_backup_warning" formatted="false">"Dosya adlar, telefon numaraları ve kayıtlı istekler içerebilir. Şifrelenmemiştir; güvenli saklayın."</string>
+    <string name="senior_restore_warning" formatted="false">"Dokunma koruması dahil ayarlar dosyadaki ayarlarla değiştirilsin mi?"</string>
+    <string name="senior_saved" formatted="false">"Ayarlar kaydedildi"</string>
+    <string name="senior_file_error" formatted="false">"Geçersiz veya okunamayan ayar dosyası."</string>
+    <string name="show_app_labels">Uygulama adlarını göster</string>
 </resources>

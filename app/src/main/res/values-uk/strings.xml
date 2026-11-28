@@ -472,4 +472,16 @@
     <string name="ess_search_request">Шукати в інтернеті?</string>
     <string name="ess_manage_requests">Керувати запитами</string>
     <string name="ess_remove_request">Видалити запит?</string>
+    <string name="senior_icon_style" formatted="false">"Стиль значків"</string>
+    <string name="senior_illustrated" formatted="false">"Ілюстровані"</string>
+    <string name="senior_classic" formatted="false">"Класичні"</string>
+    <string name="senior_fav_first" formatted="false">"Обране спочатку"</string>
+    <string name="senior_preview" formatted="false">"Перегляд головного екрана"</string>
+    <string name="senior_backup" formatted="false">"Експорт налаштувань"</string>
+    <string name="senior_restore" formatted="false">"Імпорт налаштувань"</string>
+    <string name="senior_backup_warning" formatted="false">"Файл може містити імена, номери телефонів і збережені запити. Зберігайте його приватно: він не зашифрований."</string>
+    <string name="senior_restore_warning" formatted="false">"Замінити налаштування, включно із захистом від дотиків, налаштуваннями з файлу?"</string>
+    <string name="senior_saved" formatted="false">"Налаштування збережено"</string>
+    <string name="senior_file_error" formatted="false">"Недійсний або нечитабельний файл налаштувань."</string>
+    <string name="show_app_labels">Показувати назви застосунків</string>
 </resources>

@@ -470,4 +470,16 @@
     <string name="ess_search_request">Rechercher sur Internet ?</string>
     <string name="ess_manage_requests">Gérer les requêtes</string>
     <string name="ess_remove_request">Supprimer la requête ?</string>
+    <string name="senior_icon_style" formatted="false">"Style des icônes"</string>
+    <string name="senior_illustrated" formatted="false">"Illustrées"</string>
+    <string name="senior_classic" formatted="false">"Classiques"</string>
+    <string name="senior_fav_first" formatted="false">"Favoris en premier"</string>
+    <string name="senior_preview" formatted="false">"Aperçu de l’accueil"</string>
+    <string name="senior_backup" formatted="false">"Exporter les réglages"</string>
+    <string name="senior_restore" formatted="false">"Importer les réglages"</string>
+    <string name="senior_backup_warning" formatted="false">"Le fichier peut contenir des noms, des numéros et des demandes enregistrées. Gardez-le privé : il n’est pas chiffré."</string>
+    <string name="senior_restore_warning" formatted="false">"Remplacer les réglages, y compris la protection tactile, par ceux du fichier ?"</string>
+    <string name="senior_saved" formatted="false">"Réglages enregistrés"</string>
+    <string name="senior_file_error" formatted="false">"Fichier de réglages invalide ou illisible."</string>
+    <string name="show_app_labels">Afficher les noms des applications</string>
 </resources>

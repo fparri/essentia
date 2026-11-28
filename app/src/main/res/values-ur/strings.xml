@@ -470,4 +470,16 @@
     <string name="ess_search_request">انٹرنیٹ پر تلاش کریں؟</string>
     <string name="ess_manage_requests">درخواستوں کا انتظام</string>
     <string name="ess_remove_request">درخواست حذف کریں؟</string>
+    <string name="senior_icon_style" formatted="false">"آئیکن کا انداز"</string>
+    <string name="senior_illustrated" formatted="false">"تصویری"</string>
+    <string name="senior_classic" formatted="false">"روایتی"</string>
+    <string name="senior_fav_first" formatted="false">"پسندیدہ پہلے"</string>
+    <string name="senior_preview" formatted="false">"ہوم اسکرین کی ترتیب کا پیش منظر"</string>
+    <string name="senior_backup" formatted="false">"ترتیبات برآمد کریں"</string>
+    <string name="senior_restore" formatted="false">"ترتیبات درآمد کریں"</string>
+    <string name="senior_backup_warning" formatted="false">"فائل میں نام، فون نمبر اور محفوظ درخواستیں ہو سکتی ہیں۔ یہ خفیہ کردہ نہیں ہے، اسے محفوظ رکھیں۔"</string>
+    <string name="senior_restore_warning" formatted="false">"کیا ٹچ تحفظ سمیت ترتیبات کو فائل کی ترتیبات سے بدلنا ہے؟"</string>
+    <string name="senior_saved" formatted="false">"ترتیبات محفوظ ہو گئیں"</string>
+    <string name="senior_file_error" formatted="false">"ترتیبات کی فائل غلط ہے یا پڑھی نہیں جا سکتی۔"</string>
+    <string name="show_app_labels">ایپس کے نام دکھائیں</string>
 </resources>

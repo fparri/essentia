@@ -470,4 +470,16 @@
     <string name="ess_search_request">Im Internet suchen?</string>
     <string name="ess_manage_requests">Anfragen verwalten</string>
     <string name="ess_remove_request">Anfrage löschen?</string>
+    <string name="senior_icon_style" formatted="false">"Symbolstil"</string>
+    <string name="senior_illustrated" formatted="false">"Illustriert"</string>
+    <string name="senior_classic" formatted="false">"Klassisch"</string>
+    <string name="senior_fav_first" formatted="false">"Favoriten zuerst"</string>
+    <string name="senior_preview" formatted="false">"Startseitenvorschau"</string>
+    <string name="senior_backup" formatted="false">"Einstellungen exportieren"</string>
+    <string name="senior_restore" formatted="false">"Einstellungen importieren"</string>
+    <string name="senior_backup_warning" formatted="false">"Die Datei kann Namen, Telefonnummern und gespeicherte Anfragen enthalten. Privat aufbewahren: sie ist nicht verschlüsselt."</string>
+    <string name="senior_restore_warning" formatted="false">"Einstellungen einschließlich Berührungsschutz durch die Datei ersetzen?"</string>
+    <string name="senior_saved" formatted="false">"Einstellungen gespeichert"</string>
+    <string name="senior_file_error" formatted="false">"Ungültige oder unlesbare Einstellungsdatei."</string>
+    <string name="show_app_labels">App-Namen anzeigen</string>
 </resources>

@@ -469,4 +469,16 @@
     <string name="ess_search_request">웹에서 검색할까요?</string>
     <string name="ess_manage_requests">요청 관리</string>
     <string name="ess_remove_request">요청을 삭제할까요?</string>
+    <string name="senior_icon_style" formatted="false">"아이콘 스타일"</string>
+    <string name="senior_illustrated" formatted="false">"그림형"</string>
+    <string name="senior_classic" formatted="false">"기본형"</string>
+    <string name="senior_fav_first" formatted="false">"즐겨찾기 먼저"</string>
+    <string name="senior_preview" formatted="false">"홈 배치 미리보기"</string>
+    <string name="senior_backup" formatted="false">"설정 내보내기"</string>
+    <string name="senior_restore" formatted="false">"설정 가져오기"</string>
+    <string name="senior_backup_warning" formatted="false">"파일에 이름, 전화번호, 저장한 요청이 포함될 수 있습니다. 암호화되지 않았으므로 안전하게 보관하세요."</string>
+    <string name="senior_restore_warning" formatted="false">"터치 보호를 포함한 설정을 파일의 설정으로 바꾸시겠습니까?"</string>
+    <string name="senior_saved" formatted="false">"설정이 저장되었습니다"</string>
+    <string name="senior_file_error" formatted="false">"설정 파일이 잘못되었거나 읽을 수 없습니다."</string>
+    <string name="show_app_labels">앱 이름 표시</string>
 </resources>

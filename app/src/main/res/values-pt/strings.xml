@@ -470,4 +470,16 @@
     <string name="ess_search_request">Pesquisar na internet?</string>
     <string name="ess_manage_requests">Gerenciar solicitações</string>
     <string name="ess_remove_request">Excluir solicitação?</string>
+    <string name="senior_icon_style" formatted="false">"Estilo dos ícones"</string>
+    <string name="senior_illustrated" formatted="false">"Ilustrados"</string>
+    <string name="senior_classic" formatted="false">"Clássicos"</string>
+    <string name="senior_fav_first" formatted="false">"Favoritos primeiro"</string>
+    <string name="senior_preview" formatted="false">"Prévia da tela inicial"</string>
+    <string name="senior_backup" formatted="false">"Exportar configurações"</string>
+    <string name="senior_restore" formatted="false">"Importar configurações"</string>
+    <string name="senior_backup_warning" formatted="false">"O arquivo pode conter nomes, telefones e pedidos salvos. Mantenha-o privado: não é criptografado."</string>
+    <string name="senior_restore_warning" formatted="false">"Substituir as configurações, incluindo a proteção de toque, pelas do arquivo?"</string>
+    <string name="senior_saved" formatted="false">"Configurações salvas"</string>
+    <string name="senior_file_error" formatted="false">"Arquivo de configurações inválido ou ilegível."</string>
+    <string name="show_app_labels">Mostrar nomes das aplicações</string>
 </resources>

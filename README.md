@@ -20,9 +20,11 @@ Essentia is a free, open-source home screen for Android. It is designed for anyo
 
 The phone, messaging, camera, maps and other external apps remain available through Android. Essentia does not replace the system phone or emergency services.
 
+Choose illustrated or classic icons independently of the theme. Home settings let you prioritize favorite contacts (with photos when available) and preview the tile order. Advanced settings let you export or import a JSON configuration file, including names, phone numbers and saved requests, but not photos or call history. It is not encrypted: keep it private. In Home settings, turn off Show app names to enlarge icons on Home and More functions; contact names and custom request and website titles remain visible.
+
 ## Get Essentia
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.12, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.14, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -37,7 +39,7 @@ To prevent accidental taps, enable hold-to-activate in Advanced settings. Button
 
 Essentia follows your Android language automatically. Its text catalog is available in 20 languages: English, Italian, Spanish, Portuguese, French, German, Chinese (simplified and traditional), Hindi, Arabic, Russian, Indonesian, Japanese, Bengali, Urdu, Turkish, Korean, Vietnamese, Polish, Thai and Ukrainian.
 
-All 459 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
+All 471 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
 
 ## Privacy first
 

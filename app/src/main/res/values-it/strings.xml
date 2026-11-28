@@ -470,4 +470,16 @@
     <string name="ess_search_request">Cercare sul web?</string>
     <string name="ess_manage_requests">Gestisci richieste</string>
     <string name="ess_remove_request">Eliminare la richiesta?</string>
+    <string name="senior_icon_style" formatted="false">"Stile delle icone"</string>
+    <string name="senior_illustrated" formatted="false">"Illustrate"</string>
+    <string name="senior_classic" formatted="false">"Classiche"</string>
+    <string name="senior_fav_first" formatted="false">"Preferiti per primi"</string>
+    <string name="senior_preview" formatted="false">"Anteprima disposizione Home"</string>
+    <string name="senior_backup" formatted="false">"Esporta impostazioni"</string>
+    <string name="senior_restore" formatted="false">"Importa impostazioni"</string>
+    <string name="senior_backup_warning" formatted="false">"Il file può contenere nomi, numeri di telefono e richieste salvate. Conservalo in modo sicuro: non è cifrato."</string>
+    <string name="senior_restore_warning" formatted="false">"Sostituire le impostazioni, inclusa la protezione tocchi, con quelle del file?"</string>
+    <string name="senior_saved" formatted="false">"Impostazioni salvate"</string>
+    <string name="senior_file_error" formatted="false">"File di impostazioni non valido o illeggibile."</string>
+    <string name="show_app_labels">Mostra nomi delle app</string>
 </resources>

@@ -469,4 +469,16 @@
     <string name="ess_search_request">ค้นหาบนอินเทอร์เน็ตหรือไม่</string>
     <string name="ess_manage_requests">จัดการคำขอ</string>
     <string name="ess_remove_request">ลบคำขอหรือไม่</string>
+    <string name="senior_icon_style" formatted="false">"รูปแบบไอคอน"</string>
+    <string name="senior_illustrated" formatted="false">"ภาพประกอบ"</string>
+    <string name="senior_classic" formatted="false">"คลาสสิก"</string>
+    <string name="senior_fav_first" formatted="false">"รายการโปรดก่อน"</string>
+    <string name="senior_preview" formatted="false">"ดูตัวอย่างหน้าหลัก"</string>
+    <string name="senior_backup" formatted="false">"ส่งออกการตั้งค่า"</string>
+    <string name="senior_restore" formatted="false">"นำเข้าการตั้งค่า"</string>
+    <string name="senior_backup_warning" formatted="false">"ไฟล์อาจมีชื่อ หมายเลขโทรศัพท์ และคำขอที่บันทึกไว้ โปรดเก็บให้ปลอดภัย เพราะไฟล์ไม่ได้เข้ารหัส"</string>
+    <string name="senior_restore_warning" formatted="false">"แทนที่การตั้งค่า รวมถึงการป้องกันการสัมผัส ด้วยการตั้งค่าจากไฟล์หรือไม่"</string>
+    <string name="senior_saved" formatted="false">"บันทึกการตั้งค่าแล้ว"</string>
+    <string name="senior_file_error" formatted="false">"ไฟล์การตั้งค่าไม่ถูกต้องหรืออ่านไม่ได้"</string>
+    <string name="show_app_labels">แสดงชื่อแอป</string>
 </resources>
