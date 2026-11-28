@@ -610,7 +610,19 @@ public class MainActivity extends Activity {
                     n.getText().replace(pos, end, k);
                     if (prefs.getBoolean("dial_sound",false)) controls.dialTone(k);
                 });
-                b.setTextSize(28 * scale);b.addOnLayoutChangeListener((v,l,t,r,bt,ol,ot,or,ob)->{if(r-l>0&&bt-t>0){float px=Math.min((bt-t)*0.53f,(r-l)*0.55f);float min=22*scale*getResources().getDisplayMetrics().scaledDensity;float desired=Math.max(min,Math.min(px,40*scale*getResources().getDisplayMetrics().scaledDensity));if(Math.abs(b.getTextSize()-desired)>1)b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX,desired);}});
+                b.setTextSize(28 * scale);
+                b.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+                    int width = right - left, height = bottom - top;
+                    if (width > 0 && height > 0) {
+                        float px = Math.min(height * 0.53f, width * 0.55f);
+                        float density = getResources().getDisplayMetrics().scaledDensity;
+                        float min = 22 * scale * density;
+                        float desired = Math.max(min, Math.min(px, 40 * scale * density));
+                        if (Math.abs(b.getTextSize() - desired) > 1) {
+                            b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, desired);
+                        }
+                    }
+                });
                 b.setMinHeight(dp(56));b.setMinimumHeight(dp(56));b.setPadding(dp(8),dp(6),dp(8),dp(6));
                 if(!k.equals("0")&&k.matches("[1-9]")&&prefs.getInt("hold_ms",0)==0)b.setOnLongClickListener(v->{people.speedDial(Integer.parseInt(k));return true;});
                 if (k.equals("0") && prefs.getInt("hold_ms",0)==0) b.setOnLongClickListener((v)->{
@@ -799,9 +811,29 @@ public class MainActivity extends Activity {
         primary(getString(R.string.ui_set_alarm_c9ffb5), ()->external(new Intent(AlarmClock.ACTION_SET_ALARM)));
         action(getString(R.string.ui_set_timer_f74eb8), ()->external(new Intent(AlarmClock.ACTION_SET_TIMER)));
         action(getString(R.string.ui_show_alarms_95be32), ()->external(new Intent(AlarmClock.ACTION_SHOW_ALARMS)));
-        action(getString(R.string.ui_open_clock_and_stopwatch_e54d2b), ()->{if(!launch(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CLOCK))) external(new Intent(AlarmClock.ACTION_SHOW_ALARMS));});
+        action(getString(R.string.ui_open_clock_and_stopwatch_e54d2b), this::openClockApp);
     }
     
+    // Use the public alarm intent to identify the clock app, then open its main screen
+    // if visible. Otherwise delegate to the supported alarm screen intent.
+    private void openClockApp() {
+        Intent alarmsIntent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+        try {
+            PackageManager pm = getPackageManager();
+            ResolveInfo clock = pm.resolveActivity(alarmsIntent, PackageManager.MATCH_DEFAULT_ONLY);
+            if (clock != null && clock.activityInfo != null) {
+                String pkg = clock.activityInfo.packageName;
+                if (!"android".equals(pkg) && !getPackageName().equals(pkg)) {
+                    Intent main = pm.getLaunchIntentForPackage(pkg);
+                    if (main != null && launch(main)) return;
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // The system intent still works when package visibility prevents discovery.
+        }
+        external(alarmsIntent);
+    }
+
     private String appQuery="";private NativeList appList;private int appFirst,appTop;private boolean appsReady;
     void apps(){if("apps".equals(screen)&&appList!=null&&appsReady){appFirst=appList.first();appTop=appList.top();}start("apps",getString(R.string.ui_all_apps_3e2c98));EditText search=new EditText(this);search.setSingleLine(true);search.setHint(getString(R.string.ui_search_apps_aabaa0));styleInput(search);search.setText(appQuery);add(body,search,8);NativeList listView=new NativeList(this,body);appList=listView;appsReady=false;
         listView.setRows(Collections.singletonList(new NativeList.Row(getString(R.string.ui_loading_apps_ceeda5),muted,()->{})),0,0);
