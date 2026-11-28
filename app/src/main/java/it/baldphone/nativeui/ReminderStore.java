@@ -39,7 +39,7 @@ final class ReminderStore {
     
     static synchronized int newId(Context c) {
         int id = prefs(c).getInt("next", 1);
-        prefs(c).edit().putInt("next", id + 1).commit();
+        prefs(c).edit().putInt("next", id + 1).apply();
         return id;
     }
     
@@ -72,7 +72,7 @@ final class ReminderStore {
         } catch (org.json.JSONException e) {
             throw new IllegalStateException(e);
         }
-        prefs(c).edit().putString("items", a.toString()).commit();
+        prefs(c).edit().putString("items", a.toString()).apply();
     }
     
     static synchronized void save(Context c, Item i) {

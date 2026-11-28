@@ -1,4 +1,4 @@
-# BaldPhone Native — 0.1.0
+# BaldPhone Native — 0.1.1
 
 Reimplementazione indipendente in italiano, ispirata al progetto BaldPhone (snapshot 14.0.0, commit `1e57ae0fba470455b58bc494da9994cf9807ee5b`). È una prima versione funzionale da verificare su dispositivi reali, non un aggiornamento binariamente compatibile con l'app originale. Nome di lavoro: BaldPhone Native.
 
@@ -68,7 +68,7 @@ Nessun permesso INTERNET, nessuna telemetria, nessuna lettura globale della rubr
 
 ## Stato di verifica
 
-Verificati nell'ambiente di preparazione: parsing Java 17, XML, riferimenti a icone, manifest, struttura della CI e assenza di dipendenze dichiarate. Il tentativo di avviare Gradle è bloccato dall'assenza di rete/DNS e dell'SDK Android. Non è stata eseguita la compilazione completa, il lint Android né una prova su emulatore o telefono. La prima build GitHub è quindi il test effettivo della compilabilità. Non è una release definitiva, non è certificata WCAG/TalkBack e non è indicata per utilizzo medico o di emergenza senza validazione.
+La build GitHub della 0.1.0 ha prodotto l’APK release non firmato; Android Lint ha rilevato 2 errori e 11 avvisi. La 0.1.1 corregge gli errori segnalati e diversi avvisi; richiede una nuova esecuzione GitHub per confermare compilazione e lint. Nessuna prova su emulatore o telefono è stata eseguita. Non è una release definitiva, non è certificata WCAG/TalkBack e non è indicata per utilizzo medico o di emergenza senza validazione.
 
 ## Licenza
 

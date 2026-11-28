@@ -3,6 +3,7 @@
 package it.baldphone.nativeui;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.*;
 import android.app.role.RoleManager;
 import android.content.*;
@@ -66,7 +67,11 @@ public class MainActivity extends Activity {
         setTheme(isDark() ? R.style.AppThemeDark : R.style.AppTheme);
         super.onCreate(b);
         ReminderStore.reschedule(this);
-        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
+        // Android 13+ delivers both button and gesture back through the native dispatcher.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::navigateBack);
+        }
         openStart(getIntent());
     }
     
@@ -99,9 +104,12 @@ public class MainActivity extends Activity {
         if (!"home".equals(screen)) home(); else if (!isTaskRoot()) finish();
     }
     
+    // Legacy fallback only: Android 13+ uses the native callback registered in onCreate.
+    // Lint cannot infer that the platform callback handles modern navigation.
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
-        navigateBack();
+        if (Build.VERSION.SDK_INT < 33) navigateBack();
     }
     
     private boolean isDark() {
@@ -765,7 +773,7 @@ public class MainActivity extends Activity {
         }).show());
         action("Scegli le funzioni della Home", this::editTiles);
         Switch confirm = new Switch(this);
-        confirm.setText("Conferma prima di aprire una funzione");
+        confirm.setText(R.string.confirm_tiles);
         confirm.setTextColor(ink);
         confirm.setTextSize(18 * scale);
         confirm.setMinHeight(dp(64));
@@ -779,7 +787,7 @@ public class MainActivity extends Activity {
         action("Scegli tastiera attiva", ()->getSystemService(android.view.inputmethod.InputMethodManager.class).showInputMethodPicker());
         heading("Privacy");
         info("Nessuna telemetria, nessun account, nessuna connessione Internet diretta. I collegamenti esterni aprono altre app.");
-        action("Informazioni e licenza", ()->new AlertDialog.Builder(this).setTitle("BaldPhone Native \u00b7 0.1.0").setMessage("Reimplementazione indipendente ispirata a BaldPhone di Uriah Shaul Mandel, Apache 2.0. Nessuna libreria applicativa esterna.").setPositiveButton("OK", null).show());
+        action("Informazioni e licenza", ()->new AlertDialog.Builder(this).setTitle("BaldPhone Native \u00b7 0.1.1").setMessage("Reimplementazione indipendente ispirata a BaldPhone di Uriah Shaul Mandel, Apache 2.0. Nessuna libreria applicativa esterna.").setPositiveButton("OK", null).show());
     }
     
     private String themeLabel() {
