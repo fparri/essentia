@@ -24,9 +24,11 @@ Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica
 
 In Aspetto puoi scegliere icone illustrate o classiche indipendentemente dal tema. Nelle impostazioni Home puoi scegliere se mostrare per primi i contatti preferiti, con foto quando disponibili, e vedere un’anteprima della disposizione. In Impostazioni avanzate puoi esportare o importare una configurazione JSON: contiene anche nomi, numeri e richieste salvate, non foto o cronologia. Il file non è cifrato: conservalo al sicuro. In Impostazioni → Pulsanti Home puoi disattivare Mostra nomi delle app per ingrandire le icone nella Home e in Altre funzioni; i nomi dei contatti, delle richieste e dei siti rimangono visibili.
 
+Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti compatibili, senza completare o chiamare automaticamente. Puoi disattivare i suggerimenti in Impostazioni → Telefono. La galleria apre direttamente le miniature e chiede l’accesso al primo utilizzo. Su Android 11 e successivi puoi disattivare il cestino in Impostazioni → Foto e video: gli elementi spostati nel cestino da Essentia 0.9.15 o successive vengono eliminati dopo conferma e autorizzazione Android; i file del cestino non identificabili e quelli di altre app non vengono cancellati automaticamente. Il cestino resta attivo se lo svuotamento non riesce.
+
 ## Come installarlo
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.14 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.15 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -39,7 +41,7 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 471 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 478 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
 
 ## Rispetto della tua privacy
 

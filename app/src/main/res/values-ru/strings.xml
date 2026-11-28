@@ -484,4 +484,11 @@
     <string name="senior_saved" formatted="false">"Настройки сохранены"</string>
     <string name="senior_file_error" formatted="false">"Недопустимый или нечитаемый файл настроек."</string>
     <string name="show_app_labels">Показывать названия приложений</string>
+    <string name="dial_suggestions" formatted="false">"Подсказки номеров"</string>
+    <string name="dial_more">"Ещё %1$d контактов"</string>
+    <string name="gallery_albums" formatted="false">"Альбомы"</string>
+    <string name="gallery_options" formatted="false">"Параметры"</string>
+    <string name="gallery_trash_option" formatted="false">"Корзина галереи"</string>
+    <string name="gallery_disable_warning" formatted="false">"Фото и видео в корзине Essentia будут удалены навсегда. Отключить корзину?"</string>
+    <string name="gallery_full_access" formatted="false">"Разрешите полный доступ к фото и видео в настройках Android, чтобы безопасно очистить корзину."</string>
 </resources>

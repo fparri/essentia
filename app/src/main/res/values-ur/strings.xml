@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"ترتیبات محفوظ ہو گئیں"</string>
     <string name="senior_file_error" formatted="false">"ترتیبات کی فائل غلط ہے یا پڑھی نہیں جا سکتی۔"</string>
     <string name="show_app_labels">ایپس کے نام دکھائیں</string>
+    <string name="dial_suggestions" formatted="false">"نمبر کی تجاویز"</string>
+    <string name="dial_more">"مزید %1$d رابطے"</string>
+    <string name="gallery_albums" formatted="false">"البمز"</string>
+    <string name="gallery_options" formatted="false">"اختیارات"</string>
+    <string name="gallery_trash_option" formatted="false">"گیلری کی ردی کی ٹوکری"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia کی ردی کی ٹوکری میں موجود تصاویر اور ویڈیوز مستقل حذف ہو جائیں گی۔ کیا اسے بند کریں؟"</string>
+    <string name="gallery_full_access" formatted="false">"ردی کی ٹوکری محفوظ طریقے سے خالی کرنے کے لیے Android کی ترتیبات میں تصاویر اور ویڈیوز تک مکمل رسائی دیں۔"</string>
 </resources>

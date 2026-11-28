@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"Đã lưu cài đặt"</string>
     <string name="senior_file_error" formatted="false">"Tệp cài đặt không hợp lệ hoặc không đọc được."</string>
     <string name="show_app_labels">Hiển thị tên ứng dụng</string>
+    <string name="dial_suggestions" formatted="false">"Gợi ý số điện thoại"</string>
+    <string name="dial_more">"Thêm %1$d liên hệ"</string>
+    <string name="gallery_albums" formatted="false">"Album"</string>
+    <string name="gallery_options" formatted="false">"Tùy chọn"</string>
+    <string name="gallery_trash_option" formatted="false">"Thùng rác thư viện"</string>
+    <string name="gallery_disable_warning" formatted="false">"Ảnh và video trong thùng rác Essentia sẽ bị xóa vĩnh viễn. Tắt thùng rác?"</string>
+    <string name="gallery_full_access" formatted="false">"Cho phép truy cập đầy đủ ảnh và video trong cài đặt Android để dọn sạch thùng rác an toàn."</string>
 </resources>

@@ -484,4 +484,11 @@
     <string name="senior_saved" formatted="false">"Налаштування збережено"</string>
     <string name="senior_file_error" formatted="false">"Недійсний або нечитабельний файл налаштувань."</string>
     <string name="show_app_labels">Показувати назви застосунків</string>
+    <string name="dial_suggestions" formatted="false">"Підказки номерів"</string>
+    <string name="dial_more">"Ще %1$d контактів"</string>
+    <string name="gallery_albums" formatted="false">"Альбоми"</string>
+    <string name="gallery_options" formatted="false">"Параметри"</string>
+    <string name="gallery_trash_option" formatted="false">"Кошик галереї"</string>
+    <string name="gallery_disable_warning" formatted="false">"Фото й відео в кошику Essentia буде видалено назавжди. Вимкнути кошик?"</string>
+    <string name="gallery_full_access" formatted="false">"Дозвольте повний доступ до фото й відео в налаштуваннях Android, щоб безпечно очистити кошик."</string>
 </resources>

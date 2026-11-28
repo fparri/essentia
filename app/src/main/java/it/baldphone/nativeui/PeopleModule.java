@@ -19,7 +19,7 @@ final class PeopleModule {
     private final MainActivity a;
     private static final Uri PHONES=ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
     PeopleModule(MainActivity activity){a=activity;}
-    static final class Person { private final String name,number,photo,lookup;private final long id;private long dataId=-1,rawId=-1; Person(String n,String p,String f,String l,long i){name=n;number=p;photo=f;lookup=l;id=i;}String name(){return name;}String number(){return number;}String photo(){return photo;}String lookup(){return lookup;}long id(){return id;} }
+    static final class Person { private final String name,number,photo,lookup;private final long id;private long dataId=-1,rawId=-1;private String phoneLabel="";String phoneLabel(){return phoneLabel;} Person(String n,String p,String f,String l,long i){name=n;number=p;photo=f;lookup=l;id=i;}String name(){return name;}String number(){return number;}String photo(){return photo;}String lookup(){return lookup;}long id(){return id;} }
     List<Person> favorites(){
         ArrayList<Person> rows=new ArrayList<>();
         for(Map.Entry<String,?> e:a.prefs.getAll().entrySet())if(e.getKey().startsWith("fav_")&&e.getValue() instanceof String){String[] x=((String)e.getValue()).split("\n",2);if(x.length==2)rows.add(new Person(x[0],x[1],"",e.getKey(),-1));}
@@ -31,8 +31,8 @@ final class PeopleModule {
     List<Person> all(){return contactPage("",0,Integer.MAX_VALUE).rows;}
     private ContactPage contactPage(String query,int offset,int limit){
         ArrayList<Person> rows=new ArrayList<>();if(!canRead())return new ContactPage(rows,false);int skipped=0;
-        try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},null,null,"display_name COLLATE NOCASE, _id ASC")){
-            if(c!=null)while(c.moveToNext()){String n=c.getString(0),p=c.getString(1);if(p==null||p.trim().isEmpty()||!NativeLogic.matches(query,n,p))continue;if(skipped<offset){skipped++;continue;}if(rows.size()>=limit)return new ContactPage(rows,true);Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);rows.add(row);}
+        try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id","data2","data3"},null,null,"display_name COLLATE NOCASE, _id ASC")){
+            if(c!=null)while(c.moveToNext()){String n=c.getString(0),p=c.getString(1);if(p==null||p.trim().isEmpty()||!NativeLogic.matches(query,n,p))continue;if(skipped<offset){skipped++;continue;}if(rows.size()>=limit)return new ContactPage(rows,true);Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);row.phoneLabel=ContactsContract.CommonDataKinds.Phone.getTypeLabel(a.getResources(),c.getInt(7),c.getString(8)).toString();rows.add(row);}
         }catch(RuntimeException e){throw new IllegalStateException(a.getString(R.string.ui_contacts_inaccessible_b91815),e);}return new ContactPage(rows,false);
     }
     private List<Person> numbersFor(long id){List<Person> rows=new ArrayList<>();if(!canRead()||id<0)return rows;try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},"contact_id=?",new String[]{Long.toString(id)},"_id ASC")){if(c!=null)while(c.moveToNext()){String n=c.getString(0),p=c.getString(1);if(p==null||p.isEmpty())continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);rows.add(row);}}return rows;}
@@ -41,7 +41,7 @@ final class PeopleModule {
     private Person withPhoto(Person p,List<Person> all){Person found=null;for(Person q:all)if(norm(q.number()).equals(norm(p.number()))&&ContactMatch.normalize(q.name()).equals(ContactMatch.normalize(p.name()))){if(found!=null&&found.id()!=q.id())return p;found=q;}if(found!=null){Person q=found;Person match=new Person(p.name(),p.number(),q.photo(),p.lookup(),q.id());match.dataId=q.dataId;match.rawId=q.rawId;return match;}return p;}
     private final android.util.LruCache<String,Bitmap> photoCache=new android.util.LruCache<String,Bitmap>(2*1024*1024){@Override protected int sizeOf(String key,Bitmap b){return b.getByteCount();}};
     void clearPhotos(){photoCache.evictAll();}
-    private Bitmap contactPhoto(String uri)throws Exception{
+    Bitmap contactPhoto(String uri)throws Exception{
         if(!canRead())return null;
         Bitmap cached=photoCache.get(uri);if(cached!=null)return cached;
         BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;

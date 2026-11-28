@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"Pengaturan tersimpan"</string>
     <string name="senior_file_error" formatted="false">"Berkas pengaturan tidak valid atau tidak dapat dibaca."</string>
     <string name="show_app_labels">Tampilkan nama aplikasi</string>
+    <string name="dial_suggestions" formatted="false">"Saran nomor"</string>
+    <string name="dial_more">"%1$d kontak lainnya"</string>
+    <string name="gallery_albums" formatted="false">"Album"</string>
+    <string name="gallery_options" formatted="false">"Opsi"</string>
+    <string name="gallery_trash_option" formatted="false">"Sampah galeri"</string>
+    <string name="gallery_disable_warning" formatted="false">"Foto dan video di sampah Essentia akan dihapus permanen. Nonaktifkan sampah?"</string>
+    <string name="gallery_full_access" formatted="false">"Izinkan akses penuh ke foto dan video di setelan Android untuk mengosongkan sampah dengan aman."</string>
 </resources>

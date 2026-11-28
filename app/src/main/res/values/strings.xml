@@ -483,4 +483,11 @@
     <string name="senior_saved" formatted="false">"Settings saved"</string>
     <string name="senior_file_error" formatted="false">"Invalid or unreadable settings file."</string>
     <string name="show_app_labels">Show app names</string>
+    <string name="dial_suggestions" formatted="false">"Number suggestions"</string>
+    <string name="dial_more">"%1$d more contacts"</string>
+    <string name="gallery_albums" formatted="false">"Albums"</string>
+    <string name="gallery_options" formatted="false">"Options"</string>
+    <string name="gallery_trash_option" formatted="false">"Gallery trash"</string>
+    <string name="gallery_disable_warning" formatted="false">"The photos and videos in Essentia’s trash will be permanently deleted. Disable the trash?"</string>
+    <string name="gallery_full_access" formatted="false">"Allow full access to photos and videos in Android settings to empty the trash safely."</string>
 </resources>

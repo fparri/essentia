@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"設定を保存しました"</string>
     <string name="senior_file_error" formatted="false">"無効または読み取れない設定ファイルです。"</string>
     <string name="show_app_labels">アプリ名を表示</string>
+    <string name="dial_suggestions" formatted="false">"番号の候補"</string>
+    <string name="dial_more">"ほか %1$d 件の連絡先"</string>
+    <string name="gallery_albums" formatted="false">"アルバム"</string>
+    <string name="gallery_options" formatted="false">"オプション"</string>
+    <string name="gallery_trash_option" formatted="false">"ギャラリーのゴミ箱"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia のゴミ箱内の写真と動画は完全に削除されます。ゴミ箱を無効にしますか？"</string>
+    <string name="gallery_full_access" formatted="false">"ゴミ箱を安全に空にするには、Android の設定で写真と動画への完全なアクセスを許可してください。"</string>
 </resources>

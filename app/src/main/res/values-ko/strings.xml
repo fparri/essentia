@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"설정이 저장되었습니다"</string>
     <string name="senior_file_error" formatted="false">"설정 파일이 잘못되었거나 읽을 수 없습니다."</string>
     <string name="show_app_labels">앱 이름 표시</string>
+    <string name="dial_suggestions" formatted="false">"번호 추천"</string>
+    <string name="dial_more">"연락처 %1$d개 더 보기"</string>
+    <string name="gallery_albums" formatted="false">"앨범"</string>
+    <string name="gallery_options" formatted="false">"옵션"</string>
+    <string name="gallery_trash_option" formatted="false">"갤러리 휴지통"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia 휴지통의 사진과 동영상이 영구 삭제됩니다. 휴지통을 끄시겠습니까?"</string>
+    <string name="gallery_full_access" formatted="false">"휴지통을 안전하게 비우려면 Android 설정에서 사진 및 동영상에 대한 전체 접근을 허용하세요."</string>
 </resources>

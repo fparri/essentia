@@ -141,3 +141,11 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - Ricevere chiamate perse e notifiche: i badge e i nomi accessibili si aggiornano senza far ricomparire le etichette.
 - Controllare che nomi di contatti, siti e richieste personalizzate restino leggibili; verificare il selettore testuale di emergenza delle pagine compatte.
 - Esportare e importare la preferenza; provare anche un file di versione precedente (etichette visibili).
+
+## 0.9.15 — Dial & Gallery
+
+- Compare tile alignment with and without labels and badges, including custom apps, two-line labels, large fonts and RTL.
+- Test number prefixes, exact matches, multiple results, +39 / 0039 / national formats, different numbers per contact, permissions denied or revoked, and no matches. Verify number remains unchanged until explicit selection, no call until Chiama, and DTMF/hold/haptics fire once. Check compact fallback and overflow back navigation.
+- First gallery access: grant, deny, selected photos only (Android 14+), revoke and retry. Ensure thumbnails, video markers, album filtering, scrolling, zoom and navigation work.
+- On Android 11+: use disposable test images/videos only. Trash and restore, disable empty trash, disable populated trash, cancel the Android confirmation, revoke permissions, and ensure unrelated system trash and restored files remain untouched. Verify selected deletion and direct deletion when trash is off. Test Android 8–10 without trash. Test activity recreation during confirmation.
+- Confirm no new permissions, unchanged signing and application ID.

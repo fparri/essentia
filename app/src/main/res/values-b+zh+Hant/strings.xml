@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"設定已儲存"</string>
     <string name="senior_file_error" formatted="false">"設定檔案無效或無法讀取。"</string>
     <string name="show_app_labels">顯示應用程式名稱</string>
+    <string name="dial_suggestions" formatted="false">"號碼建議"</string>
+    <string name="dial_more">"另外 %1$d 位聯絡人"</string>
+    <string name="gallery_albums" formatted="false">"相簿"</string>
+    <string name="gallery_options" formatted="false">"選項"</string>
+    <string name="gallery_trash_option" formatted="false">"相簿垃圾桶"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia 垃圾桶中的照片和影片將永久刪除。是否停用垃圾桶？"</string>
+    <string name="gallery_full_access" formatted="false">"請在 Android 設定中允許完整存取照片和影片，以安全清空垃圾桶。"</string>
 </resources>

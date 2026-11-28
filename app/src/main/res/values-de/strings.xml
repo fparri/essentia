@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Einstellungen gespeichert"</string>
     <string name="senior_file_error" formatted="false">"Ungültige oder unlesbare Einstellungsdatei."</string>
     <string name="show_app_labels">App-Namen anzeigen</string>
+    <string name="dial_suggestions" formatted="false">"Nummernvorschläge"</string>
+    <string name="dial_more">"%1$d weitere Kontakte"</string>
+    <string name="gallery_albums" formatted="false">"Alben"</string>
+    <string name="gallery_options" formatted="false">"Optionen"</string>
+    <string name="gallery_trash_option" formatted="false">"Galerie-Papierkorb"</string>
+    <string name="gallery_disable_warning" formatted="false">"Fotos und Videos im Papierkorb von Essentia werden endgültig gelöscht. Papierkorb deaktivieren?"</string>
+    <string name="gallery_full_access" formatted="false">"Erlauben Sie in den Android-Einstellungen den vollständigen Zugriff auf Fotos und Videos, um den Papierkorb sicher zu leeren."</string>
 </resources>

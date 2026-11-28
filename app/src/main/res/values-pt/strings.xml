@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Configurações salvas"</string>
     <string name="senior_file_error" formatted="false">"Arquivo de configurações inválido ou ilegível."</string>
     <string name="show_app_labels">Mostrar nomes das aplicações</string>
+    <string name="dial_suggestions" formatted="false">"Sugestões de números"</string>
+    <string name="dial_more">"Mais %1$d contatos"</string>
+    <string name="gallery_albums" formatted="false">"Álbuns"</string>
+    <string name="gallery_options" formatted="false">"Opções"</string>
+    <string name="gallery_trash_option" formatted="false">"Lixeira da galeria"</string>
+    <string name="gallery_disable_warning" formatted="false">"As fotos e os vídeos na lixeira do Essentia serão excluídos permanentemente. Desativar a lixeira?"</string>
+    <string name="gallery_full_access" formatted="false">"Permita o acesso completo às fotos e aos vídeos nas configurações do Android para esvaziar a lixeira com segurança."</string>
 </resources>

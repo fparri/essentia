@@ -1,3 +1,13 @@
+# Essentia 0.9.15 — Dial & Gallery (beta)
+
+- Independently centered tile icons, normalized native vector margins and a reserved two-line label band.
+- Full available-height dial pad with scroll fallback for small displays or large fonts. Local prefix suggestions after three digits; two visible matches, overflow list, exact/favorite/frequency/name ranking, explicit completion, optional toggle.
+- Direct photo/video thumbnails, date sections, album filter, optional selection and sorting, larger viewer, first-access permissions.
+- Optional Android 11+ gallery trash; disable only after authorized deletion of identified, tracked trashed items. Existing system trash without provenance is not purged. No new app permissions or dependencies.
+- 25 new JVM assertions; Android build and device testing pending.
+
+---
+
 # Essentia 0.9.14 — Icon Labels (beta)
 
 - Optional app names on Home and More functions; larger, cell-bounded icons when hidden. Contact names and custom request and website labels remain visible.

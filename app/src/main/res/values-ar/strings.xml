@@ -486,4 +486,11 @@
     <string name="senior_saved" formatted="false">"تم حفظ الإعدادات"</string>
     <string name="senior_file_error" formatted="false">"ملف الإعدادات غير صالح أو غير قابل للقراءة."</string>
     <string name="show_app_labels">إظهار أسماء التطبيقات</string>
+    <string name="dial_suggestions" formatted="false">"اقتراحات الأرقام"</string>
+    <string name="dial_more">"%1$d جهات اتصال أخرى"</string>
+    <string name="gallery_albums" formatted="false">"الألبومات"</string>
+    <string name="gallery_options" formatted="false">"خيارات"</string>
+    <string name="gallery_trash_option" formatted="false">"سلة مهملات المعرض"</string>
+    <string name="gallery_disable_warning" formatted="false">"سيتم حذف الصور ومقاطع الفيديو في سلة مهملات Essentia نهائيًا. هل تريد تعطيل السلة؟"</string>
+    <string name="gallery_full_access" formatted="false">"اسمح بالوصول الكامل إلى الصور ومقاطع الفيديو في إعدادات Android لإفراغ السلة بأمان."</string>
 </resources>

@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Ajustes guardados"</string>
     <string name="senior_file_error" formatted="false">"Archivo de ajustes no válido o ilegible."</string>
     <string name="show_app_labels">Mostrar nombres de las aplicaciones</string>
+    <string name="dial_suggestions" formatted="false">"Sugerencias de números"</string>
+    <string name="dial_more">"%1$d contactos más"</string>
+    <string name="gallery_albums" formatted="false">"Álbumes"</string>
+    <string name="gallery_options" formatted="false">"Opciones"</string>
+    <string name="gallery_trash_option" formatted="false">"Papelera de la galería"</string>
+    <string name="gallery_disable_warning" formatted="false">"Las fotos y vídeos de la papelera de Essentia se eliminarán definitivamente. ¿Desactivar la papelera?"</string>
+    <string name="gallery_full_access" formatted="false">"Permite el acceso completo a fotos y vídeos en los ajustes de Android para vaciar la papelera con seguridad."</string>
 </resources>

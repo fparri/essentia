@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Impostazioni salvate"</string>
     <string name="senior_file_error" formatted="false">"File di impostazioni non valido o illeggibile."</string>
     <string name="show_app_labels">Mostra nomi delle app</string>
+    <string name="dial_suggestions" formatted="false">"Suggerimenti numeri"</string>
+    <string name="dial_more">"Altri %1$d contatti"</string>
+    <string name="gallery_albums" formatted="false">"Album"</string>
+    <string name="gallery_options" formatted="false">"Opzioni"</string>
+    <string name="gallery_trash_option" formatted="false">"Cestino della galleria"</string>
+    <string name="gallery_disable_warning" formatted="false">"Le foto e i video nel cestino di Essentia saranno eliminati definitivamente. Disattivare il cestino?"</string>
+    <string name="gallery_full_access" formatted="false">"Consenti l’accesso completo a foto e video nelle impostazioni Android per svuotare il cestino in sicurezza."</string>
 </resources>

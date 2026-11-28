@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Réglages enregistrés"</string>
     <string name="senior_file_error" formatted="false">"Fichier de réglages invalide ou illisible."</string>
     <string name="show_app_labels">Afficher les noms des applications</string>
+    <string name="dial_suggestions" formatted="false">"Suggestions de numéros"</string>
+    <string name="dial_more">"%1$d autres contacts"</string>
+    <string name="gallery_albums" formatted="false">"Albums"</string>
+    <string name="gallery_options" formatted="false">"Options"</string>
+    <string name="gallery_trash_option" formatted="false">"Corbeille de la galerie"</string>
+    <string name="gallery_disable_warning" formatted="false">"Les photos et vidéos de la corbeille Essentia seront définitivement supprimées. Désactiver la corbeille ?"</string>
+    <string name="gallery_full_access" formatted="false">"Autorisez l’accès complet aux photos et vidéos dans les paramètres Android pour vider la corbeille en toute sécurité."</string>
 </resources>

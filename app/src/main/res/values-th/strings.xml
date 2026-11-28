@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"บันทึกการตั้งค่าแล้ว"</string>
     <string name="senior_file_error" formatted="false">"ไฟล์การตั้งค่าไม่ถูกต้องหรืออ่านไม่ได้"</string>
     <string name="show_app_labels">แสดงชื่อแอป</string>
+    <string name="dial_suggestions" formatted="false">"คำแนะนำหมายเลข"</string>
+    <string name="dial_more">"อีก %1$d รายชื่อ"</string>
+    <string name="gallery_albums" formatted="false">"อัลบั้ม"</string>
+    <string name="gallery_options" formatted="false">"ตัวเลือก"</string>
+    <string name="gallery_trash_option" formatted="false">"ถังขยะรูปภาพ"</string>
+    <string name="gallery_disable_warning" formatted="false">"รูปภาพและวิดีโอในถังขยะของ Essentia จะถูกลบถาวร ปิดถังขยะหรือไม่"</string>
+    <string name="gallery_full_access" formatted="false">"อนุญาตการเข้าถึงรูปภาพและวิดีโอทั้งหมดในการตั้งค่า Android เพื่อล้างถังขยะอย่างปลอดภัย"</string>
 </resources>

@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"Ayarlar kaydedildi"</string>
     <string name="senior_file_error" formatted="false">"Geçersiz veya okunamayan ayar dosyası."</string>
     <string name="show_app_labels">Uygulama adlarını göster</string>
+    <string name="dial_suggestions" formatted="false">"Numara önerileri"</string>
+    <string name="dial_more">"%1$d kişi daha"</string>
+    <string name="gallery_albums" formatted="false">"Albümler"</string>
+    <string name="gallery_options" formatted="false">"Seçenekler"</string>
+    <string name="gallery_trash_option" formatted="false">"Galeri çöp kutusu"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia çöp kutusundaki fotoğraflar ve videolar kalıcı olarak silinecek. Çöp kutusu kapatılsın mı?"</string>
+    <string name="gallery_full_access" formatted="false">"Çöp kutusunu güvenle boşaltmak için Android ayarlarında fotoğraf ve videolara tam erişim izni verin."</string>
 </resources>

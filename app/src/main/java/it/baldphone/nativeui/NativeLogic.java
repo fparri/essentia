@@ -3,6 +3,7 @@ package it.baldphone.nativeui;
 final class NativeLogic {
     private NativeLogic(){}
     static final String FORECAST_QUERY="Quali sono le previsioni meteo di oggi e domani?";
+    static boolean fullDialLayout(int height,float scale,float fontScale,boolean suggestions){return height>=Math.ceil((suggestions?650:530)+Math.max(0,scale*fontScale-1)*180);}
     static int iconOnlySize(int width,int height,int horizontalPadding,int verticalPadding,int cap){return Math.max(1,Math.min(cap,Math.min(width-horizontalPadding,height-verticalPadding)));}
     static int homeRows(int available,int rowHeight,int gap){if(available<=0||rowHeight<=0||gap<0)return 0;return (int)(available/((long)rowHeight+gap));}
     // Preserve the caller-provided order, including an optional favorites-first layout.

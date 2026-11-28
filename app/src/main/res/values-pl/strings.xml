@@ -484,4 +484,11 @@
     <string name="senior_saved" formatted="false">"Ustawienia zapisane"</string>
     <string name="senior_file_error" formatted="false">"Nieprawidłowy lub nieczytelny plik ustawień."</string>
     <string name="show_app_labels">Pokaż nazwy aplikacji</string>
+    <string name="dial_suggestions" formatted="false">"Podpowiedzi numerów"</string>
+    <string name="dial_more">"Jeszcze %1$d kontaktów"</string>
+    <string name="gallery_albums" formatted="false">"Albumy"</string>
+    <string name="gallery_options" formatted="false">"Opcje"</string>
+    <string name="gallery_trash_option" formatted="false">"Kosz galerii"</string>
+    <string name="gallery_disable_warning" formatted="false">"Zdjęcia i filmy w koszu Essentia zostaną trwale usunięte. Wyłączyć kosz?"</string>
+    <string name="gallery_full_access" formatted="false">"Zezwól na pełny dostęp do zdjęć i filmów w ustawieniach Androida, aby bezpiecznie opróżnić kosz."</string>
 </resources>

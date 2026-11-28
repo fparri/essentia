@@ -481,4 +481,11 @@
     <string name="senior_saved" formatted="false">"设置已保存"</string>
     <string name="senior_file_error" formatted="false">"设置文件无效或无法读取。"</string>
     <string name="show_app_labels">显示应用名称</string>
+    <string name="dial_suggestions" formatted="false">"号码建议"</string>
+    <string name="dial_more">"另外 %1$d 位联系人"</string>
+    <string name="gallery_albums" formatted="false">"相册"</string>
+    <string name="gallery_options" formatted="false">"选项"</string>
+    <string name="gallery_trash_option" formatted="false">"图库回收站"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia 回收站中的照片和视频将被永久删除。是否关闭回收站？"</string>
+    <string name="gallery_full_access" formatted="false">"请在 Android 设置中允许完整访问照片和视频，以安全清空回收站。"</string>
 </resources>

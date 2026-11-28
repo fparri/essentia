@@ -482,4 +482,11 @@
     <string name="senior_saved" formatted="false">"সেটিংস সংরক্ষিত হয়েছে"</string>
     <string name="senior_file_error" formatted="false">"সেটিংস ফাইলটি অবৈধ বা পড়া যাচ্ছে না।"</string>
     <string name="show_app_labels">অ্যাপের নাম দেখান</string>
+    <string name="dial_suggestions" formatted="false">"নম্বরের পরামর্শ"</string>
+    <string name="dial_more">"আরও %1$d পরিচিতি"</string>
+    <string name="gallery_albums" formatted="false">"অ্যালবাম"</string>
+    <string name="gallery_options" formatted="false">"বিকল্প"</string>
+    <string name="gallery_trash_option" formatted="false">"গ্যালারির ট্র্যাশ"</string>
+    <string name="gallery_disable_warning" formatted="false">"Essentia-এর ট্র্যাশে থাকা ছবি ও ভিডিও স্থায়ীভাবে মুছে যাবে। ট্র্যাশ বন্ধ করবেন?"</string>
+    <string name="gallery_full_access" formatted="false">"ট্র্যাশ নিরাপদে খালি করতে Android সেটিংসে ছবি ও ভিডিওতে সম্পূর্ণ অ্যাক্সেস দিন।"</string>
 </resources>
