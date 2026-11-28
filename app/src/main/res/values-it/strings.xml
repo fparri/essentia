@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"Cestino della galleria"</string>
     <string name="gallery_disable_warning" formatted="false">"Le foto e i video nel cestino di Essentia saranno eliminati definitivamente. Disattivare il cestino?"</string>
     <string name="gallery_full_access" formatted="false">"Consenti l’accesso completo a foto e video nelle impostazioni Android per svuotare il cestino in sicurezza."</string>
+    <string name="nav_labels">Etichette di navigazione</string>
+    <string name="assistant_choose">Scegli assistente</string>
+    <string name="assistant_test">Prova meteo</string>
+    <string name="assistant_shortcut">Associa scorciatoia</string>
+    <string name="assistant_setup_needed">Configura e prova prima un assistente esterno o una scorciatoia.</string>
+    <string name="assistant_limit">L’assistente potrebbe ignorare la domanda o richiedere un altro tocco. Preferisci una routine compatibile.</string>
+    <string name="assistant_shortcut_help">Imposta Essentia come Home predefinita. Crea una scorciatoia nell’app dell’assistente e associala qui.</string>
 </resources>

@@ -488,4 +488,11 @@
     <string name="gallery_trash_option" formatted="false">"ถังขยะรูปภาพ"</string>
     <string name="gallery_disable_warning" formatted="false">"รูปภาพและวิดีโอในถังขยะของ Essentia จะถูกลบถาวร ปิดถังขยะหรือไม่"</string>
     <string name="gallery_full_access" formatted="false">"อนุญาตการเข้าถึงรูปภาพและวิดีโอทั้งหมดในการตั้งค่า Android เพื่อล้างถังขยะอย่างปลอดภัย"</string>
+    <string name="nav_labels">ป้ายกำกับการนำทาง</string>
+    <string name="assistant_choose">เลือกผู้ช่วย</string>
+    <string name="assistant_test">ทดสอบสภาพอากาศ</string>
+    <string name="assistant_shortcut">เชื่อมโยงทางลัด</string>
+    <string name="assistant_setup_needed">ตั้งค่าและทดสอบผู้ช่วยภายนอกหรือทางลัดก่อน</string>
+    <string name="assistant_limit">ผู้ช่วยอาจไม่รับคำถามหรือต้องแตะอีกครั้ง ควรใช้กิจวัตรที่รองรับ</string>
+    <string name="assistant_shortcut_help">ตั้ง Essentia เป็นแอปหน้าหลักเริ่มต้น สร้างทางลัดในแอปผู้ช่วยแล้วเชื่อมโยงที่นี่</string>
 </resources>

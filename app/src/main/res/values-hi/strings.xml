@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"गैलरी का कूड़ादान"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia के कूड़ादान में मौजूद फ़ोटो और वीडियो हमेशा के लिए मिट जाएंगे। कूड़ादान बंद करें?"</string>
     <string name="gallery_full_access" formatted="false">"कूड़ादान सुरक्षित रूप से खाली करने के लिए Android सेटिंग में फ़ोटो और वीडियो की पूरी अनुमति दें।"</string>
+    <string name="nav_labels">नेविगेशन लेबल</string>
+    <string name="assistant_choose">सहायक चुनें</string>
+    <string name="assistant_test">मौसम जाँचें</string>
+    <string name="assistant_shortcut">शॉर्टकट जोड़ें</string>
+    <string name="assistant_setup_needed">पहले बाहरी सहायक या शॉर्टकट सेट करें और जाँचें।</string>
+    <string name="assistant_limit">सहायक सवाल को अनदेखा कर सकता है या एक और टैप माँग सकता है। संगत रूटीन बेहतर है।</string>
+    <string name="assistant_shortcut_help">Essentia को डिफ़ॉल्ट होम ऐप बनाएँ। सहायक ऐप में शॉर्टकट बनाएँ और यहाँ जोड़ें।</string>
 </resources>

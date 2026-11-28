@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"Papelera de la galería"</string>
     <string name="gallery_disable_warning" formatted="false">"Las fotos y vídeos de la papelera de Essentia se eliminarán definitivamente. ¿Desactivar la papelera?"</string>
     <string name="gallery_full_access" formatted="false">"Permite el acceso completo a fotos y vídeos en los ajustes de Android para vaciar la papelera con seguridad."</string>
+    <string name="nav_labels">Etiquetas de navegación</string>
+    <string name="assistant_choose">Elegir asistente</string>
+    <string name="assistant_test">Probar el tiempo</string>
+    <string name="assistant_shortcut">Vincular acceso directo</string>
+    <string name="assistant_setup_needed">Configura y prueba primero un asistente externo o un acceso directo.</string>
+    <string name="assistant_limit">El asistente puede ignorar la pregunta o requerir otro toque. Es preferible una rutina compatible.</string>
+    <string name="assistant_shortcut_help">Configura Essentia como inicio predeterminado. Crea un acceso directo en la app del asistente y vincúlalo aquí.</string>
 </resources>

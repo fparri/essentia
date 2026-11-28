@@ -28,7 +28,9 @@ Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti co
 
 ## Come installarlo
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.15 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. La selezione aggiorna solo la foto e il contatore. La navigazione occupa una sola riga; le etichette si possono riattivare nelle impostazioni. In Impostazioni → Assistente scegli e prova un assistente esterno o associa una scorciatoia Android al meteo o a una richiesta preferita. Se selezioni l’app Google, l’assistente effettivo (Google Assistant classico o Gemini) dipende dalla sua configurazione. Alcuni assistenti ignorano la domanda precompilata o non rispondono a voce automaticamente; preferisci una routine compatibile. Imposta Essentia come Home predefinita prima di aggiungere una scorciatoia. Non viene introdotto alcun servizio meteo interno né accesso a Internet.
+
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.16 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.

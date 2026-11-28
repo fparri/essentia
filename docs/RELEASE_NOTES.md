@@ -1,3 +1,12 @@
+# Essentia 0.9.16 — Fluid Navigation (beta)
+
+- Continuous recycled gallery rows with adaptive cached thumbnails; selection updates locally without rebuilding the screen.
+- Compact single gallery toolbar, contextual selection controls and one-row navigation throughout lists, paged functions and media viewers. Optional navigation labels.
+- Explicit external assistant choice and native shortcut linking for weather and saved requests. Direct ASSIST query handling and spoken response remain provider-dependent. No integrated weather service or assistant added.
+- Android build and device testing pending.
+
+---
+
 # Essentia 0.9.15 — Dial & Gallery (beta)
 
 - Independently centered tile icons, normalized native vector margins and a reserved two-line label band.

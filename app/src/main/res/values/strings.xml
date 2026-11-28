@@ -490,4 +490,11 @@
     <string name="gallery_trash_option" formatted="false">"Gallery trash"</string>
     <string name="gallery_disable_warning" formatted="false">"The photos and videos in Essentia’s trash will be permanently deleted. Disable the trash?"</string>
     <string name="gallery_full_access" formatted="false">"Allow full access to photos and videos in Android settings to empty the trash safely."</string>
+    <string name="nav_labels">Navigation labels</string>
+    <string name="assistant_choose">Choose assistant</string>
+    <string name="assistant_test">Test weather</string>
+    <string name="assistant_shortcut">Link shortcut</string>
+    <string name="assistant_setup_needed">Set up and test an external assistant or shortcut first.</string>
+    <string name="assistant_limit">An assistant may ignore the question or require another tap. A compatible routine is preferable.</string>
+    <string name="assistant_shortcut_help">Set Essentia as your default Home app. Create a shortcut in your assistant app and link it here.</string>
 </resources>

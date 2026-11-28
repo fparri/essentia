@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"Lixeira da galeria"</string>
     <string name="gallery_disable_warning" formatted="false">"As fotos e os vídeos na lixeira do Essentia serão excluídos permanentemente. Desativar a lixeira?"</string>
     <string name="gallery_full_access" formatted="false">"Permita o acesso completo às fotos e aos vídeos nas configurações do Android para esvaziar a lixeira com segurança."</string>
+    <string name="nav_labels">Rótulos de navegação</string>
+    <string name="assistant_choose">Escolher assistente</string>
+    <string name="assistant_test">Testar previsão do tempo</string>
+    <string name="assistant_shortcut">Associar atalho</string>
+    <string name="assistant_setup_needed">Configure e teste primeiro um assistente externo ou um atalho.</string>
+    <string name="assistant_limit">O assistente pode ignorar a pergunta ou exigir outro toque. Prefira uma rotina compatível.</string>
+    <string name="assistant_shortcut_help">Defina Essentia como início padrão. Crie um atalho no aplicativo do assistente e associe-o aqui.</string>
 </resources>

@@ -491,4 +491,11 @@
     <string name="gallery_trash_option" formatted="false">"Kosz galerii"</string>
     <string name="gallery_disable_warning" formatted="false">"Zdjęcia i filmy w koszu Essentia zostaną trwale usunięte. Wyłączyć kosz?"</string>
     <string name="gallery_full_access" formatted="false">"Zezwól na pełny dostęp do zdjęć i filmów w ustawieniach Androida, aby bezpiecznie opróżnić kosz."</string>
+    <string name="nav_labels">Etykiety nawigacji</string>
+    <string name="assistant_choose">Wybierz asystenta</string>
+    <string name="assistant_test">Test pogody</string>
+    <string name="assistant_shortcut">Połącz skrót</string>
+    <string name="assistant_setup_needed">Najpierw skonfiguruj i przetestuj zewnętrznego asystenta lub skrót.</string>
+    <string name="assistant_limit">Asystent może zignorować pytanie lub wymagać kolejnego dotknięcia. Lepiej użyć zgodnej procedury.</string>
+    <string name="assistant_shortcut_help">Ustaw Essentia jako domyślny ekran główny. Utwórz skrót w aplikacji asystenta i połącz go tutaj.</string>
 </resources>

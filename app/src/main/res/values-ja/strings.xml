@@ -488,4 +488,11 @@
     <string name="gallery_trash_option" formatted="false">"ギャラリーのゴミ箱"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia のゴミ箱内の写真と動画は完全に削除されます。ゴミ箱を無効にしますか？"</string>
     <string name="gallery_full_access" formatted="false">"ゴミ箱を安全に空にするには、Android の設定で写真と動画への完全なアクセスを許可してください。"</string>
+    <string name="nav_labels">ナビゲーションのラベル</string>
+    <string name="assistant_choose">アシスタントを選択</string>
+    <string name="assistant_test">天気をテスト</string>
+    <string name="assistant_shortcut">ショートカットを関連付け</string>
+    <string name="assistant_setup_needed">まず外部アシスタントまたはショートカットを設定してテストしてください。</string>
+    <string name="assistant_limit">アシスタントが質問を無視したり、追加の操作を求めたりする場合があります。対応するルーティンを推奨します。</string>
+    <string name="assistant_shortcut_help">Essentia を既定のホームに設定します。アシスタントアプリでショートカットを作成し、ここで関連付けます。</string>
 </resources>

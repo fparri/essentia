@@ -488,4 +488,11 @@
     <string name="gallery_trash_option" formatted="false">"图库回收站"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia 回收站中的照片和视频将被永久删除。是否关闭回收站？"</string>
     <string name="gallery_full_access" formatted="false">"请在 Android 设置中允许完整访问照片和视频，以安全清空回收站。"</string>
+    <string name="nav_labels">导航标签</string>
+    <string name="assistant_choose">选择助手</string>
+    <string name="assistant_test">测试天气</string>
+    <string name="assistant_shortcut">关联快捷方式</string>
+    <string name="assistant_setup_needed">请先设置并测试外部助手或快捷方式。</string>
+    <string name="assistant_limit">助手可能忽略问题或需要再次点击。建议使用兼容的例程。</string>
+    <string name="assistant_shortcut_help">将 Essentia 设为默认主屏幕。在助手应用中创建快捷方式并在此关联。</string>
 </resources>

@@ -488,4 +488,11 @@
     <string name="gallery_trash_option" formatted="false">"相簿垃圾桶"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia 垃圾桶中的照片和影片將永久刪除。是否停用垃圾桶？"</string>
     <string name="gallery_full_access" formatted="false">"請在 Android 設定中允許完整存取照片和影片，以安全清空垃圾桶。"</string>
+    <string name="nav_labels">導覽標籤</string>
+    <string name="assistant_choose">選擇助理</string>
+    <string name="assistant_test">測試天氣</string>
+    <string name="assistant_shortcut">連結捷徑</string>
+    <string name="assistant_setup_needed">請先設定並測試外部助理或捷徑。</string>
+    <string name="assistant_limit">助理可能忽略問題或需要再次點選。建議使用相容的例行程序。</string>
+    <string name="assistant_shortcut_help">將 Essentia 設為預設主畫面。在助理應用程式建立捷徑並在此連結。</string>
 </resources>

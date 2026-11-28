@@ -491,4 +491,11 @@
     <string name="gallery_trash_option" formatted="false">"Корзина галереи"</string>
     <string name="gallery_disable_warning" formatted="false">"Фото и видео в корзине Essentia будут удалены навсегда. Отключить корзину?"</string>
     <string name="gallery_full_access" formatted="false">"Разрешите полный доступ к фото и видео в настройках Android, чтобы безопасно очистить корзину."</string>
+    <string name="nav_labels">Подписи навигации</string>
+    <string name="assistant_choose">Выбрать помощника</string>
+    <string name="assistant_test">Проверить погоду</string>
+    <string name="assistant_shortcut">Связать ярлык</string>
+    <string name="assistant_setup_needed">Сначала настройте и проверьте внешнего помощника или ярлык.</string>
+    <string name="assistant_limit">Помощник может проигнорировать вопрос или потребовать еще одно нажатие. Лучше использовать совместимый сценарий.</string>
+    <string name="assistant_shortcut_help">Назначьте Essentia главным экраном по умолчанию. Создайте ярлык в приложении помощника и свяжите его здесь.</string>
 </resources>

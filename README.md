@@ -26,7 +26,9 @@ The dial pad fills available space and suggests matching contacts after three di
 
 ## Get Essentia
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.15, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+The gallery uses continuous scrolling, reusable rows and thumbnails sized to the display. Selection updates only the chosen photo and counter. Navigation uses one compact row; labels can be enabled in Settings. In Settings → Assistant, choose and test an external assistant or link a native Android shortcut to Weather or a saved request. If the Google app is selected, the actual assistant (classic Google Assistant or Gemini) depends on its own configuration. Some providers ignore a prefilled question or do not speak automatically; compatible routines are preferable. Set Essentia as default Home before adding a routine shortcut. No built-in weather service or new network permission is used.
+
+Essentia is intended for Android 8.0 and later. This is **version 0.9.16, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.

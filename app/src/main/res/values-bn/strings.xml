@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"গ্যালারির ট্র্যাশ"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia-এর ট্র্যাশে থাকা ছবি ও ভিডিও স্থায়ীভাবে মুছে যাবে। ট্র্যাশ বন্ধ করবেন?"</string>
     <string name="gallery_full_access" formatted="false">"ট্র্যাশ নিরাপদে খালি করতে Android সেটিংসে ছবি ও ভিডিওতে সম্পূর্ণ অ্যাক্সেস দিন।"</string>
+    <string name="nav_labels">নেভিগেশন লেবেল</string>
+    <string name="assistant_choose">সহকারী বাছুন</string>
+    <string name="assistant_test">আবহাওয়া পরীক্ষা</string>
+    <string name="assistant_shortcut">শর্টকাট যুক্ত করুন</string>
+    <string name="assistant_setup_needed">প্রথমে বাইরের সহকারী বা শর্টকাট সেট করে পরীক্ষা করুন।</string>
+    <string name="assistant_limit">সহকারী প্রশ্ন উপেক্ষা করতে পারে বা আবার ট্যাপ করতে বলতে পারে। সামঞ্জস্যপূর্ণ রুটিন ভালো।</string>
+    <string name="assistant_shortcut_help">Essentia-কে ডিফল্ট হোম অ্যাপ করুন। সহকারী অ্যাপে শর্টকাট তৈরি করে এখানে যুক্ত করুন।</string>
 </resources>

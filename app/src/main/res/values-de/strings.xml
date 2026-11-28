@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"Galerie-Papierkorb"</string>
     <string name="gallery_disable_warning" formatted="false">"Fotos und Videos im Papierkorb von Essentia werden endgültig gelöscht. Papierkorb deaktivieren?"</string>
     <string name="gallery_full_access" formatted="false">"Erlauben Sie in den Android-Einstellungen den vollständigen Zugriff auf Fotos und Videos, um den Papierkorb sicher zu leeren."</string>
+    <string name="nav_labels">Navigationsbeschriftungen</string>
+    <string name="assistant_choose">Assistent auswählen</string>
+    <string name="assistant_test">Wetter testen</string>
+    <string name="assistant_shortcut">Verknüpfung zuordnen</string>
+    <string name="assistant_setup_needed">Richten Sie zuerst einen externen Assistenten oder eine Verknüpfung ein und testen Sie diese.</string>
+    <string name="assistant_limit">Der Assistent kann die Frage ignorieren oder ein weiteres Tippen erfordern. Eine kompatible Routine ist vorzuziehen.</string>
+    <string name="assistant_shortcut_help">Legen Sie Essentia als Standard-Startbildschirm fest. Erstellen Sie eine Verknüpfung in der Assistenten-App und ordnen Sie sie hier zu.</string>
 </resources>

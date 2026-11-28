@@ -493,4 +493,11 @@
     <string name="gallery_trash_option" formatted="false">"سلة مهملات المعرض"</string>
     <string name="gallery_disable_warning" formatted="false">"سيتم حذف الصور ومقاطع الفيديو في سلة مهملات Essentia نهائيًا. هل تريد تعطيل السلة؟"</string>
     <string name="gallery_full_access" formatted="false">"اسمح بالوصول الكامل إلى الصور ومقاطع الفيديو في إعدادات Android لإفراغ السلة بأمان."</string>
+    <string name="nav_labels">تسميات التنقل</string>
+    <string name="assistant_choose">اختيار المساعد</string>
+    <string name="assistant_test">اختبار الطقس</string>
+    <string name="assistant_shortcut">ربط اختصار</string>
+    <string name="assistant_setup_needed">أعد إعداد مساعد خارجي أو اختصار واختبره أولاً.</string>
+    <string name="assistant_limit">قد يتجاهل المساعد السؤال أو يتطلب نقرة أخرى. يُفضل استخدام إجراء روتيني متوافق.</string>
+    <string name="assistant_shortcut_help">عيّن Essentia كتطبيق الشاشة الرئيسية الافتراضي. أنشئ اختصارًا في تطبيق المساعد واربطه هنا.</string>
 </resources>

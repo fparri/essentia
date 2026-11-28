@@ -39,6 +39,8 @@ public class MainActivity extends Activity {
     private ScrollView scrollHost;
     private final Map<String,Integer> scrollPositions=new HashMap<>();
     private LinearLayout root;
+    LinearLayout bottomNav;
+    final ExternalAssistant assistant=new ExternalAssistant(this);
     private final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newFixedThreadPool(2);
     private boolean resumed; private boolean firstResume=true; private int permissionStamp=-1;
     private int permissionStamp(){int value=0;String[] permissions={Manifest.permission.READ_CONTACTS,Manifest.permission.READ_CALL_LOG,Manifest.permission.READ_EXTERNAL_STORAGE,"android.permission.READ_MEDIA_IMAGES","android.permission.READ_MEDIA_VIDEO","android.permission.READ_MEDIA_VISUAL_USER_SELECTED"};for(int i=0;i<permissions.length;i++)if(checkSelfPermission(permissions[i])==PackageManager.PERMISSION_GRANTED)value|=1<<i;return value;}
@@ -191,10 +193,11 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy(){unwatchBattery();HoldPress.cancelAll();dataEvents.stop();touchGuard.stop();worker.shutdownNow(); photoWorker.shutdownNow(); gallery.close(); people.clearPhotos(); controls.disconnect(); voice.stop(); super.onDestroy();}
     private void openStart(Intent i) {
         home();
+        assistant.receivePin(i);
     }
     
     private void navigateBack() {
-        switch(screen){case "photo_view", "video" -> gallery.back();case "album", "trash" -> gallery.backToGallery();case "contact_history" -> people.backFromHistory();case "contact_detail", "contact_editor", "duplicates" -> people.backToList();case "favorites" -> contacts();case "voice_favorites" -> voice.show();case "home_preview", "quick_settings", "home_order", "shortcut_manage", "shortcut_picker" -> homeSettings();case "advanced_settings", "home_settings", "sound_settings", "keyboard_settings" -> settings();case "permissions_settings" -> advancedSettings();case "gallery_settings", "phone_settings" -> settings();case "dial_matches" -> returnDial(dialMatchReturn);default -> {if (returnToMore&&!"more".equals(screen)) moreFeatures();else if (!"home".equals(screen)) home(); else if (!isTaskRoot()) finish();}}
+        switch(screen){case "photo_view", "video" -> gallery.back();case "photo" -> {if(!gallery.exitSelection()){if(returnToMore)moreFeatures();else home();}}case "album", "trash" -> gallery.backToGallery();case "contact_history" -> people.backFromHistory();case "contact_detail", "contact_editor", "duplicates" -> people.backToList();case "favorites" -> contacts();case "voice_favorites" -> voice.show();case "home_preview", "quick_settings", "home_order", "shortcut_manage", "shortcut_picker" -> homeSettings();case "advanced_settings", "home_settings", "sound_settings", "keyboard_settings" -> settings();case "permissions_settings" -> advancedSettings();case "gallery_settings", "phone_settings", "assistant_settings" -> settings();case "dial_matches" -> returnDial(dialMatchReturn);default -> {if (returnToMore&&!"more".equals(screen)) moreFeatures();else if (!"home".equals(screen)) home(); else if (!isTaskRoot()) finish();}}
     }
     
     // Legacy fallback only: Android 13+ uses the native callback registered in onCreate.
@@ -281,7 +284,7 @@ public class MainActivity extends Activity {
     void start(String name, String title) {
         HoldPress.cancelAll();dialField=null;people.rememberLists();notices.remember();
         if(scrollHost!=null)scrollPositions.put(screen,scrollHost.getScrollY());
-        scrollHost=null;
+        scrollHost=null;bottomNav=null;
         photoWorker.getQueue().clear();
         if (!"voice".equals(name)) voice.stop();
         if(activeVideo!=null){activeVideo.stopPlayback();activeVideo=null;}
@@ -329,9 +332,10 @@ public class MainActivity extends Activity {
         }
         LinearLayout.LayoutParams barParams=new LinearLayout.LayoutParams(-1,-2);barParams.gravity=Gravity.CENTER_HORIZONTAL;root.addView(bar,barParams);
         boolean fixedHome="home".equals(name);
-        boolean fixed=fixedHome||(("photo_view".equals(name)||"video".equals(name))&&getResources().getConfiguration().screenHeightDp>=Math.ceil(570+Math.max(0,scale*getResources().getConfiguration().fontScale-1)*180))||("phone".equals(name)&&NativeLogic.fullDialLayout(getResources().getConfiguration().screenHeightDp,scale,getResources().getConfiguration().fontScale,prefs.getBoolean("dial_suggestions",true)&&people.canRead()))||Arrays.asList("more","apps","favorites","notifications","dial_matches").contains(name)||("contacts".equals(name)&&permissions.has(Manifest.permission.READ_CONTACTS))||(("recent".equals(name)||"contact_history".equals(name))&&permissions.has(Manifest.permission.READ_CALL_LOG));
+        boolean fixed=fixedHome||(("photo_view".equals(name)||"video".equals(name))&&getResources().getConfiguration().screenHeightDp>=Math.ceil(570+Math.max(0,scale*getResources().getConfiguration().fontScale-1)*180))||("phone".equals(name)&&NativeLogic.fullDialLayout(getResources().getConfiguration().screenHeightDp,scale,getResources().getConfiguration().fontScale,prefs.getBoolean("dial_suggestions",true)&&people.canRead()))||Arrays.asList("more","apps","favorites","notifications","dial_matches","photo","trash").contains(name)||("contacts".equals(name)&&permissions.has(Manifest.permission.READ_CONTACTS))||(("recent".equals(name)||"contact_history".equals(name))&&permissions.has(Manifest.permission.READ_CALL_LOG));
         body = vertical();
-        body.setPadding(dp(fixedHome?12:18), dp(4), dp(fixedHome?12:18), dp(fixedHome?4:16));
+        boolean mediaGrid="photo".equals(name)||"trash".equals(name);
+        body.setPadding(dp(mediaGrid?6:fixedHome?12:18), dp(4), dp(mediaGrid?6:fixedHome?12:18), dp(mediaGrid?4:fixedHome?4:16));
         FrameLayout centered=new FrameLayout(this);
         int contentWidth=NativeLogic.contentWidth(getResources().getConfiguration().screenWidthDp,fixedHome);
         FrameLayout.LayoutParams contentParams=new FrameLayout.LayoutParams(contentWidth==0?-1:dp(contentWidth),fixed?-1:-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL);
@@ -343,19 +347,21 @@ public class MainActivity extends Activity {
             root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         }
         if(!fixedHome&&!"more".equals(name)){
-            if(scrollHost!=null&&prefs.getBoolean("list_page_buttons",true)&&Arrays.asList("notifications","photo","album","trash").contains(name)){ScrollView target=scrollHost;LinearLayout steps=horizontal();Button up=button(getString(R.string.ui_previous_c4ae4b),surface,ink,()->target.smoothScrollBy(0,-Math.max(dp(64),target.getHeight()-dp(64))));Button down=button(getString(R.string.ui_next_5f6405),surface,ink,()->target.smoothScrollBy(0,Math.max(dp(64),target.getHeight()-dp(64))));addNav(steps,up,0);addNav(steps,down,8);root.addView(steps);}
-            LinearLayout nav=horizontal();nav.setPadding(dp(12),dp(4),dp(12),dp(6));
-            Button back=button(getString(R.string.ui_back_83c968),surface,ink,this::navigateBack);back.setContentDescription(getString(R.string.ui_back_to_previous_screen_6f9945));
-            Button homeButton=button(getString(R.string.ui_home_70f8bb),accent,onAccent,this::home);homeButton.setContentDescription(getString(R.string.ui_back_to_home_5b9dca));
-            design.navigation(back,false);design.navigation(homeButton,true);addNav(nav,back,0);addNav(nav,homeButton,8);
+            LinearLayout nav=horizontal();bottomNav=nav;nav.setPadding(dp(10),dp(3),dp(10),dp(4));
+            nav.addView(navButton(R.string.ui_back_83c968,R.drawable.ic_back,false,this::navigateBack),navParams(0));
+            nav.addView(navButton(R.string.ui_home_70f8bb,R.drawable.ic_home,true,this::home),navParams(6));
             LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(contentWidth==0?-1:dp(contentWidth),-2);np.gravity=Gravity.CENTER_HORIZONTAL;root.addView(nav,np);
             root.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{if(Build.VERSION.SDK_INT>=30&&v.getRootWindowInsets()!=null){boolean ime=v.getRootWindowInsets().isVisible(WindowInsets.Type.ime());int visibility=ime?View.GONE:View.VISIBLE;if(nav.getVisibility()!=visibility)nav.setVisibility(visibility);}});
         }
         setContentView(root);
         root.requestApplyInsets();
-        if(resumed&&!prefs.getBoolean("reduce_motion",false)&&!"home".equals(name)){body.setAlpha(0.85f);body.animate().alpha(1f).setDuration(130).start();}
+        if(resumed&&!prefs.getBoolean("reduce_motion",false)&&!Arrays.asList("home","photo","trash").contains(name)){body.setAlpha(0.85f);body.animate().alpha(1f).setDuration(130).start();}
     }
     
+    LinearLayout.LayoutParams navParams(int margin){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));return p;}
+    Button navButton(int label,int icon,boolean home,Runnable action){Button b=button(getString(label),surface,ink,action);design.navigation(b,home);compactControl(b,icon,getString(label),prefs.getBoolean("nav_labels",false));return b;}
+    void compactControl(Button b,int icon,String label,boolean showLabel){b.setContentDescription(label);b.setText(showLabel?label:"");b.setMinLines(0);b.setMaxLines(2);b.setTextSize(14*scale);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));b.setMinWidth(dp(48));b.setMinimumWidth(dp(48));b.setPadding(dp(4),dp(5),dp(4),dp(5));b.setGravity(Gravity.CENTER);Drawable d=ColorfulArt.icon(this,icon,b.getCurrentTextColor());d.setBounds(0,0,dp(28),dp(28));b.setCompoundDrawablesRelative(null,null,null,null);b.setCompoundDrawables(null,d,null,null);b.setCompoundDrawablePadding(showLabel?dp(2):0);}
+    void mediaNavigation(Runnable previous,Runnable next){if(bottomNav==null)return;Button p=navButton(R.string.ui_previous_4dfefd,R.drawable.ic_chevron_left,false,previous==null?()->{}:previous);Button n=navButton(R.string.ui_next_07f968,R.drawable.ic_chevron_right,false,next==null?()->{}:next);p.setEnabled(previous!=null);n.setEnabled(next!=null);bottomNav.addView(p,1,navParams(6));bottomNav.addView(n,2,navParams(6));}
     void addNav(LinearLayout row,Button button,int margin){
         button.setPadding(dp(6),dp(8),dp(6),dp(8));button.setMinHeight(dp(56));button.setMinimumHeight(dp(56));
         button.setTextSize(17*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));row.addView(button,p);
@@ -508,22 +514,7 @@ public class MainActivity extends Activity {
         dialog().setIcon(R.drawable.art_shield).setTitle(getString(R.string.ui_function_unavailable_2a6404)).setMessage(getString(R.string.ui_your_phone_cannot_open_this_function_you_c_96a89f)).setPositiveButton(getString(R.string.ui_ok_1896db), null).show();
     }
     
-    /** Ask the installed assistant; Android does not guarantee that it consumes QUERY. */
-    void weatherForecast() {
-        Intent assist=new Intent(Intent.ACTION_ASSIST).putExtra(SearchManager.QUERY,getString(R.string.ui_what_is_the_weather_forecast_for_today_and_4bd1bb));
-        if(launch(assist)) {
-            Toast.makeText(this,getString(R.string.ui_if_needed_ask_for_the_weather_forecast_for_6476bb),Toast.LENGTH_LONG).show();
-            return;
-        }
-        dialog().setTitle(getString(R.string.ui_assistant_unavailable_9b3ad5))
-            .setMessage(getString(R.string.ui_cannot_open_the_phone_assistant_you_can_se_59e118))
-            .setNegativeButton(getString(R.string.ui_cancel_6c3de5),null)
-            .setPositiveButton(getString(R.string.ui_search_forecast_417797),(d,w)->weatherSearch()).show();
-    }
-    void weatherSearch() {
-        if(launch(new Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY,getString(R.string.ui_what_is_the_weather_forecast_for_today_and_4bd1bb))))return;
-        external(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/search?q="+Uri.encode(getString(R.string.ui_what_is_the_weather_forecast_for_today_and_4bd1bb)))));
-    }
+    void weatherForecast(){assistant.run("weather",getString(R.string.ui_what_is_the_weather_forecast_for_today_and_4bd1bb));}
     void external(Intent i) {
         if (!launch(i)) unavailable();
     }
@@ -876,6 +867,8 @@ public class MainActivity extends Activity {
         action(getString(R.string.ui_keyboard_d99ab9),this::keyboardSettings);
         action(getString(R.string.ui_phone_398dc6),this::phoneSettings);
         action(getString(R.string.ui_photos_and_videos_501fcb),gallery::settings);
+        action(getString(R.string.ui_assistant_4bd9b3),assistant::settings);
+        toggle(getString(R.string.nav_labels),"nav_labels",false);
         action(getString(R.string.ui_advanced_settings_17abc6),this::advancedSettings);
     }
     void homeSettings(){start("home_settings",getString(R.string.ui_home_buttons_b667b2));
@@ -924,7 +917,6 @@ public class MainActivity extends Activity {
         toggle(getString(R.string.ui_reduce_animations_64ad5f),"reduce_motion",false);
         toggle(getString(R.string.ui_smart_touch_protection_home_75574e),"touch_guard",false);
         toggle(getString(R.string.ui_protect_home_edges_5b2c1f),"edge_guard",false);
-        toggle(getString(R.string.ui_previous_and_next_buttons_in_lists_4f09d2),"list_page_buttons",true);
         action(getString(R.string.ui_contact_photo_size_2a4a48),()->dialog().setTitle(getString(R.string.ui_contact_photos_b0f1ac)).setItems(new String[]{getString(R.string.ui_standard_2dfa66),getString(R.string.ui_large_4e81c7),getString(R.string.ui_very_large_5a16c2)},(d,w)->{prefs.edit().putInt("contact_photo_size",new int[]{48,64,80}[w]).apply();advancedSettings();}).show());
 
         if(Build.VERSION.SDK_INT>=31)toggle(getString(R.string.ui_android_dynamic_colors_caced9),"dynamic_colors",false);

@@ -491,4 +491,11 @@
     <string name="gallery_trash_option" formatted="false">"Кошик галереї"</string>
     <string name="gallery_disable_warning" formatted="false">"Фото й відео в кошику Essentia буде видалено назавжди. Вимкнути кошик?"</string>
     <string name="gallery_full_access" formatted="false">"Дозвольте повний доступ до фото й відео в налаштуваннях Android, щоб безпечно очистити кошик."</string>
+    <string name="nav_labels">Підписи навігації</string>
+    <string name="assistant_choose">Вибрати помічника</string>
+    <string name="assistant_test">Перевірити погоду</string>
+    <string name="assistant_shortcut">Прив’язати ярлик</string>
+    <string name="assistant_setup_needed">Спочатку налаштуйте та перевірте зовнішнього помічника або ярлик.</string>
+    <string name="assistant_limit">Помічник може проігнорувати запитання або вимагати ще одного натискання. Краще використовувати сумісну процедуру.</string>
+    <string name="assistant_shortcut_help">Установіть Essentia як головний екран за замовчуванням. Створіть ярлик у застосунку помічника та прив’яжіть його тут.</string>
 </resources>

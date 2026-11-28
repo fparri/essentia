@@ -149,3 +149,12 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - First gallery access: grant, deny, selected photos only (Android 14+), revoke and retry. Ensure thumbnails, video markers, album filtering, scrolling, zoom and navigation work.
 - On Android 11+: use disposable test images/videos only. Trash and restore, disable empty trash, disable populated trash, cancel the Android confirmation, revoke permissions, and ensure unrelated system trash and restored files remain untouched. Verify selected deletion and direct deletion when trash is off. Test Android 8–10 without trash. Test activity recreation during confirmation.
 - Confirm no new permissions, unchanged signing and application ID.
+
+## 0.9.16 — Fluid Navigation
+
+- Set hold to 1 second; use photos with many different dates, select/deselect rapidly and slowly, scroll while holding, cancel selection with Back; verify no flicker or unexpected scroll reset, no accidental share or delete.
+- Scroll several thousand items, switch photo/video and albums; verify no incorrect thumbnails during view recycling, sharpness and memory use. Test 320dp and large fonts; check empty albums and restricted media access.
+- Test viewer swipe and previous/next in the single bottom row; verify Back and Home. Test page boundaries in More, list scrolling, RTL, IME and navigation insets, optional labels and high contrast.
+- Test with Essentia as default Home, select Google in Assistant settings, try classic Assistant and Gemini separately, record whether question executes and speech is audible. Test Dicio and other installed ASSIST handlers if available. Do not count opening alone as success.
+- Create a Google Assistant weather routine and add its Home shortcut when offered, associate to Weather, test from Home. Repeat for an existing saved request. Test stale shortcut, removed provider, lost launcher role, unconfigured settings, no network; no system chooser from daily button.
+- Check tray/trash with disposable media only; cancel Android approval and verify tracked ownership and settings remain unchanged. Test app upgrade and old backup import.

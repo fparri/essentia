@@ -489,4 +489,11 @@
     <string name="gallery_trash_option" formatted="false">"Galeri çöp kutusu"</string>
     <string name="gallery_disable_warning" formatted="false">"Essentia çöp kutusundaki fotoğraflar ve videolar kalıcı olarak silinecek. Çöp kutusu kapatılsın mı?"</string>
     <string name="gallery_full_access" formatted="false">"Çöp kutusunu güvenle boşaltmak için Android ayarlarında fotoğraf ve videolara tam erişim izni verin."</string>
+    <string name="nav_labels">Gezinme etiketleri</string>
+    <string name="assistant_choose">Asistan seç</string>
+    <string name="assistant_test">Hava durumunu dene</string>
+    <string name="assistant_shortcut">Kısayol bağla</string>
+    <string name="assistant_setup_needed">Önce harici bir asistanı veya kısayolu ayarlayıp deneyin.</string>
+    <string name="assistant_limit">Asistan soruyu yok sayabilir veya başka bir dokunuş isteyebilir. Uyumlu bir rutin tercih edilir.</string>
+    <string name="assistant_shortcut_help">Essentia uygulamasını varsayılan ana ekran olarak ayarlayın. Asistan uygulamasında bir kısayol oluşturup burada bağlayın.</string>
 </resources>

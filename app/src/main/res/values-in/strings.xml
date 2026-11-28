@@ -488,4 +488,11 @@
     <string name="gallery_trash_option" formatted="false">"Sampah galeri"</string>
     <string name="gallery_disable_warning" formatted="false">"Foto dan video di sampah Essentia akan dihapus permanen. Nonaktifkan sampah?"</string>
     <string name="gallery_full_access" formatted="false">"Izinkan akses penuh ke foto dan video di setelan Android untuk mengosongkan sampah dengan aman."</string>
+    <string name="nav_labels">Label navigasi</string>
+    <string name="assistant_choose">Pilih asisten</string>
+    <string name="assistant_test">Uji cuaca</string>
+    <string name="assistant_shortcut">Tautkan pintasan</string>
+    <string name="assistant_setup_needed">Siapkan dan uji asisten eksternal atau pintasan terlebih dahulu.</string>
+    <string name="assistant_limit">Asisten mungkin mengabaikan pertanyaan atau meminta ketukan lain. Rutinitas yang kompatibel lebih baik.</string>
+    <string name="assistant_shortcut_help">Jadikan Essentia aplikasi layar utama bawaan. Buat pintasan di aplikasi asisten dan tautkan di sini.</string>
 </resources>
