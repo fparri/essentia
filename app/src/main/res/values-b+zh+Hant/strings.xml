@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">請先設定並測試外部助理或捷徑。</string>
     <string name="assistant_limit">助理可能忽略問題或需要再次點選。建議使用相容的例行程序。</string>
     <string name="assistant_shortcut_help">將 Essentia 設為預設主畫面。在助理應用程式建立捷徑並在此連結。</string>
+    <string name="native_shortcuts">捷徑</string>
+    <string name="shortcut_search">搜尋捷徑</string>
+    <string name="shortcut_test">試用捷徑</string>
+    <string name="system_assistant_help">請在 Android 設定中配置語音助理。</string>
 </resources>

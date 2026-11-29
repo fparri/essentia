@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Configura e prova prima un assistente esterno o una scorciatoia.</string>
     <string name="assistant_limit">L’assistente potrebbe ignorare la domanda o richiedere un altro tocco. Preferisci una routine compatibile.</string>
     <string name="assistant_shortcut_help">Imposta Essentia come Home predefinita. Crea una scorciatoia nell’app dell’assistente e associala qui.</string>
+    <string name="native_shortcuts">Scorciatoie</string>
+    <string name="shortcut_search">Cerca scorciatoie</string>
+    <string name="shortcut_test">Prova scorciatoia</string>
+    <string name="system_assistant_help">Imposta un assistente vocale nelle impostazioni Android.</string>
 </resources>

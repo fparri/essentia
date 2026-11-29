@@ -498,4 +498,8 @@
     <string name="assistant_setup_needed">Спочатку налаштуйте та перевірте зовнішнього помічника або ярлик.</string>
     <string name="assistant_limit">Помічник може проігнорувати запитання або вимагати ще одного натискання. Краще використовувати сумісну процедуру.</string>
     <string name="assistant_shortcut_help">Установіть Essentia як головний екран за замовчуванням. Створіть ярлик у застосунку помічника та прив’яжіть його тут.</string>
+    <string name="native_shortcuts">Ярлики</string>
+    <string name="shortcut_search">Пошук ярликів</string>
+    <string name="shortcut_test">Перевірити ярлик</string>
+    <string name="system_assistant_help">Налаштуйте голосового помічника в налаштуваннях Android.</string>
 </resources>

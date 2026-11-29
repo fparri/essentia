@@ -497,4 +497,8 @@
     <string name="assistant_setup_needed">Set up and test an external assistant or shortcut first.</string>
     <string name="assistant_limit">An assistant may ignore the question or require another tap. A compatible routine is preferable.</string>
     <string name="assistant_shortcut_help">Set Essentia as your default Home app. Create a shortcut in your assistant app and link it here.</string>
+    <string name="native_shortcuts">Shortcuts</string>
+    <string name="shortcut_search">Search shortcuts</string>
+    <string name="shortcut_test">Try shortcut</string>
+    <string name="system_assistant_help">Set a voice assistant in Android settings.</string>
 </resources>

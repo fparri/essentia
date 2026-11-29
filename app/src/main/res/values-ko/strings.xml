@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">먼저 외부 어시스턴트 또는 바로가기를 설정하고 테스트하세요.</string>
     <string name="assistant_limit">어시스턴트가 질문을 무시하거나 추가 터치를 요구할 수 있습니다. 호환되는 루틴을 권장합니다.</string>
     <string name="assistant_shortcut_help">Essentia를 기본 홈 앱으로 설정하세요. 어시스턴트 앱에서 바로가기를 만들고 여기에 연결하세요.</string>
+    <string name="native_shortcuts">바로가기</string>
+    <string name="shortcut_search">바로가기 검색</string>
+    <string name="shortcut_test">바로가기 시험</string>
+    <string name="system_assistant_help">Android 설정에서 음성 어시스턴트를 설정하세요.</string>
 </resources>

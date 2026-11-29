@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">请先设置并测试外部助手或快捷方式。</string>
     <string name="assistant_limit">助手可能忽略问题或需要再次点击。建议使用兼容的例程。</string>
     <string name="assistant_shortcut_help">将 Essentia 设为默认主屏幕。在助手应用中创建快捷方式并在此关联。</string>
+    <string name="native_shortcuts">快捷方式</string>
+    <string name="shortcut_search">搜索快捷方式</string>
+    <string name="shortcut_test">试用快捷方式</string>
+    <string name="system_assistant_help">请在 Android 设置中配置语音助手。</string>
 </resources>

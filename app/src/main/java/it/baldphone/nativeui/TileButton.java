@@ -10,7 +10,7 @@ final class TileButton extends Button {
     TileButton(MainActivity a){super(a);}
     @Override protected void onDraw(Canvas canvas){
         Drawable d=getCompoundDrawables()[1];
-        if(!tile||d==null){super.onDraw(canvas);return;}
+        if((!tile&&length()!=0)||d==null){super.onDraw(canvas);return;}
         float left=getPaddingLeft(), right=getWidth()-getPaddingRight(), top=getPaddingTop(), bottom=getHeight()-getPaddingBottom();
         Layout layout=getLayout(); boolean labeled=length()>0&&layout!=null;
         float band=labeled?Math.min(Math.max(layout.getHeight(),getLineHeight()*2),Math.max(0,(bottom-top)*.65f)):0;

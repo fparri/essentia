@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Önce harici bir asistanı veya kısayolu ayarlayıp deneyin.</string>
     <string name="assistant_limit">Asistan soruyu yok sayabilir veya başka bir dokunuş isteyebilir. Uyumlu bir rutin tercih edilir.</string>
     <string name="assistant_shortcut_help">Essentia uygulamasını varsayılan ana ekran olarak ayarlayın. Asistan uygulamasında bir kısayol oluşturup burada bağlayın.</string>
+    <string name="native_shortcuts">Kısayollar</string>
+    <string name="shortcut_search">Kısayol ara</string>
+    <string name="shortcut_test">Kısayolu dene</string>
+    <string name="system_assistant_help">Android ayarlarından bir sesli asistan ayarlayın.</string>
 </resources>

@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Configura y prueba primero un asistente externo o un acceso directo.</string>
     <string name="assistant_limit">El asistente puede ignorar la pregunta o requerir otro toque. Es preferible una rutina compatible.</string>
     <string name="assistant_shortcut_help">Configura Essentia como inicio predeterminado. Crea un acceso directo en la app del asistente y vincúlalo aquí.</string>
+    <string name="native_shortcuts">Accesos directos</string>
+    <string name="shortcut_search">Buscar accesos directos</string>
+    <string name="shortcut_test">Probar acceso directo</string>
+    <string name="system_assistant_help">Configura un asistente de voz en los ajustes de Android.</string>
 </resources>

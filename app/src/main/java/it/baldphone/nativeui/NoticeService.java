@@ -21,8 +21,8 @@ public final class NoticeService extends NotificationListenerService {
     @Override public void onListenerDisconnected(){if(connected==this)connected=null;changed();}
     @Override public void onDestroy(){if(connected==this)connected=null;changed();super.onDestroy();}
     static StatusBarNotification[] snapshot(){NoticeService s=connected;if(s!=null)try{StatusBarNotification[] rows=s.getActiveNotifications();return rows==null?new StatusBarNotification[0]:NotificationRules.visible(rows);}catch(RuntimeException ignored){}return new StatusBarNotification[0];}
-    @Override public void onNotificationPosted(StatusBarNotification n){Set<String> active=new HashSet<>();for(StatusBarNotification row:snapshot())active.add(identity(row));seen.retainAll(active);persist();changed();}
-    @Override public void onNotificationRemoved(StatusBarNotification n){seen.remove(identity(n));persist();changed();}
+    @Override public void onNotificationPosted(StatusBarNotification n){if(!seen.isEmpty()){Set<String> active=new HashSet<>();for(StatusBarNotification row:snapshot())active.add(identity(row));if(seen.retainAll(active))persist();}changed();}
+    @Override public void onNotificationRemoved(StatusBarNotification n){if(seen.remove(identity(n)))persist();changed();}
     static void markSeen(StatusBarNotification[] notifications){NoticeService s=connected;if(s!=null){boolean changed=false;for(StatusBarNotification n:notifications)changed|=s.seen.add(s.identity(n));if(changed){s.persist();changed();}}}
     static final class BadgeCounts {
         final int total,missed;private final Map<String,Integer> byPackage;

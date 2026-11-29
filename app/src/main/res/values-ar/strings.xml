@@ -500,4 +500,8 @@
     <string name="assistant_setup_needed">أعد إعداد مساعد خارجي أو اختصار واختبره أولاً.</string>
     <string name="assistant_limit">قد يتجاهل المساعد السؤال أو يتطلب نقرة أخرى. يُفضل استخدام إجراء روتيني متوافق.</string>
     <string name="assistant_shortcut_help">عيّن Essentia كتطبيق الشاشة الرئيسية الافتراضي. أنشئ اختصارًا في تطبيق المساعد واربطه هنا.</string>
+    <string name="native_shortcuts">الاختصارات</string>
+    <string name="shortcut_search">البحث في الاختصارات</string>
+    <string name="shortcut_test">تجربة الاختصار</string>
+    <string name="system_assistant_help">اضبط مساعدًا صوتيًا في إعدادات Android.</string>
 </resources>

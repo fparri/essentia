@@ -158,3 +158,35 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - Test with Essentia as default Home, select Google in Assistant settings, try classic Assistant and Gemini separately, record whether question executes and speech is audible. Test Dicio and other installed ASSIST handlers if available. Do not count opening alone as success.
 - Create a Google Assistant weather routine and add its Home shortcut when offered, associate to Weather, test from Home. Repeat for an existing saved request. Test stale shortcut, removed provider, lost launcher role, unconfigured settings, no network; no system chooser from daily button.
 - Check tray/trash with disposable media only; cancel Android approval and verify tracked ownership and settings remain unchanged. Test app upgrade and old backup import.
+
+## 0.9.17 — Refinement
+
+- Verify optical centering on Home settings, microphone, sound, gallery controls and navigation; labels on/off, RTL, large fonts, small screens, contrast mode. Check Home footer gap and badge position stability.
+- Select a system assistant (classic Google Assistant or Gemini where offered). Tap microphone with hold protection on/off. Verify system handler or clear unavailable message; no Essentia provider selector or weather tile.
+- Set Essentia as default Home. Search shortcuts by app name and action, including multiple words, check duplicate marker, test, add, rename, choose icon and color, move Home/More, remove, and import settings. Test pin request from publisher and a disabled/removed shortcut. Validate migration of previously mapped requests.
+- Gallery: select 20 test images without flicker, rotate display, return from viewer, test EXIF rotations, swipe, pinch and double tap with protection off. Check thumbnail cancellation after leaving gallery and re-entry after external edits. Test trash only with disposable files.
+- Test all protected controls: short press ignored, action at threshold, single haptic, no repeat while holding; incoming call, app switching and screen off cancel pending commands.
+- Verify call-log and notification badges update from changes, ringer and signal on Home, and no repeated timers when other screens or standby. Test time zone, SIM changes and permission revocation.
+
+### Energy comparison (Windows CMD with Android platform-tools)
+
+Use the same phone, brightness, charge range, network state, installed apps and workload. Compare 0.9.16 vs 0.9.17; do not treat Android battery estimates as precise power measurements. Use an isolated test phone; resetting batterystats clears system battery-stat history, not personal files. Unplug USB during each timed interval (wireless debugging or reconnect at end). Do not use USB charging during the measurement.
+
+```cmd
+adb devices
+adb shell dumpsys batterystats --reset
+adb shell dumpsys batterystats > before.txt
+```
+
+Run separately: 8 hours standby, 30 minutes Home visible, 15 minutes gallery, 15 minutes contacts/dialer, 60 minutes with another app foreground. After each interval reconnect and capture:
+
+```cmd
+adb shell dumpsys batterystats > after.txt
+adb shell dumpsys batterystats it.baldphone.nativeui > essentia.txt
+adb shell dumpsys meminfo it.baldphone.nativeui > memory.txt
+adb shell dumpsys gfxinfo it.baldphone.nativeui > frames.txt
+adb shell dumpsys alarm > alarms.txt
+adb shell dumpsys power > power.txt
+```
+
+Compare app UID CPU time, estimated power if reported, wake locks, background activity, alarms, memory and frame times. Repeat each scenario at least twice. Do not compare battery percentages alone or infer savings before measurements. Battery reports may contain sensitive device metadata: redact before sharing.

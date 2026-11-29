@@ -1,7 +1,7 @@
 # Essentia
 
 
-La Colorful UI usa icone vettoriali illustrate originali, colori stabili per funzione, tema blu scuro predefinito e controlli grandi. Restano disponibili i temi chiaro, di sistema e ad alto contrasto. L’icona meteo apre il servizio installato: non mostra dati meteo in tempo reale.
+La Colorful UI usa icone vettoriali illustrate originali, colori stabili per funzione, tema blu scuro predefinito e controlli grandi. Restano disponibili i temi chiaro, di sistema e ad alto contrasto. Il microfono apre l’assistente vocale di Android.
 
 **Il tuo smartphone, in semplicità.**
 
@@ -15,22 +15,22 @@ Essentia è una schermata Home gratuita e open source per Android, pensata per c
 - **Resta in contatto:** telefonate, contatti preferiti, WhatsApp, SMS e rubrica con indice alfabetico. Tocca una lettera per raggiungere direttamente i nomi corrispondenti.
 - **Le informazioni importanti:** chiamate perse, notifiche, batteria, modalità suoneria e tacche del segnale telefonico.
 - **Foto e ricordi:** scatta fotografie con la fotocamera del telefono, guarda foto e video, condividili e gestisci album e cestino quando Android lo consente.
-- **Strumenti quotidiani:** meteo tramite l’assistente del telefono, torcia, orologio, mappe e regolazioni rapide di luminosità e audio.
+- **Strumenti quotidiani:** assistente vocale di sistema, torcia, orologio, mappe e regolazioni rapide di luminosità e audio.
 - **Il tuo stile:** temi chiaro, scuro e ad alto contrasto, caratteri più grandi, collegamenti personalizzati e protezione facoltativa dai tocchi accidentali.
 
-Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni avanzate. Il pulsante si attiva automaticamente dopo il tempo scelto e vibra se il feedback è attivo. La protezione riguarda Essentia e la sua tastiera, non le altre app. Puoi salvare le richieste preferite nell’assistente o spostarle nella Home e in Altre funzioni.
+Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni → Protezione e accessibilità. Il pulsante si attiva automaticamente dopo il tempo scelto e vibra se il feedback è attivo. La protezione riguarda Essentia e la sua tastiera, non le altre app. Puoi aggiungere scorciatoie di altre app alla Home e ad Altre funzioni.
 
 Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica e altre funzioni esterne; non sostituisce il telefono di sistema né i servizi di emergenza.
 
-In Aspetto puoi scegliere icone illustrate o classiche indipendentemente dal tema. Nelle impostazioni Home puoi scegliere se mostrare per primi i contatti preferiti, con foto quando disponibili, e vedere un’anteprima della disposizione. In Impostazioni avanzate puoi esportare o importare una configurazione JSON: contiene anche nomi, numeri e richieste salvate, non foto o cronologia. Il file non è cifrato: conservalo al sicuro. In Impostazioni → Pulsanti Home puoi disattivare Mostra nomi delle app per ingrandire le icone nella Home e in Altre funzioni; i nomi dei contatti, delle richieste e dei siti rimangono visibili.
+In Aspetto puoi scegliere icone illustrate o classiche indipendentemente dal tema. Nelle impostazioni Home puoi scegliere se mostrare per primi i contatti preferiti, con foto quando disponibili, e vedere un’anteprima della disposizione. In Impostazioni puoi esportare o importare una configurazione JSON: contiene anche nomi, numeri e richieste salvate, non foto o cronologia. Il file non è cifrato: conservalo al sicuro. In Impostazioni → Pulsanti Home puoi disattivare Mostra nomi delle app per ingrandire le icone nella Home e in Altre funzioni; i nomi dei contatti, delle richieste e dei siti rimangono visibili.
 
 Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti compatibili, senza completare o chiamare automaticamente. Puoi disattivare i suggerimenti in Impostazioni → Telefono. La galleria apre direttamente le miniature e chiede l’accesso al primo utilizzo. Su Android 11 e successivi puoi disattivare il cestino in Impostazioni → Foto e video: gli elementi spostati nel cestino da Essentia 0.9.15 o successive vengono eliminati dopo conferma e autorizzazione Android; i file del cestino non identificabili e quelli di altre app non vengono cancellati automaticamente. Il cestino resta attivo se lo svuotamento non riesce.
 
 ## Come installarlo
 
-La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. La selezione aggiorna solo la foto e il contatore. La navigazione occupa una sola riga; le etichette si possono riattivare nelle impostazioni. In Impostazioni → Assistente scegli e prova un assistente esterno o associa una scorciatoia Android al meteo o a una richiesta preferita. Se selezioni l’app Google, l’assistente effettivo (Google Assistant classico o Gemini) dipende dalla sua configurazione. Alcuni assistenti ignorano la domanda precompilata o non rispondono a voce automaticamente; preferisci una routine compatibile. Imposta Essentia come Home predefinita prima di aggiungere una scorciatoia. Non viene introdotto alcun servizio meteo interno né accesso a Internet.
+La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.16 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.17 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -43,7 +43,7 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 478 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 489 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
 
 ## Rispetto della tua privacy
 

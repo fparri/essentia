@@ -498,4 +498,8 @@
     <string name="assistant_setup_needed">Сначала настройте и проверьте внешнего помощника или ярлык.</string>
     <string name="assistant_limit">Помощник может проигнорировать вопрос или потребовать еще одно нажатие. Лучше использовать совместимый сценарий.</string>
     <string name="assistant_shortcut_help">Назначьте Essentia главным экраном по умолчанию. Создайте ярлык в приложении помощника и свяжите его здесь.</string>
+    <string name="native_shortcuts">Ярлыки</string>
+    <string name="shortcut_search">Поиск ярлыков</string>
+    <string name="shortcut_test">Проверить ярлык</string>
+    <string name="system_assistant_help">Настройте голосового помощника в настройках Android.</string>
 </resources>

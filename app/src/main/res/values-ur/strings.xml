@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">پہلے بیرونی اسسٹنٹ یا شارٹ کٹ ترتیب دیں اور آزمائیں۔</string>
     <string name="assistant_limit">اسسٹنٹ سوال نظر انداز کر سکتا ہے یا ایک اور ٹیپ مانگ سکتا ہے۔ مطابقت رکھنے والا معمول بہتر ہے۔</string>
     <string name="assistant_shortcut_help">Essentia کو ڈیفالٹ ہوم ایپ بنائیں۔ اسسٹنٹ ایپ میں شارٹ کٹ بنائیں اور یہاں جوڑیں۔</string>
+    <string name="native_shortcuts">شارٹ کٹس</string>
+    <string name="shortcut_search">شارٹ کٹس تلاش کریں</string>
+    <string name="shortcut_test">شارٹ کٹ آزمائیں</string>
+    <string name="system_assistant_help">Android کی ترتیبات میں صوتی معاون مقرر کریں۔</string>
 </resources>

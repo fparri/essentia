@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Configure e teste primeiro um assistente externo ou um atalho.</string>
     <string name="assistant_limit">O assistente pode ignorar a pergunta ou exigir outro toque. Prefira uma rotina compatível.</string>
     <string name="assistant_shortcut_help">Defina Essentia como início padrão. Crie um atalho no aplicativo do assistente e associe-o aqui.</string>
+    <string name="native_shortcuts">Atalhos</string>
+    <string name="shortcut_search">Pesquisar atalhos</string>
+    <string name="shortcut_test">Testar atalho</string>
+    <string name="system_assistant_help">Configure um assistente de voz nas configurações do Android.</string>
 </resources>

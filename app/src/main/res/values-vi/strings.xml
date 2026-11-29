@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">Trước tiên hãy thiết lập và thử trợ lý bên ngoài hoặc lối tắt.</string>
     <string name="assistant_limit">Trợ lý có thể bỏ qua câu hỏi hoặc yêu cầu chạm thêm. Nên dùng quy trình tương thích.</string>
     <string name="assistant_shortcut_help">Đặt Essentia làm ứng dụng màn hình chính mặc định. Tạo lối tắt trong ứng dụng trợ lý và liên kết tại đây.</string>
+    <string name="native_shortcuts">Lối tắt</string>
+    <string name="shortcut_search">Tìm lối tắt</string>
+    <string name="shortcut_test">Thử lối tắt</string>
+    <string name="system_assistant_help">Thiết lập trợ lý giọng nói trong cài đặt Android.</string>
 </resources>

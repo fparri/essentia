@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">まず外部アシスタントまたはショートカットを設定してテストしてください。</string>
     <string name="assistant_limit">アシスタントが質問を無視したり、追加の操作を求めたりする場合があります。対応するルーティンを推奨します。</string>
     <string name="assistant_shortcut_help">Essentia を既定のホームに設定します。アシスタントアプリでショートカットを作成し、ここで関連付けます。</string>
+    <string name="native_shortcuts">ショートカット</string>
+    <string name="shortcut_search">ショートカットを検索</string>
+    <string name="shortcut_test">ショートカットを試す</string>
+    <string name="system_assistant_help">Android の設定で音声アシスタントを設定してください。</string>
 </resources>

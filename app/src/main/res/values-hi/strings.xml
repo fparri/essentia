@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">पहले बाहरी सहायक या शॉर्टकट सेट करें और जाँचें।</string>
     <string name="assistant_limit">सहायक सवाल को अनदेखा कर सकता है या एक और टैप माँग सकता है। संगत रूटीन बेहतर है।</string>
     <string name="assistant_shortcut_help">Essentia को डिफ़ॉल्ट होम ऐप बनाएँ। सहायक ऐप में शॉर्टकट बनाएँ और यहाँ जोड़ें।</string>
+    <string name="native_shortcuts">शॉर्टकट</string>
+    <string name="shortcut_search">शॉर्टकट खोजें</string>
+    <string name="shortcut_test">शॉर्टकट आज़माएँ</string>
+    <string name="system_assistant_help">Android सेटिंग में वॉइस असिस्टेंट सेट करें।</string>
 </resources>

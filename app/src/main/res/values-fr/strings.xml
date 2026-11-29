@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Configurez et testez d’abord un assistant externe ou un raccourci.</string>
     <string name="assistant_limit">L’assistant peut ignorer la question ou demander un autre appui. Préférez une routine compatible.</string>
     <string name="assistant_shortcut_help">Définissez Essentia comme écran d’accueil par défaut. Créez un raccourci dans l’application de l’assistant et associez-le ici.</string>
+    <string name="native_shortcuts">Raccourcis</string>
+    <string name="shortcut_search">Rechercher des raccourcis</string>
+    <string name="shortcut_test">Tester le raccourci</string>
+    <string name="system_assistant_help">Configurez un assistant vocal dans les paramètres Android.</string>
 </resources>

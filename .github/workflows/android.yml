@@ -92,10 +92,14 @@ jobs:
           fi
           signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           release=app/build/outputs/apk/release
+          version=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]] || { echo '::error::Invalid or missing versionName in app/build.gradle'; exit 1; }
+          apk="$release/Essentia-$version.apk"
           # apksigner selects the alias automatically when there is only one signing key.
-          "$signer" sign --ks "$key" --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$release/app-release-signed.apk" "$release/app-release-unsigned.apk"
+          "$signer" sign --ks "$key" --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$apk" "$release/app-release-unsigned.apk"
           unset KS_PASS
-          "$signer" verify --verbose --print-certs "$release/app-release-signed.apk"
+          "$signer" verify --verbose --print-certs "$apk"
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
           echo "signed=true" >> "$GITHUB_OUTPUT"
       - name: Report release runtime dependencies
         run: |
@@ -119,7 +123,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Essentia-signed
-          path: app/build/outputs/apk/release/app-release-signed.apk
+          path: ${{ steps.sign.outputs.apk_path }}
           if-no-files-found: error
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -145,8 +149,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="release/Essentia-${GITHUB_REF_NAME}.apk"
-          mv release/app-release-signed.apk "$apk"
+          apk="release/Essentia-${GITHUB_REF_NAME#v}.apk"
+          test -f "$apk"
           (cd release && sha256sum "$(basename "$apk")" > SHA256SUMS.txt)
           args=(--verify-tag --title "Essentia ${GITHUB_REF_NAME}" --notes-file docs/RELEASE_NOTES.md)
           if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi

@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">Richten Sie zuerst einen externen Assistenten oder eine Verknüpfung ein und testen Sie diese.</string>
     <string name="assistant_limit">Der Assistent kann die Frage ignorieren oder ein weiteres Tippen erfordern. Eine kompatible Routine ist vorzuziehen.</string>
     <string name="assistant_shortcut_help">Legen Sie Essentia als Standard-Startbildschirm fest. Erstellen Sie eine Verknüpfung in der Assistenten-App und ordnen Sie sie hier zu.</string>
+    <string name="native_shortcuts">Verknüpfungen</string>
+    <string name="shortcut_search">Verknüpfungen suchen</string>
+    <string name="shortcut_test">Verknüpfung testen</string>
+    <string name="system_assistant_help">Richten Sie einen Sprachassistenten in den Android-Einstellungen ein.</string>
 </resources>

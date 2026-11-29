@@ -1,34 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 package it.baldphone.nativeui;
-import android.app.SearchManager;
-import android.content.*;
-import android.content.pm.*;
-import android.os.Process;
-import android.widget.*;
-import java.util.*;
-
-/** Explicit external assistant and Android launcher shortcuts. No implicit daily resolver. */
+import android.content.Intent;
+/** System voice command only, following the original BaldPhone contract. */
 final class ExternalAssistant {
     private final MainActivity a;
-    private static final String COMPONENT="assistant_component", PACKAGE="assistant_shortcut_package:", ID="assistant_shortcut_id:", LABEL="assistant_shortcut_label:";
     ExternalAssistant(MainActivity a){this.a=a;}
-    private LauncherApps launcher(){return a.getSystemService(LauncherApps.class);}
-    private String query(){return a.getString(R.string.ui_what_is_the_weather_forecast_for_today_and_4bd1bb);}
-    private List<ResolveInfo> providers(){List<ResolveInfo> found=a.getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_ASSIST),PackageManager.MATCH_DEFAULT_ONLY);List<ResolveInfo> out=new ArrayList<>();Set<String> seen=new HashSet<>();for(ResolveInfo r:found)if(r.activityInfo!=null&&r.activityInfo.exported&&!a.getPackageName().equals(r.activityInfo.packageName)&&seen.add(r.activityInfo.packageName+"/"+r.activityInfo.name))out.add(r);out.sort(Comparator.comparing(r->r.loadLabel(a.getPackageManager()).toString(),String.CASE_INSENSITIVE_ORDER));return out;}
-    private ComponentName configured(){return ComponentName.unflattenFromString(a.prefs.getString(COMPONENT,""));}
-    private boolean launchQuery(String question){ComponentName target=configured();if(target==null)return false;for(ResolveInfo r:providers())if(target.equals(new ComponentName(r.activityInfo.packageName,r.activityInfo.name)))return a.launch(new Intent(Intent.ACTION_ASSIST).setComponent(target).putExtra(SearchManager.QUERY,question));return false;}
-    private boolean launchShortcut(String key){String pkg=a.prefs.getString(PACKAGE+key,""),id=a.prefs.getString(ID+key,"");if(pkg.isEmpty()||id.isEmpty())return false;try{LauncherApps l=launcher();if(l==null||!l.hasShortcutHostPermission())return false;l.startShortcut(pkg,id,null,null,Process.myUserHandle());return true;}catch(RuntimeException e){return false;}}
-    void run(String key,String question){if(a.prefs.contains(ID+key)){if(launchShortcut(key))return;failure();return;}if(!launchQuery(question))failure();}
-    void freeQuery(String question){if(!launchQuery(question))failure();}
-    private void failure(){a.dialog().setTitle(a.getString(R.string.ui_assistant_unavailable_9b3ad5)).setMessage(a.getString(R.string.assistant_setup_needed)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_settings_8f710a),(d,w)->settings()).show();}
-    void settings(){a.start("assistant_settings",a.getString(R.string.ui_assistant_4bd9b3));ComponentName target=configured();String current=a.getString(R.string.ui_off_7cb66d);if(target!=null){current=target.getPackageName();for(ResolveInfo r:providers())if(target.equals(new ComponentName(r.activityInfo.packageName,r.activityInfo.name))){current=r.loadLabel(a.getPackageManager()).toString();break;}}a.action(a.getString(R.string.assistant_choose)+" · "+current,this::chooseProvider);a.action(a.getString(R.string.assistant_test),()->run("weather",query()));a.info(a.getString(R.string.assistant_limit));a.heading(a.getString(R.string.ui_weather_341cfb));mapping("weather",a.getString(R.string.ui_weather_341cfb));a.heading(a.getString(R.string.ess_voice_favorites));for(String key:a.requests.keys())mapping(key,a.requests.name(key));}
-    private void chooseProvider(){List<ResolveInfo> options=providers();List<String> labels=new ArrayList<>();labels.add(a.getString(R.string.ui_off_7cb66d));for(ResolveInfo r:options)labels.add(r.loadLabel(a.getPackageManager()).toString());a.dialog().setTitle(a.getString(R.string.assistant_choose)).setItems(labels.toArray(new String[0]),(d,w)->{if(w==0)a.prefs.edit().remove(COMPONENT).apply();else{ResolveInfo r=options.get(w-1);a.prefs.edit().putString(COMPONENT,new ComponentName(r.activityInfo.packageName,r.activityInfo.name).flattenToString()).apply();}settings();}).show();}
-    private void mapping(String key,String title){String name=a.prefs.getString(LABEL+key,"");a.action(title+(name.isEmpty()?"":" · "+name),()->chooseShortcut(key));}
-    private List<ShortcutInfo> shortcuts(){try{LauncherApps l=launcher();if(l==null||!l.hasShortcutHostPermission())return Collections.emptyList();List<ShortcutInfo> found=l.getShortcuts(new LauncherApps.ShortcutQuery().setQueryFlags(LauncherApps.ShortcutQuery.FLAG_MATCH_PINNED|LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC|LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST),Process.myUserHandle());List<ShortcutInfo> out=new ArrayList<>();if(found!=null)for(ShortcutInfo info:found)if(info.isEnabled())out.add(info);out.sort(Comparator.comparing(i->String.valueOf(i.getShortLabel()),String.CASE_INSENSITIVE_ORDER));return out;}catch(RuntimeException e){return Collections.emptyList();}}
-    private String label(ShortcutInfo info){return String.valueOf(info.getShortLabel());}
-    private void save(String key,ShortcutInfo info){a.prefs.edit().putString(PACKAGE+key,info.getPackage()).putString(ID+key,info.getId()).putString(LABEL+key,label(info)).apply();}
-    void remove(String key){a.prefs.edit().remove(PACKAGE+key).remove(ID+key).remove(LABEL+key).apply();}
-    private void chooseShortcut(String key){List<ShortcutInfo> options=shortcuts();if(options.isEmpty()){a.dialog().setTitle(a.getString(R.string.assistant_shortcut)).setMessage(a.getString(R.string.assistant_shortcut_help)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_remove_9b4acd),(d,w)->{remove(key);settings();}).show();return;}List<String> labels=new ArrayList<>();labels.add(a.getString(R.string.ui_remove_9b4acd));for(ShortcutInfo info:options)labels.add(label(info)+" · "+info.getPackage());a.dialog().setTitle(a.getString(R.string.assistant_shortcut)).setItems(labels.toArray(new String[0]),(d,w)->{if(w==0)remove(key);else save(key,options.get(w-1));settings();}).show();}
-    boolean hasMapping(String key){return a.prefs.contains(ID+key);}
-    void receivePin(Intent intent){if(intent==null||!LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT.equals(intent.getAction()))return;try{LauncherApps l=launcher();LauncherApps.PinItemRequest request=l==null?null:l.getPinItemRequest(intent);if(request==null||!request.isValid()||request.getRequestType()!=LauncherApps.PinItemRequest.REQUEST_TYPE_SHORTCUT)return;ShortcutInfo info=request.getShortcutInfo();if(info==null||!Process.myUserHandle().equals(info.getUserHandle()))return;List<String> keys=new ArrayList<>(),names=new ArrayList<>();keys.add("weather");names.add(a.getString(R.string.ui_weather_341cfb));for(String key:a.requests.keys()){keys.add(key);names.add(a.requests.name(key));}a.dialog().setTitle(label(info)+" · "+a.getString(R.string.assistant_shortcut)).setItems(names.toArray(new String[0]),(d,w)->{try{if(request.isValid()&&request.accept()){save(keys.get(w),info);settings();}else failure();}catch(RuntimeException e){failure();}}).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).show();}catch(RuntimeException e){failure();}}
+    void open(){if(!a.launch(new Intent(Intent.ACTION_VOICE_COMMAND).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))a.message(a.getString(R.string.ui_assistant_unavailable_9b3ad5),a.getString(R.string.system_assistant_help));}
+    boolean hasMapping(String key){return a.prefs.contains("assistant_shortcut_id:"+key);}
+    void run(String key,String question){if(hasMapping(key)){if(!a.shortcuts.launchNative(a.prefs.getString("assistant_shortcut_package:"+key,""),a.prefs.getString("assistant_shortcut_id:"+key,"")))a.shortcuts.unavailableShortcut();}else freeQuery(question);}
+    void freeQuery(String question){a.dialog().setTitle(a.getString(R.string.ui_assistant_4bd9b3)).setMessage(question).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_assistant_4bd9b3),(d,w)->open()).show();}
+    void remove(String key){a.prefs.edit().remove("assistant_shortcut_package:"+key).remove("assistant_shortcut_id:"+key).remove("assistant_shortcut_label:"+key).apply();}
+    void receivePin(Intent i){a.shortcuts.receivePin(i);}
 }

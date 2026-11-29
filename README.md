@@ -1,7 +1,7 @@
 # Essentia
 
 
-The Colorful UI uses original illustrated vector icons, stable function colors, a navy default theme, large controls and shorter labels. Light, system and high-contrast themes remain available. The weather shortcut opens the installed service; it does not display live weather.
+The Colorful UI uses original illustrated vector icons, stable function colors, a navy default theme, large controls and shorter labels. Light, system and high-contrast themes remain available. The microphone opens the Android system voice assistant.
 
 **Your smartphone, simply.**
 
@@ -15,7 +15,7 @@ Essentia is a free, open-source home screen for Android. It is designed for anyo
 - **Stay connected:** make calls, find contacts by tapping a letter in the contact list, keep favorites close, and open WhatsApp and text messages.
 - **Never miss the important things:** find missed calls and notifications; see battery level, ringtone mode and available network information.
 - **Enjoy your photos:** take pictures with your phone camera, browse photos and videos, share them, and manage albums and trash where Android allows it.
-- **Everyday tools:** weather through your phone's assistant, flashlight, clock, maps and quick controls for brightness and sound.
+- **Everyday tools:** system voice assistant, flashlight, clock, maps and quick controls for brightness and sound.
 - **Make it yours:** choose light, dark or high-contrast colors, larger text, shortcuts and optional protection against accidental taps.
 
 The phone, messaging, camera, maps and other external apps remain available through Android. Essentia does not replace the system phone or emergency services.
@@ -26,9 +26,9 @@ The dial pad fills available space and suggests matching contacts after three di
 
 ## Get Essentia
 
-The gallery uses continuous scrolling, reusable rows and thumbnails sized to the display. Selection updates only the chosen photo and counter. Navigation uses one compact row; labels can be enabled in Settings. In Settings → Assistant, choose and test an external assistant or link a native Android shortcut to Weather or a saved request. If the Google app is selected, the actual assistant (classic Google Assistant or Gemini) depends on its own configuration. Some providers ignore a prefilled question or do not speak automatically; compatible routines are preferable. Set Essentia as default Home before adding a routine shortcut. No built-in weather service or new network permission is used.
+The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone opens the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position. Older saved text requests without a shortcut are retained, but must be spoken to the assistant; text is not submitted automatically.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.16, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.17, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -37,13 +37,13 @@ Essentia is intended for Android 8.0 and later. This is **version 0.9.16, an int
 
 You can return to your previous home screen at any time through Android's default apps settings. If updating from BaldPhone Native, keep the existing installation and use an APK signed with the same key to retain its settings. Do not uninstall the previous app unless you have accepted the possible loss of its settings.
 
-To prevent accidental taps, enable hold-to-activate in Advanced settings. Buttons activate at the selected duration, with optional haptic feedback. This applies to Essentia and its optional keyboard, not other apps. Favorite requests can be saved in the assistant, Home or More functions.
+To prevent accidental taps, enable hold-to-activate in Settings → Protection and accessibility. Buttons activate at the selected duration, with optional haptic feedback. This applies to Essentia and its optional keyboard, not other apps. App shortcuts can be added to Home or More functions.
 
 ## Languages
 
 Essentia follows your Android language automatically. Its text catalog is available in 20 languages: English, Italian, Spanish, Portuguese, French, German, Chinese (simplified and traditional), Hindi, Arabic, Russian, Indonesian, Japanese, Bengali, Urdu, Turkish, Korean, Vietnamese, Polish, Thai and Ukrainian.
 
-All 478 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
+All 489 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
 
 ## Privacy first
 

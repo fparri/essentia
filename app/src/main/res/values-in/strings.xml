@@ -495,4 +495,8 @@
     <string name="assistant_setup_needed">Siapkan dan uji asisten eksternal atau pintasan terlebih dahulu.</string>
     <string name="assistant_limit">Asisten mungkin mengabaikan pertanyaan atau meminta ketukan lain. Rutinitas yang kompatibel lebih baik.</string>
     <string name="assistant_shortcut_help">Jadikan Essentia aplikasi layar utama bawaan. Buat pintasan di aplikasi asisten dan tautkan di sini.</string>
+    <string name="native_shortcuts">Pintasan</string>
+    <string name="shortcut_search">Cari pintasan</string>
+    <string name="shortcut_test">Coba pintasan</string>
+    <string name="system_assistant_help">Atur asisten suara di pengaturan Android.</string>
 </resources>

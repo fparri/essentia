@@ -498,4 +498,8 @@
     <string name="assistant_setup_needed">Najpierw skonfiguruj i przetestuj zewnętrznego asystenta lub skrót.</string>
     <string name="assistant_limit">Asystent może zignorować pytanie lub wymagać kolejnego dotknięcia. Lepiej użyć zgodnej procedury.</string>
     <string name="assistant_shortcut_help">Ustaw Essentia jako domyślny ekran główny. Utwórz skrót w aplikacji asystenta i połącz go tutaj.</string>
+    <string name="native_shortcuts">Skróty</string>
+    <string name="shortcut_search">Szukaj skrótów</string>
+    <string name="shortcut_test">Wypróbuj skrót</string>
+    <string name="system_assistant_help">Ustaw asystenta głosowego w ustawieniach Androida.</string>
 </resources>

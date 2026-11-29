@@ -496,4 +496,8 @@
     <string name="assistant_setup_needed">প্রথমে বাইরের সহকারী বা শর্টকাট সেট করে পরীক্ষা করুন।</string>
     <string name="assistant_limit">সহকারী প্রশ্ন উপেক্ষা করতে পারে বা আবার ট্যাপ করতে বলতে পারে। সামঞ্জস্যপূর্ণ রুটিন ভালো।</string>
     <string name="assistant_shortcut_help">Essentia-কে ডিফল্ট হোম অ্যাপ করুন। সহকারী অ্যাপে শর্টকাট তৈরি করে এখানে যুক্ত করুন।</string>
+    <string name="native_shortcuts">শর্টকাট</string>
+    <string name="shortcut_search">শর্টকাট খুঁজুন</string>
+    <string name="shortcut_test">শর্টকাট পরীক্ষা করুন</string>
+    <string name="system_assistant_help">Android সেটিংসে ভয়েস সহকারী সেট করুন।</string>
 </resources>
