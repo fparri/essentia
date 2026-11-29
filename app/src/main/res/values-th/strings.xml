@@ -73,7 +73,7 @@
     <string name="ui_calls_e305cd" formatted="false">"การโทร · "</string>
     <string name="ui_camera_28dd22" formatted="false">"กล้อง"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"ยกเลิก"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"เปิดผู้ช่วยของโทรศัพท์ไม่ได้ คุณสามารถค้นหาพยากรณ์อากาศในเบราว์เซอร์ได้"</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"ไม่สามารถเล่นวิดีโอนี้ได้"</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"ไม่อนุญาตให้เปลี่ยน"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"เปลี่ยนรูปภาพ"</string>
@@ -257,7 +257,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"ออฟไลน์"</string>
     <string name="ui_ok_1896db" formatted="false">"ตกลง"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"เก่าสุดก่อน"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"การรู้จำเสียงในอุปกรณ์ไม่พร้อมใช้งาน คุณสามารถใช้การรู้จำเสียงของ Android ซึ่งอาจประมวลผลเสียงออนไลน์"</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"หนึ่งคอลัมน์"</string>
     <string name="ui_open_65c3dd" formatted="false">"เปิด "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"เปิดนาฬิกาและนาฬิกาจับเวลา"</string>
@@ -403,7 +403,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"หากต้องการลบบน Android รุ่นนี้ ให้อนุญาตการเขียนแล้วลองอีกครั้ง"</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"เพื่อลบรูปภาพหรือวิดีโอที่คุณเลือกหลังจากยืนยัน"</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"เพื่อแสดงรายชื่อและค้นหาหมายเลข"</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"เพื่อฟังคำสั่งเสียงที่คุณเลือกพูด"</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"เพื่อบันทึกหรือเชื่อมโยงเฉพาะรายชื่อที่คุณเลือกแก้ไข"</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"เพื่อแสดงรูปภาพและวิดีโอที่ Android อนุญาตให้ดู"</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"เพื่อแสดงการโทรล่าสุดและสายที่ไม่ได้รับ คุณยังใช้แอปโทรศัพท์ของระบบได้"</string>
@@ -486,14 +486,21 @@
     <string name="gallery_disable_warning" formatted="false">"รูปภาพและวิดีโอในถังขยะของ Essentia จะถูกลบถาวร ปิดถังขยะหรือไม่"</string>
     <string name="gallery_full_access" formatted="false">"อนุญาตการเข้าถึงรูปภาพและวิดีโอทั้งหมดในการตั้งค่า Android เพื่อล้างถังขยะอย่างปลอดภัย"</string>
     <string name="nav_labels">ป้ายกำกับการนำทาง</string>
-    <string name="assistant_choose">เลือกผู้ช่วย</string>
-    <string name="assistant_test">ทดสอบสภาพอากาศ</string>
-    <string name="assistant_shortcut">เชื่อมโยงทางลัด</string>
-    <string name="assistant_setup_needed">ตั้งค่าและทดสอบผู้ช่วยภายนอกหรือทางลัดก่อน</string>
-    <string name="assistant_limit">ผู้ช่วยอาจไม่รับคำถามหรือต้องแตะอีกครั้ง ควรใช้กิจวัตรที่รองรับ</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">ตั้ง Essentia เป็นแอปหน้าหลักเริ่มต้น สร้างทางลัดในแอปผู้ช่วยแล้วเชื่อมโยงที่นี่</string>
     <string name="native_shortcuts">ทางลัด</string>
     <string name="shortcut_search">ค้นหาทางลัด</string>
     <string name="shortcut_test">ลองใช้ทางลัด</string>
     <string name="system_assistant_help">ตั้งค่าผู้ช่วยเสียงในการตั้งค่า Android</string>
+    <string name="assistant_diagnostics">"การวินิจฉัยผู้ช่วย"</string>
+    <string name="assistant_diagnostics_help">"ทดสอบทีละวิธีแล้วกลับมาบันทึกผล การเริ่มฟังเท่านั้นที่ยืนยันความเข้ากันได้ การทดสอบโดยตรงอาจแสดงตัวเลือกแอป"</string>
+    <string name="assistant_diagnostics_normal">"ทดสอบไมโครโฟนหน้าหลัก"</string>
+    <string name="assistant_diagnostics_listening">"ไมโครโฟนกำลังฟัง"</string>
+    <string name="assistant_diagnostics_not_listening">"ไม่ฟังหรือไม่มีหน้าจอ"</string>
+    <string name="assistant_diagnostics_chooser">"แสดงตัวเลือกแอป"</string>
+    <string name="assistant_diagnostics_copy">"คัดลอกรายงาน"</string>
 </resources>

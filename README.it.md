@@ -1,11 +1,11 @@
 # Essentia
 
 
-La Colorful UI usa icone vettoriali illustrate originali, colori stabili per funzione, tema blu scuro predefinito e controlli grandi. Restano disponibili i temi chiaro, di sistema e ad alto contrasto. Il microfono apre l’assistente vocale di Android.
+La Colorful UI usa icone vettoriali illustrate originali, colori stabili per funzione, tema blu scuro predefinito e controlli grandi. Restano disponibili i temi chiaro, di sistema e ad alto contrasto. Il microfono richiama l’assistente vocale configurato in Android, se il dispositivo lo consente.
 
 **Il tuo smartphone, in semplicità.**
 
-[English](README.md) · [Privacy](PRIVACY.md) · [Licenza](LICENSE)
+[English](README.md) · [Privacy](PRIVACY.md) · [Licenza](LICENSE) · [Ultima release stabile](https://github.com/fparri/essentia/releases/latest) · [Tutte le versioni e beta](https://github.com/fparri/essentia/releases)
 
 Essentia è una schermata Home gratuita e open source per Android, pensata per chi desidera un telefono più chiaro, tranquillo e semplice da usare. È particolarmente adatta alle persone anziane e a chi trova complicate le interfacce tradizionali. Rimani sempre tu a decidere come usare il telefono.
 
@@ -22,15 +22,15 @@ Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni �
 
 Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica e altre funzioni esterne; non sostituisce il telefono di sistema né i servizi di emergenza.
 
-In Aspetto puoi scegliere icone illustrate o classiche indipendentemente dal tema. Nelle impostazioni Home puoi scegliere se mostrare per primi i contatti preferiti, con foto quando disponibili, e vedere un’anteprima della disposizione. In Impostazioni puoi esportare o importare una configurazione JSON: contiene anche nomi, numeri e richieste salvate, non foto o cronologia. Il file non è cifrato: conservalo al sicuro. In Impostazioni → Pulsanti Home puoi disattivare Mostra nomi delle app per ingrandire le icone nella Home e in Altre funzioni; i nomi dei contatti, delle richieste e dei siti rimangono visibili.
+In Aspetto puoi scegliere icone illustrate o classiche indipendentemente dal tema. Nelle impostazioni Home puoi scegliere se mostrare per primi i contatti preferiti, con foto quando disponibili, e vedere un’anteprima della disposizione. In Impostazioni puoi esportare o importare una configurazione JSON: contiene anche nomi, numeri e richieste salvate, non foto o cronologia. Il file non è cifrato: conservalo al sicuro. In Impostazioni → Pulsanti Home puoi disattivare Mostra nomi delle app per ingrandire le icone nella Home e in Altre funzioni; i nomi dei contatti preferiti rimangono visibili.
 
 Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti compatibili, senza completare o chiamare automaticamente. Puoi disattivare i suggerimenti in Impostazioni → Telefono. La galleria apre direttamente le miniature e chiede l’accesso al primo utilizzo. Su Android 11 e successivi puoi disattivare il cestino in Impostazioni → Foto e video: gli elementi spostati nel cestino da Essentia 0.9.15 o successive vengono eliminati dopo conferma e autorizzazione Android; i file del cestino non identificabili e quelli di altre app non vengono cancellati automaticamente. Il cestino resta attivo se lo svuotamento non riesce.
 
 ## Come installarlo
 
-La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
+La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.18 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.19 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -43,7 +43,7 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 489 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 476 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
 
 ## Rispetto della tua privacy
 
@@ -57,4 +57,4 @@ Per segnalare un problema usa la sezione Issues del repository, indicando modell
 
 [Contribuisci alle traduzioni](docs/TRANSLATIONS.md) · [Informazioni tecniche](docs/DEVELOPER.md)
 
-La Home rispetta la scelta di 1–3 colonne, anche sui display stretti se le aree di tocco rimangono sufficienti. La visibilità dei nomi si applica anche alle scorciatoie; i preferiti conservano il nome. La batteria mostra verde (50–100%), giallo (21–49%) o rosso (0–20%) nel tema normale. Il microfono usa il gestore vocale Android con fallback ASSIST quando non è disponibile un gestore vocale compatibile.
+La Home rispetta la scelta di 1–3 colonne, anche sui display stretti se le aree di tocco rimangono sufficienti. La visibilità dei nomi si applica anche alle scorciatoie; i preferiti conservano il nome. La batteria mostra verde (50–100%), giallo (21–49%) o rosso (0–20%) nel tema normale. Il microfono tenta VOICE_ASSIST (sperimentale), VOICE_COMMAND e ASSIST per l’assistente configurato in Android. La compatibilità dipende dal dispositivo. In Impostazioni → Impostazioni avanzate → Diagnostica assistente puoi provare ogni metodo, annotare se il microfono è in ascolto e copiare il report. Non viene cambiato l’assistente predefinito. La diagnostica è temporanea e non viene inviata automaticamente.

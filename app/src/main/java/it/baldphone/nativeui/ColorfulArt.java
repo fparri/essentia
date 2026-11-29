@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 package it.baldphone.nativeui;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 /** Original layered vector artwork and stable function palettes. */
 final class ColorfulArt {

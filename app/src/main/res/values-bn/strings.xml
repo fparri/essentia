@@ -74,7 +74,7 @@
     <string name="ui_calls_e305cd" formatted="false">"কল · "</string>
     <string name="ui_camera_28dd22" formatted="false">"ক্যামেরা"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"বাতিল"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"ফোনের সহকারী খোলা যাচ্ছে না। ব্রাউজারে আবহাওয়ার পূর্বাভাস খুঁজতে পারেন।"</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"এই ভিডিও চালানো যাচ্ছে না।"</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"পরিবর্তনের অনুমতি নেই"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"ছবি বদলান"</string>
@@ -258,7 +258,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"অফলাইন"</string>
     <string name="ui_ok_1896db" formatted="false">"ঠিক আছে"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"পুরোনোগুলি আগে"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"ডিভাইসে কণ্ঠ শনাক্তকরণ পাওয়া যাচ্ছে না। Android-এর কণ্ঠ শনাক্তকরণ ব্যবহার করতে পারেন, যা অনলাইনে অডিও প্রক্রিয়া করতে পারে।"</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"এক কলাম"</string>
     <string name="ui_open_65c3dd" formatted="false">"খুলুন "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"ঘড়ি ও স্টপওয়াচ খুলুন"</string>
@@ -404,7 +404,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"এই Android সংস্করণে মুছতে লেখার অনুমতি দিয়ে আবার চেষ্টা করুন।"</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"নিশ্চিত করার পর আপনার বেছে নেওয়া ছবি বা ভিডিও মুছতে।"</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"পরিচিতি দেখাতে ও নম্বর খুঁজতে।"</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"আপনি যে কণ্ঠের নির্দেশ বলতে চান তা শুনতে।"</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"শুধু আপনি যে পরিচিতিগুলি সম্পাদনা করতে চান সেগুলি সংরক্ষণ বা যুক্ত করতে।"</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Android যে ছবি ও ভিডিও দেখার অনুমতি দেয় সেগুলি দেখাতে।"</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"সাম্প্রতিক ও মিসড কল দেখাতে। সিস্টেমের ফোন অ্যাপ ব্যবহার করতে পারবেন।"</string>
@@ -487,14 +487,21 @@
     <string name="gallery_disable_warning" formatted="false">"Essentia-এর ট্র্যাশে থাকা ছবি ও ভিডিও স্থায়ীভাবে মুছে যাবে। ট্র্যাশ বন্ধ করবেন?"</string>
     <string name="gallery_full_access" formatted="false">"ট্র্যাশ নিরাপদে খালি করতে Android সেটিংসে ছবি ও ভিডিওতে সম্পূর্ণ অ্যাক্সেস দিন।"</string>
     <string name="nav_labels">নেভিগেশন লেবেল</string>
-    <string name="assistant_choose">সহকারী বাছুন</string>
-    <string name="assistant_test">আবহাওয়া পরীক্ষা</string>
-    <string name="assistant_shortcut">শর্টকাট যুক্ত করুন</string>
-    <string name="assistant_setup_needed">প্রথমে বাইরের সহকারী বা শর্টকাট সেট করে পরীক্ষা করুন।</string>
-    <string name="assistant_limit">সহকারী প্রশ্ন উপেক্ষা করতে পারে বা আবার ট্যাপ করতে বলতে পারে। সামঞ্জস্যপূর্ণ রুটিন ভালো।</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Essentia-কে ডিফল্ট হোম অ্যাপ করুন। সহকারী অ্যাপে শর্টকাট তৈরি করে এখানে যুক্ত করুন।</string>
     <string name="native_shortcuts">শর্টকাট</string>
     <string name="shortcut_search">শর্টকাট খুঁজুন</string>
     <string name="shortcut_test">শর্টকাট পরীক্ষা করুন</string>
     <string name="system_assistant_help">Android সেটিংসে ভয়েস সহকারী সেট করুন।</string>
+    <string name="assistant_diagnostics">"সহায়কের নির্ণয়"</string>
+    <string name="assistant_diagnostics_help">"একবারে একটি পদ্ধতি পরীক্ষা করুন। ফিরে এসে ফল লিখুন। শুনতে শুরু করলেই সামঞ্জস্য নিশ্চিত হবে। সরাসরি পরীক্ষায় অ্যাপ বাছাই আসতে পারে।"</string>
+    <string name="assistant_diagnostics_normal">"হোম মাইক্রোফোন পরীক্ষা"</string>
+    <string name="assistant_diagnostics_listening">"মাইক্রোফোন শুনছে"</string>
+    <string name="assistant_diagnostics_not_listening">"শুনছে না বা পর্দা নেই"</string>
+    <string name="assistant_diagnostics_chooser">"অ্যাপ বাছাই দেখা গেছে"</string>
+    <string name="assistant_diagnostics_copy">"রিপোর্ট কপি করুন"</string>
 </resources>

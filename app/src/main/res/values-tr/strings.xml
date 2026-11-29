@@ -74,7 +74,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Aramalar · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Kamera"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"İptal"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Telefon asistanı açılamıyor. Hava durumunu tarayıcıda arayabilirsiniz."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Bu video oynatılamıyor."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Değişikliğe izin verilmiyor"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Fotoğrafı değiştir"</string>
@@ -258,7 +258,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Çevrimdışı"</string>
     <string name="ui_ok_1896db" formatted="false">"Tamam"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"En eski önce"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Cihazda tanıma kullanılamıyor. Sesi çevrimiçi işleyebilen Android ses tanımayı kullanabilirsiniz."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Bir sütun"</string>
     <string name="ui_open_65c3dd" formatted="false">"Aç "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Saat ve kronometreyi aç"</string>
@@ -404,7 +404,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Bu Android sürümünde silmek için yazma izni verin ve tekrar deneyin."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Onaydan sonra seçtiğiniz fotoğrafı veya videoyu silmek için."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Kişileri göstermek ve numara aramak için."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Söylemeyi seçtiğiniz sesli komutları dinlemek için."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Yalnızca düzenlemeyi seçtiğiniz kişileri kaydetmek veya bağlamak için."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Android\'in görmenize izin verdiği fotoğraf ve videoları göstermek için."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Son ve cevapsız aramaları göstermek için. Sistem telefon uygulamasını kullanmaya devam edebilirsiniz."</string>
@@ -487,14 +487,21 @@
     <string name="gallery_disable_warning" formatted="false">"Essentia çöp kutusundaki fotoğraflar ve videolar kalıcı olarak silinecek. Çöp kutusu kapatılsın mı?"</string>
     <string name="gallery_full_access" formatted="false">"Çöp kutusunu güvenle boşaltmak için Android ayarlarında fotoğraf ve videolara tam erişim izni verin."</string>
     <string name="nav_labels">Gezinme etiketleri</string>
-    <string name="assistant_choose">Asistan seç</string>
-    <string name="assistant_test">Hava durumunu dene</string>
-    <string name="assistant_shortcut">Kısayol bağla</string>
-    <string name="assistant_setup_needed">Önce harici bir asistanı veya kısayolu ayarlayıp deneyin.</string>
-    <string name="assistant_limit">Asistan soruyu yok sayabilir veya başka bir dokunuş isteyebilir. Uyumlu bir rutin tercih edilir.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Essentia uygulamasını varsayılan ana ekran olarak ayarlayın. Asistan uygulamasında bir kısayol oluşturup burada bağlayın.</string>
     <string name="native_shortcuts">Kısayollar</string>
     <string name="shortcut_search">Kısayol ara</string>
     <string name="shortcut_test">Kısayolu dene</string>
     <string name="system_assistant_help">Android ayarlarından bir sesli asistan ayarlayın.</string>
+    <string name="assistant_diagnostics">"Asistan tanılama"</string>
+    <string name="assistant_diagnostics_help">"Her seferinde bir yöntemi deneyin, dönüp sonucu kaydedin. Uyumluluğu yalnızca dinleme doğrular. Doğrudan testlerde uygulama seçici açılabilir."</string>
+    <string name="assistant_diagnostics_normal">"Ana ekran mikrofonunu dene"</string>
+    <string name="assistant_diagnostics_listening">"Mikrofon dinliyor"</string>
+    <string name="assistant_diagnostics_not_listening">"Dinleme veya ekran yok"</string>
+    <string name="assistant_diagnostics_chooser">"Uygulama seçici açıldı"</string>
+    <string name="assistant_diagnostics_copy">"Raporu kopyala"</string>
 </resources>

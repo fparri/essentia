@@ -74,7 +74,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Llamadas · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Cámara"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Cancelar"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"No se puede abrir el asistente del teléfono. Puedes consultar la previsión en el navegador."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"No se puede reproducir este vídeo."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Cambio no permitido"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Cambiar foto"</string>
@@ -258,7 +258,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Sin conexión"</string>
     <string name="ui_ok_1896db" formatted="false">"Aceptar"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Más antiguos primero"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"El reconocimiento en el dispositivo no está disponible. Puedes usar el reconocimiento de voz de Android, que puede procesar audio en Internet."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Una columna"</string>
     <string name="ui_open_65c3dd" formatted="false">"Abrir "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Abrir reloj y cronómetro"</string>
@@ -404,7 +404,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Para eliminar en esta versión de Android, permite el acceso de escritura e inténtalo de nuevo."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Para eliminar la foto o el vídeo que has seleccionado, después de confirmar."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Para mostrar contactos y buscar números."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Para escuchar los comandos de voz que decidas pronunciar."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Para guardar o vincular solo los contactos que elijas editar."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Para mostrar las fotos y los vídeos que Android permite ver."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Para mostrar las llamadas recientes y perdidas. Puedes seguir usando la aplicación de teléfono del sistema."</string>
@@ -487,14 +487,21 @@
     <string name="gallery_disable_warning" formatted="false">"Las fotos y vídeos de la papelera de Essentia se eliminarán definitivamente. ¿Desactivar la papelera?"</string>
     <string name="gallery_full_access" formatted="false">"Permite el acceso completo a fotos y vídeos en los ajustes de Android para vaciar la papelera con seguridad."</string>
     <string name="nav_labels">Etiquetas de navegación</string>
-    <string name="assistant_choose">Elegir asistente</string>
-    <string name="assistant_test">Probar el tiempo</string>
-    <string name="assistant_shortcut">Vincular acceso directo</string>
-    <string name="assistant_setup_needed">Configura y prueba primero un asistente externo o un acceso directo.</string>
-    <string name="assistant_limit">El asistente puede ignorar la pregunta o requerir otro toque. Es preferible una rutina compatible.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Configura Essentia como inicio predeterminado. Crea un acceso directo en la app del asistente y vincúlalo aquí.</string>
     <string name="native_shortcuts">Accesos directos</string>
     <string name="shortcut_search">Buscar accesos directos</string>
     <string name="shortcut_test">Probar acceso directo</string>
     <string name="system_assistant_help">Configura un asistente de voz en los ajustes de Android.</string>
+    <string name="assistant_diagnostics">"Diagnóstico del asistente"</string>
+    <string name="assistant_diagnostics_help">"Prueba un método cada vez. Vuelve y registra el resultado. Solo la escucha confirma la compatibilidad. Las pruebas directas pueden abrir un selector."</string>
+    <string name="assistant_diagnostics_normal">"Probar micrófono de inicio"</string>
+    <string name="assistant_diagnostics_listening">"Micrófono escuchando"</string>
+    <string name="assistant_diagnostics_not_listening">"Sin escucha ni pantalla"</string>
+    <string name="assistant_diagnostics_chooser">"Apareció el selector"</string>
+    <string name="assistant_diagnostics_copy">"Copiar informe"</string>
 </resources>

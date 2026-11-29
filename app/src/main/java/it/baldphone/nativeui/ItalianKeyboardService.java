@@ -12,7 +12,6 @@ import android.graphics.drawable.RippleDrawable;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.text.InputType;
-import java.util.Locale;
 
 /**
  * Optional offline Italian keyboard. Never retains entered text. 

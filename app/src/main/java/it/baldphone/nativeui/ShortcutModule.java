@@ -6,7 +6,6 @@ import android.graphics.drawable.Drawable;
 import android.text.*;
 import android.widget.*;
 import android.os.Process;
-import android.view.View;
 import java.util.*;
 final class ShortcutModule {
     private final MainActivity a;

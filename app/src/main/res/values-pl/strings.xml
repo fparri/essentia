@@ -76,7 +76,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Połączenia · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Aparat"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Anuluj"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Nie można otworzyć asystenta telefonu. Prognozę pogody można wyszukać w przeglądarce."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Nie można odtworzyć tego filmu."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Zmiana niedozwolona"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Zmień zdjęcie"</string>
@@ -260,7 +260,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Offline"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Od najstarszych"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Rozpoznawanie na urządzeniu niedostępne. Możesz użyć rozpoznawania mowy Androida, które może przetwarzać dźwięk online."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Jedna kolumna"</string>
     <string name="ui_open_65c3dd" formatted="false">"Otwórz "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Otwórz zegar i stoper"</string>
@@ -406,7 +406,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Aby usunąć w tej wersji Androida, zezwól na zapis i spróbuj ponownie."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Aby usunąć wybrane zdjęcie lub film po potwierdzeniu."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Aby wyświetlać kontakty i wyszukiwać numery."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Aby słuchać poleceń głosowych, które zdecydujesz się wypowiedzieć."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Aby zapisywać lub powiązywać tylko kontakty wybrane do edycji."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Aby wyświetlać zdjęcia i filmy, które Android pozwala oglądać."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Aby wyświetlać ostatnie i nieodebrane połączenia. Nadal można używać systemowej aplikacji telefonu."</string>
@@ -489,14 +489,21 @@
     <string name="gallery_disable_warning" formatted="false">"Zdjęcia i filmy w koszu Essentia zostaną trwale usunięte. Wyłączyć kosz?"</string>
     <string name="gallery_full_access" formatted="false">"Zezwól na pełny dostęp do zdjęć i filmów w ustawieniach Androida, aby bezpiecznie opróżnić kosz."</string>
     <string name="nav_labels">Etykiety nawigacji</string>
-    <string name="assistant_choose">Wybierz asystenta</string>
-    <string name="assistant_test">Test pogody</string>
-    <string name="assistant_shortcut">Połącz skrót</string>
-    <string name="assistant_setup_needed">Najpierw skonfiguruj i przetestuj zewnętrznego asystenta lub skrót.</string>
-    <string name="assistant_limit">Asystent może zignorować pytanie lub wymagać kolejnego dotknięcia. Lepiej użyć zgodnej procedury.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Ustaw Essentia jako domyślny ekran główny. Utwórz skrót w aplikacji asystenta i połącz go tutaj.</string>
     <string name="native_shortcuts">Skróty</string>
     <string name="shortcut_search">Szukaj skrótów</string>
     <string name="shortcut_test">Wypróbuj skrót</string>
     <string name="system_assistant_help">Ustaw asystenta głosowego w ustawieniach Androida.</string>
+    <string name="assistant_diagnostics">"Diagnostyka asystenta"</string>
+    <string name="assistant_diagnostics_help">"Testuj po jednej metodzie i wróć, aby zapisać wynik. Tylko nasłuchiwanie potwierdza zgodność. Test bezpośredni może otworzyć wybór aplikacji."</string>
+    <string name="assistant_diagnostics_normal">"Test mikrofonu ekranu głównego"</string>
+    <string name="assistant_diagnostics_listening">"Mikrofon nasłuchuje"</string>
+    <string name="assistant_diagnostics_not_listening">"Brak nasłuchu lub ekranu"</string>
+    <string name="assistant_diagnostics_chooser">"Pojawił się wybór aplikacji"</string>
+    <string name="assistant_diagnostics_copy">"Kopiuj raport"</string>
 </resources>

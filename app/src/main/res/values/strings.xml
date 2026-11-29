@@ -75,7 +75,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Calls · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Camera"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Cancel"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Cannot open the phone assistant. You can search the forecast with your browser."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Cannot play this video."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Change not allowed"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Change photo"</string>
@@ -259,7 +259,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Offline"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Oldest first"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"On-device recognition is unavailable. You can use Android voice recognition, which may process audio online."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"One column"</string>
     <string name="ui_open_65c3dd" formatted="false">"Open "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Open clock and stopwatch"</string>
@@ -405,7 +405,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"To delete on this Android version, allow write access and try again."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"To delete the photo or video you selected, after confirmation."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"To display contacts and search for numbers."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"To listen to the voice commands you choose to speak."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"To save or link only the contacts you choose to edit."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"To show photos and videos that Android allows you to view."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"To show recent and missed calls. You can still use the system phone app."</string>
@@ -488,14 +488,21 @@
     <string name="gallery_disable_warning" formatted="false">"The photos and videos in Essentia’s trash will be permanently deleted. Disable the trash?"</string>
     <string name="gallery_full_access" formatted="false">"Allow full access to photos and videos in Android settings to empty the trash safely."</string>
     <string name="nav_labels">Navigation labels</string>
-    <string name="assistant_choose">Choose assistant</string>
-    <string name="assistant_test">Test weather</string>
-    <string name="assistant_shortcut">Link shortcut</string>
-    <string name="assistant_setup_needed">Set up and test an external assistant or shortcut first.</string>
-    <string name="assistant_limit">An assistant may ignore the question or require another tap. A compatible routine is preferable.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Set Essentia as your default Home app. Create a shortcut in your assistant app and link it here.</string>
     <string name="native_shortcuts">Shortcuts</string>
     <string name="shortcut_search">Search shortcuts</string>
     <string name="shortcut_test">Try shortcut</string>
     <string name="system_assistant_help">Set a voice assistant in Android settings.</string>
+    <string name="assistant_diagnostics">"Assistant diagnostics"</string>
+    <string name="assistant_diagnostics_help">"Test one method at a time. Return here and record what happened. Only a successful listening test confirms compatibility. Raw tests may open a chooser."</string>
+    <string name="assistant_diagnostics_normal">"Test Home microphone"</string>
+    <string name="assistant_diagnostics_listening">"Microphone listening"</string>
+    <string name="assistant_diagnostics_not_listening">"No listening or no screen"</string>
+    <string name="assistant_diagnostics_chooser">"Application chooser appeared"</string>
+    <string name="assistant_diagnostics_copy">"Copy diagnostic report"</string>
 </resources>

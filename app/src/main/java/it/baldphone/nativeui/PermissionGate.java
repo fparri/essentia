@@ -17,7 +17,6 @@ final class PermissionGate {
         if(Manifest.permission.WRITE_CALL_LOG.equals(permission))return a.getString(R.string.ess_clear_calls_confirm);
         if(Manifest.permission.READ_PHONE_STATE.equals(permission))return a.getString(R.string.ess_signal);
         if(Manifest.permission.READ_CALL_LOG.equals(permission))return a.getString(R.string.ui_to_show_recent_and_missed_calls_you_can_st_3048cb);
-        if(Manifest.permission.RECORD_AUDIO.equals(permission))return a.getString(R.string.ui_to_listen_to_the_voice_commands_you_choose_db722c);
         if(Manifest.permission.CAMERA.equals(permission))return a.getString(R.string.ui_to_turn_the_flashlight_on_or_off_082921);
         if(Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(permission))return a.getString(R.string.ui_to_delete_the_photo_or_video_you_selected_54eb57);
         if(Manifest.permission.WRITE_CONTACTS.equals(permission))return a.getString(R.string.ui_to_save_or_link_only_the_contacts_you_choo_2f6c71);

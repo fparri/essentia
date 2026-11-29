@@ -11,7 +11,6 @@ final class NetworkStatus {
     void stop(){if(tm!=null){if(listener!=null)try{tm.listen(listener,PhoneStateListener.LISTEN_NONE);}catch(RuntimeException ignored){}if(Build.VERSION.SDK_INT>=31&&callback!=null)try{tm.unregisterTelephonyCallback((TelephonyCallback)callback);}catch(RuntimeException ignored){}}tm=null;listener=null;callback=null;signal=-1;service=-1;}
     void ensureStarted(){if(tm==null)start();}
     void checkSubscription(){if(voiceSub!=SubscriptionManager.getDefaultVoiceSubscriptionId())start();}
-    void poll(){if(voiceSub!=SubscriptionManager.getDefaultVoiceSubscriptionId()){start();return;}if(tm!=null&&Build.VERSION.SDK_INT>=28)try{SignalStrength s=tm.getSignalStrength();if(s!=null)signal=s.getLevel();}catch(RuntimeException ignored){}}
     int level(){return service==ServiceState.STATE_OUT_OF_SERVICE||service==ServiceState.STATE_POWER_OFF||service==ServiceState.STATE_EMERGENCY_ONLY?-2:signal;}
     String label(){return level()==-2?a.getString(R.string.ess_no_service):a.getString(R.string.ess_signal)+": "+(level()<0?"?":level()+"/4");}
 }

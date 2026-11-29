@@ -40,6 +40,21 @@ def hold(label, duration=1200, attr='text'):
     x,y=str((x1+x2)//2),str((y1+y2)//2)
     adb('shell','input','swipe',x,y,x,y,str(duration))
 
+def reveal(label, attr='text', attempts=10):
+    """Scroll a settings screen until a control becomes visible."""
+    for _ in range(attempts):
+        root=tree()
+        for node in root.iter('node'):
+            if node.get(attr)==label:
+                b=list(map(int,re.findall(r'\d+',node.attrib['bounds'])))
+                if len(b)==4 and b[2]>b[0] and b[3]>b[1]: return
+        scroll=next((n for n in root.iter('node') if n.get('scrollable')=='true' and n.get('package')==PACKAGE),None)
+        if scroll is None: break
+        x1,y1,x2,y2=map(int,re.findall(r'\d+',scroll.attrib['bounds']))
+        x=(x1+x2)//2;h=y2-y1
+        adb('shell','input','swipe',str(x),str(y1+int(h*.8)),str(x),str(y1+int(h*.25)),'400')
+    raise AssertionError(f'Cannot reveal {label}')
+
 def assert_fixed_home():
     root = tree()
     nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE]
@@ -103,7 +118,11 @@ def main():
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
         tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
-        tap('Back','content-desc');wait_node('Settings','content-desc')
+        reveal('Advanced settings');tap('Advanced settings');reveal('Assistant diagnostics');tap('Assistant diagnostics')
+        wait_node('Test Home microphone');snapshot(args.out/'assistant-diagnostics.png')
+        reveal('VOICE_ASSIST');wait_node('VOICE_ASSIST');reveal('Copy diagnostic report');wait_node('Copy diagnostic report')
+        # Do not activate actual external assistant or the clipboard in automated smoke testing.
+        tap('Back','content-desc');wait_node('Advanced settings');tap('Back','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
         tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
         tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
         tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'

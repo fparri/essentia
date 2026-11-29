@@ -17,3 +17,7 @@ Number suggestions compare the local address book and, if already authorized, ou
 I suggerimenti confrontano in memoria la rubrica locale e, se già autorizzata, la frequenza delle chiamate effettuate. Non richiedono nuovi permessi. Il cestino conserva identificativi locali dei file spostati esplicitamente da Essentia; questi identificativi e l’interruttore del cestino non vengono esportati nelle impostazioni. Android controlla accesso, conservazione ed eliminazione.
 
 Assistant component and shortcut identifiers are local and device-specific; they are not exported. / I componenti dell’assistente e gli identificativi delle scorciatoie sono locali e specifici del dispositivo; non vengono esportati.
+
+## Temporary assistant diagnostics (0.9.19 beta)
+
+The Advanced settings diagnostic page can launch individual external assistant intents at your explicit request. It holds a bounded, temporary report in the activity containing Android version, detected assistant package, launch acceptance or exception type, and your manual observations. No microphone recordings, voice text, device identifiers or contacts are collected. Copying the report explicitly places it in the Android clipboard; share it only if you choose. It is not included in settings export, sent to a server or saved as a permanent log by Essentia. Ordinary assistant launch writes technical outcome messages to Android logcat. External apps may use their own permissions and privacy settings.

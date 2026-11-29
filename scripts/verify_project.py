@@ -7,6 +7,9 @@ manifest = ET.parse(main / 'AndroidManifest.xml').getroot()
 permissions = {x.get(ns+'name') for x in manifest.findall('uses-permission')}
 assert not permissions.intersection({'android.permission.INTERNET','android.permission.SYSTEM_ALERT_WINDOW','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SCHEDULE_EXACT_ALARM','android.permission.RECEIVE_BOOT_COMPLETED'})
 assert not any('LOCATION' in x for x in permissions)
+assert 'android.permission.RECORD_AUDIO' not in permissions
+assert 'android.permission.ACCESS_NETWORK_STATE' not in permissions
+assert not any('AssistantDiagnostics' in c.get(ns+'name','') for c in manifest.find('application'))
 assert manifest.find('application').get(ns+'allowBackup') == 'false'
 assert re.search(r'dependencies\s*\{\s*\}', (root/'app/build.gradle').read_text())
 resources={p.stem for p in (main/'res/drawable').glob('*.xml')}

@@ -73,7 +73,7 @@
     <string name="ui_calls_e305cd" formatted="false">"通話 · "</string>
     <string name="ui_camera_28dd22" formatted="false">"カメラ"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"キャンセル"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"端末のアシスタントを開けません。ブラウザで天気予報を検索できます。"</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"この動画を再生できません。"</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"変更できません"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"写真を変更"</string>
@@ -257,7 +257,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"オフライン"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"古い順"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"端末内の音声認識を利用できません。Android の音声認識を使用できますが、音声がオンラインで処理される場合があります。"</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"1列"</string>
     <string name="ui_open_65c3dd" formatted="false">"開く "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"時計とストップウォッチを開く"</string>
@@ -403,7 +403,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"この Android バージョンで削除するには、書き込みを許可して再試行してください。"</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"確認後、選択した写真または動画を削除するため。"</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"連絡先を表示し、電話番号を検索するため。"</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"話すことを選んだ音声コマンドを聞くため。"</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"編集することを選んだ連絡先のみを保存またはリンクするため。"</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Android が閲覧を許可した写真と動画を表示するため。"</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"最近の通話と不在着信を表示するため。システムの電話アプリは引き続き使えます。"</string>
@@ -486,14 +486,21 @@
     <string name="gallery_disable_warning" formatted="false">"Essentia のゴミ箱内の写真と動画は完全に削除されます。ゴミ箱を無効にしますか？"</string>
     <string name="gallery_full_access" formatted="false">"ゴミ箱を安全に空にするには、Android の設定で写真と動画への完全なアクセスを許可してください。"</string>
     <string name="nav_labels">ナビゲーションのラベル</string>
-    <string name="assistant_choose">アシスタントを選択</string>
-    <string name="assistant_test">天気をテスト</string>
-    <string name="assistant_shortcut">ショートカットを関連付け</string>
-    <string name="assistant_setup_needed">まず外部アシスタントまたはショートカットを設定してテストしてください。</string>
-    <string name="assistant_limit">アシスタントが質問を無視したり、追加の操作を求めたりする場合があります。対応するルーティンを推奨します。</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Essentia を既定のホームに設定します。アシスタントアプリでショートカットを作成し、ここで関連付けます。</string>
     <string name="native_shortcuts">ショートカット</string>
     <string name="shortcut_search">ショートカットを検索</string>
     <string name="shortcut_test">ショートカットを試す</string>
     <string name="system_assistant_help">Android の設定で音声アシスタントを設定してください。</string>
+    <string name="assistant_diagnostics">"アシスタント診断"</string>
+    <string name="assistant_diagnostics_help">"一度に一つの方法を試し、戻って結果を記録します。聞き取り開始で互換性を確認できます。直接テストではアプリ選択画面が出る場合があります。"</string>
+    <string name="assistant_diagnostics_normal">"ホームのマイクをテスト"</string>
+    <string name="assistant_diagnostics_listening">"マイクが聞き取り中"</string>
+    <string name="assistant_diagnostics_not_listening">"聞き取りなし、または画面なし"</string>
+    <string name="assistant_diagnostics_chooser">"アプリ選択画面が表示"</string>
+    <string name="assistant_diagnostics_copy">"診断レポートをコピー"</string>
 </resources>

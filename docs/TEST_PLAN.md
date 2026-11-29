@@ -191,7 +191,7 @@ adb shell dumpsys power > power.txt
 
 Compare app UID CPU time, estimated power if reported, wake locks, background activity, alarms, memory and frame times. Repeat each scenario at least twice. Do not compare battery percentages alone or infer savings before measurements. Battery reports may contain sensitive device metadata: redact before sharing.
 
-## 0.9.18 — current release gate
+## 0.9.18 — previous release gate
 
 - `scripts/smoke_device.py` now checks three distinct tile columns on a sub-400dp viewport, labels on/off, row alignment and persistence after process restart. Run the existing manual emulator workflow on API 26, 30 and 36. These tests were prepared, not executed locally.
 - On a real device: configure the Android assistant; test ordinary taps and the protected hold, inspect `adb logcat -s EssentiaAssistant` if nothing opens. The ACTION_ASSIST fallback is attempted only when a voice activity cannot be resolved or launched; Android provides no confirmation that a launched assistant actually starts listening. No chooser or vendor selector should be shown by Essentia.
@@ -200,3 +200,26 @@ Compare app UID CPU time, estimated power if reported, wake locks, background ac
 - Check all combinations of labels, columns, app font size, system font size, theme, notification badges, external icons, favorite contacts and RTL. Verify the user's settings stay independent after update, rotation and process restart.
 - Repeat the energy protocol from 0.9.17 on the same hardware and conditions. No measured improvement is claimed before this run.
 - Test autonomous use: call family, dial number, return missed call, read messages, take and find a photo, identify ringer status, open notifications, use the assistant, return Home. No prompting during the task.
+
+
+## 0.9.19 — Compatibility & Pareto gate (pending device tests)
+
+### Assistant diagnostics, integrated in Essentia
+
+1. Configure the desired digital assistant in Android (classic Google Assistant, Gemini or another installed provider). Do not change it inside Essentia.
+2. Open Settings → Advanced settings → Assistant diagnostics. Test the normal Home microphone route first; it uses the same code as the Home microphone.
+3. Test `VOICE_ASSIST`, `VOICE_COMMAND` and `ASSIST` individually, both raw and scoped to the detected system package. Google-scoped intents, the standalone Google Assistant app and `OpaActivity` are explicit experiments on this page only. Do not use them to override another provider in daily use.
+4. Return with Android Back after each test and record the actual outcome: microphone listening, no listening/no UI, or a chooser. Copy the report. An accepted `startActivity` is not proof of a listening assistant. A raw test may open a chooser; the normal route aims to avoid it, but an OEM resolver within the detected package cannot be ruled out when visibility is incomplete.
+5. Repeat with hold protection at 0.5/1/1.5 seconds and with no assistant configured. Test the Home button itself, not just the diagnostic button. A normal failure must show a clear unavailable message, never launch an unrelated assistant. Check `adb logcat -s EssentiaAssistant` if needed. Do not test emergency calls.
+6. Confirm no new microphone permission, no new APK, no provider selector in Essentia, and no persistent diagnostic file. Test returning from an assistant, process recreation, and copying diagnostics. Raw test outcome observations are in-memory and may be lost on process death.
+
+### Regression matrix and performance
+
+- Run `scripts/test_logic.sh`, `scripts/verify_project.py`, `scripts/check_translations.py --strict`; run the existing CI build (debug and signed release). These checks are not Android UI tests.
+- On dedicated API 26, 30 and 36 emulators with an empty test profile, run `python scripts/smoke_device.py path/to/app-debug.apk`. This clears the app's test-profile data; never use it on a physical device with personal data.
+- Verify 1/2/3 columns, label visibility, system/light/dark/contrast, normal and large fonts, long translated labels and RTL, stable icon positions and consistent navigation. Test all protected controls, including list updates during a hold: no call or new row action may fire after a row is rebound. Validate the dialer suggestions with synthetic contacts and only canceled or test calls. Verify missed-call and notification counters, ringer modes, signal and dual SIM, battery colors and charge.
+- Gallery: empty photo/video/trash, permission grant/deny/revoke/partial access, orientation, scroll, select and deselect without flicker, swipe and zoom, return to the same grid position, optional trash and deletion with test media only. Re-enter repeatedly and inspect memory; detached views should not keep decoded thumbnails alive. Verify state and no stale thumbnails after low-memory callbacks.
+- Settings: confirm-tile preference is hidden when hold protection is active, restored when disabled; verify independent preferences, old JSON backups with obsolete `list_page_buttons`, no automatic Home reorder. Verify stale/uninstalled shortcuts, copyable error messages, and migration after update without uninstalling.
+- Repeat the prior ADB battery protocol on the same hardware, now comparing 0.9.18 vs 0.9.19. Use `adb shell dumpsys meminfo it.baldphone.nativeui`, `adb shell dumpsys batterystats`, and `adb shell am start -W -n it.baldphone.nativeui/.MainActivity` on a controlled device. Do not infer actual energy savings from these source changes alone.
+- Final user-autonomy trial: contact/call, missed call, WhatsApp, photo capture/view, ringer, notification, voice assistant, return Home. No assistance or real emergency dialing. Freeze features until blocking defects are corrected.
+- Capture real anonymized emulator/device screenshots for public README, after the UI checks pass. Publish a pre-release using tag `v0.9.19` only after testing. No release or upload is performed by this source archive.

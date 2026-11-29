@@ -73,7 +73,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Cuộc gọi · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Máy ảnh"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Hủy"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Không thể mở trợ lý điện thoại. Bạn có thể tìm dự báo thời tiết bằng trình duyệt."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Không thể phát video này."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Không được phép thay đổi"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Đổi ảnh"</string>
@@ -257,7 +257,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Ngoại tuyến"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Cũ nhất trước"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Không có nhận dạng giọng nói trên thiết bị. Bạn có thể dùng nhận dạng giọng nói Android, dịch vụ có thể xử lý âm thanh trực tuyến."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Một cột"</string>
     <string name="ui_open_65c3dd" formatted="false">"Mở "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Mở đồng hồ và đồng hồ bấm giờ"</string>
@@ -403,7 +403,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Để xóa trên phiên bản Android này, hãy cho phép quyền ghi và thử lại."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Để xóa ảnh hoặc video bạn đã chọn, sau khi xác nhận."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Để hiển thị danh bạ và tìm số điện thoại."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Để nghe các lệnh giọng nói bạn chọn nói."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Để lưu hoặc liên kết chỉ những liên hệ bạn chọn sửa."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Để hiển thị ảnh và video Android cho phép bạn xem."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Để hiển thị cuộc gọi gần đây và cuộc gọi nhỡ. Bạn vẫn có thể dùng ứng dụng điện thoại hệ thống."</string>
@@ -486,14 +486,21 @@
     <string name="gallery_disable_warning" formatted="false">"Ảnh và video trong thùng rác Essentia sẽ bị xóa vĩnh viễn. Tắt thùng rác?"</string>
     <string name="gallery_full_access" formatted="false">"Cho phép truy cập đầy đủ ảnh và video trong cài đặt Android để dọn sạch thùng rác an toàn."</string>
     <string name="nav_labels">Nhãn điều hướng</string>
-    <string name="assistant_choose">Chọn trợ lý</string>
-    <string name="assistant_test">Thử thời tiết</string>
-    <string name="assistant_shortcut">Liên kết lối tắt</string>
-    <string name="assistant_setup_needed">Trước tiên hãy thiết lập và thử trợ lý bên ngoài hoặc lối tắt.</string>
-    <string name="assistant_limit">Trợ lý có thể bỏ qua câu hỏi hoặc yêu cầu chạm thêm. Nên dùng quy trình tương thích.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Đặt Essentia làm ứng dụng màn hình chính mặc định. Tạo lối tắt trong ứng dụng trợ lý và liên kết tại đây.</string>
     <string name="native_shortcuts">Lối tắt</string>
     <string name="shortcut_search">Tìm lối tắt</string>
     <string name="shortcut_test">Thử lối tắt</string>
     <string name="system_assistant_help">Thiết lập trợ lý giọng nói trong cài đặt Android.</string>
+    <string name="assistant_diagnostics">"Chẩn đoán trợ lý"</string>
+    <string name="assistant_diagnostics_help">"Thử từng phương pháp rồi quay lại ghi kết quả. Chỉ chế độ nghe mới xác nhận tương thích. Thử trực tiếp có thể mở trình chọn ứng dụng."</string>
+    <string name="assistant_diagnostics_normal">"Thử micro màn hình chính"</string>
+    <string name="assistant_diagnostics_listening">"Micro đang nghe"</string>
+    <string name="assistant_diagnostics_not_listening">"Không nghe hoặc không có màn hình"</string>
+    <string name="assistant_diagnostics_chooser">"Hiện trình chọn ứng dụng"</string>
+    <string name="assistant_diagnostics_copy">"Sao chép báo cáo"</string>
 </resources>

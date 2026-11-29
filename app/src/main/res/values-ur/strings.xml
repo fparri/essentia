@@ -74,7 +74,7 @@
     <string name="ui_calls_e305cd" formatted="false">"کالز · "</string>
     <string name="ui_camera_28dd22" formatted="false">"کیمرہ"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"منسوخ"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"فون کا اسسٹنٹ نہیں کھل سکا۔ آپ براؤزر میں موسم کی پیش گوئی تلاش کر سکتے ہیں۔"</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"یہ ویڈیو نہیں چل سکتی۔"</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"تبدیلی کی اجازت نہیں"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"تصویر بدلیں"</string>
@@ -258,7 +258,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"آف لائن"</string>
     <string name="ui_ok_1896db" formatted="false">"ٹھیک ہے"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"پرانی پہلے"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"ڈیوائس پر آواز کی شناخت دستیاب نہیں۔ آپ Android کی آواز کی شناخت استعمال کر سکتے ہیں، جو آڈیو کو آن لائن پروسیس کر سکتی ہے۔"</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"ایک کالم"</string>
     <string name="ui_open_65c3dd" formatted="false">"کھولیں "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"گھڑی اور اسٹاپ واچ کھولیں"</string>
@@ -404,7 +404,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Android کے اس ورژن پر حذف کرنے کے لیے لکھنے کی اجازت دیں اور دوبارہ کوشش کریں۔"</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"تصدیق کے بعد آپ کی منتخب کردہ تصویر یا ویڈیو حذف کرنے کے لیے۔"</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"رابطے دکھانے اور نمبر تلاش کرنے کے لیے۔"</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"آپ کی منتخب کردہ بولی جانے والی کمانڈ سننے کے لیے۔"</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"صرف وہ رابطے محفوظ کرنے یا جوڑنے کے لیے جنہیں آپ تبدیل کرنا چاہتے ہیں۔"</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"وہ تصاویر اور ویڈیوز دکھانے کے لیے جنہیں Android دیکھنے کی اجازت دیتا ہے۔"</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"حالیہ اور چھوٹی ہوئی کالز دکھانے کے لیے۔ سسٹم کی فون ایپ پھر بھی استعمال کر سکتے ہیں۔"</string>
@@ -487,14 +487,21 @@
     <string name="gallery_disable_warning" formatted="false">"Essentia کی ردی کی ٹوکری میں موجود تصاویر اور ویڈیوز مستقل حذف ہو جائیں گی۔ کیا اسے بند کریں؟"</string>
     <string name="gallery_full_access" formatted="false">"ردی کی ٹوکری محفوظ طریقے سے خالی کرنے کے لیے Android کی ترتیبات میں تصاویر اور ویڈیوز تک مکمل رسائی دیں۔"</string>
     <string name="nav_labels">نیویگیشن لیبل</string>
-    <string name="assistant_choose">اسسٹنٹ منتخب کریں</string>
-    <string name="assistant_test">موسم آزمائیں</string>
-    <string name="assistant_shortcut">شارٹ کٹ جوڑیں</string>
-    <string name="assistant_setup_needed">پہلے بیرونی اسسٹنٹ یا شارٹ کٹ ترتیب دیں اور آزمائیں۔</string>
-    <string name="assistant_limit">اسسٹنٹ سوال نظر انداز کر سکتا ہے یا ایک اور ٹیپ مانگ سکتا ہے۔ مطابقت رکھنے والا معمول بہتر ہے۔</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Essentia کو ڈیفالٹ ہوم ایپ بنائیں۔ اسسٹنٹ ایپ میں شارٹ کٹ بنائیں اور یہاں جوڑیں۔</string>
     <string name="native_shortcuts">شارٹ کٹس</string>
     <string name="shortcut_search">شارٹ کٹس تلاش کریں</string>
     <string name="shortcut_test">شارٹ کٹ آزمائیں</string>
     <string name="system_assistant_help">Android کی ترتیبات میں صوتی معاون مقرر کریں۔</string>
+    <string name="assistant_diagnostics">"معاون کی تشخیص"</string>
+    <string name="assistant_diagnostics_help">"ایک وقت میں ایک طریقہ آزمائیں اور واپس آ کر نتیجہ درج کریں۔ سننے کی حالت سے مطابقت کی تصدیق ہوتی ہے۔ براہ راست ٹیسٹ میں ایپ کا انتخاب ظاہر ہو سکتا ہے۔"</string>
+    <string name="assistant_diagnostics_normal">"ہوم مائیکروفون آزمائیں"</string>
+    <string name="assistant_diagnostics_listening">"مائیکروفون سن رہا ہے"</string>
+    <string name="assistant_diagnostics_not_listening">"سننا یا اسکرین نہیں"</string>
+    <string name="assistant_diagnostics_chooser">"ایپ کا انتخاب ظاہر ہوا"</string>
+    <string name="assistant_diagnostics_copy">"تشخیصی رپورٹ نقل کریں"</string>
 </resources>

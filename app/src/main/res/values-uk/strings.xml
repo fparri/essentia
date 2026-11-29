@@ -76,7 +76,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Дзвінки · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Камера"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Скасувати"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Не вдалося відкрити помічника телефона. Прогноз погоди можна знайти в браузері."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Не вдалося відтворити це відео."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Зміна не дозволена"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Змінити фото"</string>
@@ -260,7 +260,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Без підключення"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Спочатку старі"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Розпізнавання на пристрої недоступне. Можна скористатися розпізнаванням мовлення Android, яке може обробляти звук через Інтернет."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Один стовпець"</string>
     <string name="ui_open_65c3dd" formatted="false">"Відкрити "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Відкрити годинник і секундомір"</string>
@@ -406,7 +406,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Для видалення в цій версії Android дозвольте запис і повторіть спробу."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Для видалення вибраного фото або відео після підтвердження."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Для показу контактів і пошуку номерів."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Для прослуховування голосових команд, які ви вирішите вимовити."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Для збереження або зв’язування лише контактів, які ви вирішите редагувати."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Для показу фото й відео, які Android дозволяє переглядати."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Для показу недавніх і пропущених дзвінків. Системний застосунок телефона залишається доступним."</string>
@@ -489,14 +489,21 @@
     <string name="gallery_disable_warning" formatted="false">"Фото й відео в кошику Essentia буде видалено назавжди. Вимкнути кошик?"</string>
     <string name="gallery_full_access" formatted="false">"Дозвольте повний доступ до фото й відео в налаштуваннях Android, щоб безпечно очистити кошик."</string>
     <string name="nav_labels">Підписи навігації</string>
-    <string name="assistant_choose">Вибрати помічника</string>
-    <string name="assistant_test">Перевірити погоду</string>
-    <string name="assistant_shortcut">Прив’язати ярлик</string>
-    <string name="assistant_setup_needed">Спочатку налаштуйте та перевірте зовнішнього помічника або ярлик.</string>
-    <string name="assistant_limit">Помічник може проігнорувати запитання або вимагати ще одного натискання. Краще використовувати сумісну процедуру.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Установіть Essentia як головний екран за замовчуванням. Створіть ярлик у застосунку помічника та прив’яжіть його тут.</string>
     <string name="native_shortcuts">Ярлики</string>
     <string name="shortcut_search">Пошук ярликів</string>
     <string name="shortcut_test">Перевірити ярлик</string>
     <string name="system_assistant_help">Налаштуйте голосового помічника в налаштуваннях Android.</string>
+    <string name="assistant_diagnostics">"Діагностика помічника"</string>
+    <string name="assistant_diagnostics_help">"Перевіряйте по одному методу й повертайтеся записати результат. Лише прослуховування підтверджує сумісність. Прямий тест може показати вибір програми."</string>
+    <string name="assistant_diagnostics_normal">"Перевірити мікрофон головного екрана"</string>
+    <string name="assistant_diagnostics_listening">"Мікрофон слухає"</string>
+    <string name="assistant_diagnostics_not_listening">"Немає прослуховування або екрана"</string>
+    <string name="assistant_diagnostics_chooser">"З’явився вибір програми"</string>
+    <string name="assistant_diagnostics_copy">"Копіювати звіт"</string>
 </resources>

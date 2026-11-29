@@ -78,7 +78,7 @@
     <string name="ui_calls_e305cd" formatted="false">"المكالمات · "</string>
     <string name="ui_camera_28dd22" formatted="false">"الكاميرا"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"إلغاء"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"تعذر فتح مساعد الهاتف. يمكنك البحث عن توقعات الطقس باستخدام المتصفح."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"تعذر تشغيل هذا الفيديو."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"التغيير غير مسموح"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"تغيير الصورة"</string>
@@ -262,7 +262,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"غير متصل"</string>
     <string name="ui_ok_1896db" formatted="false">"موافق"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"الأقدم أولًا"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"التعرف على الصوت داخل الجهاز غير متاح. يمكنك استخدام التعرف على الصوت في Android، الذي قد يعالج الصوت عبر الإنترنت."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"عمود واحد"</string>
     <string name="ui_open_65c3dd" formatted="false">"فتح "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"فتح الساعة وساعة الإيقاف"</string>
@@ -408,7 +408,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"للحذف في هذا الإصدار من Android، اسمح بالكتابة وحاول مرة أخرى."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"لحذف الصورة أو الفيديو الذي اخترته، بعد التأكيد."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"لعرض جهات الاتصال والبحث عن الأرقام."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"للاستماع إلى الأوامر الصوتية التي تختار نطقها."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"لحفظ أو ربط جهات الاتصال التي تختار تعديلها فقط."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"لعرض الصور والفيديوهات التي يسمح Android بمشاهدتها."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"لعرض المكالمات الأخيرة والفائتة. لا يزال بإمكانك استخدام تطبيق هاتف النظام."</string>
@@ -491,14 +491,21 @@
     <string name="gallery_disable_warning" formatted="false">"سيتم حذف الصور ومقاطع الفيديو في سلة مهملات Essentia نهائيًا. هل تريد تعطيل السلة؟"</string>
     <string name="gallery_full_access" formatted="false">"اسمح بالوصول الكامل إلى الصور ومقاطع الفيديو في إعدادات Android لإفراغ السلة بأمان."</string>
     <string name="nav_labels">تسميات التنقل</string>
-    <string name="assistant_choose">اختيار المساعد</string>
-    <string name="assistant_test">اختبار الطقس</string>
-    <string name="assistant_shortcut">ربط اختصار</string>
-    <string name="assistant_setup_needed">أعد إعداد مساعد خارجي أو اختصار واختبره أولاً.</string>
-    <string name="assistant_limit">قد يتجاهل المساعد السؤال أو يتطلب نقرة أخرى. يُفضل استخدام إجراء روتيني متوافق.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">عيّن Essentia كتطبيق الشاشة الرئيسية الافتراضي. أنشئ اختصارًا في تطبيق المساعد واربطه هنا.</string>
     <string name="native_shortcuts">الاختصارات</string>
     <string name="shortcut_search">البحث في الاختصارات</string>
     <string name="shortcut_test">تجربة الاختصار</string>
     <string name="system_assistant_help">اضبط مساعدًا صوتيًا في إعدادات Android.</string>
+    <string name="assistant_diagnostics">"تشخيص المساعد"</string>
+    <string name="assistant_diagnostics_help">"جرّب طريقة واحدة في كل مرة ثم عد وسجّل النتيجة. الاستماع وحده يؤكد التوافق. قد تظهر قائمة اختيار التطبيقات."</string>
+    <string name="assistant_diagnostics_normal">"اختبار ميكروفون الرئيسية"</string>
+    <string name="assistant_diagnostics_listening">"الميكروفون يستمع"</string>
+    <string name="assistant_diagnostics_not_listening">"لا استماع أو شاشة"</string>
+    <string name="assistant_diagnostics_chooser">"ظهر محدد التطبيقات"</string>
+    <string name="assistant_diagnostics_copy">"نسخ تقرير التشخيص"</string>
 </resources>

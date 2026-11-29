@@ -73,7 +73,7 @@
     <string name="ui_calls_e305cd" formatted="false">"Panggilan · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Kamera"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Batal"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"Asisten ponsel tidak dapat dibuka. Anda dapat mencari prakiraan cuaca di peramban."</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"Video ini tidak dapat diputar."</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"Perubahan tidak diizinkan"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"Ganti foto"</string>
@@ -257,7 +257,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"Luring"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Terlama dahulu"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"Pengenalan suara di perangkat tidak tersedia. Anda dapat memakai pengenalan suara Android yang mungkin memproses audio secara daring."</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"Satu kolom"</string>
     <string name="ui_open_65c3dd" formatted="false">"Buka "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"Buka jam dan stopwatch"</string>
@@ -403,7 +403,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"Untuk menghapus pada versi Android ini, izinkan akses tulis dan coba lagi."</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"Untuk menghapus foto atau video yang dipilih, setelah konfirmasi."</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"Untuk menampilkan kontak dan mencari nomor."</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"Untuk mendengarkan perintah suara yang Anda pilih untuk diucapkan."</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"Untuk menyimpan atau menautkan hanya kontak yang Anda pilih untuk diedit."</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"Untuk menampilkan foto dan video yang diizinkan Android untuk dilihat."</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"Untuk menampilkan panggilan terbaru dan tak terjawab. Aplikasi telepon sistem tetap dapat digunakan."</string>
@@ -486,14 +486,21 @@
     <string name="gallery_disable_warning" formatted="false">"Foto dan video di sampah Essentia akan dihapus permanen. Nonaktifkan sampah?"</string>
     <string name="gallery_full_access" formatted="false">"Izinkan akses penuh ke foto dan video di setelan Android untuk mengosongkan sampah dengan aman."</string>
     <string name="nav_labels">Label navigasi</string>
-    <string name="assistant_choose">Pilih asisten</string>
-    <string name="assistant_test">Uji cuaca</string>
-    <string name="assistant_shortcut">Tautkan pintasan</string>
-    <string name="assistant_setup_needed">Siapkan dan uji asisten eksternal atau pintasan terlebih dahulu.</string>
-    <string name="assistant_limit">Asisten mungkin mengabaikan pertanyaan atau meminta ketukan lain. Rutinitas yang kompatibel lebih baik.</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">Jadikan Essentia aplikasi layar utama bawaan. Buat pintasan di aplikasi asisten dan tautkan di sini.</string>
     <string name="native_shortcuts">Pintasan</string>
     <string name="shortcut_search">Cari pintasan</string>
     <string name="shortcut_test">Coba pintasan</string>
     <string name="system_assistant_help">Atur asisten suara di pengaturan Android.</string>
+    <string name="assistant_diagnostics">"Diagnostik asisten"</string>
+    <string name="assistant_diagnostics_help">"Uji satu metode setiap kali. Kembali dan catat hasilnya. Hanya mode mendengarkan yang memastikan kompatibilitas. Uji langsung dapat membuka pemilih aplikasi."</string>
+    <string name="assistant_diagnostics_normal">"Uji mikrofon layar utama"</string>
+    <string name="assistant_diagnostics_listening">"Mikrofon mendengarkan"</string>
+    <string name="assistant_diagnostics_not_listening">"Tidak mendengarkan atau tanpa layar"</string>
+    <string name="assistant_diagnostics_chooser">"Pemilih aplikasi muncul"</string>
+    <string name="assistant_diagnostics_copy">"Salin laporan"</string>
 </resources>

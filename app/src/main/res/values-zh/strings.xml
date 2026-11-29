@@ -73,7 +73,7 @@
     <string name="ui_calls_e305cd" formatted="false">"通话 · "</string>
     <string name="ui_camera_28dd22" formatted="false">"相机"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"取消"</string>
-    <string name="ui_cannot_open_the_phone_assistant_you_can_se_59e118" formatted="false">"无法打开手机助手。您可以使用浏览器查询天气预报。"</string>
+
     <string name="ui_cannot_play_this_video_049057" formatted="false">"无法播放此视频。"</string>
     <string name="ui_change_not_allowed_2c57aa" formatted="false">"不允许更改"</string>
     <string name="ui_change_photo_9c78b0" formatted="false">"更换照片"</string>
@@ -257,7 +257,7 @@
     <string name="ui_offline_e01fa7" formatted="false">"离线"</string>
     <string name="ui_ok_1896db" formatted="false">"确定"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"最早优先"</string>
-    <string name="ui_on_device_recognition_is_unavailable_you_c_0a3574" formatted="false">"设备端语音识别不可用。您可以使用 Android 语音识别，它可能在线处理音频。"</string>
+
     <string name="ui_one_column_55fe57" formatted="false">"一列"</string>
     <string name="ui_open_65c3dd" formatted="false">"打开 "</string>
     <string name="ui_open_clock_and_stopwatch_e54d2b" formatted="false">"打开时钟和秒表"</string>
@@ -403,7 +403,7 @@
     <string name="ui_to_delete_on_this_android_version_allow_wr_48fc1e" formatted="false">"要在此 Android 版本中删除项目，请允许写入权限后重试。"</string>
     <string name="ui_to_delete_the_photo_or_video_you_selected_54eb57" formatted="false">"用于在确认后删除您选择的照片或视频。"</string>
     <string name="ui_to_display_contacts_and_search_for_numbers_a874c8" formatted="false">"用于显示联系人和查找号码。"</string>
-    <string name="ui_to_listen_to_the_voice_commands_you_choose_db722c" formatted="false">"用于收听您选择说出的语音命令。"</string>
+
     <string name="ui_to_save_or_link_only_the_contacts_you_choo_2f6c71" formatted="false">"用于仅保存或关联您选择编辑的联系人。"</string>
     <string name="ui_to_show_photos_and_videos_that_android_all_2126f8" formatted="false">"用于显示 Android 允许您查看的照片和视频。"</string>
     <string name="ui_to_show_recent_and_missed_calls_you_can_st_3048cb" formatted="false">"用于显示最近通话和未接来电。您仍可使用系统电话应用。"</string>
@@ -486,14 +486,21 @@
     <string name="gallery_disable_warning" formatted="false">"Essentia 回收站中的照片和视频将被永久删除。是否关闭回收站？"</string>
     <string name="gallery_full_access" formatted="false">"请在 Android 设置中允许完整访问照片和视频，以安全清空回收站。"</string>
     <string name="nav_labels">导航标签</string>
-    <string name="assistant_choose">选择助手</string>
-    <string name="assistant_test">测试天气</string>
-    <string name="assistant_shortcut">关联快捷方式</string>
-    <string name="assistant_setup_needed">请先设置并测试外部助手或快捷方式。</string>
-    <string name="assistant_limit">助手可能忽略问题或需要再次点击。建议使用兼容的例程。</string>
+
+
+
+
+
     <string name="assistant_shortcut_help">将 Essentia 设为默认主屏幕。在助手应用中创建快捷方式并在此关联。</string>
     <string name="native_shortcuts">快捷方式</string>
     <string name="shortcut_search">搜索快捷方式</string>
     <string name="shortcut_test">试用快捷方式</string>
     <string name="system_assistant_help">请在 Android 设置中配置语音助手。</string>
+    <string name="assistant_diagnostics">"助手诊断"</string>
+    <string name="assistant_diagnostics_help">"每次测试一种方法，然后返回记录结果。只有开始聆听才能确认兼容性。直接测试可能显示选择器。"</string>
+    <string name="assistant_diagnostics_normal">"测试主屏幕麦克风"</string>
+    <string name="assistant_diagnostics_listening">"麦克风正在聆听"</string>
+    <string name="assistant_diagnostics_not_listening">"未聆听或无界面"</string>
+    <string name="assistant_diagnostics_chooser">"出现应用选择器"</string>
+    <string name="assistant_diagnostics_copy">"复制诊断报告"</string>
 </resources>
