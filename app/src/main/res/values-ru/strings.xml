@@ -169,7 +169,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Функции главного экрана"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Сколько контактов?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Распознано: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"При необходимости запросите прогноз погоды на сегодня и завтра."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Входящий"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Независимая реализация, вдохновлённая BaldPhone автора Uriah Shaul Mandel. Apache 2.0. Без внешних библиотек приложения."</string>
     <string name="ui_internet_66c06c" formatted="false">"Интернет"</string>
@@ -317,7 +317,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Готово"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Недавние вызовы"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Не удалось распознать. Попробуйте снова или введите команду."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Уменьшить анимацию"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Обновить альбом"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Обновить контакты"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Убрать"</string>
@@ -339,16 +339,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Режим звонка"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Звонок включён"</string>
     <string name="ui_rows_902e01" formatted="false">" строк"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Выполнить команду"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Сохранить"</string>
     <string name="ui_save_contact_921501" formatted="false">"Сохранить контакт"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Не удалось сохранить"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Сохранить ярлык"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Поиск альбомов"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Поиск приложений"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Найти прогноз погоды"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Поиск имени или номера"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Найти прогноз погоды (внешнее приложение)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Вторая карточка"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Выбрать несколько элементов"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Выберите две разные карточки."</string>
@@ -368,7 +368,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Показывать режим звонка на главном экране"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Показывать сигнал и подключение"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Показывать SOS на главном экране"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Показывать погоду на главном экране"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Сигнал "</string>
     <string name="ui_signal_b005e4" formatted="false">"Сигнал неизвестен"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Без звука"</string>
@@ -381,9 +381,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Звуки и вибрация"</string>
     <string name="ui_space_47169f" formatted="false">"Пробел"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Говорите"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Говорить · На устройстве"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Стандартный"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Остаться здесь"</string>
@@ -429,7 +426,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Неизвестный номер"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Без имени"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Прописные буквы"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Использовать голосовой сервис Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Очень большой"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Очень большой"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Вибрация"</string>
@@ -438,11 +435,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Голосовой помощник"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Дождитесь загрузки контактов и повторите попытку."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Дождитесь загрузки фото"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Погода"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Погода · Прогноз"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Погода: прогноз на сегодня и завтра через системного помощника"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Название сайта"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Какой прогноз погоды на сегодня и завтра?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"Для WhatsApp нужен номер с международным кодом."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Какой контакт?"</string>

@@ -190,3 +190,13 @@ adb shell dumpsys power > power.txt
 ```
 
 Compare app UID CPU time, estimated power if reported, wake locks, background activity, alarms, memory and frame times. Repeat each scenario at least twice. Do not compare battery percentages alone or infer savings before measurements. Battery reports may contain sensitive device metadata: redact before sharing.
+
+## 0.9.18 — current release gate
+
+- `scripts/smoke_device.py` now checks three distinct tile columns on a sub-400dp viewport, labels on/off, row alignment and persistence after process restart. Run the existing manual emulator workflow on API 26, 30 and 36. These tests were prepared, not executed locally.
+- On a real device: configure the Android assistant; test ordinary taps and the protected hold, inspect `adb logcat -s EssentiaAssistant` if nothing opens. The ACTION_ASSIST fallback is attempted only when a voice activity cannot be resolved or launched; Android provides no confirmation that a launched assistant actually starts listening. No chooser or vendor selector should be shown by Essentia.
+- Verify color boundaries 20/21/49/50, charging, high contrast and the three ringer states. On the dedicated emulator only, use `adb shell dumpsys battery set level 20` etc. Restore with `adb shell dumpsys battery reset`.
+- Verify SOS opens the help screen and retains confirmation; never place an emergency test call.
+- Check all combinations of labels, columns, app font size, system font size, theme, notification badges, external icons, favorite contacts and RTL. Verify the user's settings stay independent after update, rotation and process restart.
+- Repeat the energy protocol from 0.9.17 on the same hardware and conditions. No measured improvement is claimed before this run.
+- Test autonomous use: call family, dial number, return missed call, read messages, take and find a photo, identify ringer status, open notifications, use the assistant, return Home. No prompting during the task.

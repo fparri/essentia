@@ -169,7 +169,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Funkcje ekranu głównego"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Ile kontaktów?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Rozpoznano: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"W razie potrzeby poproś o prognozę pogody na dziś i jutro."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Przychodzące"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Niezależna implementacja inspirowana BaldPhone autorstwa Uriah Shaul Mandel. Apache 2.0. Bez zewnętrznych bibliotek aplikacji."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -317,7 +317,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Gotowe"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Ostatnie połączenia"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Nie udało się rozpoznać. Spróbuj ponownie lub wpisz polecenie."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Ogranicz animacje"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Odśwież album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Odśwież kontakty"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Usuń"</string>
@@ -339,16 +339,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Tryb dzwonka"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Dzwonek włączony"</string>
     <string name="ui_rows_902e01" formatted="false">" wierszy"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Wykonaj polecenie"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Zapisz"</string>
     <string name="ui_save_contact_921501" formatted="false">"Zapisz kontakt"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Nie udało się zapisać"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Zapisz skrót"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Szukaj albumów"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Szukaj aplikacji"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Wyszukaj prognozę"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Szukaj nazwy lub numeru"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Wyszukaj prognozę pogody (aplikacja zewnętrzna)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Druga karta"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Wybierz wiele elementów"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Wybierz dwie różne karty."</string>
@@ -368,7 +368,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Pokaż tryb dzwonka na ekranie głównym"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Pokaż sygnał i połączenie"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Pokaż SOS na ekranie głównym"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Pokaż pogodę na ekranie głównym"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Sygnał "</string>
     <string name="ui_signal_b005e4" formatted="false">"Sygnał nieznany"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Cichy"</string>
@@ -381,9 +381,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Dźwięki i wibracje"</string>
     <string name="ui_space_47169f" formatted="false">"Spacja"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Mów teraz"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Mów · Na urządzeniu"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Standardowy"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Zostań tutaj"</string>
@@ -429,7 +426,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Nieznany numer"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Bez nazwy"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Wielkie litery"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Użyj usługi głosowej Androida"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Bardzo duży"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Bardzo duży"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Wibracja"</string>
@@ -438,11 +435,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Asystent głosowy"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Poczekaj na wczytanie kontaktów, a potem spróbuj ponownie."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Poczekaj na zdjęcie"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Pogoda"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Pogoda · Prognoza"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Pogoda: prognoza na dziś i jutro z asystentem systemowym"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Nazwa strony internetowej"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Jaka jest prognoza pogody na dziś i jutro?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp wymaga numeru z międzynarodowym kodem kraju."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Który kontakt?"</string>

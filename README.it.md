@@ -30,7 +30,7 @@ Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti co
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.17 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.18 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -56,3 +56,5 @@ Essentia è distribuito con licenza permissiva [Apache 2.0](LICENSE), che permet
 Per segnalare un problema usa la sezione Issues del repository, indicando modello del telefono, versione Android, lingua e operazioni che causano il problema. Non inserire dati personali.
 
 [Contribuisci alle traduzioni](docs/TRANSLATIONS.md) · [Informazioni tecniche](docs/DEVELOPER.md)
+
+La Home rispetta la scelta di 1–3 colonne, anche sui display stretti se le aree di tocco rimangono sufficienti. La visibilità dei nomi si applica anche alle scorciatoie; i preferiti conservano il nome. La batteria mostra verde (50–100%), giallo (21–49%) o rosso (0–20%) nel tema normale. Il microfono usa il gestore vocale Android con fallback ASSIST quando non è disponibile un gestore vocale compatibile.

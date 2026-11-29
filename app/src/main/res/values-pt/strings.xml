@@ -167,7 +167,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Funções da tela inicial"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Quantos contatos?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Ouvi: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Se necessário, peça a previsão do tempo para hoje e amanhã."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Recebida"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Reimplementação independente inspirada no BaldPhone de Uriah Shaul Mandel. Apache 2.0. Sem bibliotecas externas de aplicativo."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -315,7 +315,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Pronto"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Chamadas recentes"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Falha no reconhecimento. Tente novamente ou digite o comando."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Reduzir animações"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Atualizar álbum"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Atualizar contatos"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Remover"</string>
@@ -337,16 +337,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Modo de toque"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Toque ativo"</string>
     <string name="ui_rows_902e01" formatted="false">" linhas"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Executar comando"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Salvar"</string>
     <string name="ui_save_contact_921501" formatted="false">"Salvar contato"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Falha ao salvar"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Salvar atalho"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Buscar álbuns"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Buscar apps"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Buscar previsão"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Buscar nome ou número"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Buscar previsão do tempo (aplicativo externo)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Segundo registro"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Selecionar vários itens"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Selecione dois registros diferentes."</string>
@@ -366,7 +366,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Mostrar modo de toque na tela inicial"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Mostrar sinal e conexão"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Mostrar SOS na tela inicial"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Mostrar previsão do tempo na tela inicial"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Sinal "</string>
     <string name="ui_signal_b005e4" formatted="false">"Sinal ?"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Silencioso"</string>
@@ -379,9 +379,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Sons e vibração"</string>
     <string name="ui_space_47169f" formatted="false">"Espaço"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Fale agora"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Falar · No dispositivo"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Padrão"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Ficar aqui"</string>
@@ -427,7 +424,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Número desconhecido"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Sem nome"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Maiúsculas"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Usar serviço de voz do Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Muito grande"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Muito grande"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Vibração"</string>
@@ -436,11 +433,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Assistente de voz"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Aguarde o carregamento dos contatos e tente novamente."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Aguardar a foto"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Clima"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Tempo · Previsão"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Tempo: previsão para hoje e amanhã com o assistente do sistema"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Nome do site"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Qual é a previsão do tempo para hoje e amanhã?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"O WhatsApp exige um número com código internacional."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Qual contato?"</string>

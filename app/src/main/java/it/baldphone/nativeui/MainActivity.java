@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
     final TouchGuard touchGuard=new TouchGuard(this);
     private VideoView activeVideo;
     private boolean statusListening;
-    private boolean batteryListening;private final BroadcastReceiver batteryReceiver=new BroadcastReceiver(){@Override public void onReceive(Context context,Intent intent){refreshBattery();}};
+    private boolean batteryListening;private final BroadcastReceiver batteryReceiver=new BroadcastReceiver(){@Override public void onReceive(Context context,Intent intent){refreshBattery(intent);}};
     private void watchBattery(){if(batteryListening)return;try{IntentFilter filter=new IntentFilter(Intent.ACTION_BATTERY_CHANGED);if(Build.VERSION.SDK_INT>=33)registerReceiver(batteryReceiver,filter,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(batteryReceiver,filter);batteryListening=true;}catch(RuntimeException ignored){}}
     private void unwatchBattery(){if(batteryListening){try{unregisterReceiver(batteryReceiver);}catch(RuntimeException ignored){}batteryListening=false;}}
     String screen = "home";
@@ -99,7 +99,7 @@ public class MainActivity extends Activity {
         moreButton.setTextColor(missed||notices?danger:ink);
         moreButton.setContentDescription(getString(R.string.ui_more_functions_13a8b4)+(missed?getString(R.string.ui_missed_calls_2d9a91):"")+(notices?getString(R.string.ui_notifications_to_review_b801a1):""));
     }
-    private final BroadcastReceiver statusReceiver=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){if(!resumed||!"home".equals(screen))return;refreshClock();refreshAudio();if(Intent.ACTION_TIME_TICK.equals(i.getAction()))network.checkSubscription();}};
+    private final BroadcastReceiver statusReceiver=new BroadcastReceiver(){@Override public void onReceive(Context c,Intent i){if(!resumed||!"home".equals(screen))return;if(android.media.AudioManager.RINGER_MODE_CHANGED_ACTION.equals(i.getAction()))refreshAudio();else{refreshClock();if(Intent.ACTION_TIME_TICK.equals(i.getAction()))network.checkSubscription();}}};
     private void watchStatus(){if(statusListening)return;IntentFilter f=new IntentFilter();f.addAction(Intent.ACTION_TIME_TICK);f.addAction(Intent.ACTION_TIME_CHANGED);f.addAction(Intent.ACTION_TIMEZONE_CHANGED);f.addAction(android.media.AudioManager.RINGER_MODE_CHANGED_ACTION);try{if(Build.VERSION.SDK_INT>=33)registerReceiver(statusReceiver,f,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(statusReceiver,f);statusListening=true;}catch(RuntimeException ignored){}}
     private void unwatchStatus(){if(statusListening){try{unregisterReceiver(statusReceiver);}catch(RuntimeException ignored){}statusListening=false;}}
     private static final int PICK_FAVORITE = 41;
@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
     boolean permit(String permission,int request) {return permissions.request(request,permission);}
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(g.length==0){if(r==203)gallery.permissionResult(p);return;} switch(r){case 219: String number=pendingCall;pendingCall=null;if(number!=null){if(g[0]==PackageManager.PERMISSION_GRANTED)dial(number);else systemDial(number);}break;case 220:if(g[0]==PackageManager.PERMISSION_GRANTED)people.confirmClearCalls();else permissionDenied(r,p);break;case 221:if("home".equals(screen)){network.start();refreshNetwork();}break;case 201: if(g[0]==PackageManager.PERMISSION_GRANTED)people.show();else permissionDenied(r,p);break;case 202:if(g[0]==PackageManager.PERMISSION_GRANTED)people.callsPermissionResult();else permissionDenied(r,p);break;case 203: gallery.permissionResult(p);break;case 204:break;case 205:if(g[0]==PackageManager.PERMISSION_GRANTED)controls.toggleTorch();else permissionDenied(r,p);break;case 213:if(g[0]==PackageManager.PERMISSION_GRANTED)gallery.retryLegacy();else permissionDenied(r,p);break;case 215:people.permissionResult(g[0]==PackageManager.PERMISSION_GRANTED);break;case 216:break;case 218:people.linkPermissionResult(g[0]==PackageManager.PERMISSION_GRANTED);break;default:break;}}
     private void permissionDenied(int request,String[] requested){permissions.denied(request,requested);}
-    private void toggle(String label,String key,boolean def){Switch v=new Switch(this);v.setText(label);v.setTextColor(ink);v.setTextSize(18*scale);v.setMinHeight(dp(64));v.setPadding(dp(12),dp(8),dp(12),dp(8));background(v,surface,line,14);v.setChecked(prefs.getBoolean(key,def));v.setOnCheckedChangeListener((b,c)->{prefs.edit().putBoolean(key,c).apply();if("touch_guard".equals(key))touchGuard.start();});installHold(v);add(body,v,8);}
+    private void toggle(String label,String key,boolean def){Switch v=new Switch(this);v.setText(label);v.setTextColor(ink);v.setTextSize(Typography.LABEL*scale);v.setMinHeight(dp(64));v.setPadding(dp(12),dp(8),dp(12),dp(8));background(v,surface,line,14);v.setChecked(prefs.getBoolean(key,def));v.setOnCheckedChangeListener((b,c)->{prefs.edit().putBoolean(key,c).apply();if("touch_guard".equals(key))touchGuard.start();});installHold(v);add(body,v,8);}
     void installHold(View b){HoldPress.bind(b,()->prefs.getInt("hold_ms",0),accent);if(b instanceof CompoundButton)HoldPress.setHaptic(b,()->prefs.getBoolean("haptic",true));}
     private void orderTiles(){start("home_order",getString(R.string.ui_reorder_home_ca2ffb));ArrayList<String> keys=new ArrayList<>(homeKeys());for(int i=0;i<keys.size();i++){final int index=i;String k=keys.get(i);int found=Arrays.asList(KEYS).indexOf(k);action(tileLabel(k),()->dialog().setTitle(tileLabel(k)).setItems(new String[]{getString(R.string.ui_move_up_c3c3af),getString(R.string.ui_move_down_ed83b6)},(d,w)->{int dest=index+(w==0?-1:1);if(dest>=0&&dest<keys.size())Collections.swap(keys,index,dest);prefs.edit().putString("tiles",String.join(",",keys)).apply();orderTiles();}).show());}primary(getString(R.string.ui_done_226d7e),this::homeSettings);}
     @Override
@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy(){unwatchBattery();unwatchStatus();HoldPress.cancelAll();dataEvents.stop();touchGuard.stop();worker.shutdownNow(); photoWorker.shutdownNow(); gallery.close(); people.clearPhotos(); controls.disconnect(); super.onDestroy();}
     private void openStart(Intent i) {
         home();
-        assistant.receivePin(i);
+        shortcuts.receivePin(i);
     }
     
     private void navigateBack() {
@@ -300,7 +300,7 @@ public class MainActivity extends Activity {
         bar = horizontal();bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(12), dp(4), dp(12), dp(4));
         
-        TextView titleView = text(title, 22, ink, true);
+        TextView titleView = text(title, Typography.TITLE, ink, true);
         if (Build.VERSION.SDK_INT >= 28) titleView.setAccessibilityHeading(true);
         titleView.setPadding(dp(4), 0, dp(6), 0);
         int titleIcon=0;switch(name){case "phone":titleIcon=R.drawable.ic_phone;break;case "contacts":case "favorites":titleIcon=R.drawable.ic_contacts;break;case "recent":case "contact_history":titleIcon=R.drawable.ic_recent;break;case "notifications":titleIcon=R.drawable.ic_notification;break;case "more":case "apps":titleIcon=R.drawable.ic_apps;break;case "voice":case "voice_favorites":titleIcon=R.drawable.ic_voice;break;case "settings":titleIcon=R.drawable.ic_settings;break;case "controls":titleIcon=R.drawable.ic_sliders;break;case "photo":case "album":titleIcon=R.drawable.ic_photo;break;default:break;}
@@ -309,13 +309,8 @@ public class MainActivity extends Activity {
         bar.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
         if ("home".equals(name)) {
             Button settings = button(getString(R.string.ui_settings_8f710a), surface, ink, this::settings);
-            settings.setTextSize(15*scale);settings.setPadding(dp(10),dp(5),dp(10),dp(5));
-            settings.setMinHeight(dp(52));settings.setMinimumHeight(dp(52));
-            settings.setText("");
-            settings.setContentDescription(getString(R.string.ui_settings_8f710a));
-            Drawable gear = ColorfulArt.icon(this,R.drawable.ic_settings,accent);
-            gear.setBounds(0, 0, dp(30), dp(30));
-            settings.setCompoundDrawables(null, gear, null, null);settings.setCompoundDrawablePadding(0);if(settings instanceof TileButton)((TileButton)settings).tile=true;
+            compactControl(settings,R.drawable.ic_settings,getString(R.string.ui_settings_8f710a),false);
+            Drawable gear=ColorfulArt.icon(this,R.drawable.ic_settings,accent);gear.setBounds(0,0,dp(30),dp(30));settings.setCompoundDrawables(null,gear,null,null);
             settings.setMinWidth(dp(58));
             settings.setMinimumWidth(dp(58));
             bar.addView(settings, new LinearLayout.LayoutParams(-2, -2));
@@ -345,16 +340,15 @@ public class MainActivity extends Activity {
         }
         setContentView(root);
         root.requestApplyInsets();
-        if(resumed&&!prefs.getBoolean("reduce_motion",false)&&!Arrays.asList("home","photo","trash").contains(name)){body.setAlpha(0.85f);body.animate().alpha(1f).setDuration(130).start();}
     }
     
     LinearLayout.LayoutParams navParams(int margin){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));return p;}
     Button navButton(int label,int icon,boolean home,Runnable action){Button b=button(getString(label),surface,ink,action);design.navigation(b,home);compactControl(b,icon,getString(label),prefs.getBoolean("nav_labels",false));return b;}
-    void compactControl(Button b,int icon,String label,boolean showLabel){b.setContentDescription(label);b.setText(showLabel?label:"");b.setMinLines(0);b.setMaxLines(2);b.setTextSize(14*scale);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));b.setMinWidth(dp(48));b.setMinimumWidth(dp(48));b.setPadding(dp(4),dp(5),dp(4),dp(5));b.setGravity(Gravity.CENTER);Drawable d=ColorfulArt.command(this,icon,b.getCurrentTextColor());if(b instanceof TileButton)((TileButton)b).tile=true;d.setBounds(0,0,dp(28),dp(28));b.setCompoundDrawablesRelative(null,null,null,null);b.setCompoundDrawables(null,d,null,null);b.setCompoundDrawablePadding(showLabel?dp(2):0);}
+    void compactControl(Button b,int icon,String label,boolean showLabel){b.setContentDescription(label);b.setText(showLabel?label:"");b.setMinLines(0);b.setMaxLines(2);b.setTextSize(showLabel?Typography.LABEL*scale:0);b.setIncludeFontPadding(showLabel);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));b.setMinWidth(dp(48));b.setMinimumWidth(dp(48));b.setPadding(dp(4),dp(5),dp(4),dp(5));b.setGravity(Gravity.CENTER);Drawable d=ColorfulArt.command(this,icon,b.getCurrentTextColor());if(b instanceof TileButton)((TileButton)b).tile=true;d.setBounds(0,0,dp(28),dp(28));b.setCompoundDrawablesRelative(null,null,null,null);b.setCompoundDrawables(null,d,null,null);b.setCompoundDrawablePadding(showLabel?dp(2):0);}
     void mediaNavigation(Runnable previous,Runnable next){if(bottomNav==null)return;Button p=navButton(R.string.ui_previous_4dfefd,R.drawable.ic_chevron_left,false,previous==null?()->{}:previous);Button n=navButton(R.string.ui_next_07f968,R.drawable.ic_chevron_right,false,next==null?()->{}:next);p.setEnabled(previous!=null);n.setEnabled(next!=null);bottomNav.addView(p,1,navParams(6));bottomNav.addView(n,2,navParams(6));}
     void addNav(LinearLayout row,Button button,int margin){
         button.setPadding(dp(6),dp(8),dp(6),dp(8));button.setMinHeight(dp(56));button.setMinimumHeight(dp(56));
-        button.setTextSize(17*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));row.addView(button,p);
+        button.setTextSize(Typography.LABEL*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));row.addView(button,p);
     }
     private void refreshClock() {
         if(clock!=null){String time=android.text.format.DateFormat.getTimeFormat(this).format(new Date());if(!time.contentEquals(clock.getText()))clock.setText(time);}
@@ -367,11 +361,29 @@ public class MainActivity extends Activity {
     int currentScroll(){return scrollHost==null?0:scrollHost.getScrollY();}
     void restoreScroll(){restoreScrollAt(scrollPositions.getOrDefault(screen,0));}
     void restoreScrollAt(int y){ScrollView target=scrollHost;if(target!=null)target.post(()->{if(scrollHost==target)target.scrollTo(0,y);});}
-    void refreshAudio(){if(soundState==null)return;String mode=controls.ringerLabel();boolean ringing=controls.isRinging();String label=ringing?getString(R.string.ui_ringtone_13951e):mode;if(mode.equals(soundState.getTag()))return;soundState.setTag(mode);soundState.setText("");Drawable bell=getDrawable(ringing?R.drawable.ic_notification:mode.equals(getString(R.string.ui_vibration_5f261d))?R.drawable.ic_vibrate:R.drawable.ic_silent).mutate();bell.setTint(ringing?ink:danger);bell.setBounds(0,0,dp(27),dp(27));soundState.setCompoundDrawables(null,bell,null,null);soundState.setCompoundDrawablePadding(0);if(soundState instanceof TileButton)((TileButton)soundState).tile=true;soundState.setTextColor(!ringing?danger:ink);soundState.setContentDescription(getString(R.string.ui_sound_mode_1ff7ac)+mode+getString(R.string.ui_tap_to_change_f9652e));}
-    private void refreshBattery(){Intent battery=registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));if(battery==null)return;int level=battery.getIntExtra(BatteryManager.EXTRA_LEVEL,-1),max=battery.getIntExtra(BatteryManager.EXTRA_SCALE,100);if(level<0||max<=0)return;int percent=100*level/max;boolean low=percent<=15&&battery.getIntExtra(BatteryManager.EXTRA_PLUGGED,0)==0;if(batteryStatus!=null){batteryStatus.setTextColor(highContrast()?(low?danger:muted):(low?c("#FFD0C8"):Color.WHITE));boolean plugged=battery.getIntExtra(BatteryManager.EXTRA_PLUGGED,0)!=0;batteryStatus.setText((low?"! ":"")+percent+"%");batteryStatus.setContentDescription(getString(R.string.ui_battery_530c1c)+percent+"%"+(low?getString(R.string.ui_low_68a8af):plugged?getString(R.string.ui_charging_dfc82a):""));batteryStatus.setCompoundDrawables(new BatteryDrawable(percent,highContrast()?Color.WHITE:low?c("#FFB4AB"):c("#91F0A6"),dp(32),dp(20),plugged),null,null,null);batteryStatus.setCompoundDrawablePadding(dp(6));}}
-    List<String> homeKeys(){Set<String> available=new LinkedHashSet<>(shortcuts.keys());for(String k:requests.keys())if(!requests.inAssistant(k))available.add(k);return NeoLogic.keys(prefs.getString("tiles",DEFAULT_TILES),KEYS,available);}
+    void refreshAudio(){
+        if(soundState==null)return;
+        String mode=controls.ringerLabel();if(mode.equals(soundState.getTag()))return;soundState.setTag(mode);
+        boolean ringing=controls.isRinging(), vibrate=mode.equals(getString(R.string.ui_vibration_5f261d));
+        int icon=ringing?R.drawable.ic_sound:vibrate?R.drawable.ic_vibrate:R.drawable.ic_silent;
+        int color=highContrast()?ink:ringing?(darkStyle()?0xff91F0A6:0xff12652E):vibrate?(darkStyle()?0xffFFD166:0xff825800):danger;
+        compactControl(soundState,icon,getString(R.string.ui_sound_mode_1ff7ac)+mode+getString(R.string.ui_tap_to_change_f9652e),false);
+        Drawable d=ColorfulArt.command(this,icon,color);d.setBounds(0,0,dp(28),dp(28));soundState.setCompoundDrawables(null,d,null,null);
+    }
+    private void refreshBattery(){if(batteryStatus!=null)refreshBattery(registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));}
+    private void refreshBattery(Intent battery){
+        if(batteryStatus==null||battery==null)return;
+        int level=battery.getIntExtra(BatteryManager.EXTRA_LEVEL,-1),max=battery.getIntExtra(BatteryManager.EXTRA_SCALE,100);if(level<0||max<=0)return;
+        int percent=Math.max(0,Math.min(100,100*level/max));boolean plugged=battery.getIntExtra(BatteryManager.EXTRA_PLUGGED,0)!=0,low=percent<=20;
+        int color=highContrast()?ink:NativeLogic.batteryColor(percent);
+        String state=percent+":"+plugged+":"+color;if(state.equals(batteryStatus.getTag()))return;batteryStatus.setTag(state);
+        batteryStatus.setTextColor(color);batteryStatus.setText((low&&!plugged?"! ":"")+percent+"%");
+        batteryStatus.setContentDescription(getString(R.string.ui_battery_530c1c)+percent+"%"+(plugged?getString(R.string.ui_charging_dfc82a):low?getString(R.string.ui_low_68a8af):""));
+        batteryStatus.setCompoundDrawables(new BatteryDrawable(percent,color,dp(32),dp(20),plugged),null,null,null);batteryStatus.setCompoundDrawablePadding(dp(6));
+    }
+    List<String> homeKeys(){Set<String> available=new LinkedHashSet<>(shortcuts.keys());available.addAll(requests.keys());return NeoLogic.keys(prefs.getString("tiles",DEFAULT_TILES),KEYS,available);}
     private String tileLabel(String key){int i=Arrays.asList(KEYS).indexOf(key);return i<0?(key.startsWith("request:")?requests.name(key):shortcuts.label(key)):labels()[i];}
-    private Button tileFor(String key){if(key.startsWith("request:")){Button b=button(requests.name(key),surface,ink,()->requests.run(key));styleHomeTile(b,requests.icon(key));design.colorful(b,R.drawable.ic_voice);return b;}int i=Arrays.asList(KEYS).indexOf(key);if(i>=0)return tile(i);Button b=button(shortcuts.label(key),surface,ink,()->{if(prefs.getInt("hold_ms",0)==0&&prefs.getBoolean("confirm_tiles",false))dialog().setTitle(getString(R.string.ui_open_65c3dd)+shortcuts.label(key)+"?").setNegativeButton(getString(R.string.ui_stay_here_48a9a8),null).setPositiveButton(getString(R.string.ui_open_fbb92f),(d,w)->shortcuts.launch(key)).show();else shortcuts.launch(key);});styleHomeTile(b,shortcuts.icon(key));design.colorful(b,R.drawable.ic_apps);if(key.startsWith("shortcut:"))shortcuts.styleNative(b,key);if(key.startsWith("app:")&&shortcuts.hasAppIcon(key))applyAppLabelPreference(b);if(key.startsWith("app:"))appBadges.put(b,key);return b;}
+    private Button tileFor(String key){if(key.startsWith("request:")){Button b=button(requests.name(key),surface,ink,()->requests.run(key));styleHomeTile(b,requests.icon(key));design.colorful(b,R.drawable.ic_voice);applyAppLabelPreference(b);return b;}int i=Arrays.asList(KEYS).indexOf(key);if(i>=0)return tile(i);Button b=button(shortcuts.label(key),surface,ink,()->{if(prefs.getInt("hold_ms",0)==0&&prefs.getBoolean("confirm_tiles",false))dialog().setTitle(getString(R.string.ui_open_65c3dd)+shortcuts.label(key)+"?").setNegativeButton(getString(R.string.ui_stay_here_48a9a8),null).setPositiveButton(getString(R.string.ui_open_fbb92f),(d,w)->shortcuts.launch(key)).show();else shortcuts.launch(key);});styleHomeTile(b,shortcuts.icon(key));design.colorful(b,R.drawable.ic_apps);if(key.startsWith("shortcut:"))shortcuts.styleNative(b,key);applyAppLabelPreference(b);if(key.startsWith("app:"))appBadges.put(b,key);return b;}
     private final Set<String> visibleHomeKeys=new LinkedHashSet<>();
     private int visibleFavorites;
     void home() {
@@ -380,13 +392,13 @@ public class MainActivity extends Activity {
         Configuration config=getResources().getConfiguration();
         boolean shortScreen=config.screenHeightDp<480;boolean tiny=config.screenHeightDp<360;
         LinearLayout hero=vertical();hero.setPadding(dp(12),dp(6),dp(12),dp(8));design.hero(hero);
-        clock=text("",shortScreen||config.screenWidthDp<350?32:46,highContrast()?ink:Color.WHITE,true);
-        date=text("",16,highContrast()?muted:Color.WHITE,false);batteryStatus=text("",14,highContrast()?muted:Color.WHITE,false);
-        LinearLayout status=horizontal();status.setGravity(Gravity.CENTER_VERTICAL);status.addView(batteryStatus,new LinearLayout.LayoutParams(0,-2,1));
-        if(prefs.getBoolean("show_network",true)){networkStatus=text("",13,muted,false);networkStatus.setGravity(Gravity.CENTER_VERTICAL);status.addView(networkStatus,new LinearLayout.LayoutParams(0,-2,1));refreshNetwork();}
+        clock=text("",shortScreen||config.screenWidthDp<350?32:Typography.CLOCK,highContrast()?ink:Color.WHITE,true);
+        date=text("",Typography.SECONDARY,highContrast()?muted:Color.WHITE,false);batteryStatus=text("",Typography.STATUS,highContrast()?muted:Color.WHITE,false);
+        LinearLayout status=horizontal();status.setGravity(Gravity.CENTER_VERTICAL);status.setBackground(design.shape(highContrast()?surface:0xff102C4D,0,12));status.setPadding(dp(6),dp(2),dp(6),dp(2));status.addView(batteryStatus,new LinearLayout.LayoutParams(0,-2,1));
+        if(prefs.getBoolean("show_network",true)){networkStatus=text("",Typography.STATUS,muted,false);networkStatus.setGravity(Gravity.CENTER_VERTICAL);status.addView(networkStatus,new LinearLayout.LayoutParams(0,-2,1));refreshNetwork();}
         if(prefs.getBoolean("show_audio_mode",true)){
             soundState=button(getString(R.string.ui_ringtone_13951e),surface,ink,controls::chooseRinger);
-            soundState.setMinHeight(dp(48));soundState.setMinimumHeight(dp(48));soundState.setTextSize(14*scale);soundState.setPadding(dp(6),dp(2),dp(6),dp(2));soundState.setMaxLines(2);
+            
             refreshAudio();
             LinearLayout.LayoutParams audioParams=new LinearLayout.LayoutParams(0,-2,1);audioParams.setMarginStart(dp(4));status.addView(soundState,audioParams);
         }
@@ -406,7 +418,7 @@ public class MainActivity extends Activity {
         addNav(footer,more,0);
         LinearLayout.LayoutParams footerParams=new LinearLayout.LayoutParams(-1,-2);footerParams.topMargin=dp(8);body.addView(footer,footerParams);
         if(prefs.getBoolean("show_sos",false)){
-            Button sos=button(getString(R.string.ui_sos_help_b82a5c),surface,danger,this::sos);background(sos,surface,danger,18);
+            Button sos=button("",surface,danger,this::sos);compactControl(sos,R.drawable.ic_sos,getString(R.string.ui_sos_help_b82a5c),false);design.emergency(sos);
             sos.setMinHeight(dp(56));sos.setMinimumHeight(dp(56));LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=dp(4);body.addView(sos,sp);
         }
         LinearLayout host=body;
@@ -418,11 +430,30 @@ public class MainActivity extends Activity {
         });
         people.refreshMissed();
     }
-    private void previewHome(){start("home_preview",getString(R.string.senior_preview));List<String> keys=homeKeys();List<PeopleModule.Person> fav=people.homeFavorites();ArrayList<Button> tiles=new ArrayList<>();for(String key:keys)tiles.add(tileFor(key));int pos=prefs.getBoolean("favorite_first",false)?0:tiles.size();for(PeopleModule.Person p:fav)tiles.add(pos++,people.homeFavoriteButton(p));int cols=NativeLogic.columns(prefs.getInt("columns",2),getResources().getConfiguration().screenWidthDp,scale,getResources().getConfiguration().fontScale);for(int i=0;i<tiles.size();i+=cols){LinearLayout row=horizontal();for(int j=i;j<Math.min(i+cols,tiles.size());j++){Button source=tiles.get(j);TextView item=text(source.getText().toString(),17,Color.WHITE,true);if(source.length()==0){item.setTextSize(0);item.setIncludeFontPadding(false);item.setContentDescription(source.getContentDescription());int availableWidth=dp(Math.min(getResources().getConfiguration().screenWidthDp,700))/cols-dp(28);design.fitIconOnly(source,availableWidth,dp(90));}item.setGravity(Gravity.CENTER);item.setMinHeight(dp(90));item.setPadding(dp(4),dp(6),dp(4),dp(6));item.setCompoundDrawables(null,source.getCompoundDrawables()[1],null,null);Drawable original=source.getBackground();if(original!=null&&original.getConstantState()!=null)item.setBackground(original.getConstantState().newDrawable().mutate());else item.setBackground(shape(highContrast()?Color.BLACK:0xff24476B,line,16));item.setTextColor(source.getCurrentTextColor());LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(j==i?0:dp(6));row.addView(item,p);}add(body,row,5);}appBadges.clear();recentTile=null;notificationTile=null;}
+    private void previewHome(){
+        start("home_preview",getString(R.string.senior_preview));
+        List<String> keys=homeKeys();List<PeopleModule.Person> favorites=people.homeFavorites();
+        ArrayList<Button> tiles=new ArrayList<>(), portraits=new ArrayList<>();for(String key:keys)tiles.add(tileFor(key));
+        int pos=NativeLogic.favoriteStart(tiles.size(),prefs.getBoolean("favorite_first",false));
+        for(PeopleModule.Person person:favorites){Button tile=people.homeFavoriteButton(person);tiles.add(pos++,tile);portraits.add(tile);}
+        int width=Math.min(getResources().getConfiguration().screenWidthDp,700)-36,cols=NativeLogic.columns(prefs.getInt("columns",2),width),gap=dp(8);
+        int cw=Math.max(1,(dp(width)-gap*(cols-1))/cols);
+        for(int i=0;i<tiles.size();i+=cols){
+            int height=dp(84);LinearLayout row=horizontal();
+            for(int k=i;k<Math.min(tiles.size(),i+cols);k++)height=Math.max(height,design.measureTileHeight(tiles.get(k),cw));
+            for(int k=0;k<cols;k++){
+                LinearLayout.LayoutParams cell=new LinearLayout.LayoutParams(0,height,1);cell.setMarginStart(k==0?0:gap);
+                if(i+k>=tiles.size()){row.addView(new View(this),cell);continue;}
+                Button tile=tiles.get(i+k);HoldPress.cancel(tile);tile.setOnTouchListener(null);tile.setOnClickListener(null);tile.setClickable(false);tile.setLongClickable(false);tile.setFocusable(false);design.fitIconOnly(tile,cw,height);row.addView(tile,cell);
+            }
+            add(body,row,8);
+        }
+        people.fillHomePhotos(favorites,portraits);appBadges.clear();recentTile=null;notificationTile=null;
+    }
     private void renderHomeGrid(LinearLayout grid,List<String> keys,List<PeopleModule.Person> favorites){
         grid.removeAllViews();appBadges.clear();visibleHomeKeys.clear();visibleFavorites=0;notificationTile=null;recentTile=null;
         int width=grid.getWidth(),height=grid.getHeight();if(width<=0||height<=0){updateOverflowBadge();return;}
-        Configuration config=getResources().getConfiguration();int cols=NativeLogic.columns(prefs.getInt("columns",2),Math.round(width/getResources().getDisplayMetrics().density),scale,config.fontScale);
+        int cols=NativeLogic.columns(prefs.getInt("columns",2),Math.round(width/getResources().getDisplayMetrics().density));
         // Account for actual measured text, font scaling and system insets, rather than assuming a screen height.
         int gap=dp(8),cellWidth=Math.max(1,(width-gap*(cols-1))/cols);
         ArrayList<Button> candidates=new ArrayList<>();
@@ -456,14 +487,14 @@ public class MainActivity extends Activity {
     private void moreFeatures(){
         returnToMore=false;start("more",getString(R.string.ui_more_functions_13a8b4));people.refreshMissed();
         ArrayList<Button> tiles=new ArrayList<>();Map<String,Button> keyed=new LinkedHashMap<>();
-        LinkedHashSet<String> order=new LinkedHashSet<>();for(String key:homeKeys())if(!visibleHomeKeys.contains(key))order.add(key);for(String key:KEYS)if(!visibleHomeKeys.contains(key))order.add(key);for(String key:shortcuts.keys())if(!visibleHomeKeys.contains(key))order.add(key);for(String key:requests.keys())if(!requests.inAssistant(key)&&!visibleHomeKeys.contains(key))order.add(key);
+        LinkedHashSet<String> order=new LinkedHashSet<>();for(String key:homeKeys())if(!visibleHomeKeys.contains(key))order.add(key);for(String key:KEYS)if(!visibleHomeKeys.contains(key))order.add(key);for(String key:shortcuts.keys())if(!visibleHomeKeys.contains(key))order.add(key);for(String key:requests.keys())if(!visibleHomeKeys.contains(key))order.add(key);
         for(String key:order){Button b=tileFor(key);keyed.put(key,b);tiles.add(b);}
         List<PeopleModule.Person> fav=people.homeFavorites();List<PeopleModule.Person> remaining=new ArrayList<>(fav.subList(Math.min(visibleFavorites,fav.size()),fav.size()));List<Button> favoriteButtons=new ArrayList<>();for(PeopleModule.Person p:remaining){Button b=people.homeFavoriteButton(p);tiles.add(b);favoriteButtons.add(b);}
         new NativePager(this,body,tiles,morePage,this::home,n->morePage=n,()->{recentTile=keyed.get("recent");notificationTile=keyed.get("notifications");refreshNotices();people.fillHomePhotos(remaining,favoriteButtons);});
     }
     void styleHomeTile(Button b,Drawable icon){
-        b.setMinHeight(dp(84));b.setMinimumHeight(dp(84));b.setTextSize(18*scale);b.setPadding(dp(6),dp(5),dp(6),dp(5));
-        b.setMinLines(2);b.setMaxLines(2);b.setEllipsize(android.text.TextUtils.TruncateAt.END);b.setGravity(Gravity.CENTER);if(b instanceof TileButton)((TileButton)b).tile=true;icon.setBounds(0,0,dp(44),dp(44));b.setCompoundDrawables(null,icon,null,null);b.setCompoundDrawablePadding(dp(4));
+        b.setMinHeight(dp(84));b.setMinimumHeight(dp(84));b.setTextSize(Typography.LABEL*scale);b.setPadding(dp(6),dp(5),dp(6),dp(5));
+        b.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));b.setMinLines(2);b.setMaxLines(2);b.setEllipsize(android.text.TextUtils.TruncateAt.END);b.setGravity(Gravity.CENTER);if(b instanceof TileButton)((TileButton)b).tile=true;icon.setBounds(0,0,dp(44),dp(44));b.setCompoundDrawables(null,icon,null,null);b.setCompoundDrawablePadding(dp(4));
     }
     private void applyAppLabelPreference(Button b){
         if(prefs.getBoolean("show_app_labels",true))return;
@@ -534,7 +565,6 @@ public class MainActivity extends Activity {
             alarms();
             break;
         
-        case "voice": assistant.open(); break;
         case "torch": controls.toggleTorch(); break;
         case "controls": controls.show(); break;
         
@@ -578,7 +608,7 @@ public class MainActivity extends Activity {
         start("phone", getString(R.string.ui_phone_398dc6));
         EditText n = new EditText(this);dialField=n;
         n.setSingleLine(true);
-        n.setTextSize(30 * scale);
+        n.setTextSize(Typography.NUMBER * scale);
         n.setTextColor(ink);
         n.setInputType(InputType.TYPE_CLASS_PHONE);
         n.setShowSoftInputOnFocus(false);
@@ -604,7 +634,7 @@ public class MainActivity extends Activity {
                     n.getText().replace(pos, end, k);
                     if (prefs.getBoolean("dial_sound",true)) controls.dialTone(k);
                 });
-                design.keypad(b);b.setSoundEffectsEnabled(false);b.setTextSize(28 * scale);
+                design.keypad(b);b.setSoundEffectsEnabled(false);b.setTextSize(Typography.DIGIT * scale);
                 b.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
                     int width = right - left, height = bottom - top;
                     if (width > 0 && height > 0) {
@@ -850,13 +880,13 @@ public class MainActivity extends Activity {
         Switch confirm = new Switch(this);
         confirm.setText(R.string.confirm_tiles);
         confirm.setTextColor(ink);
-        confirm.setTextSize(18 * scale);
+        confirm.setTextSize(Typography.LABEL * scale);
         confirm.setMinHeight(dp(64));
         confirm.setChecked(prefs.getBoolean("confirm_tiles", false));
         confirm.setOnCheckedChangeListener((b,v)->prefs.edit().putBoolean("confirm_tiles", v).apply());
         installHold(confirm);add(body, confirm, 12);
         action(getString(R.string.ui_reorder_home_buttons_9a11c2), this::orderTiles);
-        action(getString(R.string.ui_essential_home_8_functions_ca03f0), ()->{prefs.edit().putString("tiles",DEFAULT_TILES).putInt("columns",2).apply();home();});
+        action(getString(R.string.ui_essential_home_8_functions_ca03f0), ()->{prefs.edit().putString("tiles",DEFAULT_TILES).apply();home();});
         action(getString(R.string.ui_restore_full_home_23a73c), ()->{prefs.edit().putString("tiles",FULL_TILES).apply();home();});
         action(getString(R.string.ui_quick_contacts_on_home_9852ef),people::configureQuick);
         toggle(getString(R.string.senior_fav_first),"favorite_first",false);
@@ -889,8 +919,7 @@ public class MainActivity extends Activity {
     }
     private void protectionSettings(){start("protection_settings",getString(R.string.ui_protection_and_accessibility_a8ec37));
         action(getString(R.string.ui_hold_buttons_to_activate_e76353), ()->dialog().setTitle(getString(R.string.ui_hold_duration_a0ee71)).setItems(new String[]{getString(R.string.ui_off_7cb66d),getString(R.string.ui_0_5_seconds_c1b640),getString(R.string.ui_1_second_4bd971),getString(R.string.ui_1_5_seconds_07055e)},(d,w)->{prefs.edit().putInt("hold_ms",new int[]{0,500,1000,1500}[w]).apply();protectionSettings();}).show());
-        action(getString(R.string.ui_accessibility_level_3d583c), ()->dialog().setTitle(getString(R.string.ui_level_227771)).setItems(new String[]{getString(R.string.ui_standard_2dfa66),getString(R.string.ui_large_0b6d3b),getString(R.string.ui_extra_large_22dc66)},(d,w)->{prefs.edit().putFloat("scale",new float[]{1f,1.15f,1.3f}[w]).putInt("columns",w==2?1:2).apply();protectionSettings();}).show());
-        toggle(getString(R.string.ui_reduce_animations_64ad5f),"reduce_motion",false);
+        action(getString(R.string.ui_accessibility_level_3d583c), ()->dialog().setTitle(getString(R.string.ui_level_227771)).setItems(new String[]{getString(R.string.ui_standard_2dfa66),getString(R.string.ui_large_0b6d3b),getString(R.string.ui_extra_large_22dc66)},(d,w)->{prefs.edit().putFloat("scale",new float[]{1f,1.15f,1.3f}[w]).apply();protectionSettings();}).show());
         toggle(getString(R.string.ui_smart_touch_protection_home_75574e),"touch_guard",false);
         toggle(getString(R.string.ui_protect_home_edges_5b2c1f),"edge_guard",false);
         action(getString(R.string.ui_contact_photo_size_2a4a48),()->dialog().setTitle(getString(R.string.ui_contact_photos_b0f1ac)).setItems(new String[]{getString(R.string.ui_standard_2dfa66),getString(R.string.ui_large_4e81c7),getString(R.string.ui_very_large_5a16c2)},(d,w)->{prefs.edit().putInt("contact_photo_size",new int[]{48,64,80}[w]).apply();protectionSettings();}).show());
@@ -934,7 +963,7 @@ action((gallery.allowed()?"✓  ":"!  ")+getString(R.string.ui_photos_0f5e4f),()
     
     private void editTiles() {
         Set<String> selected = new HashSet<>(homeKeys());
-        ArrayList<String> options=new ArrayList<>(Arrays.asList(KEYS));options.addAll(shortcuts.keys());for(String k:requests.keys())if(!requests.inAssistant(k))options.add(k);
+        ArrayList<String> options=new ArrayList<>(Arrays.asList(KEYS));options.addAll(shortcuts.keys());options.addAll(requests.keys());
         String[] labels=new String[options.size()];boolean[] checks=new boolean[options.size()];
         for(int i=0;i<options.size();i++){labels[i]=tileLabel(options.get(i));checks[i]=selected.contains(options.get(i));}
         dialog().setTitle(getString(R.string.ui_home_functions_781a08)).setMultiChoiceItems(labels,checks,(d,w,v)->checks[w]=v).setNegativeButton(getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(getString(R.string.ui_save_c5965d),(d,w)->{

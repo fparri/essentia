@@ -167,7 +167,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"হোম স্ক্রিনের ফাংশন"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"কতটি পরিচিতি?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"শোনা গেছে: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"প্রয়োজনে আজ ও আগামীকালের আবহাওয়ার পূর্বাভাস জিজ্ঞেস করুন।"</string>
+
     <string name="ui_incoming_96421c" formatted="false">"ইনকামিং"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Uriah Shaul Mandel-এর BaldPhone থেকে অনুপ্রাণিত স্বাধীন পুনর্নির্মাণ। Apache 2.0। কোনো বাইরের অ্যাপ লাইব্রেরি নেই।"</string>
     <string name="ui_internet_66c06c" formatted="false">"ইন্টারনেট"</string>
@@ -315,7 +315,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"প্রস্তুত"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"সাম্প্রতিক কল"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"শনাক্ত করা যায়নি। আবার চেষ্টা করুন বা নির্দেশটি লিখুন।"</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"অ্যানিমেশন কমান"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"অ্যালবাম হালনাগাদ করুন"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"পরিচিতি হালনাগাদ করুন"</string>
     <string name="ui_remove_9b4acd" formatted="false">"সরান"</string>
@@ -337,16 +337,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"রিংটোন মোড"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"রিংটোন চালু"</string>
     <string name="ui_rows_902e01" formatted="false">" সারি"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"কমান্ড চালান"</string>
+
     <string name="ui_save_c5965d" formatted="false">"সংরক্ষণ"</string>
     <string name="ui_save_contact_921501" formatted="false">"পরিচিতি সংরক্ষণ করুন"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"সংরক্ষণ করা যায়নি"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"শর্টকাট সংরক্ষণ করুন"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"অ্যালবাম খুঁজুন"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"অ্যাপ খুঁজুন"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"পূর্বাভাস খুঁজুন"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"নাম বা নম্বর খুঁজুন"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"আবহাওয়ার পূর্বাভাস খুঁজুন (বাইরের অ্যাপ)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"দ্বিতীয় কার্ড"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"একাধিক আইটেম বেছে নিন"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"দুটি আলাদা কার্ড বেছে নিন।"</string>
@@ -366,7 +366,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"হোম স্ক্রিনে রিংটোন মোড দেখান"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"সিগন্যাল ও সংযোগ দেখান"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"হোম স্ক্রিনে SOS দেখান"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"হোম স্ক্রিনে আবহাওয়া দেখান"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"সিগন্যাল "</string>
     <string name="ui_signal_b005e4" formatted="false">"সিগন্যাল অজানা"</string>
     <string name="ui_silent_9e59d6" formatted="false">"নীরব"</string>
@@ -379,9 +379,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"শব্দ ও কম্পন"</string>
     <string name="ui_space_47169f" formatted="false">"স্পেস"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"এখন বলুন"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"বলুন · ডিভাইসে"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"সাধারণ"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"এখানে থাকুন"</string>
@@ -427,7 +424,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"অজানা নম্বর"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"নামহীন"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"বড় হাতের অক্ষর"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Android-এর ভয়েস সেবা ব্যবহার করুন"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"খুব বড়"</string>
     <string name="ui_very_large_e22f70" formatted="false">"খুব বড়"</string>
     <string name="ui_vibration_5f261d" formatted="false">"কম্পন"</string>
@@ -436,11 +433,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"ভয়েস সহকারী"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"পরিচিতি লোড হওয়া পর্যন্ত অপেক্ষা করুন, তারপর আবার চেষ্টা করুন।"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"ছবির জন্য অপেক্ষা করুন"</string>
-    <string name="ui_weather_341cfb" formatted="false">"আবহাওয়া"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"আবহাওয়া · পূর্বাভাস"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"আবহাওয়া: সিস্টেমের সহকারী দিয়ে আজ ও আগামীকালের পূর্বাভাস"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"ওয়েবসাইটের নাম"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"আজ ও আগামীকালের আবহাওয়ার পূর্বাভাস কী?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp-এর জন্য আন্তর্জাতিক কোডসহ নম্বর দরকার।"</string>
     <string name="ui_which_contact_203c20" formatted="false">"কোন পরিচিতি?"</string>

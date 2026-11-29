@@ -166,7 +166,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Chức năng màn hình chính"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Bao nhiêu liên hệ?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Đã nghe: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Nếu cần, hãy hỏi dự báo thời tiết hôm nay và ngày mai."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Cuộc gọi đến"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Bản triển khai độc lập lấy cảm hứng từ BaldPhone của Uriah Shaul Mandel. Apache 2.0. Không có thư viện ứng dụng bên ngoài."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -314,7 +314,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Sẵn sàng"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Cuộc gọi gần đây"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Nhận dạng thất bại. Hãy thử lại hoặc nhập lệnh."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Giảm hiệu ứng chuyển động"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Làm mới album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Làm mới danh bạ"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Gỡ bỏ"</string>
@@ -336,16 +336,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Chế độ nhạc chuông"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Chuông bật"</string>
     <string name="ui_rows_902e01" formatted="false">" hàng"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Chạy lệnh"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Lưu"</string>
     <string name="ui_save_contact_921501" formatted="false">"Lưu liên hệ"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Lưu thất bại"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Lưu lối tắt"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Tìm album"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Tìm ứng dụng"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Tìm dự báo"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Tìm tên hoặc số"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Tìm dự báo thời tiết (ứng dụng ngoài)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Thẻ thứ hai"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Chọn nhiều mục"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Chọn hai thẻ khác nhau."</string>
@@ -365,7 +365,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Hiện chế độ nhạc chuông trên màn hình chính"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Hiện tín hiệu và kết nối"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Hiện SOS trên màn hình chính"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Hiện thời tiết trên màn hình chính"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Tín hiệu "</string>
     <string name="ui_signal_b005e4" formatted="false">"Tín hiệu không rõ"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Im lặng"</string>
@@ -378,9 +378,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Âm thanh và rung"</string>
     <string name="ui_space_47169f" formatted="false">"Dấu cách"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Hãy nói"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Nói · Trên thiết bị"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Tiêu chuẩn"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Ở lại đây"</string>
@@ -426,7 +423,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Số không xác định"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Không tên"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Chữ hoa"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Dùng dịch vụ giọng nói Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Rất lớn"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Rất lớn"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Rung"</string>
@@ -435,11 +432,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Trợ lý giọng nói"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Đợi danh bạ tải xong rồi thử lại."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Đợi ảnh tải"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Thời tiết"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Thời tiết · Dự báo"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Thời tiết: dự báo hôm nay và ngày mai qua trợ lý hệ thống"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Tên trang web"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Dự báo thời tiết hôm nay và ngày mai thế nào?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp cần số điện thoại có mã quốc tế."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Liên hệ nào?"</string>

@@ -167,7 +167,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Ana ekran işlevleri"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Kaç kişi?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Duyduğum: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Gerekirse bugün ve yarının hava tahminini sorun."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Gelen"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Uriah Shaul Mandel\'in BaldPhone projesinden esinlenen bağımsız yeniden uygulama. Apache 2.0. Harici uygulama kütüphanesi yok."</string>
     <string name="ui_internet_66c06c" formatted="false">"İnternet"</string>
@@ -315,7 +315,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Hazır"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Son aramalar"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Tanıma başarısız. Tekrar deneyin veya komutu yazın."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Animasyonları azalt"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Albümü yenile"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Kişileri yenile"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Kaldır"</string>
@@ -337,16 +337,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Zil sesi modu"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Zil sesi açık"</string>
     <string name="ui_rows_902e01" formatted="false">" satır"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Komutu çalıştır"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Kaydet"</string>
     <string name="ui_save_contact_921501" formatted="false">"Kişiyi kaydet"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Kaydetme başarısız"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Kısayolu kaydet"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Albüm ara"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Uygulama ara"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Hava tahminini ara"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Ad veya numara ara"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Hava tahminini ara (harici uygulama)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"İkinci kart"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Birden çok öğe seç"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"İki farklı kart seçin."</string>
@@ -366,7 +366,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Ana ekranda zil sesi modunu göster"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Sinyal ve bağlantıyı göster"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Ana ekranda SOS göster"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Ana ekranda hava durumunu göster"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Sinyal "</string>
     <string name="ui_signal_b005e4" formatted="false">"Sinyal bilinmiyor"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Sessiz"</string>
@@ -379,9 +379,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Sesler ve titreşim"</string>
     <string name="ui_space_47169f" formatted="false">"Boşluk"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Şimdi konuş"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Konuş · Cihazda"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Standart"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Burada kal"</string>
@@ -427,7 +424,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Bilinmeyen numara"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Adsız"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Büyük harf"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Android ses hizmetini kullan"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Çok büyük"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Çok büyük"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Titreşim"</string>
@@ -436,11 +433,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Sesli asistan"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Kişiler yüklenene kadar bekleyip tekrar deneyin."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Fotoğrafı bekle"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Hava durumu"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Hava durumu · Tahmin"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Hava durumu: sistem asistanıyla bugün ve yarının tahmini"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Web sitesi adı"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Bugün ve yarın hava nasıl olacak?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp için uluslararası kodlu bir numara gerekir."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Hangi kişi?"</string>

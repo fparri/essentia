@@ -49,13 +49,23 @@ def assert_fixed_home():
     assert not any('SOS' in n.get('text','') for n in nodes), 'SOS is visible by default'
     assert not any(n.get('text') == 'All apps' for n in nodes), 'Duplicate all-apps button on default Home'
 
+def assert_three_columns(labels=True):
+    # In the default Home, Phone, Contacts and WhatsApp are the first three tiles.
+    attr='text' if labels else 'content-desc'
+    names=['Phone','Contacts','WhatsApp']
+    bounds=[list(map(int,re.findall(r'\d+',wait_node(n,attr).get('bounds')))) for n in names]
+    assert len({b[0] for b in bounds})==3, bounds
+    assert len({b[1] for b in bounds})==1, bounds
+    assert len({b[3] for b in bounds})==1, bounds
+    for b in bounds: assert b[2]>b[0] and b[3]>b[1]
+
 def verify_secondary_pages():
     found_apps = False
     for _ in range(100):
         root = tree()
         nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE]
         assert not any(n.get('scrollable') == 'true' for n in nodes), 'Secondary page scrolls'
-        assert any(n.get('content-desc') == 'Back to Home' for n in nodes), 'Home not reachable'
+        assert any(n.get('content-desc') == 'Home' for n in nodes), 'Home not reachable'
         found_apps |= any(n.get('text') == 'All apps' for n in nodes)
         if any(n.get('content-desc') == 'Choose a function' for n in nodes):
             tap('Choose a function','content-desc')
@@ -92,8 +102,8 @@ def main():
         wait_node('Phone');wait_node('Contacts');assert_fixed_home();snapshot(args.out/'home.png')
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
-        tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back to previous screen','content-desc');wait_node('Custom home apps');tap('Back to previous screen','content-desc');wait_node('Appearance')
-        tap('Back to previous screen','content-desc');wait_node('Settings','content-desc')
+        tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
+        tap('Back','content-desc');wait_node('Settings','content-desc')
         tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
         tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
         tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'
@@ -103,12 +113,20 @@ def main():
         adb('shell','input','keyevent','4');wait_node('Settings','content-desc')
         adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
         wait_node('Settings','content-desc')
-        wait_node('More functions','content-desc');tap('More functions','content-desc');wait_node('Back to Home','content-desc');verify_secondary_pages();wait_node('Back to Home','content-desc');tap('Back to Home','content-desc');wait_node('Settings','content-desc')
+        wait_node('More functions','content-desc');tap('More functions','content-desc');wait_node('Home','content-desc');verify_secondary_pages();wait_node('Home','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
+        # Regression: three columns below 400dp, with and without labels; survive process restart.
+        tap('Settings','content-desc');tap('Home buttons');tap('Home columns: 2');tap('Three columns')
+        tap('Home','content-desc');assert_three_columns();snapshot(args.out/'home-three-labels.png')
+        tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home','content-desc')
+        assert_three_columns(False);snapshot(args.out/'home-three-icons.png')
+        adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+        assert_three_columns(False)
+        tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home columns: 3');tap('Two columns');tap('Home','content-desc')
         for label,size,density,font in [('compact','720x1280','320','1.3'),('wide-short','1280x720','320','1.0')]:
             adb('shell','wm','size',size);adb('shell','wm','density',density);adb('shell','settings','put','system','font_scale',font)
             adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
             wait_node('More functions','content-desc');assert_fixed_home();snapshot(args.out/('home-'+label+'.png'))
-            tap('More functions','content-desc');wait_node('Back to Home','content-desc');verify_secondary_pages();tap('Back to Home','content-desc');wait_node('Settings','content-desc')
+            tap('More functions','content-desc');wait_node('Home','content-desc');verify_secondary_pages();tap('Home','content-desc');wait_node('Settings','content-desc')
         print('PASS: launch, settings, navigation, dialer, restart, dialer input and erase, fixed Home after swipe, overflow in 3 viewports')
     finally:
         adb('shell','wm','size','reset');adb('shell','wm','density','reset')

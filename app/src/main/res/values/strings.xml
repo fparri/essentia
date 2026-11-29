@@ -168,7 +168,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Home functions"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"How many contacts?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"I heard: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"If needed, ask for the weather forecast for today and tomorrow."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Incoming"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Independent reimplementation inspired by BaldPhone by Uriah Shaul Mandel. Apache 2.0. No external app libraries."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -316,7 +316,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Ready"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Recent calls"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Recognition failed. Try again or type the command."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Reduce animations"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Refresh album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Refresh contacts"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Remove"</string>
@@ -338,16 +338,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Ringtone mode"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Ringtone on"</string>
     <string name="ui_rows_902e01" formatted="false">" rows"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Run command"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Save"</string>
     <string name="ui_save_contact_921501" formatted="false">"Save contact"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Save failed"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Save shortcut"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Search albums"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Search apps"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Search forecast"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Search name or number"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Search weather forecast (external app)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Second card"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Select multiple items"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Select two different cards."</string>
@@ -367,7 +367,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Show ringtone mode on Home"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Show signal and connection"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Show SOS on Home"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Show Weather on Home"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Signal "</string>
     <string name="ui_signal_b005e4" formatted="false">"Signal ?"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Silent"</string>
@@ -380,9 +380,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Sounds and vibration"</string>
     <string name="ui_space_47169f" formatted="false">"Space"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Speak now"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Speak · on device"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Stay here"</string>
@@ -428,7 +425,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Unknown number"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Unnamed"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Uppercase"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Use Android voice service"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Very large"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Very large"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Vibration"</string>
@@ -437,11 +434,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Voice assistant"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Wait for contacts to load, then try again."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Wait for the photo"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Weather"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Weather · Forecast"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Weather: today\'s and tomorrow\'s forecast using the system assistant"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Website name"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"What is the weather forecast for today and tomorrow?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp needs a number with an international prefix."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Which contact?"</string>

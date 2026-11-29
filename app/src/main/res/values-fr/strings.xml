@@ -167,7 +167,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Fonctions de l’accueil"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Combien de contacts ?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"J’ai entendu : "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Si nécessaire, demandez les prévisions météo pour aujourd’hui et demain."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Entrant"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Réimplémentation indépendante inspirée de BaldPhone par Uriah Shaul Mandel. Apache 2.0. Aucune bibliothèque applicative externe."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -315,7 +315,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Prêt"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Appels récents"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Échec de la reconnaissance. Réessayez ou saisissez la commande."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Réduire les animations"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Actualiser l’album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Actualiser les contacts"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Retirer"</string>
@@ -337,16 +337,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Mode de sonnerie"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Sonnerie active"</string>
     <string name="ui_rows_902e01" formatted="false">" lignes"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Exécuter la commande"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Enregistrer"</string>
     <string name="ui_save_contact_921501" formatted="false">"Enregistrer le contact"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Échec de l’enregistrement"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Enregistrer le raccourci"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Chercher des albums"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Chercher des applis"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Rechercher les prévisions"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Chercher nom ou numéro"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Rechercher les prévisions météo (application externe)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Deuxième fiche"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Sélectionner plusieurs éléments"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Sélectionnez deux fiches différentes."</string>
@@ -366,7 +366,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Afficher le mode de sonnerie sur l’accueil"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Afficher le signal et la connexion"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Afficher SOS sur l’accueil"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Afficher la météo sur l’accueil"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Signal "</string>
     <string name="ui_signal_b005e4" formatted="false">"Signal ?"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Silencieux"</string>
@@ -379,9 +379,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Sons et vibrations"</string>
     <string name="ui_space_47169f" formatted="false">"Espace"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Parlez maintenant"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Parler · Sur l’appareil"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Rester ici"</string>
@@ -427,7 +424,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Numéro inconnu"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Sans nom"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Majuscules"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Utiliser le service vocal Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Très grand"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Très grand"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Vibreur"</string>
@@ -436,11 +433,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Assistant vocal"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Attendez le chargement des contacts, puis réessayez."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Attendre la photo"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Météo"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Météo · Prévisions"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Météo : prévisions pour aujourd’hui et demain avec l’assistant du système"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Nom du site web"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Quelles sont les prévisions météo pour aujourd’hui et demain ?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp exige un numéro avec indicatif international."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Quel contact ?"</string>

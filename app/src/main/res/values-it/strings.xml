@@ -167,7 +167,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"Funzioni della Home"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Quanti contatti?"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"Ho capito: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"Se necessario, chiedi: «Previsioni meteo di oggi e domani»"</string>
+
     <string name="ui_incoming_96421c" formatted="false">"Ricevuta"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Reimplementazione indipendente ispirata a BaldPhone di Uriah Shaul Mandel, Apache 2.0. Nessuna libreria applicativa esterna."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
@@ -315,7 +315,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"Pronto"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Chiamate recenti"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Riconoscimento non riuscito. Riprova o scrivi il comando."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"Riduci animazioni"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"Aggiorna album"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Aggiorna rubrica"</string>
     <string name="ui_remove_9b4acd" formatted="false">"Rimuovi"</string>
@@ -337,16 +337,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"Modalità suoneria"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Suoneria attiva"</string>
     <string name="ui_rows_902e01" formatted="false">" righe"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"Esegui comando"</string>
+
     <string name="ui_save_c5965d" formatted="false">"Salva"</string>
     <string name="ui_save_contact_921501" formatted="false">"Salva contatto"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Salvataggio non riuscito"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Salva collegamento"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"Cerca album"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Cerca un’app"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"Cerca previsioni"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Cerca nome o numero"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"Cerca previsioni meteo (app esterna)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"Seconda scheda"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"Seleziona più elementi"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Seleziona due schede diverse."</string>
@@ -366,7 +366,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Mostra modalità suoneria nella Home"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"Mostra segnale e connessione"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Mostra pulsante SOS nella Home"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"Mostra pulsante Meteo nella Home"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"Segnale "</string>
     <string name="ui_signal_b005e4" formatted="false">"Segnale ?"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Silenzioso"</string>
@@ -379,9 +379,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Suoni e vibrazione"</string>
     <string name="ui_space_47169f" formatted="false">"Spazio"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Parla ora"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"Parla · sul dispositivo"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Resta qui"</string>
@@ -427,7 +424,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"Numero sconosciuto"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Senza nome"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"Maiuscole"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"Usa servizio vocale Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"Molto grandi"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Molto grande"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Vibrazione"</string>
@@ -436,11 +433,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"Assistente vocale"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Attendi il caricamento della rubrica e riprova."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Attendi la foto"</string>
-    <string name="ui_weather_341cfb" formatted="false">"Meteo"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"Meteo · Previsioni"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"Meteo: previsioni di oggi e domani con l’assistente di sistema"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"Nome del sito"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"Quali sono le previsioni meteo di oggi e domani?"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"Per WhatsApp serve un numero con prefisso internazionale."</string>
     <string name="ui_which_contact_203c20" formatted="false">"Quale contatto?"</string>

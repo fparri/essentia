@@ -28,7 +28,7 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone opens the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position. Older saved text requests without a shortcut are retained, but must be spoken to the assistant; text is not submitted automatically.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.17, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.18, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -56,3 +56,5 @@ Essentia is distributed under the permissive [Apache License 2.0](LICENSE): anyo
 If you find a problem, please report the phone model, Android version, language and the steps to reproduce it in the repository's Issues section. Do not include contact names, phone numbers or other personal information.
 
 [Help translate Essentia](docs/TRANSLATIONS.md) · [Project and build information](docs/DEVELOPER.md)
+
+The Home respects the selected 1–3 columns, including narrow screens where minimum touch targets fit. Label visibility also applies to shortcuts; favorites retain their names. Battery status is green (50–100%), yellow (21–49%) or red (0–20%) in normal themes. The microphone uses the Android voice-command handler, with an ASSIST fallback if no compatible voice activity can be launched.

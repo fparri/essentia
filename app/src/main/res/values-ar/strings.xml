@@ -171,7 +171,7 @@
     <string name="ui_home_functions_781a08" formatted="false">"وظائف الشاشة الرئيسية"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"كم عدد جهات الاتصال؟"</string>
     <string name="ui_i_heard_411ea6" formatted="false">"ما تم سماعه: "</string>
-    <string name="ui_if_needed_ask_for_the_weather_forecast_for_6476bb" formatted="false">"عند الحاجة، اطلب توقعات الطقس لليوم والغد."</string>
+
     <string name="ui_incoming_96421c" formatted="false">"واردة"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"إعادة تنفيذ مستقلة مستوحاة من BaldPhone للمطور Uriah Shaul Mandel. ترخيص Apache 2.0. لا مكتبات تطبيقات خارجية."</string>
     <string name="ui_internet_66c06c" formatted="false">"الإنترنت"</string>
@@ -319,7 +319,7 @@
     <string name="ui_ready_eb72a6" formatted="false">"جاهز"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"المكالمات الأخيرة"</string>
     <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"فشل التعرف. حاول مرة أخرى أو اكتب الأمر."</string>
-    <string name="ui_reduce_animations_64ad5f" formatted="false">"تقليل الحركة"</string>
+
     <string name="ui_refresh_album_6dc843" formatted="false">"تحديث الألبوم"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"تحديث جهات الاتصال"</string>
     <string name="ui_remove_9b4acd" formatted="false">"إزالة"</string>
@@ -341,16 +341,16 @@
     <string name="ui_ringtone_mode_48d404" formatted="false">"وضع الرنين"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"الرنين مفعل"</string>
     <string name="ui_rows_902e01" formatted="false">" صفوف"</string>
-    <string name="ui_run_command_2e4e13" formatted="false">"نفّذ الأمر"</string>
+
     <string name="ui_save_c5965d" formatted="false">"حفظ"</string>
     <string name="ui_save_contact_921501" formatted="false">"حفظ جهة الاتصال"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"فشل الحفظ"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"حفظ الاختصار"</string>
     <string name="ui_search_albums_964e1f" formatted="false">"ابحث عن ألبوم"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"ابحث عن تطبيق"</string>
-    <string name="ui_search_forecast_417797" formatted="false">"البحث عن التوقعات"</string>
+
     <string name="ui_search_name_or_number_3ad478" formatted="false">"ابحث عن اسم أو رقم"</string>
-    <string name="ui_search_weather_forecast_external_app_2dea7d" formatted="false">"البحث عن توقعات الطقس (تطبيق خارجي)"</string>
+
     <string name="ui_second_card_d4b864" formatted="false">"البطاقة الثانية"</string>
     <string name="ui_select_multiple_items_4e141c" formatted="false">"تحديد عدة عناصر"</string>
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"اختر بطاقتين مختلفتين."</string>
@@ -370,7 +370,7 @@
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"عرض وضع الرنين على الشاشة الرئيسية"</string>
     <string name="ui_show_signal_and_connection_fec535" formatted="false">"عرض الإشارة والاتصال"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"عرض SOS على الشاشة الرئيسية"</string>
-    <string name="ui_show_weather_on_home_1cbb89" formatted="false">"عرض الطقس على الشاشة الرئيسية"</string>
+
     <string name="ui_signal_118fe6" formatted="false">"الإشارة "</string>
     <string name="ui_signal_b005e4" formatted="false">"الإشارة غير معروفة"</string>
     <string name="ui_silent_9e59d6" formatted="false">"صامت"</string>
@@ -383,9 +383,6 @@
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"الأصوات والاهتزاز"</string>
     <string name="ui_space_47169f" formatted="false">"مسافة"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"تحدث الآن"</string>
-    <string name="ui_speak_on_device_8e0f45" formatted="false">"تحدث · على الجهاز"</string>
-
-
 
     <string name="ui_standard_2dfa66" formatted="false">"قياسي"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"البقاء هنا"</string>
@@ -431,7 +428,7 @@
     <string name="ui_unknown_number_33052e" formatted="false">"رقم مجهول"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"بلا اسم"</string>
     <string name="ui_uppercase_f20f2f" formatted="false">"أحرف كبيرة"</string>
-    <string name="ui_use_android_voice_service_0c9816" formatted="false">"استخدام خدمة الصوت في Android"</string>
+
     <string name="ui_very_large_5a16c2" formatted="false">"كبير جدًا"</string>
     <string name="ui_very_large_e22f70" formatted="false">"كبير جدًا"</string>
     <string name="ui_vibration_5f261d" formatted="false">"اهتزاز"</string>
@@ -440,11 +437,11 @@
     <string name="ui_voice_assistant_f47ec7" formatted="false">"المساعد الصوتي"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"انتظر تحميل جهات الاتصال ثم حاول مرة أخرى."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"انتظر تحميل الصورة"</string>
-    <string name="ui_weather_341cfb" formatted="false">"الطقس"</string>
-    <string name="ui_weather_forecast_a3a887" formatted="false">"الطقس · التوقعات"</string>
-    <string name="ui_weather_today_s_and_tomorrow_s_forecast_us_5c8313" formatted="false">"الطقس: توقعات اليوم والغد عبر مساعد النظام"</string>
+
+
+
     <string name="ui_website_name_f83d88" formatted="false">"اسم الموقع"</string>
-    <string name="ui_what_is_the_weather_forecast_for_today_and_4bd1bb" formatted="false">"ما توقعات الطقس اليوم وغدًا؟"</string>
+
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"يحتاج WhatsApp إلى رقم يحمل رمز الاتصال الدولي."</string>
     <string name="ui_which_contact_203c20" formatted="false">"أي جهة اتصال؟"</string>
