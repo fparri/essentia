@@ -64,6 +64,8 @@ final class NetworkStatus {
         }catch(SecurityException denied){stop();}catch(RuntimeException unavailable){stop();}
     }
 
+    // Instantiated only inside the SDK >= 31 branch in start().
+    @android.annotation.TargetApi(31)
     private final class Modern extends TelephonyCallback implements TelephonyCallback.SignalStrengthsListener,TelephonyCallback.ServiceStateListener {
         public void onSignalStrengthsChanged(SignalStrength s){signal=s==null?-1:s.getLevel();a.refreshNetwork();}
         public void onServiceStateChanged(ServiceState s){service=s==null?-1:s.getState();a.refreshNetwork();}

@@ -104,3 +104,13 @@ assert 'Build.VERSION.SDK_INT>=29 ? SubscriptionManager.isValidSubscriptionId(id
 assert 'tm.getServiceState(' not in network
 assert 'catch(SecurityException' in network
 print('OK: network permission guard, API 26 fallback and no direct location-gated service state query')
+
+# Native Back routing and API-scoped telephony listener (no AndroidX).
+assert 'android:enableOnBackInvokedCallback="true"' in (main/'AndroidManifest.xml').read_text()
+assert re.search(r'if\s*\(Build\.VERSION\.SDK_INT\s*>=\s*33\)\s*\{\s*getOnBackInvokedDispatcher\(\)\.registerOnBackInvokedCallback\(', activity)
+assert re.search(r'@android\.annotation\.SuppressLint\("GestureBackNavigation"\)\s+@Override\s+public void onBackPressed\(\)\s*\{\s*if\s*\(Build\.VERSION\.SDK_INT\s*<\s*33\) navigateBack\(\);\s*\}', activity)
+assert re.search(r'@android\.annotation\.TargetApi\(31\)\s+private final class Modern extends TelephonyCallback', network)
+assert re.search(r'if\s*\(Build\.VERSION\.SDK_INT\s*>=\s*31\)\s*\{\s*try\s*\{\s*callback=new Modern\(\);', network)
+assert network.count('new Modern()') == 1
+assert 'Build.VERSION.SDK_INT>=31&&callback!=null' in network
+print('OK: native Back dispatcher and guarded API 31 telephony callback')

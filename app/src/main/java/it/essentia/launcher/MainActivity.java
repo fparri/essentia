@@ -232,6 +232,8 @@ public class MainActivity extends Activity {
     }
     
     // Legacy fallback only: Android 13+ uses the native callback registered in onCreate.
+    // Native dispatcher is used instead of AndroidX; keep pre-33 navigation.
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         if (Build.VERSION.SDK_INT < 33) navigateBack();
