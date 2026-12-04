@@ -96,3 +96,11 @@ assert "applicationId 'it.essentia.launcher'" in (root/'app/build.gradle').read_
 print('OK: startup decor ordering and independent application identity')
 
 assert all('it.essentia.launcher' in p.read_text() for p in (root/'tests').glob('*.java'))
+
+# Network status must remain optional, permission-aware and API 26 compatible.
+network=(main/'java/it/essentia/launcher/NetworkStatus.java').read_text()
+assert network.index('checkSelfPermission(Manifest.permission.READ_PHONE_STATE)') < network.index('manager.getActiveSubscriptionInfoList()')
+assert 'Build.VERSION.SDK_INT>=29 ? SubscriptionManager.isValidSubscriptionId(id) : id>=0' in network
+assert 'tm.getServiceState(' not in network
+assert 'catch(SecurityException' in network
+print('OK: network permission guard, API 26 fallback and no direct location-gated service state query')

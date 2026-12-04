@@ -41,7 +41,26 @@ jobs:
       - name: Native Java logic tests
         run: bash scripts/test_logic.sh
       - name: Verify runtime, lint and build optimized release
+        id: gradle_build
         run: bash ./gradlew --daemon --stacktrace :app:verifyNoRuntimeLibraries :app:lintRelease :app:assembleRelease
+      - name: Show complete Lint errors on failure
+        if: failure() && steps.gradle_build.outcome == 'failure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt"
+          if [[ ! -f "$report" ]]; then
+            report="app/build/reports/lint-results-release.txt"
+          fi
+          if [[ -f "$report" ]]; then
+            echo '::group::Complete Android Lint report'
+            cat "$report"
+            echo '::endgroup::'
+            echo 'Android Lint errors:'
+            grep -E ': (Error|Fatal):|[0-9]+ errors?, [0-9]+ warnings?' "$report" || true
+          else
+            echo 'No Lint report was generated. See the Gradle failure above.'
+          fi
       - name: Verify merged APK permissions
         shell: bash
         run: |
@@ -107,6 +126,7 @@ jobs:
             app/build/reports/apk-report.json
             app/build/reports/runtime-dependencies.txt
             app/build/reports/lint-results-release.*
+            app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
             app/build/reports/apk-permissions.txt
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: warn
