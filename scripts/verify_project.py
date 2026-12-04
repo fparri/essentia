@@ -9,7 +9,8 @@ assert not permissions.intersection({'android.permission.INTERNET','android.perm
 assert not any('LOCATION' in x for x in permissions)
 assert 'android.permission.RECORD_AUDIO' not in permissions
 assert 'android.permission.ACCESS_NETWORK_STATE' not in permissions
-assert not any('AssistantDiagnostics' in c.get(ns+'name','') for c in manifest.find('application'))
+assert not list(main.rglob('AssistantDiagnostics.java'))
+assert not any(re.search(r'AssistantDiagnostics|assistant_diagnostics|openWithReport|EssentiaAssistant|OpaActivity', p.read_text()) for p in main.rglob('*.java'))
 assert manifest.find('application').get(ns+'allowBackup') == 'false'
 assert re.search(r'dependencies\s*\{\s*\}', (root/'app/build.gradle').read_text())
 resources={p.stem for p in (main/'res/drawable').glob('*.xml')}
@@ -54,3 +55,10 @@ images=re.search(r'ART=\{([^}]+)\}',art).group(1).split(',')
 colors=re.search(r'COLORS=\{(.*?)\};',art,re.S).group(1)
 assert len(base)==len(images)==len(re.findall(r'\{0xff',colors))
 print('OK: illustrated icon mapping and white text contrast >= 4.5:1 on colorful tile gradients')
+
+# Current emulator flow must not depend on the removed assistant diagnostic page.
+smoke=(root/'scripts/smoke_device.py').read_text()
+assert "tap('Assistant diagnostics')" not in smoke
+assert "tap('Notification diagnostics')" in smoke
+assert "tap('Refresh report')" in smoke
+print('OK: current smoke diagnostic flow')

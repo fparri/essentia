@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"संपर्क लोड होने तक प्रतीक्षा करें और फिर प्रयास करें।"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"फ़ोटो लोड होने तक प्रतीक्षा करें"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"वेबसाइट का नाम"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"कूड़ादान सुरक्षित रूप से खाली करने के लिए Android सेटिंग में फ़ोटो और वीडियो की पूरी अनुमति दें।"</string>
     <string name="nav_labels">नेविगेशन लेबल</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Essentia को डिफ़ॉल्ट होम ऐप बनाएँ। सहायक ऐप में शॉर्टकट बनाएँ और यहाँ जोड़ें।</string>
     <string name="native_shortcuts">शॉर्टकट</string>
     <string name="shortcut_search">शॉर्टकट खोजें</string>
     <string name="shortcut_test">शॉर्टकट आज़माएँ</string>
     <string name="system_assistant_help">Android सेटिंग में वॉइस असिस्टेंट सेट करें।</string>
-    <string name="assistant_diagnostics">"सहायक की जाँच"</string>
-    <string name="assistant_diagnostics_help">"एक बार में एक तरीका आज़माएँ। वापस आकर परिणाम दर्ज करें। सुनने पर ही संगतता की पुष्टि होती है। सीधे परीक्षण में ऐप चयन दिख सकता है।"</string>
-    <string name="assistant_diagnostics_normal">"होम माइक्रोफ़ोन जाँचें"</string>
-    <string name="assistant_diagnostics_listening">"माइक्रोफ़ोन सुन रहा है"</string>
-    <string name="assistant_diagnostics_not_listening">"सुनना या स्क्रीन नहीं"</string>
-    <string name="assistant_diagnostics_chooser">"ऐप चयन दिखा"</string>
-    <string name="assistant_diagnostics_copy">"जाँच रिपोर्ट कॉपी करें"</string>
+
+    <string name="notification_diagnostics_copy">"जाँच रिपोर्ट कॉपी करें"</string>
+    <string name="notification_diagnostics">"सूचना निदान"</string>
+    <string name="notification_diagnostics_help">"अंग्रेज़ी में केवल पढ़ने योग्य तकनीकी रिपोर्ट। इसमें ऐप पैकेज के नाम हैं, संदेशों की सामग्री नहीं। चाहें तभी कॉपी और साझा करें।"</string>
+    <string name="notification_diagnostics_refresh">"रिपोर्ट रीफ़्रेश करें"</string>
 </resources>

@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"รอให้โหลดรายชื่อเสร็จแล้วลองอีกครั้ง"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"รอรูปภาพ"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"ชื่อเว็บไซต์"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"อนุญาตการเข้าถึงรูปภาพและวิดีโอทั้งหมดในการตั้งค่า Android เพื่อล้างถังขยะอย่างปลอดภัย"</string>
     <string name="nav_labels">ป้ายกำกับการนำทาง</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">ตั้ง Essentia เป็นแอปหน้าหลักเริ่มต้น สร้างทางลัดในแอปผู้ช่วยแล้วเชื่อมโยงที่นี่</string>
     <string name="native_shortcuts">ทางลัด</string>
     <string name="shortcut_search">ค้นหาทางลัด</string>
     <string name="shortcut_test">ลองใช้ทางลัด</string>
     <string name="system_assistant_help">ตั้งค่าผู้ช่วยเสียงในการตั้งค่า Android</string>
-    <string name="assistant_diagnostics">"การวินิจฉัยผู้ช่วย"</string>
-    <string name="assistant_diagnostics_help">"ทดสอบทีละวิธีแล้วกลับมาบันทึกผล การเริ่มฟังเท่านั้นที่ยืนยันความเข้ากันได้ การทดสอบโดยตรงอาจแสดงตัวเลือกแอป"</string>
-    <string name="assistant_diagnostics_normal">"ทดสอบไมโครโฟนหน้าหลัก"</string>
-    <string name="assistant_diagnostics_listening">"ไมโครโฟนกำลังฟัง"</string>
-    <string name="assistant_diagnostics_not_listening">"ไม่ฟังหรือไม่มีหน้าจอ"</string>
-    <string name="assistant_diagnostics_chooser">"แสดงตัวเลือกแอป"</string>
-    <string name="assistant_diagnostics_copy">"คัดลอกรายงาน"</string>
+
+    <string name="notification_diagnostics_copy">"คัดลอกรายงาน"</string>
+    <string name="notification_diagnostics">"การวินิจฉัยการแจ้งเตือน"</string>
+    <string name="notification_diagnostics_help">"รายงานทางเทคนิคภาษาอังกฤษแบบอ่านอย่างเดียว มีชื่อแพ็กเกจแอป แต่ไม่มีเนื้อหาข้อความ คัดลอกและแชร์เฉพาะเมื่อคุณต้องการ"</string>
+    <string name="notification_diagnostics_refresh">"รีเฟรชรายงาน"</string>
 </resources>

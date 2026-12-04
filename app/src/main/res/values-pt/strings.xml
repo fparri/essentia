@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Aguarde o carregamento dos contatos e tente novamente."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Aguardar a foto"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nome do site"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Permita o acesso completo às fotos e aos vídeos nas configurações do Android para esvaziar a lixeira com segurança."</string>
     <string name="nav_labels">Rótulos de navegação</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Defina Essentia como início padrão. Crie um atalho no aplicativo do assistente e associe-o aqui.</string>
     <string name="native_shortcuts">Atalhos</string>
     <string name="shortcut_search">Pesquisar atalhos</string>
     <string name="shortcut_test">Testar atalho</string>
     <string name="system_assistant_help">Configure um assistente de voz nas configurações do Android.</string>
-    <string name="assistant_diagnostics">"Diagnóstico do assistente"</string>
-    <string name="assistant_diagnostics_help">"Teste um método de cada vez. Volte e registe o resultado. Só a escuta confirma a compatibilidade. Os testes diretos podem abrir um seletor."</string>
-    <string name="assistant_diagnostics_normal">"Testar microfone inicial"</string>
-    <string name="assistant_diagnostics_listening">"Microfone à escuta"</string>
-    <string name="assistant_diagnostics_not_listening">"Sem escuta ou ecrã"</string>
-    <string name="assistant_diagnostics_chooser">"Seletor apresentado"</string>
-    <string name="assistant_diagnostics_copy">"Copiar relatório"</string>
+
+    <string name="notification_diagnostics_copy">"Copiar relatório"</string>
+    <string name="notification_diagnostics">"Diagnóstico de notificações"</string>
+    <string name="notification_diagnostics_help">"Relatório técnico em inglês, somente para leitura. Inclui nomes de pacotes de aplicativos, não o conteúdo das mensagens. Copie e compartilhe apenas se desejar."</string>
+    <string name="notification_diagnostics_refresh">"Atualizar relatório"</string>
 </resources>

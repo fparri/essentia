@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Attendez le chargement des contacts, puis réessayez."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Attendre la photo"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nom du site web"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Autorisez l’accès complet aux photos et vidéos dans les paramètres Android pour vider la corbeille en toute sécurité."</string>
     <string name="nav_labels">Libellés de navigation</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Définissez Essentia comme écran d’accueil par défaut. Créez un raccourci dans l’application de l’assistant et associez-le ici.</string>
     <string name="native_shortcuts">Raccourcis</string>
     <string name="shortcut_search">Rechercher des raccourcis</string>
     <string name="shortcut_test">Tester le raccourci</string>
     <string name="system_assistant_help">Configurez un assistant vocal dans les paramètres Android.</string>
-    <string name="assistant_diagnostics">"Diagnostic de l’assistant"</string>
-    <string name="assistant_diagnostics_help">"Testez une méthode à la fois. Revenez noter le résultat. Seule l’écoute confirme la compatibilité. Les tests directs peuvent afficher un sélecteur."</string>
-    <string name="assistant_diagnostics_normal">"Tester le micro de l’accueil"</string>
-    <string name="assistant_diagnostics_listening">"Micro en écoute"</string>
-    <string name="assistant_diagnostics_not_listening">"Pas d’écoute ou d’écran"</string>
-    <string name="assistant_diagnostics_chooser">"Sélecteur affiché"</string>
-    <string name="assistant_diagnostics_copy">"Copier le rapport"</string>
+
+    <string name="notification_diagnostics_copy">"Copier le rapport"</string>
+    <string name="notification_diagnostics">"Diagnostic des notifications"</string>
+    <string name="notification_diagnostics_help">"Rapport technique en anglais, en lecture seule. Il contient les noms des paquets des applications, pas le contenu des messages. Copiez-le et partagez-le uniquement si vous le souhaitez."</string>
+    <string name="notification_diagnostics_refresh">"Actualiser le rapport"</string>
 </resources>

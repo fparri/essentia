@@ -204,14 +204,9 @@ Compare app UID CPU time, estimated power if reported, wake locks, background ac
 
 ## 0.9.19 — Compatibility & Pareto gate (pending device tests)
 
-### Assistant diagnostics, integrated in Essentia
+### Historical assistant test (0.9.19 only)
 
-1. Configure the desired digital assistant in Android (classic Google Assistant, Gemini or another installed provider). Do not change it inside Essentia.
-2. Open Settings → Advanced settings → Assistant diagnostics. Test the normal Home microphone route first; it uses the same code as the Home microphone.
-3. Test `VOICE_ASSIST`, `VOICE_COMMAND` and `ASSIST` individually, both raw and scoped to the detected system package. Google-scoped intents, the standalone Google Assistant app and `OpaActivity` are explicit experiments on this page only. Do not use them to override another provider in daily use.
-4. Return with Android Back after each test and record the actual outcome: microphone listening, no listening/no UI, or a chooser. Copy the report. An accepted `startActivity` is not proof of a listening assistant. A raw test may open a chooser; the normal route aims to avoid it, but an OEM resolver within the detected package cannot be ruled out when visibility is incomplete.
-5. Repeat with hold protection at 0.5/1/1.5 seconds and with no assistant configured. Test the Home button itself, not just the diagnostic button. A normal failure must show a clear unavailable message, never launch an unrelated assistant. Check `adb logcat -s EssentiaAssistant` if needed. Do not test emergency calls.
-6. Confirm no new microphone permission, no new APK, no provider selector in Essentia, and no persistent diagnostic file. Test returning from an assistant, process recreation, and copying diagnostics. Raw test outcome observations are in-memory and may be lost on process death.
+The temporary diagnostic screen was removed in 0.9.20. For current releases test the actual Home microphone with the configured Android assistant, including unavailable-provider fallback. Do not use the old diagnostic routes.
 
 ### Regression matrix and performance
 
@@ -223,3 +218,25 @@ Compare app UID CPU time, estimated power if reported, wake locks, background ac
 - Repeat the prior ADB battery protocol on the same hardware, now comparing 0.9.18 vs 0.9.19. Use `adb shell dumpsys meminfo it.baldphone.nativeui`, `adb shell dumpsys batterystats`, and `adb shell am start -W -n it.baldphone.nativeui/.MainActivity` on a controlled device. Do not infer actual energy savings from these source changes alone.
 - Final user-autonomy trial: contact/call, missed call, WhatsApp, photo capture/view, ringer, notification, voice assistant, return Home. No assistance or real emergency dialing. Freeze features until blocking defects are corrected.
 - Capture real anonymized emulator/device screenshots for public README, after the UI checks pass. Publish a pre-release using tag `v0.9.19` only after testing. No release or upload is performed by this source archive.
+
+
+## 0.9.20 — ongoing real-device testing
+
+- Upgrade from signed 0.9.19 without uninstalling. Confirm settings and Home remain unchanged. The assistant diagnostic page and trace must be absent; verify real listening from the existing Home microphone, not merely intent acceptance.
+- Advanced settings → Notification diagnostics: verify access denied, access granted but disconnected, connected with empty list, grouped notifications and unread/seen/missed counts. Refresh and copy; verify no change to notification state, no message content, no report persistence. Test API 26 access fallback and Android 13+ clipboard.
+- Tap the Home sound control and quick controls three times: ring → vibrate → silent → ring. Test external mode changes, DND restrictions and hardware without vibration. Verify actual system state, icon and spoken description. Do not grant new permissions automatically.
+- More functions: check distinct three-tile plus icon, label, overflow alert color, high contrast and classic style. Verify touch size on compact screens.
+- App list: confirm A–Z opens the shared grid, available letters jump to matching headings, empty letters are disabled, searching updates the index, # covers non-letter names, return from app preserves position, and contact index still behaves identically. Test multiple scripts, accent marks, RTL and large text.
+- Run existing CI, strict catalog validation, source policy and framework-independent tests. Real device tests remain in progress; decide freeze only after user feedback.
+
+
+## 0.9.21 — Pareto and resilience regression
+
+- Run `bash scripts/test_logic.sh`, `python3 scripts/verify_project.py` and `python3 scripts/check_translations.py --strict` before Android build.
+- On a dedicated emulator, run the updated smoke test, including notification diagnostics. Check the assistant using the actual Home microphone only.
+- With synthetic contacts, rapidly type several queries and navigate Home/Contacts/Apps/Recent/Gallery. Final results must match the last query; no outdated dialog or image should appear on another screen.
+- With synthetic data, confirm a contact edit, contact link or clear-call-log action and navigate away. A queued confirmed write must not be dropped merely because the screen was replaced. Rotation/process death remain separate tests; use test data only.
+- Hide the cellular status setting and return Home; verify no cellular listener is registered for the hidden indicator. Re-enable and verify current signal, voice SIM, and permission denial. Test torch in Home and Quick controls, leaving Quick controls with torch on and reentering; check actual state and fallback on hardware without flash.
+- Change a synthetic contact photograph while a previous decode is running; confirm stale cache data does not repopulate after invalidation. Test thumbnail rendering at initial start, returning to Home, and permission revocation.
+- Install signed 0.9.21 over 0.9.20 without uninstalling; verify all saved tiles, shortcuts, requests, contacts/favorites, preferences, gallery settings and local notification state remain present.
+- Compare 0.9.20 and 0.9.21 on the same device for launch time, memory, battery and APK size. No improvement is assumed from static analysis. Continue the existing personal daily-use test; no additional user panel or separate accessibility audit is required by this release.

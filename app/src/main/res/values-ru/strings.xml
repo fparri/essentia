@@ -436,8 +436,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Дождитесь загрузки контактов и повторите попытку."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Дождитесь загрузки фото"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Название сайта"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -490,20 +488,14 @@
     <string name="gallery_full_access" formatted="false">"Разрешите полный доступ к фото и видео в настройках Android, чтобы безопасно очистить корзину."</string>
     <string name="nav_labels">Подписи навигации</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Назначьте Essentia главным экраном по умолчанию. Создайте ярлык в приложении помощника и свяжите его здесь.</string>
     <string name="native_shortcuts">Ярлыки</string>
     <string name="shortcut_search">Поиск ярлыков</string>
     <string name="shortcut_test">Проверить ярлык</string>
     <string name="system_assistant_help">Настройте голосового помощника в настройках Android.</string>
-    <string name="assistant_diagnostics">"Диагностика помощника"</string>
-    <string name="assistant_diagnostics_help">"Проверяйте по одному способу и записывайте результат. Только режим прослушивания подтверждает совместимость. Может появиться выбор приложения."</string>
-    <string name="assistant_diagnostics_normal">"Проверить микрофон главного экрана"</string>
-    <string name="assistant_diagnostics_listening">"Микрофон слушает"</string>
-    <string name="assistant_diagnostics_not_listening">"Нет прослушивания или экрана"</string>
-    <string name="assistant_diagnostics_chooser">"Появился выбор приложения"</string>
-    <string name="assistant_diagnostics_copy">"Копировать отчёт"</string>
+
+    <string name="notification_diagnostics_copy">"Копировать отчёт"</string>
+    <string name="notification_diagnostics">"Диагностика уведомлений"</string>
+    <string name="notification_diagnostics_help">"Технический отчёт на английском языке, только для чтения. Содержит имена пакетов приложений, но не содержимое сообщений. Копируйте и отправляйте его только по желанию."</string>
+    <string name="notification_diagnostics_refresh">"Обновить отчёт"</string>
 </resources>

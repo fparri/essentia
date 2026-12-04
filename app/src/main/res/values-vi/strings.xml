@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Đợi danh bạ tải xong rồi thử lại."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Đợi ảnh tải"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Tên trang web"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"Cho phép truy cập đầy đủ ảnh và video trong cài đặt Android để dọn sạch thùng rác an toàn."</string>
     <string name="nav_labels">Nhãn điều hướng</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Đặt Essentia làm ứng dụng màn hình chính mặc định. Tạo lối tắt trong ứng dụng trợ lý và liên kết tại đây.</string>
     <string name="native_shortcuts">Lối tắt</string>
     <string name="shortcut_search">Tìm lối tắt</string>
     <string name="shortcut_test">Thử lối tắt</string>
     <string name="system_assistant_help">Thiết lập trợ lý giọng nói trong cài đặt Android.</string>
-    <string name="assistant_diagnostics">"Chẩn đoán trợ lý"</string>
-    <string name="assistant_diagnostics_help">"Thử từng phương pháp rồi quay lại ghi kết quả. Chỉ chế độ nghe mới xác nhận tương thích. Thử trực tiếp có thể mở trình chọn ứng dụng."</string>
-    <string name="assistant_diagnostics_normal">"Thử micro màn hình chính"</string>
-    <string name="assistant_diagnostics_listening">"Micro đang nghe"</string>
-    <string name="assistant_diagnostics_not_listening">"Không nghe hoặc không có màn hình"</string>
-    <string name="assistant_diagnostics_chooser">"Hiện trình chọn ứng dụng"</string>
-    <string name="assistant_diagnostics_copy">"Sao chép báo cáo"</string>
+
+    <string name="notification_diagnostics_copy">"Sao chép báo cáo"</string>
+    <string name="notification_diagnostics">"Chẩn đoán thông báo"</string>
+    <string name="notification_diagnostics_help">"Báo cáo kỹ thuật bằng tiếng Anh, chỉ đọc. Có tên gói ứng dụng, không có nội dung tin nhắn. Chỉ sao chép và chia sẻ nếu bạn muốn."</string>
+    <string name="notification_diagnostics_refresh">"Làm mới báo cáo"</string>
 </resources>

@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Tunggu kontak dimuat, lalu coba lagi."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Tunggu foto"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nama situs web"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"Izinkan akses penuh ke foto dan video di setelan Android untuk mengosongkan sampah dengan aman."</string>
     <string name="nav_labels">Label navigasi</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Jadikan Essentia aplikasi layar utama bawaan. Buat pintasan di aplikasi asisten dan tautkan di sini.</string>
     <string name="native_shortcuts">Pintasan</string>
     <string name="shortcut_search">Cari pintasan</string>
     <string name="shortcut_test">Coba pintasan</string>
     <string name="system_assistant_help">Atur asisten suara di pengaturan Android.</string>
-    <string name="assistant_diagnostics">"Diagnostik asisten"</string>
-    <string name="assistant_diagnostics_help">"Uji satu metode setiap kali. Kembali dan catat hasilnya. Hanya mode mendengarkan yang memastikan kompatibilitas. Uji langsung dapat membuka pemilih aplikasi."</string>
-    <string name="assistant_diagnostics_normal">"Uji mikrofon layar utama"</string>
-    <string name="assistant_diagnostics_listening">"Mikrofon mendengarkan"</string>
-    <string name="assistant_diagnostics_not_listening">"Tidak mendengarkan atau tanpa layar"</string>
-    <string name="assistant_diagnostics_chooser">"Pemilih aplikasi muncul"</string>
-    <string name="assistant_diagnostics_copy">"Salin laporan"</string>
+
+    <string name="notification_diagnostics_copy">"Salin laporan"</string>
+    <string name="notification_diagnostics">"Diagnostik notifikasi"</string>
+    <string name="notification_diagnostics_help">"Laporan teknis berbahasa Inggris yang hanya dapat dibaca. Berisi nama paket aplikasi, bukan isi pesan. Salin dan bagikan hanya jika Anda menginginkannya."</string>
+    <string name="notification_diagnostics_refresh">"Perbarui laporan"</string>
 </resources>

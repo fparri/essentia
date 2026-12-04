@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Warten Sie, bis die Kontakte geladen sind, und versuchen Sie es erneut."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Auf Foto warten"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Webseitenname"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Erlauben Sie in den Android-Einstellungen den vollständigen Zugriff auf Fotos und Videos, um den Papierkorb sicher zu leeren."</string>
     <string name="nav_labels">Navigationsbeschriftungen</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Legen Sie Essentia als Standard-Startbildschirm fest. Erstellen Sie eine Verknüpfung in der Assistenten-App und ordnen Sie sie hier zu.</string>
     <string name="native_shortcuts">Verknüpfungen</string>
     <string name="shortcut_search">Verknüpfungen suchen</string>
     <string name="shortcut_test">Verknüpfung testen</string>
     <string name="system_assistant_help">Richten Sie einen Sprachassistenten in den Android-Einstellungen ein.</string>
-    <string name="assistant_diagnostics">"Assistentendiagnose"</string>
-    <string name="assistant_diagnostics_help">"Jeweils eine Methode testen, zurückkehren und Ergebnis festhalten. Nur aktives Zuhören bestätigt die Kompatibilität. Direkte Tests können eine App-Auswahl öffnen."</string>
-    <string name="assistant_diagnostics_normal">"Startbildschirm-Mikrofon testen"</string>
-    <string name="assistant_diagnostics_listening">"Mikrofon hört zu"</string>
-    <string name="assistant_diagnostics_not_listening">"Kein Zuhören oder Bildschirm"</string>
-    <string name="assistant_diagnostics_chooser">"App-Auswahl angezeigt"</string>
-    <string name="assistant_diagnostics_copy">"Diagnosebericht kopieren"</string>
+
+    <string name="notification_diagnostics_copy">"Diagnosebericht kopieren"</string>
+    <string name="notification_diagnostics">"Benachrichtigungsdiagnose"</string>
+    <string name="notification_diagnostics_help">"Technischer Bericht auf Englisch, nur lesbar. Er enthält App-Paketnamen, keine Nachrichteninhalte. Kopieren und teilen Sie ihn nur bei Bedarf."</string>
+    <string name="notification_diagnostics_refresh">"Bericht aktualisieren"</string>
 </resources>

@@ -436,8 +436,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Poczekaj na wczytanie kontaktów, a potem spróbuj ponownie."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Poczekaj na zdjęcie"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nazwa strony internetowej"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -490,20 +488,14 @@
     <string name="gallery_full_access" formatted="false">"Zezwól na pełny dostęp do zdjęć i filmów w ustawieniach Androida, aby bezpiecznie opróżnić kosz."</string>
     <string name="nav_labels">Etykiety nawigacji</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Ustaw Essentia jako domyślny ekran główny. Utwórz skrót w aplikacji asystenta i połącz go tutaj.</string>
     <string name="native_shortcuts">Skróty</string>
     <string name="shortcut_search">Szukaj skrótów</string>
     <string name="shortcut_test">Wypróbuj skrót</string>
     <string name="system_assistant_help">Ustaw asystenta głosowego w ustawieniach Androida.</string>
-    <string name="assistant_diagnostics">"Diagnostyka asystenta"</string>
-    <string name="assistant_diagnostics_help">"Testuj po jednej metodzie i wróć, aby zapisać wynik. Tylko nasłuchiwanie potwierdza zgodność. Test bezpośredni może otworzyć wybór aplikacji."</string>
-    <string name="assistant_diagnostics_normal">"Test mikrofonu ekranu głównego"</string>
-    <string name="assistant_diagnostics_listening">"Mikrofon nasłuchuje"</string>
-    <string name="assistant_diagnostics_not_listening">"Brak nasłuchu lub ekranu"</string>
-    <string name="assistant_diagnostics_chooser">"Pojawił się wybór aplikacji"</string>
-    <string name="assistant_diagnostics_copy">"Kopiuj raport"</string>
+
+    <string name="notification_diagnostics_copy">"Kopiuj raport"</string>
+    <string name="notification_diagnostics">"Diagnostyka powiadomień"</string>
+    <string name="notification_diagnostics_help">"Raport techniczny w języku angielskim, tylko do odczytu. Zawiera nazwy pakietów aplikacji, bez treści wiadomości. Kopiuj i udostępniaj tylko wtedy, gdy chcesz."</string>
+    <string name="notification_diagnostics_refresh">"Odśwież raport"</string>
 </resources>

@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Attendi il caricamento della rubrica e riprova."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Attendi la foto"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nome del sito"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Consenti l’accesso completo a foto e video nelle impostazioni Android per svuotare il cestino in sicurezza."</string>
     <string name="nav_labels">Etichette di navigazione</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Imposta Essentia come Home predefinita. Crea una scorciatoia nell’app dell’assistente e associala qui.</string>
     <string name="native_shortcuts">Scorciatoie</string>
     <string name="shortcut_search">Cerca scorciatoie</string>
     <string name="shortcut_test">Prova scorciatoia</string>
     <string name="system_assistant_help">Imposta un assistente vocale nelle impostazioni Android.</string>
-    <string name="assistant_diagnostics">"Diagnostica assistente"</string>
-    <string name="assistant_diagnostics_help">"Prova un metodo alla volta. Torna qui e registra il risultato. Solo la prova di ascolto conferma la compatibilità. I test diretti possono mostrare un selettore."</string>
-    <string name="assistant_diagnostics_normal">"Prova microfono Home"</string>
-    <string name="assistant_diagnostics_listening">"Microfono in ascolto"</string>
-    <string name="assistant_diagnostics_not_listening">"Nessun ascolto o schermata"</string>
-    <string name="assistant_diagnostics_chooser">"È apparso il selettore"</string>
-    <string name="assistant_diagnostics_copy">"Copia report diagnostico"</string>
+
+    <string name="notification_diagnostics_copy">"Copia report diagnostico"</string>
+    <string name="notification_diagnostics">"Diagnostica notifiche"</string>
+    <string name="notification_diagnostics_help">"Report tecnico in inglese, di sola lettura. Include i nomi dei pacchetti delle app, non il contenuto dei messaggi. Copialo e condividilo solo se lo desideri."</string>
+    <string name="notification_diagnostics_refresh">"Aggiorna report"</string>
 </resources>

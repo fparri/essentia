@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Espera a que se carguen los contactos y vuelve a intentarlo."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Espera a que se cargue la foto"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Nombre del sitio web"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Permite el acceso completo a fotos y vídeos en los ajustes de Android para vaciar la papelera con seguridad."</string>
     <string name="nav_labels">Etiquetas de navegación</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Configura Essentia como inicio predeterminado. Crea un acceso directo en la app del asistente y vincúlalo aquí.</string>
     <string name="native_shortcuts">Accesos directos</string>
     <string name="shortcut_search">Buscar accesos directos</string>
     <string name="shortcut_test">Probar acceso directo</string>
     <string name="system_assistant_help">Configura un asistente de voz en los ajustes de Android.</string>
-    <string name="assistant_diagnostics">"Diagnóstico del asistente"</string>
-    <string name="assistant_diagnostics_help">"Prueba un método cada vez. Vuelve y registra el resultado. Solo la escucha confirma la compatibilidad. Las pruebas directas pueden abrir un selector."</string>
-    <string name="assistant_diagnostics_normal">"Probar micrófono de inicio"</string>
-    <string name="assistant_diagnostics_listening">"Micrófono escuchando"</string>
-    <string name="assistant_diagnostics_not_listening">"Sin escucha ni pantalla"</string>
-    <string name="assistant_diagnostics_chooser">"Apareció el selector"</string>
-    <string name="assistant_diagnostics_copy">"Copiar informe"</string>
+
+    <string name="notification_diagnostics_copy">"Copiar informe"</string>
+    <string name="notification_diagnostics">"Diagnóstico de notificaciones"</string>
+    <string name="notification_diagnostics_help">"Informe técnico en inglés, de solo lectura. Incluye nombres de paquetes de aplicaciones, no el contenido de los mensajes. Cópialo y compártelo solo si quieres."</string>
+    <string name="notification_diagnostics_refresh">"Actualizar informe"</string>
 </resources>

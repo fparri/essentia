@@ -435,8 +435,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Wait for contacts to load, then try again."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Wait for the photo"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Website name"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -489,20 +487,14 @@
     <string name="gallery_full_access" formatted="false">"Allow full access to photos and videos in Android settings to empty the trash safely."</string>
     <string name="nav_labels">Navigation labels</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Set Essentia as your default Home app. Create a shortcut in your assistant app and link it here.</string>
     <string name="native_shortcuts">Shortcuts</string>
     <string name="shortcut_search">Search shortcuts</string>
     <string name="shortcut_test">Try shortcut</string>
     <string name="system_assistant_help">Set a voice assistant in Android settings.</string>
-    <string name="assistant_diagnostics">"Assistant diagnostics"</string>
-    <string name="assistant_diagnostics_help">"Test one method at a time. Return here and record what happened. Only a successful listening test confirms compatibility. Raw tests may open a chooser."</string>
-    <string name="assistant_diagnostics_normal">"Test Home microphone"</string>
-    <string name="assistant_diagnostics_listening">"Microphone listening"</string>
-    <string name="assistant_diagnostics_not_listening">"No listening or no screen"</string>
-    <string name="assistant_diagnostics_chooser">"Application chooser appeared"</string>
-    <string name="assistant_diagnostics_copy">"Copy diagnostic report"</string>
+
+    <string name="notification_diagnostics_copy">"Copy diagnostic report"</string>
+    <string name="notification_diagnostics">"Notification diagnostics"</string>
+    <string name="notification_diagnostics_help">"Read-only technical report in English. It includes app package names, not message content. Copy and share only if you choose."</string>
+    <string name="notification_diagnostics_refresh">"Refresh report"</string>
 </resources>

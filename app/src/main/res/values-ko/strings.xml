@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"연락처를 불러올 때까지 기다린 후 다시 시도하세요."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"사진 불러오기 대기"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"웹사이트 이름"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"휴지통을 안전하게 비우려면 Android 설정에서 사진 및 동영상에 대한 전체 접근을 허용하세요."</string>
     <string name="nav_labels">탐색 버튼 이름</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Essentia를 기본 홈 앱으로 설정하세요. 어시스턴트 앱에서 바로가기를 만들고 여기에 연결하세요.</string>
     <string name="native_shortcuts">바로가기</string>
     <string name="shortcut_search">바로가기 검색</string>
     <string name="shortcut_test">바로가기 시험</string>
     <string name="system_assistant_help">Android 설정에서 음성 어시스턴트를 설정하세요.</string>
-    <string name="assistant_diagnostics">"어시스턴트 진단"</string>
-    <string name="assistant_diagnostics_help">"한 번에 한 가지 방법을 테스트하고 돌아와 결과를 기록하세요. 듣기 시작해야 호환성을 확인할 수 있습니다. 직접 테스트에서 앱 선택기가 나타날 수 있습니다."</string>
-    <string name="assistant_diagnostics_normal">"홈 마이크 테스트"</string>
-    <string name="assistant_diagnostics_listening">"마이크 듣는 중"</string>
-    <string name="assistant_diagnostics_not_listening">"듣기 또는 화면 없음"</string>
-    <string name="assistant_diagnostics_chooser">"앱 선택기 표시됨"</string>
-    <string name="assistant_diagnostics_copy">"진단 보고서 복사"</string>
+
+    <string name="notification_diagnostics_copy">"진단 보고서 복사"</string>
+    <string name="notification_diagnostics">"알림 진단"</string>
+    <string name="notification_diagnostics_help">"영어로 제공되는 읽기 전용 기술 보고서입니다. 앱 패키지 이름만 포함하며 메시지 내용은 포함하지 않습니다. 원할 때만 복사하고 공유하세요."</string>
+    <string name="notification_diagnostics_refresh">"보고서 새로 고침"</string>
 </resources>

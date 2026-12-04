@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.provider.Settings;
-import android.util.Log;
 import java.util.List;
 
 /** Opens only the system assistant in normal use. No microphone, query injection or reflection. */
@@ -14,47 +13,38 @@ final class ExternalAssistant {
     private final MainActivity a;
     ExternalAssistant(MainActivity a){this.a=a;}
 
-    void open(){openWithReport();}
-    String openWithReport(){
-        StringBuilder trace=new StringBuilder();
+    void open(){
         String pkg=systemPackage();
-        trace.append("System package: ").append(pkg==null?"unknown / none":pkg).append('\n');
         if(pkg!=null){
             for(String action:AssistantLaunchPolicy.actions()){
-                if(trySystemAction(action,pkg,trace))return trace.toString();
+                if(trySystemAction(action,pkg))return;
             }
             // The standalone Google Assistant app is optional. Never override another provider.
             if(AssistantLaunchPolicy.googleClassicFamily(pkg)){
                 Intent launch=googleAppIntent();
-                if(launch!=null&&start(launch,"Google Assistant app",trace))return trace.toString();
-                if(launch==null)note(trace,"Google Assistant app: not available");
+                if(launch!=null&&start(launch))return;
             }
         }
         a.message(a.getString(R.string.ui_assistant_unavailable_9b3ad5),a.getString(R.string.system_assistant_help));
-        return trace.toString();
     }
 
-    private boolean trySystemAction(String action,String pkg,StringBuilder trace){
+    private boolean trySystemAction(String action,String pkg){
         Intent intent=new Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).setPackage(pkg);
         try{
             PackageManager pm=a.getPackageManager();
             List<ResolveInfo> candidates=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
             ComponentName preferred=realPreferred(intent,candidates);
-            if(!AssistantLaunchPolicy.mayTryPackage(pkg!=null,candidates.size(),preferred!=null)){
-                note(trace,action+": ambiguous package handlers");return false;
-            }
+            if(!AssistantLaunchPolicy.mayTryPackage(pkg!=null,candidates.size(),preferred!=null))return false;
             if(preferred!=null)intent.setComponent(preferred);
             else if(candidates.size()==1){ComponentName only=component(candidates.get(0));if(only!=null)intent.setComponent(only);}
-        }catch(RuntimeException e){
+        }catch(RuntimeException ignored){
             // Visibility queries may be restricted. The launch itself is authoritative.
-            note(trace,action+": query "+e.getClass().getSimpleName());
         }
-        return start(intent,action,trace);
+        return start(intent);
     }
-    private void note(StringBuilder trace,String text){trace.append(text).append('\n');Log.d("EssentiaAssistant",text);}
-    private boolean start(Intent intent,String label,StringBuilder trace){
-        try{a.startActivity(intent);note(trace,label+": accepted; listening unverified");return true;}
-        catch(RuntimeException e){note(trace,label+": "+e.getClass().getSimpleName());return false;}
+    private boolean start(Intent intent){
+        try{a.startActivity(intent);return true;}
+        catch(RuntimeException ignored){return false;}
     }
     private static ComponentName component(ResolveInfo info){return info==null||info.activityInfo==null?null:new ComponentName(info.activityInfo.packageName,info.activityInfo.name);}
     private ComponentName realPreferred(Intent intent,List<ResolveInfo> candidates){

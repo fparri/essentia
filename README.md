@@ -28,7 +28,7 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone requests the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position. Older saved text requests without a shortcut are retained, but must be spoken to the assistant; text is not submitted automatically.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.19, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.21, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -43,7 +43,7 @@ To prevent accidental taps, enable hold-to-activate in Settings → Protection a
 
 Essentia follows your Android language automatically. Its text catalog is available in 20 languages: English, Italian, Spanish, Portuguese, French, German, Chinese (simplified and traditional), Hindi, Arabic, Russian, Indonesian, Japanese, Bengali, Urdu, Turkish, Korean, Vietnamese, Polish, Thai and Ukrainian.
 
-All 476 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
+All 473 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. The optional simplified keyboard is Latin-based; use your preferred Android keyboard for other writing systems. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
 
 ## Privacy first
 
@@ -57,4 +57,4 @@ If you find a problem, please report the phone model, Android version, language 
 
 [Help translate Essentia](docs/TRANSLATIONS.md) · [Project and build information](docs/DEVELOPER.md)
 
-The Home respects the selected 1–3 columns, including narrow screens where minimum touch targets fit. Label visibility also applies to shortcuts; favorites retain their names. Battery status is green (50–100%), yellow (21–49%) or red (0–20%) in normal themes. The microphone tries VOICE_ASSIST (experimental), VOICE_COMMAND and ASSIST for the Android system assistant. Support depends on the device. Settings → Advanced settings → Assistant diagnostics provides individual launch tests, manual listening observations and a copyable report. It never changes the default assistant; diagnostics are temporary and are not sent automatically.
+The Home respects the selected 1–3 columns, including narrow screens where minimum touch targets fit. Label visibility also applies to shortcuts; favorites retain their names. Battery status is green (50–100%), yellow (21–49%) or red (0–20%) in normal themes. The microphone tries VOICE_ASSIST (experimental), VOICE_COMMAND and ASSIST for the Android system assistant. Support depends on the device. It never changes the default assistant. Tap the sound control to cycle through ring, vibrate and silent (subject to Android restrictions). The app list has a locale-aware A–Z index. Settings → Advanced settings → Notification diagnostics shows a temporary, read-only technical report; copying is optional.

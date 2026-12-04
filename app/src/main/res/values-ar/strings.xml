@@ -438,8 +438,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"انتظر تحميل جهات الاتصال ثم حاول مرة أخرى."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"انتظر تحميل الصورة"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"اسم الموقع"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -492,20 +490,14 @@
     <string name="gallery_full_access" formatted="false">"اسمح بالوصول الكامل إلى الصور ومقاطع الفيديو في إعدادات Android لإفراغ السلة بأمان."</string>
     <string name="nav_labels">تسميات التنقل</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">عيّن Essentia كتطبيق الشاشة الرئيسية الافتراضي. أنشئ اختصارًا في تطبيق المساعد واربطه هنا.</string>
     <string name="native_shortcuts">الاختصارات</string>
     <string name="shortcut_search">البحث في الاختصارات</string>
     <string name="shortcut_test">تجربة الاختصار</string>
     <string name="system_assistant_help">اضبط مساعدًا صوتيًا في إعدادات Android.</string>
-    <string name="assistant_diagnostics">"تشخيص المساعد"</string>
-    <string name="assistant_diagnostics_help">"جرّب طريقة واحدة في كل مرة ثم عد وسجّل النتيجة. الاستماع وحده يؤكد التوافق. قد تظهر قائمة اختيار التطبيقات."</string>
-    <string name="assistant_diagnostics_normal">"اختبار ميكروفون الرئيسية"</string>
-    <string name="assistant_diagnostics_listening">"الميكروفون يستمع"</string>
-    <string name="assistant_diagnostics_not_listening">"لا استماع أو شاشة"</string>
-    <string name="assistant_diagnostics_chooser">"ظهر محدد التطبيقات"</string>
-    <string name="assistant_diagnostics_copy">"نسخ تقرير التشخيص"</string>
+
+    <string name="notification_diagnostics_copy">"نسخ تقرير التشخيص"</string>
+    <string name="notification_diagnostics">"تشخيص الإشعارات"</string>
+    <string name="notification_diagnostics_help">"تقرير تقني باللغة الإنجليزية للقراءة فقط. يتضمن أسماء حزم التطبيقات دون محتوى الرسائل. انسخه وشاركه فقط إذا رغبت."</string>
+    <string name="notification_diagnostics_refresh">"تحديث التقرير"</string>
 </resources>

@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Kişiler yüklenene kadar bekleyip tekrar deneyin."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Fotoğrafı bekle"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"Web sitesi adı"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"Çöp kutusunu güvenle boşaltmak için Android ayarlarında fotoğraf ve videolara tam erişim izni verin."</string>
     <string name="nav_labels">Gezinme etiketleri</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Essentia uygulamasını varsayılan ana ekran olarak ayarlayın. Asistan uygulamasında bir kısayol oluşturup burada bağlayın.</string>
     <string name="native_shortcuts">Kısayollar</string>
     <string name="shortcut_search">Kısayol ara</string>
     <string name="shortcut_test">Kısayolu dene</string>
     <string name="system_assistant_help">Android ayarlarından bir sesli asistan ayarlayın.</string>
-    <string name="assistant_diagnostics">"Asistan tanılama"</string>
-    <string name="assistant_diagnostics_help">"Her seferinde bir yöntemi deneyin, dönüp sonucu kaydedin. Uyumluluğu yalnızca dinleme doğrular. Doğrudan testlerde uygulama seçici açılabilir."</string>
-    <string name="assistant_diagnostics_normal">"Ana ekran mikrofonunu dene"</string>
-    <string name="assistant_diagnostics_listening">"Mikrofon dinliyor"</string>
-    <string name="assistant_diagnostics_not_listening">"Dinleme veya ekran yok"</string>
-    <string name="assistant_diagnostics_chooser">"Uygulama seçici açıldı"</string>
-    <string name="assistant_diagnostics_copy">"Raporu kopyala"</string>
+
+    <string name="notification_diagnostics_copy">"Raporu kopyala"</string>
+    <string name="notification_diagnostics">"Bildirim tanılama"</string>
+    <string name="notification_diagnostics_help">"İngilizce, salt okunur teknik rapor. Mesaj içeriğini değil, uygulama paket adlarını içerir. Yalnızca isterseniz kopyalayıp paylaşın."</string>
+    <string name="notification_diagnostics_refresh">"Raporu yenile"</string>
 </resources>

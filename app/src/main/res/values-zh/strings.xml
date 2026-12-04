@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"请等待联系人加载完成后重试。"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"等待照片加载"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"网站名称"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"请在 Android 设置中允许完整访问照片和视频，以安全清空回收站。"</string>
     <string name="nav_labels">导航标签</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">将 Essentia 设为默认主屏幕。在助手应用中创建快捷方式并在此关联。</string>
     <string name="native_shortcuts">快捷方式</string>
     <string name="shortcut_search">搜索快捷方式</string>
     <string name="shortcut_test">试用快捷方式</string>
     <string name="system_assistant_help">请在 Android 设置中配置语音助手。</string>
-    <string name="assistant_diagnostics">"助手诊断"</string>
-    <string name="assistant_diagnostics_help">"每次测试一种方法，然后返回记录结果。只有开始聆听才能确认兼容性。直接测试可能显示选择器。"</string>
-    <string name="assistant_diagnostics_normal">"测试主屏幕麦克风"</string>
-    <string name="assistant_diagnostics_listening">"麦克风正在聆听"</string>
-    <string name="assistant_diagnostics_not_listening">"未聆听或无界面"</string>
-    <string name="assistant_diagnostics_chooser">"出现应用选择器"</string>
-    <string name="assistant_diagnostics_copy">"复制诊断报告"</string>
+
+    <string name="notification_diagnostics_copy">"复制诊断报告"</string>
+    <string name="notification_diagnostics">"通知诊断"</string>
+    <string name="notification_diagnostics_help">"英文只读技术报告。包含应用包名，不含消息内容。仅在您愿意时复制和分享。"</string>
+    <string name="notification_diagnostics_refresh">"刷新报告"</string>
 </resources>

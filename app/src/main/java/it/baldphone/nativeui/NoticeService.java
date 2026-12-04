@@ -36,6 +36,30 @@ public final class NoticeService extends NotificationListenerService {
         for(StatusBarNotification n:snapshot())if(!s.seen.contains(s.identity(n))){total++;packages.merge(n.getPackageName(),1,Integer::sum);if(NotificationRules.missed(s,n))missed++;}
         return new BadgeCounts(total,missed,packages);
     }
+    /** Explicit local diagnostic: never changes seen state, counters or notifications. */
+    static String diagnosticReport(android.content.Context context){
+        StringBuilder out=new StringBuilder("Android ").append(android.os.Build.VERSION.RELEASE).append(" (API ").append(android.os.Build.VERSION.SDK_INT).append(")\n");
+        android.app.NotificationManager manager=context.getSystemService(android.app.NotificationManager.class);
+        String access="unknown";
+        try{
+            android.content.ComponentName component=new android.content.ComponentName(context,NoticeService.class);
+            if(android.os.Build.VERSION.SDK_INT>=27)access=Boolean.toString(manager!=null&&manager.isNotificationListenerAccessGranted(component));
+            else {String enabled=android.provider.Settings.Secure.getString(context.getContentResolver(),"enabled_notification_listeners");boolean granted=false;if(enabled!=null)for(String item:enabled.split(":"))if(component.equals(android.content.ComponentName.unflattenFromString(item))){granted=true;break;}access=Boolean.toString(granted);}
+        }catch(RuntimeException ignored){}
+        NoticeService service=connected;out.append("Listener access: ").append(access).append("\nListener connected: ").append(service!=null).append("\nRevision: ").append(revision()).append('\n');
+        if(service==null)return out.toString();
+        try{
+            StatusBarNotification[] raw=service.getActiveNotifications();if(raw==null)raw=new StatusBarNotification[0];
+            StatusBarNotification[] visible=NotificationRules.visible(raw);
+            Set<String> seenSnapshot=new HashSet<>(service.seen);
+            Map<String,int[]> packages=new TreeMap<>();int unread=0,missed=0,clearable=0,summaries=0;
+            for(StatusBarNotification n:raw){packages.computeIfAbsent(n.getPackageName(),k->new int[5])[0]++;if((n.getNotification().flags&android.app.Notification.FLAG_GROUP_SUMMARY)!=0)summaries++;}
+            for(StatusBarNotification n:visible){int[] row=packages.get(n.getPackageName());row[1]++;if(n.isClearable()){clearable++;row[4]++;}if(!seenSnapshot.contains(service.identity(n))){unread++;row[2]++;if(NotificationRules.missed(service,n)){missed++;row[3]++;}}}
+            out.append("Raw active: ").append(raw.length).append("\nGroup summaries (raw): ").append(summaries).append("\nHidden by existing filter: ").append(raw.length-visible.length).append("\nVisible: ").append(visible.length).append("\nSeen active: ").append(visible.length-unread).append("\nUnread: ").append(unread).append("\nMissed (unread): ").append(missed).append("\nClearable visible: ").append(clearable).append("\n\nPackage | raw / visible / unread / missed / clearable\n");
+            for(Map.Entry<String,int[]> e:packages.entrySet()){int[] n=e.getValue();out.append(e.getKey()).append(" | ").append(n[0]).append(" / ").append(n[1]).append(" / ").append(n[2]).append(" / ").append(n[3]).append(" / ").append(n[4]).append('\n');}
+        }catch(RuntimeException e){out.append("Snapshot error: ").append(e.getClass().getSimpleName()).append('\n');}
+        return out.toString();
+    }
     static int unreadCount(){return counts().total;}
     static int unreadCount(String pkg){return pkg==null?unreadCount():counts().forPackage(pkg);}
     static int missedCount(){return counts().missed;}

@@ -434,8 +434,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"رابطے لوڈ ہونے کا انتظار کریں، پھر دوبارہ کوشش کریں۔"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"تصویر کا انتظار کریں"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"ویب سائٹ کا نام"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -488,20 +486,14 @@
     <string name="gallery_full_access" formatted="false">"ردی کی ٹوکری محفوظ طریقے سے خالی کرنے کے لیے Android کی ترتیبات میں تصاویر اور ویڈیوز تک مکمل رسائی دیں۔"</string>
     <string name="nav_labels">نیویگیشن لیبل</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Essentia کو ڈیفالٹ ہوم ایپ بنائیں۔ اسسٹنٹ ایپ میں شارٹ کٹ بنائیں اور یہاں جوڑیں۔</string>
     <string name="native_shortcuts">شارٹ کٹس</string>
     <string name="shortcut_search">شارٹ کٹس تلاش کریں</string>
     <string name="shortcut_test">شارٹ کٹ آزمائیں</string>
     <string name="system_assistant_help">Android کی ترتیبات میں صوتی معاون مقرر کریں۔</string>
-    <string name="assistant_diagnostics">"معاون کی تشخیص"</string>
-    <string name="assistant_diagnostics_help">"ایک وقت میں ایک طریقہ آزمائیں اور واپس آ کر نتیجہ درج کریں۔ سننے کی حالت سے مطابقت کی تصدیق ہوتی ہے۔ براہ راست ٹیسٹ میں ایپ کا انتخاب ظاہر ہو سکتا ہے۔"</string>
-    <string name="assistant_diagnostics_normal">"ہوم مائیکروفون آزمائیں"</string>
-    <string name="assistant_diagnostics_listening">"مائیکروفون سن رہا ہے"</string>
-    <string name="assistant_diagnostics_not_listening">"سننا یا اسکرین نہیں"</string>
-    <string name="assistant_diagnostics_chooser">"ایپ کا انتخاب ظاہر ہوا"</string>
-    <string name="assistant_diagnostics_copy">"تشخیصی رپورٹ نقل کریں"</string>
+
+    <string name="notification_diagnostics_copy">"تشخیصی رپورٹ نقل کریں"</string>
+    <string name="notification_diagnostics">"اطلاعات کی تشخیص"</string>
+    <string name="notification_diagnostics_help">"انگریزی میں صرف پڑھنے کے لیے تکنیکی رپورٹ۔ اس میں ایپ پیکیج کے نام ہیں، پیغامات کا مواد نہیں۔ صرف اپنی مرضی سے نقل اور شیئر کریں۔"</string>
+    <string name="notification_diagnostics_refresh">"رپورٹ تازہ کریں"</string>
 </resources>

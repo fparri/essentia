@@ -433,8 +433,6 @@
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"連絡先の読み込みを待ってから、再試行してください。"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"写真の読み込みを待つ"</string>
 
-
-
     <string name="ui_website_name_f83d88" formatted="false">"ウェブサイト名"</string>
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
@@ -487,20 +485,14 @@
     <string name="gallery_full_access" formatted="false">"ゴミ箱を安全に空にするには、Android の設定で写真と動画への完全なアクセスを許可してください。"</string>
     <string name="nav_labels">ナビゲーションのラベル</string>
 
-
-
-
-
     <string name="assistant_shortcut_help">Essentia を既定のホームに設定します。アシスタントアプリでショートカットを作成し、ここで関連付けます。</string>
     <string name="native_shortcuts">ショートカット</string>
     <string name="shortcut_search">ショートカットを検索</string>
     <string name="shortcut_test">ショートカットを試す</string>
     <string name="system_assistant_help">Android の設定で音声アシスタントを設定してください。</string>
-    <string name="assistant_diagnostics">"アシスタント診断"</string>
-    <string name="assistant_diagnostics_help">"一度に一つの方法を試し、戻って結果を記録します。聞き取り開始で互換性を確認できます。直接テストではアプリ選択画面が出る場合があります。"</string>
-    <string name="assistant_diagnostics_normal">"ホームのマイクをテスト"</string>
-    <string name="assistant_diagnostics_listening">"マイクが聞き取り中"</string>
-    <string name="assistant_diagnostics_not_listening">"聞き取りなし、または画面なし"</string>
-    <string name="assistant_diagnostics_chooser">"アプリ選択画面が表示"</string>
-    <string name="assistant_diagnostics_copy">"診断レポートをコピー"</string>
+
+    <string name="notification_diagnostics_copy">"診断レポートをコピー"</string>
+    <string name="notification_diagnostics">"通知診断"</string>
+    <string name="notification_diagnostics_help">"英語の読み取り専用技術レポートです。アプリのパッケージ名を含みますが、メッセージの内容は含みません。必要な場合のみコピーして共有してください。"</string>
+    <string name="notification_diagnostics_refresh">"レポートを更新"</string>
 </resources>

@@ -118,10 +118,10 @@ def main():
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
         tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
-        reveal('Advanced settings');tap('Advanced settings');reveal('Assistant diagnostics');tap('Assistant diagnostics')
-        wait_node('Test Home microphone');snapshot(args.out/'assistant-diagnostics.png')
-        reveal('VOICE_ASSIST');wait_node('VOICE_ASSIST');reveal('Copy diagnostic report');wait_node('Copy diagnostic report')
-        # Do not activate actual external assistant or the clipboard in automated smoke testing.
+        reveal('Advanced settings');tap('Advanced settings');reveal('Notification diagnostics');tap('Notification diagnostics')
+        wait_node('Refresh report');wait_node('Copy diagnostic report');snapshot(args.out/'notification-diagnostics.png')
+        tap('Refresh report');wait_node('Copy diagnostic report')
+        # Read-only: do not activate assistant, clipboard or grant notification access.
         tap('Back','content-desc');wait_node('Advanced settings');tap('Back','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
         tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
         tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
