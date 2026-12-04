@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 final class AssistantLaunchPolicyTest {
     private static int count;
     private static void check(boolean value){count++;if(!value)throw new AssertionError("Assistant policy assertion "+count);}

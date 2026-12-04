@@ -1,3 +1,14 @@
+# Essentia 0.9.24 — Startup & CI Streamlining (beta)
+
+- Fix cold-start crash: initialize decor before edge-to-edge configuration and use the View's nullable insets controller after setting content; retry on window focus. Keep API 26–29 fallback.
+- Adopt independent namespace and application ID `it.essentia.launcher`; separate installation from prior betas. Preserve signing process and Apache attribution. Existing JSON backups can be imported, but system permissions and shortcut grants need reconfiguration.
+- One release Gradle invocation with daemon, runtime dependency verification/report, full release Lint and optimized assembly. Keep vital Lint, static checks, permission checks, signature verification, R8 and resource shrinking. Debug APK remains in manual emulator workflow. Signed APK uploaded once; unsigned artifact available when no signing keys are configured.
+- Version code 34; Java 17, min SDK 26, target/compile SDK 36 unchanged. No new runtime libraries or permissions.
+
+Local validation only; Android build, Lint, emulator and signed device test still required. CI speedup has not been measured. Full Lint is now a blocking check; resolve any newly exposed findings rather than disabling it.
+
+---
+
 # Essentia 0.9.23 — Less is More (beta)
 
 - Remove the optional Latin IME, service declaration, keyboard settings, dedicated icon and strings. Use the Android input method; dialer and text searches remain.

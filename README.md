@@ -28,14 +28,14 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone requests the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position. Older saved text requests without a shortcut are retained, but must be spoken to the assistant; text is not submitted automatically.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.23, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.24, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
 3. Open Essentia and choose **Set as home screen** in Settings if you want to use it as your default home.
 4. Allow only the optional access you need, for example contacts or photos. You can change permissions later in Android settings.
 
-You can return to your previous home screen at any time through Android's default apps settings. If updating from BaldPhone Native, keep the existing installation and use an APK signed with the same key to retain its settings. Do not uninstall the previous app unless you have accepted the possible loss of its settings.
+You can return to your previous home screen at any time through Android’s default apps settings. From 0.9.24 Essentia has an independent Android ID and installs separately from older betas. Export settings from the old installation and import them in the new one before uninstalling the old app. Keep the same ID and signing key for future updates.
 
 To prevent accidental taps, enable hold-to-activate in Settings → Protection and accessibility. Buttons activate at the selected duration, with optional haptic feedback. This applies to Essentia, not the keyboard or other apps. App shortcuts can be added to Home or More functions.
 

@@ -1,12 +1,12 @@
-# Developer notes — Essentia 0.9.22
+# Developer notes — Essentia 0.9.24
 
-The application ID remains `it.baldphone.nativeui` for upgrade continuity, provided the signing key is unchanged. The public application label and release artifacts are renamed Essentia. Java 17, Android SDK 36, minimum SDK 26. No application dependencies. The public README is written for end users.
+The Java namespace and Android application ID are now `it.essentia.launcher`. This deliberately creates a separate installation from pre-0.9.24 betas. Preserve the signing key and new ID for future updates. Export/import settings for migration; Android permissions, default Home role and shortcut grants do not migrate. Java 17, Android SDK 36, minimum SDK 26. No application dependencies. The public README is written for end users.
 
 ## Building
 
 Run `bash scripts/test_logic.sh`, `python3 scripts/verify_project.py`, and `python3 scripts/check_translations.py --strict`. Build with Gradle 8.13 and the Android 36 SDK (`bash ./gradlew :app:assembleDebug`). Existing GitHub workflows build and optionally sign the release. Use [SIGNING.md](SIGNING.md) for the signing procedure and [TEST_PLAN.md](TEST_PLAN.md) for device testing. The current archive has not been compiled against the Android SDK in the authoring environment.
 
-The workflow also runs `:app:verifyNoRuntimeLibraries`, `:app:lintRelease` (report-only step) and release assembly with vital lint enabled. The merged APK permission list is checked against the manifest. Android 17 (API 37) is an optional manual emulator target; SDK/AGP upgrade is a separate, unvalidated migration.
+The workflow also runs `:app:verifyNoRuntimeLibraries`, `:app:lintRelease` and release assembly with vital lint enabled, in one Gradle invocation; debug builds are reserved for the manual smoke workflow. Full lint failures now block the ordinary build. The merged APK permission list is checked against the manifest. Android 17 (API 37) is an optional manual emulator target; SDK/AGP upgrade is a separate, unvalidated migration.
 
 ## Licensing
 

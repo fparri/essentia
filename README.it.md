@@ -30,14 +30,14 @@ Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti co
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.23 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.24 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
 3. Apri Essentia. Se desideri usarlo come Home predefinita, seleziona **Imposta come schermata Home** nelle impostazioni.
 4. Concedi soltanto gli accessi che ti servono, per esempio alla rubrica o alle fotografie. Puoi modificarli in ogni momento dalle impostazioni Android.
 
-Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di Android. Se aggiorni BaldPhone Native, usa un APK con la stessa firma senza disinstallare la versione esistente, per conservare le impostazioni.
+Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di Android. Dalla 0.9.24 Essentia ha un identificativo indipendente: installazione separata rispetto alle beta precedenti. Esporta la configurazione dalla vecchia app e importala nella nuova, prima di disinstallare la precedente. Per gli aggiornamenti successivi usa lo stesso identificativo e la stessa firma.
 
 ## Lingue
 

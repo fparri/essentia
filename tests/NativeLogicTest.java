@@ -1,4 +1,4 @@
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 public final class NativeLogicTest {
     private static int count;
     private static void eq(Object want,Object got){count++;if(!java.util.Objects.equals(want,got))throw new AssertionError("expected "+want+", got "+got);}

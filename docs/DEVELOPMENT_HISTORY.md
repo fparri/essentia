@@ -38,9 +38,9 @@ Build locale (con SDK e JDK già installati): `./gradlew :app:assembleDebug :app
 
 Eliminare i seguenti file, altrimenti i sorgenti obsoleti o le risorse inutilizzate rimarranno nel progetto:
 
-- `app/src/main/java/it/baldphone/nativeui/ReminderStore.java`
-- `app/src/main/java/it/baldphone/nativeui/ReminderReceiver.java`
-- `app/src/main/java/it/baldphone/nativeui/RescheduleReceiver.java`
+- `[historical Java package]/ReminderStore.java`
+- `[historical Java package]/ReminderReceiver.java`
+- `[historical Java package]/RescheduleReceiver.java`
 - `app/src/main/res/drawable/ic_pill.xml`
 - `app/src/main/res/drawable/ic_notes.xml`
 

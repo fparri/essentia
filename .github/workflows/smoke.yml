@@ -34,7 +34,7 @@ jobs:
           "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' "system-images;android-$API;google_apis;x86_64"
           if [[ ! -e /dev/kvm ]]; then echo '::error::KVM unavailable on runner'; exit 1; fi
           sudo chmod a+rw /dev/kvm
-          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n baldphone-ci -k "system-images;android-$API;google_apis;x86_64"
+          echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n essentia-ci -k "system-images;android-$API;google_apis;x86_64"
       - name: Build debug APK
         run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
       - name: Boot and run smoke test
@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p smoke-results
-          "$ANDROID_HOME/emulator/emulator" -avd baldphone-ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >smoke-results/emulator.txt 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd essentia-ci -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >smoke-results/emulator.txt 2>&1 &
           emu=$!
           trap 'adb emu kill || true; kill "$emu" 2>/dev/null || true' EXIT
           timeout 240 adb wait-for-device
@@ -57,6 +57,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: BaldPhone-smoke-api-${{ inputs.api }}
+          name: Essentia-smoke-api-${{ inputs.api }}
           path: smoke-results/
           if-no-files-found: warn

@@ -1,4 +1,4 @@
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 final class HoldTimingTest {
     private static int count;
     private static void check(boolean ok){count++;if(!ok)throw new AssertionError("Hold timing test "+count);}

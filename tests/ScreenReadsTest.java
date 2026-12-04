@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 final class ScreenReadsTest {

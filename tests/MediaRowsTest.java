@@ -1,4 +1,4 @@
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 import java.util.*;
 final class MediaRowsTest {
     static int count;

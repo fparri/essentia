@@ -30,7 +30,7 @@ Keep the original `.p12`. Do not generate a replacement if you already have a pe
 
 ## Build and release
 
-Go to Actions > Android CI > Run workflow. With both secrets configured, the workflow signs the optimized APK and verifies the result before uploading `Essentia-signed`. Use this artifact for installation and updates. Debug APKs may use a different certificate. A partially configured pair of secrets fails the build; with neither secret, untagged builds still produce debug and unsigned release artifacts. Pull requests do not receive signing credentials through this step.
+Go to Actions > Android CI > Run workflow. With both secrets configured, the workflow signs the optimized APK and verifies the result before uploading `Essentia-signed`. Use this artifact for installation and updates. Debug APKs may use a different certificate. A partially configured pair of secrets fails the build; with neither secret, untagged builds still produce an unsigned release artifact; debug builds are available in the manual emulator workflow. Pull requests do not receive signing credentials through this step.
 
 After testing the signed APK, publish by creating and pushing a version tag that matches `versionName`:
 

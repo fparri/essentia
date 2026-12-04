@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 import java.util.Arrays;
 import java.util.Random;
 final class IconColorTest {

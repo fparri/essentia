@@ -99,7 +99,7 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 - App: ricerca, cambio app, aggiornamento lista, iconografia corretta, posizione e filtro conservati. Album: ritorno al medesimo album e scroll, ricerca e selezione multipla; notifiche: eventi mentre si scorre.
 - Tastierino: formattazione internazionale, cancellazione singola e inserimento in mezzo al numero. Verificare che le chiamate rapide e Cancella tutto non siano presenti. Non chiamare numeri reali.
 - Rete Wi-Fi/mobile, modalità aereo, senza SIM, segnale sconosciuto; nessun permesso aggiuntivo a runtime. Verificare che la rete non sottragga eccessivo spazio alla Home.
-- Inserire e rimuovere una scorciatoia web HTTP/HTTPS, rifiutare URI con schemi diversi o credenziali; nessun accesso alla rete da BaldPhone.
+- Inserire e rimuovere una scorciatoia web HTTP/HTTPS, rifiutare URI con schemi diversi o credenziali; nessun accesso alla rete da Essentia.
 - Protezione bordi on/off, verifica nav e tocchi intenzionali; controllare avviso batteria in primo piano e ritorno alle operazioni.
 - Verificare su dispositivo il dimensionamento adattivo del tastierino e dei dialoghi; controllare che non avvengano cicli di layout, ANR o crash.
 
@@ -182,9 +182,9 @@ Run separately: 8 hours standby, 30 minutes Home visible, 15 minutes gallery, 15
 
 ```cmd
 adb shell dumpsys batterystats > after.txt
-adb shell dumpsys batterystats it.baldphone.nativeui > essentia.txt
-adb shell dumpsys meminfo it.baldphone.nativeui > memory.txt
-adb shell dumpsys gfxinfo it.baldphone.nativeui > frames.txt
+adb shell dumpsys batterystats it.essentia.launcher > essentia.txt
+adb shell dumpsys meminfo it.essentia.launcher > memory.txt
+adb shell dumpsys gfxinfo it.essentia.launcher > frames.txt
 adb shell dumpsys alarm > alarms.txt
 adb shell dumpsys power > power.txt
 ```
@@ -215,7 +215,7 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Verify 1/2/3 columns, label visibility, system/light/dark/contrast, normal and large fonts, long translated labels and RTL, stable icon positions and consistent navigation. Test all protected controls, including list updates during a hold: no call or new row action may fire after a row is rebound. Validate the dialer suggestions with synthetic contacts and only canceled or test calls. Verify missed-call and notification counters, ringer modes, signal and dual SIM, battery colors and charge.
 - Gallery: empty photo/video/trash, permission grant/deny/revoke/partial access, orientation, scroll, select and deselect without flicker, swipe and zoom, return to the same grid position, optional trash and deletion with test media only. Re-enter repeatedly and inspect memory; detached views should not keep decoded thumbnails alive. Verify state and no stale thumbnails after low-memory callbacks.
 - Settings: confirm-tile preference is hidden when hold protection is active, restored when disabled; verify independent preferences, old JSON backups with obsolete `list_page_buttons`, no automatic Home reorder. Verify stale/uninstalled shortcuts, copyable error messages, and migration after update without uninstalling.
-- Repeat the prior ADB battery protocol on the same hardware, now comparing 0.9.18 vs 0.9.19. Use `adb shell dumpsys meminfo it.baldphone.nativeui`, `adb shell dumpsys batterystats`, and `adb shell am start -W -n it.baldphone.nativeui/.MainActivity` on a controlled device. Do not infer actual energy savings from these source changes alone.
+- Repeat the prior ADB battery protocol on the same hardware, now comparing 0.9.18 vs 0.9.19. Use `adb shell dumpsys meminfo it.essentia.launcher`, `adb shell dumpsys batterystats`, and `adb shell am start -W -n it.essentia.launcher/.MainActivity` on a controlled device. Do not infer actual energy savings from these source changes alone.
 - Final user-autonomy trial: contact/call, missed call, WhatsApp, photo capture/view, ringer, notification, voice assistant, return Home. No assistance or real emergency dialing. Freeze features until blocking defects are corrected.
 - Capture real anonymized emulator/device screenshots for public README, after the UI checks pass. Publish a pre-release using tag `v0.9.19` only after testing. No release or upload is performed by this source archive.
 
@@ -252,7 +252,7 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Grant/revoke contacts, calls and media access; re-enter affected views and confirm observer updates. No new permissions.
 - Run CI including vital lint, runtime file check and merged permission check. Run smoke API 26, 30, 36 and 37 (subject to emulator image availability). Test Android 17 contact access, foreground audio controls, launch intents, notification restrictions and memory behavior before raising target SDK.
 - Install signed 0.9.22 over 0.9.21 with the original key, never uninstall the daily-use app to work around a signature mismatch. Verify preserved settings, call and gallery data, and shortcuts. No live emergency call in testing.
-- Compare the two signed builds on the same phone, configuration and media/contact dataset. Use Android SDK platform-tools: `adb shell am start -W -n it.baldphone.nativeui/.MainActivity`, `adb shell dumpsys meminfo it.baldphone.nativeui`, `adb shell dumpsys gfxinfo it.baldphone.nativeui`, `adb shell dumpsys batterystats it.baldphone.nativeui`; record comparable warm/cold states without force-stopping the daily default launcher. Use APK report for actual size; keep reports local and redact personal details. Do not infer energy savings from static changes.
+- Compare the two signed builds on the same phone, configuration and media/contact dataset. Use Android SDK platform-tools: `adb shell am start -W -n it.essentia.launcher/.MainActivity`, `adb shell dumpsys meminfo it.essentia.launcher`, `adb shell dumpsys gfxinfo it.essentia.launcher`, `adb shell dumpsys batterystats it.essentia.launcher`; record comparable warm/cold states without force-stopping the daily default launcher. Use APK report for actual size; keep reports local and redact personal details. Do not infer energy savings from static changes.
 
 ## 0.9.23 — Less is More
 
@@ -260,3 +260,10 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Adjust brightness by drag and by +/- with hold protection; request special Android access only on a deliberate change, not per slider tick. If denied, verify app-only brightness and no repeat on resume; grant and verify intended adjustment. Tap the signal indicator or enable it explicitly to request phone-state access; verify the rest of Home remains usable if denied. Native shortcuts: accept/decline default Home role, test return to picker on grant, no automatic re-prompt on decline.
 - Settings must have eight main items. Open Backup and restore; verify import/export entries, cancel without selecting a file, export and re-import a disposable configuration. Old 0.9.22 JSON keyboard flags must be ignored, other settings retained. Validate signed color integers and reject invalid/transparent/low-contrast colors.
 - Add apps with transparent, white-backed, black, colored and adaptive icons; add native shortcuts with and without their own icon, and web links offline. No color chooser at addition. Verify automatic foreground, stable background after process restart and app update, manual palette, Automatic reset, removal/re-add, backup restore, classic/high-contrast precedence, badges, narrow screens and hidden labels. Real icon visibility is not certified by the pixel-based heuristic.
+
+## 0.9.24 startup and identity regression
+- On API 26 and 30+, clean-install the new ID, cold-launch, force-stop and relaunch. Check Home, light/dark theme and keyboard/system-bar insets.
+- Verify the signed release on the device that reported the startup crash; preserve the old installation until configuration is recovered.
+- Import the previous settings JSON; permissions, launcher role and OS-pinned shortcuts may need to be set again. Old and new application IDs cannot be updated in place.
+- Compare GitHub job timings only with similar cache conditions; check lint, runtime file report and final signed APK.
+- Commands in older test sections use the current ID; use the matching installed ID for historical builds.

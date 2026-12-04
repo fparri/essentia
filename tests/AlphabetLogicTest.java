@@ -1,4 +1,4 @@
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 import java.util.*;
 public class AlphabetLogicTest {
  static int count;static void eq(Object a,Object b){count++;if(!Objects.equals(a,b))throw new AssertionError(a+" != "+b);}

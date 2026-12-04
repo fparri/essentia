@@ -43,7 +43,7 @@ for component in manifest.find('application'):
 print('OK: XML, manifest, resource references, component files, no runtime dependencies and privacy policy')
 
 # Colorful UI: verify gradient endpoints (all RGB channels interpolate monotonically).
-art=(main/'java/it/baldphone/nativeui/ColorfulArt.java').read_text()
+art=(main/'java/it/essentia/launcher/ColorfulArt.java').read_text()
 for a,b in re.findall(r'\{0xff([0-9A-Fa-f]{6}),0xff([0-9A-Fa-f]{6})\}',art):
     def lum(rgb):
         channels=[int(rgb[i:i+2],16)/255 for i in (0,2,4)]
@@ -76,10 +76,23 @@ print(f'OK: {len(expected)} system locale tags match resource catalogs')
 assert not list(main.rglob('ItalianKeyboardService.java'))
 assert not list(main.rglob('input_method.xml'))
 assert not any(c.get(ns+'permission')=='android.permission.BIND_INPUT_METHOD' for c in manifest.find('application'))
-activity=(main/'java/it/baldphone/nativeui/MainActivity.java').read_text()
+activity=(main/'java/it/essentia/launcher/MainActivity.java').read_text()
 assert 'void keyboardSettings(' not in activity and 'void permissionsSettings(' not in activity
 assert 'R.string.ess_backup_restore' in activity
 assert 'shortcuts.styleCustom(b,key)' in activity
-transfer=(main/'java/it/baldphone/nativeui/SettingsTransfer.java').read_text()
+transfer=(main/'java/it/essentia/launcher/SettingsTransfer.java').read_text()
 assert 'tile_auto:' in transfer and 'tile_color:' in transfer and 'IconColor.valid(n)' in transfer
 print('OK: no IME or preventive permission page; unified backup and custom color keys')
+
+# Cold-start regression: initialize decor before edge-to-edge; use the attached View controller.
+assert 'getWindow().getInsetsController()' not in activity
+start = activity.split('void start(String name, String title)', 1)[1].split('LinearLayout.LayoutParams navParams', 1)[0]
+assert start.index('getWindow().getDecorView()') < start.index('setDecorFitsSystemWindows(false)') < start.index('setContentView(root)') < start.index('applySystemBarAppearance()')
+assert 'decor.getWindowInsetsController()' in activity and 'if(controller==null)return;' in activity
+assert 'else applySystemBarAppearance();' in activity
+assert all(re.search(r'^package it\.essentia\.launcher;', p.read_text(), re.M) for p in main.rglob('*.java'))
+assert "namespace 'it.essentia.launcher'" in (root/'app/build.gradle').read_text()
+assert "applicationId 'it.essentia.launcher'" in (root/'app/build.gradle').read_text()
+print('OK: startup decor ordering and independent application identity')
+
+assert all('it.essentia.launcher' in p.read_text() for p in (root/'tests').glob('*.java'))

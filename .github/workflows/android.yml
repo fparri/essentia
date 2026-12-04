@@ -40,23 +40,8 @@ jobs:
         run: python3 scripts/check_translations.py --strict
       - name: Native Java logic tests
         run: bash scripts/test_logic.sh
-      - name: Verify resolved release runtime classpath
-        run: bash ./gradlew --no-daemon :app:verifyNoRuntimeLibraries
-      - name: Compile debug
-        run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
-      - name: Verify APK signature
-        run: '"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk'
-      - name: Upload installable APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Essentia-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-      - name: Android Lint (full report)
-        continue-on-error: true
-        run: bash ./gradlew --no-daemon --stacktrace :app:lintRelease
-      - name: Compile optimized release
-        run: bash ./gradlew --no-daemon --stacktrace :app:assembleRelease
+      - name: Verify runtime, lint and build optimized release
+        run: bash ./gradlew --daemon --stacktrace :app:verifyNoRuntimeLibraries :app:lintRelease :app:assembleRelease
       - name: Verify merged APK permissions
         shell: bash
         run: |
@@ -111,13 +96,9 @@ jobs:
           "$signer" verify --verbose --print-certs "$apk"
           echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
           echo "signed=true" >> "$GITHUB_OUTPUT"
-      - name: Report release runtime dependencies
-        run: |
-          mkdir -p app/build/reports
-          bash ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > app/build/reports/runtime-dependencies.txt
       - name: APK size and SHA-256 report
         run: python3 scripts/apk_report.py
-      - name: Upload build reports and release
+      - name: Upload build reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -128,8 +109,14 @@ jobs:
             app/build/reports/lint-results-release.*
             app/build/reports/apk-permissions.txt
             app/build/outputs/mapping/release/mapping.txt
-            app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
+      - name: Upload unsigned release APK (no signing secrets)
+        if: success() && steps.sign.outputs.signed != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Essentia-unsigned
+          path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
       - name: Upload signed release APK
         if: steps.sign.outputs.signed == 'true'
         uses: actions/upload-artifact@v4

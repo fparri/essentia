@@ -1,2 +1,2 @@
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 public final class ShortcutSearchTest {public static void main(String[] a){int n=0;String index=ContactMatch.normalize("Google Maps Portami a casa");String[] yes={"", "google", "maps casa", "casa google", "   casa   ", "portami"};for(String q:yes){if(!ShortcutSearchLogic.matches(index,ContactMatch.normalize(q)))throw new AssertionError(q);n++;}String[] no={"meteo", "maps lavoro", "spotify"};for(String q:no){if(ShortcutSearchLogic.matches(index,ContactMatch.normalize(q)))throw new AssertionError(q);n++;}System.out.println("ShortcutSearchTest: "+n+" assertions OK");}}

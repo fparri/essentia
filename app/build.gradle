@@ -1,14 +1,14 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'it.baldphone.nativeui'
+    namespace 'it.essentia.launcher'
     compileSdk 36
     buildToolsVersion "36.0.0"
     defaultConfig {
-        applicationId 'it.baldphone.nativeui'
+        applicationId 'it.essentia.launcher'
         minSdk 26
         targetSdk 36
-        versionCode 33
-        versionName '0.9.23'
+        versionCode 34
+        versionName '0.9.24'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }
@@ -20,6 +20,9 @@ dependencies { }
 tasks.register('verifyNoRuntimeLibraries') {
     doLast {
         def runtimeFiles = configurations.getByName('releaseRuntimeClasspath').files
+        def report = layout.buildDirectory.file('reports/runtime-dependencies.txt').get().asFile
+        report.parentFile.mkdirs()
+        report.text = 'Resolved release runtime files: ' + runtimeFiles.size() + '\n' + runtimeFiles.collect { it.name }.sort().join('\n') + '\n'
         if (!runtimeFiles.isEmpty()) throw new GradleException("Unexpected runtime libraries: ${runtimeFiles}")
     }
 }

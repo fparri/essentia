@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-package it.baldphone.nativeui;
+package it.essentia.launcher;
 import java.util.*;
 final class DialGalleryTest {
     private static int count;

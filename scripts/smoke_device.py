@@ -7,15 +7,21 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-PACKAGE = 'it.baldphone.nativeui'
+PACKAGE = 'it.essentia.launcher'
 COMPONENT = PACKAGE + '/.MainActivity'
 
 def adb(*args):
     return subprocess.check_output(['adb', *args], text=True, timeout=45).strip()
 
+def start_app():
+    result=adb('shell','am','start','-W','-n',COMPONENT)
+    assert 'Error:' not in result and 'Exception' not in result and 'Status: ok' in result, result
+    wait_node('Settings','content-desc')
+    assert any(n.get('package')==PACKAGE for n in tree().iter('node')), 'No launcher UI after start'
+
 def tree():
-    adb('shell', 'uiautomator', 'dump', '/sdcard/baldphone-smoke.xml')
-    return ET.fromstring(adb('shell', 'cat', '/sdcard/baldphone-smoke.xml'))
+    adb('shell', 'uiautomator', 'dump', '/sdcard/essentia-smoke.xml')
+    return ET.fromstring(adb('shell', 'cat', '/sdcard/essentia-smoke.xml'))
 
 def wait_node(label, attr='text', timeout=30):
     deadline = time.monotonic() + timeout
@@ -111,7 +117,7 @@ def main():
     try:
         adb('shell','wm','size','1080x2160');adb('shell','wm','density','440');adb('shell','settings','put','system','font_scale','1.0')
         adb('shell','am','force-stop',PACKAGE)
-        adb('shell','am','start','-W','-n',COMPONENT)
+        start_app()
         wait_node('Settings','content-desc');wait_node('More functions','content-desc')
         # A header alone is not proof that the asynchronously measured tiles rendered.
         wait_node('Phone');wait_node('Contacts');assert_fixed_home();snapshot(args.out/'home.png')
@@ -131,7 +137,7 @@ def main():
         assert not any(n.get('text') in ('Clear all','Speed dial') for n in tree().iter('node')), 'Removed dialer actions still visible'
         # No call, no SOS action, no permission grant, no media/contact modification.
         adb('shell','input','keyevent','4');wait_node('Settings','content-desc')
-        adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+        adb('shell','am','force-stop',PACKAGE);start_app()
         wait_node('Settings','content-desc')
         wait_node('More functions','content-desc');tap('More functions','content-desc');wait_node('Home','content-desc');verify_secondary_pages();wait_node('Home','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
         # Regression: three columns below 400dp, with and without labels; survive process restart.
@@ -139,12 +145,12 @@ def main():
         tap('Home','content-desc');assert_three_columns();snapshot(args.out/'home-three-labels.png')
         tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home','content-desc')
         assert_three_columns(False);snapshot(args.out/'home-three-icons.png')
-        adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+        adb('shell','am','force-stop',PACKAGE);start_app()
         assert_three_columns(False)
         tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home columns: 3');tap('Two columns');tap('Home','content-desc')
         for label,size,density,font in [('compact','720x1280','320','1.3'),('wide-short','1280x720','320','1.0')]:
             adb('shell','wm','size',size);adb('shell','wm','density',density);adb('shell','settings','put','system','font_scale',font)
-            adb('shell','am','force-stop',PACKAGE);adb('shell','am','start','-W','-n',COMPONENT)
+            adb('shell','am','force-stop',PACKAGE);start_app()
             wait_node('More functions','content-desc');assert_fixed_home();snapshot(args.out/('home-'+label+'.png'))
             tap('More functions','content-desc');wait_node('Home','content-desc');verify_secondary_pages();tap('Home','content-desc');wait_node('Settings','content-desc')
         print('PASS: launch, settings, navigation, dialer, restart, dialer input and erase, fixed Home after swipe, overflow in 3 viewports')
@@ -153,7 +159,7 @@ def main():
         if old_font=='null': adb('shell','settings','delete','system','font_scale')
         else: adb('shell','settings','put','system','font_scale',old_font)
         log=adb('logcat','-d','-s','AndroidRuntime:E');(args.out/'android-runtime.txt').write_text(log,encoding='utf-8')
-        adb('shell','rm','-f','/sdcard/baldphone-smoke.xml')
+        adb('shell','rm','-f','/sdcard/essentia-smoke.xml')
         if re.search(r'Process:\s*'+re.escape(PACKAGE)+r'(?=\s|,|$)',log):
             raise AssertionError('AndroidRuntime reported a crash in Essentia')
 
