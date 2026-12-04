@@ -18,7 +18,7 @@ Android 8/9, 10, 12, 13, 14/15, 16; almeno un telefono con Dual SIM e un disposi
 6. Assistente: disponibilità servizio locale API31+, lingua italiana installata/non installata, permesso negato, assenza rete, comando non riconosciuto, chiama contatto/numero con conferma, fallback esterno solo dopo consenso; interrompere ascolto all'uscita.
 7. Galleria: Android 8–9 accesso storage, API29 conferma cancellazione, API30+ dialogo sistema, API33/34+ accesso immagini/video parziale e revoca. Album vuoti, moltissimi file, foto grandi, video non compatibili, zoom e trascinamento. Condivisione grant. Eliminare esclusivamente contenuti di prova; test annullamento e conferma, foto picker non cancellabile con URI selezionato, refresh lista.
 8. Controlli: torcia non presente/occupata, permesso negato, torcia attivata da altra app; luminosità globale/finestra, ripristino automatico, volume con DND, Wi-Fi/Bluetooth/pannelli, assenza di orologio di sistema.
-9. Tastiera: attivazione volontaria, italiano accentato, cifre, simboli, cancella emoji, invio azione, cambio input, temi, suono/vibrazione. Nessuna persistenza del testo, password, rotazione.
+9. Immissione testuale: verificare ricerca contatti/app e campi di testo con la tastiera Android installata. Nessun servizio IME Essentia deve comparire tra le tastiere disponibili.
 10. Stabilità: sessioni prolungate, memoria con molte immagini, ritorni ripetuti da app esterne, permessi revocati in corsa, batteria e consumo. Verifica regressioni.
 
 ## Verifiche locali già effettuate
@@ -129,7 +129,7 @@ Lo smoke test su emulatore verifica tre configurazioni di viewport e assenza di 
 
 ## 0.9.13 Senior First — additional device acceptance checks
 
-- With 500/1000/1500 ms hold, test tap, slight movement, leaving the button, two fingers on separate controls, release after activation and a screen change while finger remains down. Check no duplicate command or vibration; repeat in native lists, dialogs and optional keyboard. Test ordinary drag scrolling and gallery pinch zoom.
+- With 500/1000/1500 ms hold, test tap, slight movement, leaving the button, two fingers on separate controls, release after activation and a screen change while finger remains down. Check no duplicate command or vibration; repeat in native lists and dialogs. Test ordinary drag scrolling and gallery pinch zoom.
 - Test favorites-first on/off with zero and six favorites, photos missing or permission revoked, narrow displays, enlarged text, landscape, and overflow. Confirm no duplicated or missing shortcuts; check numeric badge and spoken label with counts 0, 1, 99 and 100.
 - Plug/unplug charger and check low-battery indicator; test ringer state, permission denial and return from Android settings. Confirm dial text survives Activity recreation.
 - Test all theme/icon combinations, contrast and localized/RTL text. Preview represents configured order; check actual Home layout separately.
@@ -240,3 +240,23 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Change a synthetic contact photograph while a previous decode is running; confirm stale cache data does not repopulate after invalidation. Test thumbnail rendering at initial start, returning to Home, and permission revocation.
 - Install signed 0.9.21 over 0.9.20 without uninstalling; verify all saved tiles, shortcuts, requests, contacts/favorites, preferences, gallery settings and local notification state remain present.
 - Compare 0.9.20 and 0.9.21 on the same device for launch time, memory, battery and APK size. No improvement is assumed from static analysis. Continue the existing personal daily-use test; no additional user panel or separate accessibility audit is required by this release.
+
+
+## 0.9.22 — KISS & native modernization regression
+
+- Rapid contact search, call history and gallery filtering while navigating away: no stale rows, no cancellation error dialog, no lost confirmed mutation. Change language or rotate immediately after confirming a contact edit; verify contact and any corresponding local favorite. Force-stopping a process is not a guaranteed write-completion path.
+- Return from an external app to a basic Home: time, battery, network, ringer, notices and missed calls refresh. With quick favorites, custom apps or dynamic colors, verify normal reconstruction and current photos/icons. Uninstall a custom app while Essentia is paused; verify fallback. No new notification behavior expected.
+- Open/close gallery repeatedly and rotate/recreate Activity while filtered and scrolled; verify filter, sort and position; selected deletion actions must not be replayed. Background memory trim and return should not show obsolete images.
+- In Android 13+ system App languages select an Essentia language, then default; verify all screens and number formatting, without changing phone language or region. On API 26/30 verify legacy language selection and system bars; on API 30+ check light/dark bars, IME and cutouts.
+- Import a valid version-1 JSON, a truncated document, unsupported version, invalid UTF-8 and extra content; invalid files must not replace preferences. A valid import still requires explicit confirmation. No new backup fields or format version.
+- Grant/revoke contacts, calls and media access; re-enter affected views and confirm observer updates. No new permissions.
+- Run CI including vital lint, runtime file check and merged permission check. Run smoke API 26, 30, 36 and 37 (subject to emulator image availability). Test Android 17 contact access, foreground audio controls, launch intents, notification restrictions and memory behavior before raising target SDK.
+- Install signed 0.9.22 over 0.9.21 with the original key, never uninstall the daily-use app to work around a signature mismatch. Verify preserved settings, call and gallery data, and shortcuts. No live emergency call in testing.
+- Compare the two signed builds on the same phone, configuration and media/contact dataset. Use Android SDK platform-tools: `adb shell am start -W -n it.baldphone.nativeui/.MainActivity`, `adb shell dumpsys meminfo it.baldphone.nativeui`, `adb shell dumpsys gfxinfo it.baldphone.nativeui`, `adb shell dumpsys batterystats it.baldphone.nativeui`; record comparable warm/cold states without force-stopping the daily default launcher. Use APK report for actual size; keep reports local and redact personal details. Do not infer energy savings from static changes.
+
+## 0.9.23 — Less is More
+
+- Fresh install: opening Home and settings must not prompt for optional access. Contacts, recent calls, gallery and notifications request access only when deliberately entered. Deny, retry via deliberate action, grant, revoke, and return from Android settings; no automatic prompt loop. Test notification access granted but listener disconnected. Test direct call fallback, torch, contact edit/link, and clear call history on a disposable emulator.
+- Adjust brightness by drag and by +/- with hold protection; request special Android access only on a deliberate change, not per slider tick. If denied, verify app-only brightness and no repeat on resume; grant and verify intended adjustment. Tap the signal indicator or enable it explicitly to request phone-state access; verify the rest of Home remains usable if denied. Native shortcuts: accept/decline default Home role, test return to picker on grant, no automatic re-prompt on decline.
+- Settings must have eight main items. Open Backup and restore; verify import/export entries, cancel without selecting a file, export and re-import a disposable configuration. Old 0.9.22 JSON keyboard flags must be ignored, other settings retained. Validate signed color integers and reject invalid/transparent/low-contrast colors.
+- Add apps with transparent, white-backed, black, colored and adaptive icons; add native shortcuts with and without their own icon, and web links offline. No color chooser at addition. Verify automatic foreground, stable background after process restart and app update, manual palette, Automatic reset, removal/re-add, backup restore, classic/high-contrast precedence, badges, narrow screens and hidden labels. Real icon visibility is not certified by the pixel-based heuristic.

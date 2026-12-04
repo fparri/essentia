@@ -7,7 +7,7 @@ on:
         required: true
         default: '36'
         type: choice
-        options: ['26', '30', '36']
+        options: ['26', '30', '36', '37']
 permissions:
   contents: read
 jobs:
@@ -21,8 +21,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
       - name: Prepare SDK and emulator
         env:
           API: ${{ inputs.api }}
@@ -38,7 +36,7 @@ jobs:
           sudo chmod a+rw /dev/kvm
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n baldphone-ci -k "system-images;android-$API;google_apis;x86_64"
       - name: Build debug APK
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
       - name: Boot and run smoke test
         shell: bash
         run: |

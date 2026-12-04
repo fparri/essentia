@@ -117,6 +117,7 @@ def main():
         wait_node('Phone');wait_node('Contacts');assert_fixed_home();snapshot(args.out/'home.png')
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
+        reveal('Backup and restore');tap('Backup and restore');wait_node('Export settings');wait_node('Import settings');snapshot(args.out/'backup-dialog.png');adb('shell','input','keyevent','4');wait_node('Appearance')
         tap('Home buttons');wait_node('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
         reveal('Advanced settings');tap('Advanced settings');reveal('Notification diagnostics');tap('Notification diagnostics')
         wait_node('Refresh report');wait_node('Copy diagnostic report');snapshot(args.out/'notification-diagnostics.png')

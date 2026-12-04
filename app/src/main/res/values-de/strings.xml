@@ -6,8 +6,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"anrufen"</string>
     <string name="confirm_tiles" formatted="false">"Vor dem Öffnen einer Funktion bestätigen"</string>
-    <string name="ime_language" formatted="false">"Vereinfachte lateinische Tastatur"</string>
-    <string name="ime_name" formatted="false">"Essentia-Tastatur"</string>
     <string name="notice_name" formatted="false">"Essentia-Benachrichtigungen"</string>
     <string name="open_prefix" formatted="false">"öffnen"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 Sekunden"</string>
@@ -32,14 +30,12 @@
     <string name="ui_all_f89ce8" formatted="false">"Alle"</string>
     <string name="ui_all_items_8d6302" formatted="false">"Alle Elemente"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"Alle Elemente · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"Zugriff erlauben"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Erlauben Sie den Kontaktzugriff vor dem Bearbeiten des Kontakts."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Erlauben Sie den Zugriff auf Ihre Kontakte."</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Kontaktsuche erlauben"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"Zugriff auf Galerie erlauben"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"Zugriff auf Mitteilungen erlauben"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Erlauben Sie den Lesezugriff auf Kontakte."</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"Steuerung der Systemhelligkeit erlauben"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Erlauben Sie den angeforderten Zugriff, um diese Funktion zu nutzen."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android-Einstellungen für Bedienungshilfen"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Dynamische Android-Farben"</string>
@@ -86,7 +82,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"Buchstaben wählen"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"Foto auswählen"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"Video auswählen"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"Aktive Tastatur auswählen"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"Aus Kontakten auswählen"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"Funktionen der Startseite auswählen"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"Foto auswählen"</string>
@@ -94,7 +89,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"Alles löschen"</string>
     <string name="ui_clock_abe3a9" formatted="false">"Uhr"</string>
     <string name="ui_close_a3be8a" formatted="false">"Schließen"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"Tastatur schließen"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Befehl nicht erkannt. Versuchen Sie eines der Beispiele."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"Kontaktindex"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"Größe der Kontaktfotos"</string>
@@ -128,8 +122,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"Bearbeiten Sie die Verknüpfung in den Einstellungen."</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"E-Mail (optional)"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"Notrufe"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"Vereinfachte Tastatur aktivieren"</string>
-    <string name="ui_enter_43313c" formatted="false">"Eingabe"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"Geben Sie einen Namen und eine gültige HTTP- oder HTTPS-Webadresse ein."</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"Geben Sie einen Namen und eine gültige Nummer ein. Eine optionale zweite Nummer muss sich von der ersten unterscheiden."</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Geben Sie vor dem Anrufen eine Telefonnummer ein."</string>
@@ -177,10 +169,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" Elemente werden endgültig gelöscht. Sie können sie nicht wiederherstellen."</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" Elemente werden in die Galerie zurückverschoben, sofern sie noch verfügbar sind."</string>
     <string name="ui_keep_08be33" formatted="false">"Behalten"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"Tastatur"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"Tastaturton"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"Tastaturvibration"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"Tastatur / Sprache"</string>
     <string name="ui_large_0b6d3b" formatted="false">"Groß"</string>
     <string name="ui_large_4e81c7" formatted="false">"Groß"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"Nachname"</string>
@@ -246,7 +234,6 @@
     <string name="ui_none_34bd5b" formatted="false">"Keine"</string>
 
     <string name="ui_notification_2def34" formatted="false">"Benachrichtigung"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"Benachrichtigungszugriff"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Benachrichtigungseinstellungen"</string>
     <string name="ui_notifications_4d0418" formatted="false">"Mitteilungen"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" Benachrichtigungen zum Prüfen"</string>
@@ -285,9 +272,7 @@
     <string name="ui_page_10a28b" formatted="false">"Seite "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"Seite 1"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"Berechtigung verweigert. Es wurden keine Kontakte geändert."</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"Berechtigungen"</string>
     <string name="ui_phone_398dc6" formatted="false">"Telefon"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"Zugriff auf Telefonhelligkeit"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"Telefonnummer"</string>
     <string name="ui_photo_f0a439" formatted="false">"Fotos"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"Foto ausgewählt"</string>
@@ -377,13 +362,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"Tonmodus: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"Toneinstellungen"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Töne und Vibration"</string>
-    <string name="ui_space_47169f" formatted="false">"Leerzeichen"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Jetzt sprechen"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Hier bleiben"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Wechseln Sie die Tastatur oder nutzen Sie eine verfügbare Spracheingabe"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"Zwischen Buchstaben und Symbolen wechseln"</string>
     <string name="ui_system_c00416" formatted="false">"System"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"Systemkontakte"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"System-Spracherkennung"</string>
@@ -423,7 +405,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Decken Sie den oberen Bildschirmrand frei und versuchen Sie es erneut."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"Unbekannte Nummer"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Ohne Namen"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"Großbuchstaben"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"Sehr groß"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Sehr groß"</string>
@@ -496,4 +477,7 @@
     <string name="notification_diagnostics">"Benachrichtigungsdiagnose"</string>
     <string name="notification_diagnostics_help">"Technischer Bericht auf Englisch, nur lesbar. Er enthält App-Paketnamen, keine Nachrichteninhalte. Kopieren und teilen Sie ihn nur bei Bedarf."</string>
     <string name="notification_diagnostics_refresh">"Bericht aktualisieren"</string>
+    <string name="ess_backup_restore" formatted="false">"Sichern und wiederherstellen"</string>
+    <string name="ess_tile_color" formatted="false">"Hintergrundfarbe"</string>
+    <string name="ess_auto_color" formatted="false">"Automatisch"</string>
 </resources>

@@ -18,4 +18,7 @@
     <string name="notification_diagnostics">"Diagnóstico de notificações"</string>
     <string name="notification_diagnostics_help">"Relatório técnico em inglês, só de leitura. Inclui nomes de pacotes de aplicações, não o conteúdo das mensagens. Copie e partilhe apenas se desejar."</string>
     <string name="notification_diagnostics_refresh">"Atualizar relatório"</string>
+    <string name="ess_backup_restore" formatted="false">"Cópia de segurança e restauro"</string>
+    <string name="ess_tile_color" formatted="false">"Cor de fundo"</string>
+    <string name="ess_auto_color" formatted="false">"Automático"</string>
 </resources>

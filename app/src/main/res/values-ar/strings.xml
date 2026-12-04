@@ -10,8 +10,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"اتصل"</string>
     <string name="confirm_tiles" formatted="false">"طلب التأكيد قبل فتح وظيفة"</string>
-    <string name="ime_language" formatted="false">"لوحة مفاتيح لاتينية مبسطة"</string>
-    <string name="ime_name" formatted="false">"لوحة مفاتيح Essentia"</string>
     <string name="notice_name" formatted="false">"إشعارات Essentia"</string>
     <string name="open_prefix" formatted="false">"افتح"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 ثانية"</string>
@@ -36,14 +34,12 @@
     <string name="ui_all_f89ce8" formatted="false">"الكل"</string>
     <string name="ui_all_items_8d6302" formatted="false">"كل العناصر"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"كل العناصر · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"السماح بالوصول"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"اسمح بالوصول إلى جهات الاتصال قبل تعديل جهة الاتصال."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"اسمح بالوصول إلى جهات الاتصال لعرضها."</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"السماح بالبحث عن جهات الاتصال"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"السماح بالوصول إلى المعرض"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"السماح بالوصول إلى الإشعارات"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"اسمح بقراءة جهات الاتصال."</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"السماح بالتحكم في سطوع النظام"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"اسمح بالوصول المطلوب لاستخدام هذه الوظيفة."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"إعدادات إمكانية الوصول في Android"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"ألوان Android الديناميكية"</string>
@@ -90,7 +86,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"اختر حرفًا"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"اختر صورة"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"اختيار فيديو"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"اختيار لوحة المفاتيح النشطة"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"الاختيار من جهات الاتصال"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"اختيار وظائف الشاشة الرئيسية"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"اختيار صورة"</string>
@@ -98,7 +93,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"مسح الكل"</string>
     <string name="ui_clock_abe3a9" formatted="false">"الساعة"</string>
     <string name="ui_close_a3be8a" formatted="false">"إغلاق"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"إغلاق لوحة المفاتيح"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"لم يتم التعرف على الأمر. جرب أحد الأمثلة."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"فهرس"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"حجم صور جهات الاتصال"</string>
@@ -132,8 +126,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"عدّل الاختصار في الإعدادات."</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"البريد الإلكتروني (اختياري)"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"مكالمات الطوارئ"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"تفعيل لوحة المفاتيح المبسطة"</string>
-    <string name="ui_enter_43313c" formatted="false">"إدخال"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"أدخل اسمًا وعنوان ويب صالحًا يبدأ بـ HTTP أو HTTPS."</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"أدخل اسمًا ورقمًا صالحًا. الرقم الثاني اختياري ويجب أن يختلف عن الأول."</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"أدخل رقم الهاتف قبل الاتصال."</string>
@@ -181,10 +173,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" من العناصر ستُحذف نهائيًا. لا يمكنك استعادتها."</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" من العناصر ستعود إلى المعرض إذا ظلت متاحة."</string>
     <string name="ui_keep_08be33" formatted="false">"الاحتفاظ"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"لوحة المفاتيح"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"صوت لوحة المفاتيح"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"اهتزاز لوحة المفاتيح"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"لوحة المفاتيح / الصوت"</string>
     <string name="ui_large_0b6d3b" formatted="false">"كبير"</string>
     <string name="ui_large_4e81c7" formatted="false">"كبير"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"اسم العائلة"</string>
@@ -250,7 +238,6 @@
     <string name="ui_none_34bd5b" formatted="false">"لا شيء"</string>
 
     <string name="ui_notification_2def34" formatted="false">"إشعار"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"الوصول إلى الإشعارات"</string>
     <string name="ui_notification_settings_270283" formatted="false">"إعدادات الإشعارات"</string>
     <string name="ui_notifications_4d0418" formatted="false">"الإشعارات"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" إشعارات للمراجعة"</string>
@@ -289,9 +276,7 @@
     <string name="ui_page_10a28b" formatted="false">"صفحة "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"الصفحة 1"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"تم رفض الإذن. لم تتغير أي جهة اتصال."</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"الأذونات"</string>
     <string name="ui_phone_398dc6" formatted="false">"الهاتف"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"إذن التحكم في سطوع الهاتف"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"رقم الهاتف"</string>
     <string name="ui_photo_f0a439" formatted="false">"الصور"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"تم تحديد الصورة"</string>
@@ -381,13 +366,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"وضع الصوت: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"إعدادات الصوت"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"الأصوات والاهتزاز"</string>
-    <string name="ui_space_47169f" formatted="false">"مسافة"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"تحدث الآن"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"قياسي"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"البقاء هنا"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"بدّل لوحة المفاتيح أو استخدم طريقة إدخال صوتية متاحة"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"التبديل بين الحروف والرموز"</string>
     <string name="ui_system_c00416" formatted="false">"النظام"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"جهات اتصال النظام"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"التعرف على الصوت في النظام"</string>
@@ -427,7 +409,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"أزل ما يغطي أعلى الشاشة وحاول مرة أخرى."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"رقم مجهول"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"بلا اسم"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"أحرف كبيرة"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"كبير جدًا"</string>
     <string name="ui_very_large_e22f70" formatted="false">"كبير جدًا"</string>
@@ -500,4 +481,7 @@
     <string name="notification_diagnostics">"تشخيص الإشعارات"</string>
     <string name="notification_diagnostics_help">"تقرير تقني باللغة الإنجليزية للقراءة فقط. يتضمن أسماء حزم التطبيقات دون محتوى الرسائل. انسخه وشاركه فقط إذا رغبت."</string>
     <string name="notification_diagnostics_refresh">"تحديث التقرير"</string>
+    <string name="ess_backup_restore" formatted="false">"النسخ الاحتياطي والاستعادة"</string>
+    <string name="ess_tile_color" formatted="false">"لون الخلفية"</string>
+    <string name="ess_auto_color" formatted="false">"تلقائي"</string>
 </resources>

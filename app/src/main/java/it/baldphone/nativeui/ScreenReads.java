@@ -3,6 +3,8 @@ package it.baldphone.nativeui;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /** UI-thread owned scope; tickets can be checked safely by background readers. */
 final class ScreenReads {
@@ -11,7 +13,24 @@ final class ScreenReads {
         private volatile boolean valid = true;
         Ticket(Ticket parent) { this.parent = parent; }
         boolean valid() { return valid && (parent == null || parent.valid()); }
-        void cancel() { valid = false; }
+        private final List<Runnable> cancellation = new ArrayList<>();
+        synchronized boolean attach(Runnable callback) {
+            if (!valid()) return false;
+            cancellation.add(callback);
+            return true;
+        }
+        synchronized void detach(Runnable callback) { cancellation.remove(callback); }
+        void cancel() {
+            List<Runnable> callbacks;
+            synchronized (this) {
+                valid = false;
+                callbacks = new ArrayList<>(cancellation);
+                cancellation.clear();
+            }
+            for (Runnable callback : callbacks) {
+                try { callback.run(); } catch (RuntimeException ignored) { /* Cancellation is best effort. */ }
+            }
+        }
     }
     private Ticket screen = new Ticket(null);
     private final Map<String, Ticket> latest = new HashMap<>();
@@ -24,6 +43,7 @@ final class ScreenReads {
     }
     void reset() {
         screen.cancel();
+        for (Ticket ticket : latest.values()) ticket.cancel();
         latest.clear();
         screen = new Ticket(null);
     }

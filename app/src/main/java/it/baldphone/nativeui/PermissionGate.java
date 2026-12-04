@@ -11,7 +11,6 @@ final class PermissionGate {
     private final MainActivity a;
     PermissionGate(MainActivity a){this.a=a;}
     boolean has(String permission){return a.checkSelfPermission(permission)==PackageManager.PERMISSION_GRANTED;}
-    String shortName(String p){if(Manifest.permission.READ_CONTACTS.equals(p))return a.getString(R.string.ui_contacts_1afd65);if(Manifest.permission.CALL_PHONE.equals(p))return a.getString(R.string.ui_phone_398dc6);if(Manifest.permission.READ_CALL_LOG.equals(p))return a.getString(R.string.ui_recent_calls_7b4daf);if(Manifest.permission.WRITE_CALL_LOG.equals(p))return a.getString(R.string.ess_clear_calls);if(Manifest.permission.READ_PHONE_STATE.equals(p))return a.getString(R.string.ess_signal);return a.getString(R.string.ui_assistant_4bd9b3);}
     private String purpose(String permission){
         if(Manifest.permission.READ_CONTACTS.equals(permission))return a.getString(R.string.ui_to_display_contacts_and_search_for_numbers_a874c8);
         if(Manifest.permission.WRITE_CALL_LOG.equals(permission))return a.getString(R.string.ess_clear_calls_confirm);

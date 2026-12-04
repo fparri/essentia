@@ -5,8 +5,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"โทร"</string>
     <string name="confirm_tiles" formatted="false">"ยืนยันก่อนเปิดฟังก์ชัน"</string>
-    <string name="ime_language" formatted="false">"แป้นพิมพ์อักษรละตินแบบง่าย"</string>
-    <string name="ime_name" formatted="false">"แป้นพิมพ์ Essentia"</string>
     <string name="notice_name" formatted="false">"การแจ้งเตือนของ Essentia"</string>
     <string name="open_prefix" formatted="false">"เปิด"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 วินาที"</string>
@@ -31,14 +29,12 @@
     <string name="ui_all_f89ce8" formatted="false">"ทั้งหมด"</string>
     <string name="ui_all_items_8d6302" formatted="false">"รายการทั้งหมด"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"รายการทั้งหมด · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"อนุญาตการเข้าถึง"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"อนุญาตให้เข้าถึงรายชื่อก่อนแก้ไขรายชื่อ"</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"อนุญาตให้เข้าถึงรายชื่อของคุณ"</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"อนุญาตให้ค้นหารายชื่อ"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"อนุญาตการเข้าถึงแกลเลอรี"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"อนุญาตการเข้าถึงการแจ้งเตือน"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"อนุญาตให้อ่านรายชื่อ"</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"อนุญาตให้ควบคุมความสว่างของระบบ"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"อนุญาตการเข้าถึงที่ร้องขอเพื่อใช้ฟังก์ชันนี้"</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"การตั้งค่าการช่วยการเข้าถึงของ Android"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"สีแบบไดนามิกของ Android"</string>
@@ -85,7 +81,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"เลือกตัวอักษร"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"เลือกรูปภาพ"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"เลือกวิดีโอ"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"เลือกแป้นพิมพ์ที่ใช้งาน"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"เลือกจากรายชื่อ"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"เลือกฟังก์ชันหน้าหลัก"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"เลือกรูปภาพ"</string>
@@ -93,7 +88,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"ล้างทั้งหมด"</string>
     <string name="ui_clock_abe3a9" formatted="false">"นาฬิกา"</string>
     <string name="ui_close_a3be8a" formatted="false">"ปิด"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"ปิดแป้นพิมพ์"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"ไม่รู้จักคำสั่ง ลองใช้คำสั่งตัวอย่าง"</string>
     <string name="ui_contact_index_374cfd" formatted="false">"ดัชนี"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"ขนาดรูปภาพรายชื่อ"</string>
@@ -127,8 +121,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"แก้ไขทางลัดในการตั้งค่า"</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"อีเมล (ไม่บังคับ)"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"การโทรฉุกเฉิน"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"เปิดใช้แป้นพิมพ์แบบง่าย"</string>
-    <string name="ui_enter_43313c" formatted="false">"เอนเทอร์"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"ป้อนชื่อและที่อยู่เว็บ HTTP หรือ HTTPS ที่ถูกต้อง"</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"ป้อนชื่อและหมายเลขที่ถูกต้อง หมายเลขที่สองไม่บังคับและต้องต่างจากหมายเลขแรก"</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"ป้อนหมายเลขโทรศัพท์ก่อนโทร"</string>
@@ -176,10 +168,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" รายการจะถูกลบถาวร คุณจะกู้คืนไม่ได้"</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" รายการจะกลับไปยังแกลเลอรีหากยังมีอยู่"</string>
     <string name="ui_keep_08be33" formatted="false">"เก็บไว้"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"แป้นพิมพ์"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"เสียงแป้นพิมพ์"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"การสั่นของแป้นพิมพ์"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"แป้นพิมพ์ / เสียงพูด"</string>
     <string name="ui_large_0b6d3b" formatted="false">"ใหญ่"</string>
     <string name="ui_large_4e81c7" formatted="false">"ใหญ่"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"นามสกุล"</string>
@@ -245,7 +233,6 @@
     <string name="ui_none_34bd5b" formatted="false">"ไม่มี"</string>
 
     <string name="ui_notification_2def34" formatted="false">"การแจ้งเตือน"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"การเข้าถึงการแจ้งเตือน"</string>
     <string name="ui_notification_settings_270283" formatted="false">"การตั้งค่าการแจ้งเตือน"</string>
     <string name="ui_notifications_4d0418" formatted="false">"การแจ้งเตือน"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" การแจ้งเตือนที่ต้องตรวจสอบ"</string>
@@ -284,9 +271,7 @@
     <string name="ui_page_10a28b" formatted="false">"หน้า "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"หน้า 1"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"ถูกปฏิเสธสิทธิ์ ไม่มีรายชื่อถูกเปลี่ยนแปลง"</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"สิทธิ์"</string>
     <string name="ui_phone_398dc6" formatted="false">"โทรศัพท์"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"สิทธิ์ควบคุมความสว่างโทรศัพท์"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"หมายเลขโทรศัพท์"</string>
     <string name="ui_photo_f0a439" formatted="false">"รูปภาพ"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"เลือกรูปภาพแล้ว"</string>
@@ -376,13 +361,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"โหมดเสียง: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"การตั้งค่าเสียง"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"เสียงและการสั่น"</string>
-    <string name="ui_space_47169f" formatted="false">"เว้นวรรค"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"พูดได้เลย"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"มาตรฐาน"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"อยู่ที่นี่"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"เปลี่ยนแป้นพิมพ์หรือใช้วิธีป้อนข้อมูลด้วยเสียงที่มีอยู่"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"สลับตัวอักษรและสัญลักษณ์"</string>
     <string name="ui_system_c00416" formatted="false">"ระบบ"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"รายชื่อของระบบ"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"การรู้จำเสียงของระบบ"</string>
@@ -422,7 +404,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"นำสิ่งที่บังด้านบนของหน้าจอออกแล้วลองอีกครั้ง"</string>
     <string name="ui_unknown_number_33052e" formatted="false">"หมายเลขไม่รู้จัก"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"ไม่มีชื่อ"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"ตัวพิมพ์ใหญ่"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"ใหญ่มาก"</string>
     <string name="ui_very_large_e22f70" formatted="false">"ใหญ่มาก"</string>
@@ -495,4 +476,7 @@
     <string name="notification_diagnostics">"การวินิจฉัยการแจ้งเตือน"</string>
     <string name="notification_diagnostics_help">"รายงานทางเทคนิคภาษาอังกฤษแบบอ่านอย่างเดียว มีชื่อแพ็กเกจแอป แต่ไม่มีเนื้อหาข้อความ คัดลอกและแชร์เฉพาะเมื่อคุณต้องการ"</string>
     <string name="notification_diagnostics_refresh">"รีเฟรชรายงาน"</string>
+    <string name="ess_backup_restore" formatted="false">"สำรองและกู้คืนข้อมูล"</string>
+    <string name="ess_tile_color" formatted="false">"สีพื้นหลัง"</string>
+    <string name="ess_auto_color" formatted="false">"อัตโนมัติ"</string>
 </resources>

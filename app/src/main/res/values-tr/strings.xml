@@ -6,8 +6,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"ara"</string>
     <string name="confirm_tiles" formatted="false">"Bir işlevi açmadan önce onayla"</string>
-    <string name="ime_language" formatted="false">"Basitleştirilmiş Latin klavye"</string>
-    <string name="ime_name" formatted="false">"Essentia klavyesi"</string>
     <string name="notice_name" formatted="false">"Essentia bildirimleri"</string>
     <string name="open_prefix" formatted="false">"aç"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 saniye"</string>
@@ -32,14 +30,12 @@
     <string name="ui_all_f89ce8" formatted="false">"Tümü"</string>
     <string name="ui_all_items_8d6302" formatted="false">"Tüm öğeler"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"Tüm öğeler · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"Erişime izin ver"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Kişiyi düzenlemeden önce kişilere erişime izin verin."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Kişilerinizi görmek için erişime izin verin."</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Kişi aramaya izin ver"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"Galeri erişimine izin ver"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"Bildirim erişimine izin ver"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Kişileri okuma izni verin."</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"Sistem parlaklığı denetimine izin ver"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Bu işlevi kullanmak için istenen erişime izin verin."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android erişilebilirlik ayarları"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android dinamik renkleri"</string>
@@ -86,7 +82,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"Bir harf seçin"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"Fotoğraf seç"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"Video seç"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"Etkin klavyeyi seç"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"Kişilerden seç"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"Ana ekran işlevlerini seç"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"Fotoğraf seç"</string>
@@ -94,7 +89,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"Tümünü sil"</string>
     <string name="ui_clock_abe3a9" formatted="false">"Saat"</string>
     <string name="ui_close_a3be8a" formatted="false">"Kapat"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"Klavyeyi kapat"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Komut tanınmadı. Örneklerden birini deneyin."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"Kişi dizini"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"Kişi fotoğrafı boyutu"</string>
@@ -128,8 +122,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"Kısayolu ayarlardan düzenleyin."</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"E-posta (isteğe bağlı)"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"Acil aramalar"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"Basitleştirilmiş klavyeyi etkinleştir"</string>
-    <string name="ui_enter_43313c" formatted="false">"Enter"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"Bir ad ve geçerli HTTP veya HTTPS web adresi girin."</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"Bir ad ve geçerli numara girin. İkinci numara isteğe bağlıdır ve ilkinden farklı olmalıdır."</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Aramadan önce telefon numarası girin."</string>
@@ -177,10 +169,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" öğe kalıcı olarak silinecek. Bunları geri alamazsınız."</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" öğe hâlâ mevcutsa galeriye dönecek."</string>
     <string name="ui_keep_08be33" formatted="false">"Sakla"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"Klavye"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"Klavye sesi"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"Klavye titreşimi"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"Klavye / ses"</string>
     <string name="ui_large_0b6d3b" formatted="false">"Büyük"</string>
     <string name="ui_large_4e81c7" formatted="false">"Büyük"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"Soyad"</string>
@@ -246,7 +234,6 @@
     <string name="ui_none_34bd5b" formatted="false">"Yok"</string>
 
     <string name="ui_notification_2def34" formatted="false">"Bildirim"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"Bildirim erişimi"</string>
     <string name="ui_notification_settings_270283" formatted="false">"Bildirim ayarları"</string>
     <string name="ui_notifications_4d0418" formatted="false">"Bildirimler"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" incelenecek bildirim"</string>
@@ -285,9 +272,7 @@
     <string name="ui_page_10a28b" formatted="false">"Sayfa "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"Sayfa 1"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"İzin reddedildi. Hiçbir kişi değiştirilmedi."</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"İzinler"</string>
     <string name="ui_phone_398dc6" formatted="false">"Telefon"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"Telefon parlaklığı erişimi"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"Telefon numarası"</string>
     <string name="ui_photo_f0a439" formatted="false">"Fotoğraflar"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"Fotoğraf seçildi"</string>
@@ -377,13 +362,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"Ses modu: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"Ses ayarları"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Sesler ve titreşim"</string>
-    <string name="ui_space_47169f" formatted="false">"Boşluk"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"Şimdi konuş"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"Standart"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Burada kal"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"Klavyeyi değiştirin veya mevcut bir sesli giriş yöntemini kullanın"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"Harfler ve semboller arasında geçiş yap"</string>
     <string name="ui_system_c00416" formatted="false">"Sistem"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"Sistem kişileri"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"Sistem ses tanıma"</string>
@@ -423,7 +405,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Ekranın üst kısmını kapatan nesneyi kaldırıp tekrar deneyin."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"Bilinmeyen numara"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"Adsız"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"Büyük harf"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"Çok büyük"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Çok büyük"</string>
@@ -496,4 +477,7 @@
     <string name="notification_diagnostics">"Bildirim tanılama"</string>
     <string name="notification_diagnostics_help">"İngilizce, salt okunur teknik rapor. Mesaj içeriğini değil, uygulama paket adlarını içerir. Yalnızca isterseniz kopyalayıp paylaşın."</string>
     <string name="notification_diagnostics_refresh">"Raporu yenile"</string>
+    <string name="ess_backup_restore" formatted="false">"Yedekleme ve geri yükleme"</string>
+    <string name="ess_tile_color" formatted="false">"Arka plan rengi"</string>
+    <string name="ess_auto_color" formatted="false">"Otomatik"</string>
 </resources>

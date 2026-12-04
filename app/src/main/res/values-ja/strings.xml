@@ -5,8 +5,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"電話する"</string>
     <string name="confirm_tiles" formatted="false">"機能を開く前に確認する"</string>
-    <string name="ime_language" formatted="false">"簡易ラテン文字キーボード"</string>
-    <string name="ime_name" formatted="false">"Essentia キーボード"</string>
     <string name="notice_name" formatted="false">"Essentia の通知"</string>
     <string name="open_prefix" formatted="false">"開く"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 秒"</string>
@@ -31,14 +29,12 @@
     <string name="ui_all_f89ce8" formatted="false">"すべて"</string>
     <string name="ui_all_items_8d6302" formatted="false">"すべての項目"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"すべての項目 · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"アクセスを許可"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"連絡先を編集する前に、連絡先へのアクセスを許可してください。"</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"連絡先へのアクセスを許可してください。"</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"連絡先の検索を許可"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"ギャラリーへのアクセスを許可"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"通知へのアクセスを許可"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"連絡先の読み取りを許可してください。"</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"システムの画面の明るさの調整を許可"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"この機能を使用するには、要求されたアクセスを許可してください。"</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android のユーザー補助設定"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android のダイナミックカラー"</string>
@@ -85,7 +81,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"文字を選ぶ"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"写真を選ぶ"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"動画を選択"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"使用するキーボードを選択"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"連絡先から選択"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"ホームの機能を選択"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"写真を選択"</string>
@@ -93,7 +88,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"すべて消去"</string>
     <string name="ui_clock_abe3a9" formatted="false">"時計"</string>
     <string name="ui_close_a3be8a" formatted="false">"閉じる"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"キーボードを閉じる"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"コマンドを認識できません。例のいずれかをお試しください。"</string>
     <string name="ui_contact_index_374cfd" formatted="false">"索引"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"連絡先の写真の大きさ"</string>
@@ -127,8 +121,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"設定でショートカットを編集してください。"</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"メールアドレス（任意）"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"緊急通報"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"簡易キーボードを有効にする"</string>
-    <string name="ui_enter_43313c" formatted="false">"改行"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"名前と有効な HTTP または HTTPS のウェブアドレスを入力してください。"</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"名前と有効な電話番号を入力してください。2つ目の番号は任意で、1つ目と異なる必要があります。"</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"電話をかける前に電話番号を入力してください。"</string>
@@ -176,10 +168,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" 件の項目が完全に削除されます。復元できません。"</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" 件の項目が、利用可能であればギャラリーに戻ります。"</string>
     <string name="ui_keep_08be33" formatted="false">"保持する"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"キーボード"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"キーボードの音"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"キーボードの振動"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"キーボード / 音声"</string>
     <string name="ui_large_0b6d3b" formatted="false">"大"</string>
     <string name="ui_large_4e81c7" formatted="false">"大"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"姓"</string>
@@ -245,7 +233,6 @@
     <string name="ui_none_34bd5b" formatted="false">"なし"</string>
 
     <string name="ui_notification_2def34" formatted="false">"通知"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"通知へのアクセス"</string>
     <string name="ui_notification_settings_270283" formatted="false">"通知設定"</string>
     <string name="ui_notifications_4d0418" formatted="false">"通知"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" 件の確認待ちの通知"</string>
@@ -284,9 +271,7 @@
     <string name="ui_page_10a28b" formatted="false">"ページ "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"1 ページ目"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"権限が拒否されました。連絡先は変更されていません。"</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"権限"</string>
     <string name="ui_phone_398dc6" formatted="false">"電話"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"端末の明るさへのアクセス"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"電話番号"</string>
     <string name="ui_photo_f0a439" formatted="false">"写真"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"写真を選択済み"</string>
@@ -376,13 +361,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"音のモード： "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"音の設定"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"音と振動"</string>
-    <string name="ui_space_47169f" formatted="false">"スペース"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"話してください"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"標準"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"ここに留まる"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"キーボードを切り替えるか、利用可能な音声入力を使用してください"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"文字と記号を切り替え"</string>
     <string name="ui_system_c00416" formatted="false">"システム"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"システムの連絡先"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"システムの音声認識"</string>
@@ -422,7 +404,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"画面上部を覆っているものを取り除き、もう一度お試しください。"</string>
     <string name="ui_unknown_number_33052e" formatted="false">"不明な番号"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"名前なし"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"大文字"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"特大"</string>
     <string name="ui_very_large_e22f70" formatted="false">"特大"</string>
@@ -495,4 +476,7 @@
     <string name="notification_diagnostics">"通知診断"</string>
     <string name="notification_diagnostics_help">"英語の読み取り専用技術レポートです。アプリのパッケージ名を含みますが、メッセージの内容は含みません。必要な場合のみコピーして共有してください。"</string>
     <string name="notification_diagnostics_refresh">"レポートを更新"</string>
+    <string name="ess_backup_restore" formatted="false">"バックアップと復元"</string>
+    <string name="ess_tile_color" formatted="false">"背景色"</string>
+    <string name="ess_auto_color" formatted="false">"自動"</string>
 </resources>

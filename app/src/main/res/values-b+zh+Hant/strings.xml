@@ -5,8 +5,6 @@
     </plurals>
     <string name="call_prefix" formatted="false">"撥打"</string>
     <string name="confirm_tiles" formatted="false">"打開功能前確認"</string>
-    <string name="ime_language" formatted="false">"簡化拉丁字母鍵盤"</string>
-    <string name="ime_name" formatted="false">"Essentia 鍵盤"</string>
     <string name="notice_name" formatted="false">"Essentia 通知"</string>
     <string name="open_prefix" formatted="false">"開啟"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 秒"</string>
@@ -31,14 +29,12 @@
     <string name="ui_all_f89ce8" formatted="false">"全部"</string>
     <string name="ui_all_items_8d6302" formatted="false">"所有項目"</string>
     <string name="ui_all_items_e7a30e" formatted="false">"所有項目 · "</string>
-    <string name="ui_allow_access_cc99cb" formatted="false">"允許存取"</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"編輯聯絡人前，請允許訪問聯絡人。"</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"請允許存取聯絡人。"</string>
     <string name="ui_allow_contact_search_0b8b3e" formatted="false">"允許搜索聯絡人"</string>
     <string name="ui_allow_gallery_access_f42064" formatted="false">"允許存取相簿"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"允許存取通知"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"允許讀取聯絡人。"</string>
-    <string name="ui_allow_system_brightness_control_8c396d" formatted="false">"允許控制系統亮度"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"請允許所需的訪問權限，以使用此功能。"</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android 無障礙設置"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android 動態顏色"</string>
@@ -85,7 +81,6 @@
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"選擇字母"</string>
     <string name="ui_choose_a_photo_0f8271" formatted="false">"選擇照片"</string>
     <string name="ui_choose_a_video_4f3f01" formatted="false">"選擇影片"</string>
-    <string name="ui_choose_active_keyboard_8b2261" formatted="false">"選擇當前鍵盤"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"從聯絡人中選擇"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"選擇主畫面功能"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"選擇照片"</string>
@@ -93,7 +88,6 @@
     <string name="ui_clear_all_bc457e" formatted="false">"全部清除"</string>
     <string name="ui_clock_abe3a9" formatted="false">"時鐘"</string>
     <string name="ui_close_a3be8a" formatted="false">"關閉"</string>
-    <string name="ui_close_keyboard_e54a8b" formatted="false">"關閉鍵盤"</string>
     <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"無法識別命令。請嘗試其中一個示例。"</string>
     <string name="ui_contact_index_374cfd" formatted="false">"索引"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"聯絡人照片大小"</string>
@@ -127,8 +121,6 @@
     <string name="ui_edit_the_shortcut_in_settings_aed922" formatted="false">"在設置中編輯捷徑。"</string>
     <string name="ui_email_optional_0ccc79" formatted="false">"電子郵件（選填）"</string>
     <string name="ui_emergency_calls_7d1d8d" formatted="false">"緊急通話"</string>
-    <string name="ui_enable_simplified_keyboard_12082d" formatted="false">"啓用簡化鍵盤"</string>
-    <string name="ui_enter_43313c" formatted="false">"回車"</string>
     <string name="ui_enter_a_name_and_a_valid_http_or_https_web_483601" formatted="false">"請輸入名稱和有效的 HTTP 或 HTTPS 網址。"</string>
     <string name="ui_enter_a_name_and_valid_number_an_optional_83c132" formatted="false">"請輸入名稱和有效號碼。第二個號碼為選填，且必須與第一個不同。"</string>
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"撥打電話前請輸入電話號碼。"</string>
@@ -176,10 +168,6 @@
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" 個項目將永久刪除，無法恢復。"</string>
     <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" 個項目如果仍可用，將返回相片庫。"</string>
     <string name="ui_keep_08be33" formatted="false">"保留"</string>
-    <string name="ui_keyboard_d99ab9" formatted="false">"鍵盤"</string>
-    <string name="ui_keyboard_sound_5774d7" formatted="false">"鍵盤聲音"</string>
-    <string name="ui_keyboard_vibration_dc62f6" formatted="false">"鍵盤振動"</string>
-    <string name="ui_keyboard_voice_e6467d" formatted="false">"鍵盤 / 語音"</string>
     <string name="ui_large_0b6d3b" formatted="false">"大"</string>
     <string name="ui_large_4e81c7" formatted="false">"大"</string>
     <string name="ui_last_name_4f8ad7" formatted="false">"姓氏"</string>
@@ -245,7 +233,6 @@
     <string name="ui_none_34bd5b" formatted="false">"無"</string>
 
     <string name="ui_notification_2def34" formatted="false">"通知"</string>
-    <string name="ui_notification_access_d61940" formatted="false">"通知訪問權限"</string>
     <string name="ui_notification_settings_270283" formatted="false">"通知設置"</string>
     <string name="ui_notifications_4d0418" formatted="false">"通知"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" 條待查看通知"</string>
@@ -284,9 +271,7 @@
     <string name="ui_page_10a28b" formatted="false">"頁 "</string>
     <string name="ui_page_1_c61d2d" formatted="false">"第 1 頁"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"權限被拒絕。沒有更改任何聯絡人。"</string>
-    <string name="ui_permissions_c4c4ff" formatted="false">"權限"</string>
     <string name="ui_phone_398dc6" formatted="false">"電話"</string>
-    <string name="ui_phone_brightness_access_d0c857" formatted="false">"手機亮度訪問權限"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"電話號碼"</string>
     <string name="ui_photo_f0a439" formatted="false">"照片"</string>
     <string name="ui_photo_selected_2c5e43" formatted="false">"已選擇照片"</string>
@@ -376,13 +361,10 @@
     <string name="ui_sound_mode_1ff7ac" formatted="false">"聲音模式： "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"聲音設置"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"聲音和振動"</string>
-    <string name="ui_space_47169f" formatted="false">"空格"</string>
     <string name="ui_speak_now_b8e305" formatted="false">"請說話"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"標準"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"留在此處"</string>
-    <string name="ui_switch_keyboard_or_use_an_available_voice_16e3ba" formatted="false">"切換鍵盤或使用可用的語音輸入方式"</string>
-    <string name="ui_switch_letters_and_symbols_151aca" formatted="false">"切換字母和符號"</string>
     <string name="ui_system_c00416" formatted="false">"系統"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"系統聯絡人"</string>
     <string name="ui_system_voice_recognition_e290d4" formatted="false">"系統語音識別"</string>
@@ -422,7 +404,6 @@
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"請移開遮擋螢幕頂部的物體，然後重試。"</string>
     <string name="ui_unknown_number_33052e" formatted="false">"未知號碼"</string>
     <string name="ui_unnamed_db7a26" formatted="false">"未命名"</string>
-    <string name="ui_uppercase_f20f2f" formatted="false">"大寫"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"很大"</string>
     <string name="ui_very_large_e22f70" formatted="false">"很大"</string>
@@ -495,4 +476,7 @@
     <string name="notification_diagnostics">"通知診斷"</string>
     <string name="notification_diagnostics_help">"英文唯讀技術報告。包含應用程式套件名稱，不含訊息內容。僅在您願意時複製和分享。"</string>
     <string name="notification_diagnostics_refresh">"重新整理報告"</string>
+    <string name="ess_backup_restore" formatted="false">"備份與還原"</string>
+    <string name="ess_tile_color" formatted="false">"背景顏色"</string>
+    <string name="ess_auto_color" formatted="false">"自動"</string>
 </resources>

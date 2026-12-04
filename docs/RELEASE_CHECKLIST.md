@@ -4,20 +4,20 @@ Questa è una beta: non spuntare i controlli non eseguiti.
 
 ## Verifiche locali
 - [x] Parsing sintattico Java 17, XML, manifest e risorse (non compilazione Android)
-- [x] 14 gruppi di test Java senza librerie (0.9.21)
+- [x] 15 gruppi di test Java senza librerie (0.9.23)
 - [x] Nessuna dipendenza applicativa dichiarata e nessun permesso Internet
 
 ## Gate su GitHub
 - [ ] APK debug compilato e firmato
 - [ ] APK release R8 compilato, firmato con chiave permanente e verificato
-- [ ] Report dimensione, dipendenze e SHA-256
-- [ ] Smoke test emulatore API 26, 30, 36
+- [ ] Report dimensione, dipendenze, permessi APK e SHA-256; esito Lint e lintVital
+- [ ] Smoke test emulatore API 26, 30, 36, 37
 - [ ] Prova aggiornamento firmato senza perdita impostazioni
 
 ## Gate su dispositivi
 - [ ] Matrice completa TEST_PLAN.md, incluse autorizzazioni negate/revocate
 - [ ] Verifica UI chiaro, scuro, contrasto, font grandi, schermi stretti, tablet
-- [ ] Verifica rubrica, foto e più numeri, chiamate perse, notifiche, torcia, galleria e tastiera
+- [ ] Verifica rubrica, foto e più numeri, chiamate perse, notifiche, torcia, galleria e immissione testuale tramite IME Android
 - [ ] SOS: nascosto di default, toggle persistente, nessuno spazio residuo nella Home quando nascosto
 - [ ] SOS: solo apertura compositore e annullamento, nessuna chiamata al 112
 - [ ] Misurazione RAM, avvio, fluidità e consumo; uso prolungato

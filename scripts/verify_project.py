@@ -62,3 +62,24 @@ assert "tap('Assistant diagnostics')" not in smoke
 assert "tap('Notification diagnostics')" in smoke
 assert "tap('Refresh report')" in smoke
 print('OK: current smoke diagnostic flow')
+
+# LocaleConfig must match actual language catalogs, including the regional overlays.
+locale_map = {'in':'id', 'b+zh+Hant':'zh-Hant', 'b+es+419':'es-419', 'es-rUS':'es-US', 'pt-rPT':'pt-PT'}
+expected = {'en'} | {locale_map.get(f.parent.name[7:],f.parent.name[7:]) for f in (main/'res').glob('values-*/strings.xml')}
+locale_file=ET.parse(main/'res/xml/locales_config.xml').getroot()
+assert {x.get(ns+'name') for x in locale_file.findall('locale')} == expected
+assert len(locale_file.findall('locale')) == len(expected)
+assert manifest.find('application').get(ns+'localeConfig') == '@xml/locales_config'
+print(f'OK: {len(expected)} system locale tags match resource catalogs')
+
+# Less is More regression guards. Keep Android's normal input methods, but no Essentia IME.
+assert not list(main.rglob('ItalianKeyboardService.java'))
+assert not list(main.rglob('input_method.xml'))
+assert not any(c.get(ns+'permission')=='android.permission.BIND_INPUT_METHOD' for c in manifest.find('application'))
+activity=(main/'java/it/baldphone/nativeui/MainActivity.java').read_text()
+assert 'void keyboardSettings(' not in activity and 'void permissionsSettings(' not in activity
+assert 'R.string.ess_backup_restore' in activity
+assert 'shortcuts.styleCustom(b,key)' in activity
+transfer=(main/'java/it/baldphone/nativeui/SettingsTransfer.java').read_text()
+assert 'tile_auto:' in transfer and 'tile_color:' in transfer and 'IconColor.valid(n)' in transfer
+print('OK: no IME or preventive permission page; unified backup and custom color keys')

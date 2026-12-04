@@ -34,16 +34,16 @@ jobs:
           test -x "$SDK/build-tools/36.0.0/apksigner"
           echo "Android SDK 36 and Build Tools 36.0.0 ready"
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
       - name: Verify source policy
         run: python3 scripts/verify_project.py
       - name: Translation catalog and placeholders
         run: python3 scripts/check_translations.py --strict
       - name: Native Java logic tests
         run: bash scripts/test_logic.sh
+      - name: Verify resolved release runtime classpath
+        run: bash ./gradlew --no-daemon :app:verifyNoRuntimeLibraries
       - name: Compile debug
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
       - name: Verify APK signature
         run: '"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk'
       - name: Upload installable APK
@@ -52,8 +52,18 @@ jobs:
           name: Essentia-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - name: Android Lint (full report)
+        continue-on-error: true
+        run: bash ./gradlew --no-daemon --stacktrace :app:lintRelease
       - name: Compile optimized release
-        run: gradle --no-daemon --stacktrace :app:assembleRelease -x :app:lintVitalRelease
+        run: bash ./gradlew --no-daemon --stacktrace :app:assembleRelease
+      - name: Verify merged APK permissions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/build/reports
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest permissions app/build/outputs/apk/release/app-release-unsigned.apk > app/build/reports/apk-permissions.txt
+          python3 scripts/verify_apk_permissions.py app/build/reports/apk-permissions.txt
       - name: Sign release (PKCS12, two secrets)
         id: sign
         if: github.event_name != 'pull_request'
@@ -104,7 +114,7 @@ jobs:
       - name: Report release runtime dependencies
         run: |
           mkdir -p app/build/reports
-          gradle --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > app/build/reports/runtime-dependencies.txt
+          bash ./gradlew --no-daemon :app:dependencies --configuration releaseRuntimeClasspath > app/build/reports/runtime-dependencies.txt
       - name: APK size and SHA-256 report
         run: python3 scripts/apk_report.py
       - name: Upload build reports and release
@@ -115,6 +125,8 @@ jobs:
           path: |
             app/build/reports/apk-report.json
             app/build/reports/runtime-dependencies.txt
+            app/build/reports/lint-results-release.*
+            app/build/reports/apk-permissions.txt
             app/build/outputs/mapping/release/mapping.txt
             app/build/outputs/apk/release/*.apk
           if-no-files-found: warn

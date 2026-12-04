@@ -1,6 +1,6 @@
 # Perimetro storico (0.9.8 Beta)
 
-Per il comportamento corrente 0.9.21 consultare README, RELEASE_NOTES e TEST_PLAN. Le righe sottostanti descrivono lo stato storico e non sono una certificazione della versione attuale.
+Per il comportamento corrente 0.9.23 consultare README, RELEASE_NOTES e TEST_PLAN. Le righe sottostanti descrivono lo stato storico e non sono una certificazione della versione attuale.
 
 Numerazione originale conservata. Le 37 funzionalità da sviluppare (20 A + 17 B) sono riportate sotto. "Sorgente" significa presente nel codice, non verificato su telefono. Le integrazioni con servizi di sistema sono soggette alla disponibilità e alle policy del dispositivo.
 

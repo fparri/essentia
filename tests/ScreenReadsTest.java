@@ -23,6 +23,17 @@ final class ScreenReadsTest {
         queue.removeIf(ScreenReads::obsolete);check(queue.size()==1);queue.remove().run();check(calls.get()==1);
         new ScreenReads.Task(old,()->calls.addAndGet(1000)).run();check(calls.get()==1);
         new ScreenReads.Task(scope.ticket(null),()->calls.incrementAndGet()).run();check(calls.get()==2);
-        System.out.println("ScreenReadsTest: 13 checks passed");
+        ScreenReads.Ticket a=scope.ticket("query");
+        AtomicInteger canceled=new AtomicInteger();
+        Runnable callback=canceled::incrementAndGet;
+        check(a.attach(callback));
+        check(a.attach(()->{throw new IllegalStateException("test");}));
+        check(a.attach(callback));
+        a.detach(callback);
+        scope.ticket("query");check(canceled.get()==1);check(!a.attach(callback));
+        ScreenReads.Ticket b=scope.ticket(null), c=scope.ticket("another");
+        check(b.attach(callback));check(c.attach(callback));scope.reset();check(canceled.get()==3);
+        check(!b.attach(callback));check(!c.attach(callback));
+        System.out.println("ScreenReadsTest: queue, lifecycle and cancellation checks passed");
     }
 }

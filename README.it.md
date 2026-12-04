@@ -18,7 +18,7 @@ Essentia è una schermata Home gratuita e open source per Android, pensata per c
 - **Strumenti quotidiani:** assistente vocale di sistema, torcia, orologio, mappe e regolazioni rapide di luminosità e audio.
 - **Il tuo stile:** temi chiaro, scuro e ad alto contrasto, caratteri più grandi, collegamenti personalizzati e protezione facoltativa dai tocchi accidentali.
 
-Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni → Protezione e accessibilità. Il pulsante si attiva automaticamente dopo il tempo scelto e vibra se il feedback è attivo. La protezione riguarda Essentia e la sua tastiera, non le altre app. Puoi aggiungere scorciatoie di altre app alla Home e ad Altre funzioni.
+Per evitare tocchi accidentali, attiva la pressione prolungata in Impostazioni → Protezione e accessibilità. Il pulsante si attiva automaticamente dopo il tempo scelto e vibra se il feedback è attivo. La protezione riguarda Essentia, non la tastiera o le altre app. Puoi aggiungere scorciatoie di altre app alla Home e ad Altre funzioni.
 
 Essentia utilizza le applicazioni del telefono per le chiamate, la messaggistica e altre funzioni esterne; non sostituisce il telefono di sistema né i servizi di emergenza.
 
@@ -30,7 +30,7 @@ Il tastierino occupa lo spazio disponibile; dopo tre cifre propone i contatti co
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Le richieste testuali precedenti senza scorciatoia sono conservate, ma devono essere pronunciate nell’assistente. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.21 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.23 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -41,9 +41,9 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 ## Lingue
 
-La lingua viene selezionata automaticamente in base alle impostazioni Android. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
+La lingua viene selezionata automaticamente in base alle impostazioni Android. Da Android 13 puoi anche scegliere una lingua specifica per Essentia nelle impostazioni di sistema. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 473 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Per scrivere in alfabeti non latini, usa la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 457 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Essentia utilizza la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
 
 ## Rispetto della tua privacy
 
@@ -58,3 +58,5 @@ Per segnalare un problema usa la sezione Issues del repository, indicando modell
 [Contribuisci alle traduzioni](docs/TRANSLATIONS.md) · [Informazioni tecniche](docs/DEVELOPER.md)
 
 La Home rispetta la scelta di 1–3 colonne, anche sui display stretti se le aree di tocco rimangono sufficienti. La visibilità dei nomi si applica anche alle scorciatoie; i preferiti conservano il nome. La batteria mostra verde (50–100%), giallo (21–49%) o rosso (0–20%) nel tema normale. Il microfono tenta VOICE_ASSIST (sperimentale), VOICE_COMMAND e ASSIST per l’assistente configurato in Android. La compatibilità dipende dal dispositivo. Non viene cambiato l’assistente predefinito. Tocca il controllo audio per alternare suoneria, vibrazione e silenzioso (compatibilmente con le restrizioni Android). L’elenco delle app ha un indice alfabetico adatto alla lingua. In Impostazioni → Impostazioni avanzate → Diagnostica notifiche trovi un report tecnico temporaneo di sola lettura; copiarlo è facoltativo.
+
+Impostazioni → Backup e ripristino riunisce esportazione e importazione. Le autorizzazioni vengono richieste quando apri o utilizzi la funzione interessata; la concessione è gestita da Android. Le app e le scorciatoie native aggiunte ricevono uno sfondo coordinato automaticamente. Modificalo in Impostazioni → Pulsanti Home → App personalizzate; Automatico ripristina il colore calcolato. Gli stili classico e ad alto contrasto hanno la precedenza.
