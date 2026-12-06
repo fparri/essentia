@@ -889,7 +889,9 @@ public class MainActivity extends Activity {
     void pickMedia(String type,int request) {
         try {
             Intent i;
-            if (Build.VERSION.SDK_INT>=33||(Build.VERSION.SDK_INT>=30&&android.os.ext.SdkExtensions.getExtensionVersion(30)>=2)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    && android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.R) >= 2)) {
                 try {
                     startActivityForResult(new Intent(MediaStore.ACTION_PICK_IMAGES).setType(type),request);
                     return;
