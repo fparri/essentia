@@ -402,4 +402,7 @@
     <string name="ess_battery_plugged">" · 연결됨, 충전 중 아님"</string>
     <string name="ess_battery_remaining">완충까지 약 %1$s</string>
     <string name="ess_older_calls">이전 통화 불러오기</string>
+    <string name="ess_undo_home_layout">홈 화면의 마지막 변경 취소</string>
+    <string name="ess_application_info">앱 정보</string>
+    <string name="ess_confirm_home_layout">현재 홈 화면 배치를 바꾸시겠습니까? 앱과 즐겨찾는 연락처는 유지됩니다.</string>
 </resources>

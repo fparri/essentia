@@ -407,4 +407,7 @@
     <string name="ess_battery_plugged">" · Connected, not charging"</string>
     <string name="ess_battery_remaining">Approx. %1$s until full</string>
     <string name="ess_older_calls">Load older calls</string>
+    <string name="ess_undo_home_layout">Undo last Home layout change</string>
+    <string name="ess_application_info">App info</string>
+    <string name="ess_confirm_home_layout">Replace the current Home layout? Your apps and favorite contacts will be kept.</string>
 </resources>

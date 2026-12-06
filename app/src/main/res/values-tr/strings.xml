@@ -404,4 +404,7 @@
     <string name="ess_battery_plugged">" · Bağlı, şarj olmuyor"</string>
     <string name="ess_battery_remaining">Tam doluma yaklaşık %1$s</string>
     <string name="ess_older_calls">Eski aramaları yükle</string>
+    <string name="ess_undo_home_layout">Son ana ekran değişikliğini geri al</string>
+    <string name="ess_application_info">Uygulama bilgileri</string>
+    <string name="ess_confirm_home_layout">Mevcut ana ekran düzeni değiştirilsin mi? Uygulamalarınız ve favori kişileriniz korunacak.</string>
 </resources>

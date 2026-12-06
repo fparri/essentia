@@ -25,4 +25,7 @@
     <string name="ess_backup_restore" formatted="false">"Cópia de segurança e restauro"</string>
     <string name="ess_tile_color" formatted="false">"Cor de fundo"</string>
     <string name="ess_auto_color" formatted="false">"Automático"</string>
+    <string name="ess_undo_home_layout">Desfazer última alteração do ecrã inicial</string>
+    <string name="ess_application_info">Informações da aplicação</string>
+    <string name="ess_confirm_home_layout">Substituir a disposição atual do ecrã inicial? As aplicações e os contactos favoritos serão mantidos.</string>
 </resources>

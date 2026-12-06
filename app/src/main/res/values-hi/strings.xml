@@ -404,4 +404,7 @@
     <string name="ess_battery_plugged">" · कनेक्ट है, चार्ज नहीं हो रही"</string>
     <string name="ess_battery_remaining">पूरा चार्ज होने में लगभग %1$s</string>
     <string name="ess_older_calls">पुरानी कॉल लोड करें</string>
+    <string name="ess_undo_home_layout">होम का पिछला बदलाव वापस लें</string>
+    <string name="ess_application_info">ऐप की जानकारी</string>
+    <string name="ess_confirm_home_layout">होम का मौजूदा लेआउट बदलें? आपके ऐप और पसंदीदा संपर्क बने रहेंगे।</string>
 </resources>

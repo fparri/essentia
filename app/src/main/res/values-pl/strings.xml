@@ -408,4 +408,7 @@
     <string name="ess_battery_plugged">" · Podłączona, nie ładuje się"</string>
     <string name="ess_battery_remaining">Około %1$s do pełnego naładowania</string>
     <string name="ess_older_calls">Wczytaj starsze połączenia</string>
+    <string name="ess_undo_home_layout">Cofnij ostatnią zmianę ekranu głównego</string>
+    <string name="ess_application_info">Informacje o aplikacji</string>
+    <string name="ess_confirm_home_layout">Zastąpić bieżący układ ekranu głównego? Aplikacje i ulubione kontakty zostaną zachowane.</string>
 </resources>

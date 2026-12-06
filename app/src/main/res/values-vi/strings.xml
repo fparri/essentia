@@ -402,4 +402,7 @@
     <string name="ess_battery_plugged">" · Đã kết nối, không sạc"</string>
     <string name="ess_battery_remaining">Còn khoảng %1$s để sạc đầy</string>
     <string name="ess_older_calls">Tải các cuộc gọi cũ hơn</string>
+    <string name="ess_undo_home_layout">Hoàn tác thay đổi màn hình chính gần nhất</string>
+    <string name="ess_application_info">Thông tin ứng dụng</string>
+    <string name="ess_confirm_home_layout">Thay thế bố cục màn hình chính hiện tại? Ứng dụng và danh bạ yêu thích sẽ được giữ lại.</string>
 </resources>

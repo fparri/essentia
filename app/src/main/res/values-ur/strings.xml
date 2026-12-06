@@ -404,4 +404,7 @@
     <string name="ess_battery_plugged">" · منسلک، چارج نہیں ہو رہی"</string>
     <string name="ess_battery_remaining">مکمل چارج ہونے میں تقریباً %1$s</string>
     <string name="ess_older_calls">پرانی کالیں لوڈ کریں</string>
+    <string name="ess_undo_home_layout">ہوم کی آخری تبدیلی واپس کریں</string>
+    <string name="ess_application_info">ایپ کی معلومات</string>
+    <string name="ess_confirm_home_layout">ہوم کی موجودہ ترتیب تبدیل کریں؟ آپ کی ایپس اور پسندیدہ رابطے برقرار رہیں گے۔</string>
 </resources>

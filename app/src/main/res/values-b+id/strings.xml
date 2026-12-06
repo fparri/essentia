@@ -402,4 +402,7 @@
     <string name="ess_battery_plugged">" · Terhubung, tidak mengisi daya"</string>
     <string name="ess_battery_remaining">Sekitar %1$s hingga terisi penuh</string>
     <string name="ess_older_calls">Muat panggilan sebelumnya</string>
+    <string name="ess_undo_home_layout">Urungkan perubahan terakhir layar utama</string>
+    <string name="ess_application_info">Info aplikasi</string>
+    <string name="ess_confirm_home_layout">Ganti tata letak layar utama saat ini? Aplikasi dan kontak favorit akan tetap tersimpan.</string>
 </resources>

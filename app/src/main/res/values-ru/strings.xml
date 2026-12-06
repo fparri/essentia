@@ -408,4 +408,7 @@
     <string name="ess_battery_plugged">" · Подключена, не заряжается"</string>
     <string name="ess_battery_remaining">До полной зарядки около %1$s</string>
     <string name="ess_older_calls">Загрузить более ранние вызовы</string>
+    <string name="ess_undo_home_layout">Отменить последнее изменение главного экрана</string>
+    <string name="ess_application_info">О приложении</string>
+    <string name="ess_confirm_home_layout">Заменить текущую раскладку главного экрана? Приложения и избранные контакты сохранятся.</string>
 </resources>

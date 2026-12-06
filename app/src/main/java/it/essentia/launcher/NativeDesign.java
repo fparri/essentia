@@ -9,7 +9,6 @@ import android.widget.*;
 /** Shared visual primitives; no libraries or platform-specific resources. */
 final class NativeDesign {
     private final MainActivity a;
-    private java.util.Map<String,Integer> iconByLabel;
     private static final int[] COMMAND_LABELS={R.string.ui_delete_5e9fdf,R.string.ui_delete_6b177b,R.string.ui_delete_selected_eba439,R.string.ui_delete_photo_or_video_1264f0,R.string.ui_delete_permanently_61353e,R.string.ui_refresh_album_6dc843,R.string.ui_share_525fa6,R.string.ui_appearance_2e7c5b,R.string.ui_advanced_settings_17abc6,R.string.ui_settings_8f710a,R.string.ui_phone_398dc6,R.string.ui_contacts_1afd65,R.string.ui_notifications_4d0418,R.string.ui_photos_0f5e4f,R.string.ui_camera_28dd22,R.string.ui_flashlight_7cd933,R.string.ui_clock_abe3a9,R.string.ui_text_size_516474,R.string.ui_wi_fi_780ff7,R.string.ui_bluetooth_c3b414,R.string.ui_brightness_bcb582,R.string.ui_vibration_5f261d,R.string.ui_silent_9e59d6,R.string.ui_ringtone_on_3fed78,R.string.ui_back_83c968,R.string.ui_home_70f8bb,R.string.ui_next_5d6a4e,R.string.ui_next_5f6405,R.string.ui_previous_c4ae4b,R.string.ui_call_727b37,R.string.ui_delete_digit_cbd489,R.string.ess_clear_calls,R.string.ess_clear_notices,R.string.ui_favorites_b6ac34,R.string.ui_more_functions_13a8b4,R.string.ui_sounds_and_vibration_eee0c5,R.string.ui_home_buttons_b667b2,R.string.ui_play_pause_577a66,R.string.ui_hold_buttons_to_activate_e76353,R.string.ui_send_sms_76877a,R.string.ui_open_whatsapp_chat_b05cb2};
     private static final int[] COMMAND_ICONS={R.drawable.ic_delete,R.drawable.ic_delete,R.drawable.ic_delete,R.drawable.ic_delete,R.drawable.ic_delete,R.drawable.ic_photo,R.drawable.ic_share,R.drawable.ic_palette,R.drawable.ic_sliders,R.drawable.ic_settings,R.drawable.ic_phone,R.drawable.ic_contacts,R.drawable.ic_notification,R.drawable.ic_photo,R.drawable.ic_camera,R.drawable.ic_torch,R.drawable.ic_clock,R.drawable.ic_text,R.drawable.ic_wifi,R.drawable.ic_bluetooth,R.drawable.ic_sun,R.drawable.ic_vibrate,R.drawable.ic_silent,R.drawable.ic_sound,R.drawable.ic_back,R.drawable.ic_home,R.drawable.ic_forward,R.drawable.ic_forward,R.drawable.ic_back,R.drawable.ic_phone,R.drawable.ic_erase,R.drawable.ic_delete,R.drawable.ic_delete,R.drawable.ic_star,R.drawable.ic_more_functions,R.drawable.ic_sound,R.drawable.ic_home,R.drawable.ic_play,R.drawable.ic_shield,R.drawable.ic_message,R.drawable.ic_chat};
     NativeDesign(MainActivity activity){a=activity;}
@@ -21,21 +20,56 @@ final class NativeDesign {
         if(!a.highContrast())v.setElevation(a.dp(2));
     }
     void background(View v,int fill,int border,int radius){
-        if(a.highContrast()){StateListDrawable states=new StateListDrawable();states.addState(new int[]{android.R.attr.state_pressed},shape(fill,a.accent,radius));states.addState(new int[]{},shape(fill,border==0?a.line:border,radius));v.setBackground(states);return;}
-        if(fill==a.surface){states(v,a.darkStyle()?0xff24476B:0xffffffff,a.darkStyle()?0xff132C49:0xffDCEAF8,a.line,radius);return;}
-        states(v,fill,fill,border,radius);
+        if(a.highContrast()){StateListDrawable states=new StateListDrawable();states.addState(new int[]{-android.R.attr.state_enabled},shape(a.surface,a.muted,radius));states.addState(new int[]{android.R.attr.state_pressed},shape(fill,a.accent,radius));states.addState(new int[]{},shape(fill,border==0?a.line:border,radius));v.setBackground(states);return;}
+        // Preserve the established Home palette and classic tile appearance.
+        if("home".equals(a.screen)||"more".equals(a.screen)||"home_preview".equals(a.screen)){
+            if(fill==a.surface)states(v,a.darkStyle()?0xff24476B:0xffffffff,a.darkStyle()?0xff132C49:0xffDCEAF8,a.line,radius);
+            else states(v,fill,fill,border,radius);
+            return;
+        }
+        // Secondary surfaces are flat, with a bounded native ripple and disabled state.
+        int stroke=fill==a.surface?0:border;
+        StateListDrawable content=new StateListDrawable();
+        content.addState(new int[]{-android.R.attr.state_enabled},shape(a.surface,a.line,radius));
+        content.addState(new int[]{},shape(fill,stroke,radius));
+        int ripple=NativeLogic.contrast(fill,Color.WHITE)>=4.5?0x30ffffff:0x24000000;
+        v.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple),content,shape(Color.WHITE,0,radius)));
+        v.setElevation(0);
     }
     void colorful(Button b,int id){if(a.highContrast())return;if(a.classicIcons()){background(b,a.surface,a.line,18);b.setTextColor(a.ink);return;}int[] colors=ColorfulArt.colors(id);states(b,colors[0],colors[1],0xff91A9C6,18);b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{a.muted,Color.WHITE}));b.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));}
     void customColor(Button b,int color){if(a.highContrast()||a.classicIcons())return;states(b,color,color,0xff91A9C6,18);b.setTextColor(IconColor.text(color));b.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));}
-    void navigation(Button b,boolean home){if(!a.highContrast()){states(b,home?0xff18773C:0xff1266AF,home?0xff075323:0xff124780,0xff91A9C6,14);b.setTextColor(Color.WHITE);icon(b,home?R.drawable.ic_home:R.drawable.ic_back,Color.WHITE);}}
+    void navigation(Button b,boolean home){if(!a.highContrast()){background(b,home?a.accent:a.surface,0,14);b.setTextColor(home?a.onAccent:a.ink);icon(b,home?R.drawable.ic_home:R.drawable.ic_back,b.getCurrentTextColor());}}
     void emergency(Button b){if(!a.highContrast())states(b,0xffB51D32,0xff781323,0xffFFB4AB,18);Drawable d=ColorfulArt.command(a,R.drawable.ic_sos,a.highContrast()?a.danger:Color.WHITE);d.setBounds(0,0,a.dp(38),a.dp(38));b.setCompoundDrawables(null,d,null,null);b.setContentDescription(a.getString(R.string.ui_sos_help_b82a5c));}
     void hero(View v){if(a.highContrast())v.setBackground(shape(a.surface,a.line,20));else v.setBackground(gradient(0xff1265AD,0xff103C72,0xff72B5F4,20));}
     void keypad(Button b){if(a.highContrast())return;states(b,0xffffffff,0xffD3E5FA,0xffB7D1EB,16);b.setTextColor(0xff102C51);b.setTypeface(Typeface.DEFAULT_BOLD);}
-    void row(Button b){if(a.highContrast())return;states(b,a.darkStyle()?0xff24476B:0xffffffff,a.darkStyle()?0xff142F4D:0xffE2EDF9,a.line,14);b.setPadding(a.dp(12),a.dp(10),a.dp(12),a.dp(10));}
+    void row(Button b){background(b,a.surface,a.line,12);b.setPadding(a.dp(16),a.dp(12),a.dp(16),a.dp(12));}
+    void setting(Button b){row(b);b.setSingleLine(false);b.setMaxLines(Integer.MAX_VALUE);b.setEllipsize(null);b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);Drawable arrow=ColorfulArt.command(a,R.drawable.ic_chevron_right,a.muted);arrow.setBounds(0,0,a.dp(24),a.dp(24));Drawable leading=b.getCompoundDrawablesRelative()[0];b.setCompoundDrawablesRelative(leading,null,arrow,null);b.setCompoundDrawablePadding(a.dp(12));}
     TextView text(String value,float size,int color,boolean bold){TextView t=new TextView(a);t.setText(value);t.setTextSize(size*a.scale);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));return t;}
-    Button button(String label,int fill,int fg,Runnable run){Button b=new TileButton(a);b.setText(label);b.setAllCaps(false);b.setTextSize(Typography.LABEL*a.scale);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setTextColor(fg);b.setMinHeight(a.dp(64));b.setMinimumHeight(a.dp(64));b.setPadding(a.dp(15),a.dp(12),a.dp(15),a.dp(12));b.setGravity(Gravity.CENTER);background(b,fill,fill==a.surface?a.line:0,18);b.setStateListAnimator(null);b.setSoundEffectsEnabled(a.prefs.getBoolean("sound",false));bind(b,run);a.installHold(b);int icon=iconFor(label);if(icon!=0){icon(b,icon,fg);if(icon==R.drawable.ic_delete||icon==R.drawable.ic_phone||icon==R.drawable.ic_voice)colorful(b,icon);}return b;}
-    void icon(Button b,int id,int color){Drawable d=ColorfulArt.icon(a,id,color);d.setBounds(0,0,a.dp(28),a.dp(28));b.setCompoundDrawablesRelative(d,null,null,null);b.setCompoundDrawablePadding(a.dp(8));}
-    int iconFor(String label){if(label.equals(a.getString(R.string.notification_diagnostics)))return R.drawable.ic_notification;if(label.equals(a.getString(R.string.native_shortcuts)))return R.drawable.ic_shortcut;if(label.equals(a.getString(R.string.senior_icon_style)))return R.drawable.ic_palette;if(label.equals(a.getString(R.string.senior_preview)))return R.drawable.ic_home;if(label.equals(a.getString(R.string.ess_backup_restore)))return R.drawable.ic_save;if(label.equals(a.getString(R.string.senior_backup)))return R.drawable.ic_save;if(label.equals(a.getString(R.string.senior_restore)))return R.drawable.ic_restore;if(label.startsWith(a.getString(R.string.ui_theme_6a7797)))return R.drawable.ic_palette;if(iconByLabel==null){iconByLabel=new java.util.HashMap<>();for(int i=0;i<COMMAND_LABELS.length;i++)iconByLabel.putIfAbsent(a.getString(COMMAND_LABELS[i]),COMMAND_ICONS[i]);}return iconByLabel.getOrDefault(label,0);}
+    Button button(String label,int fill,int fg,Runnable run){Button b=new TileButton(a);b.setText(label);b.setAllCaps(false);b.setTextSize(Typography.LABEL*a.scale);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{a.muted,fg}));b.setMinHeight(a.dp(64));b.setMinimumHeight(a.dp(64));b.setPadding(a.dp(15),a.dp(12),a.dp(15),a.dp(12));b.setGravity(Gravity.CENTER);background(b,fill,fill==a.surface?a.line:0,18);b.setStateListAnimator(null);b.setSoundEffectsEnabled(a.prefs.getBoolean("sound",false));bind(b,run);a.installHold(b);return b;}
+    void icon(Button b,int id,int color){Drawable d="home".equals(a.screen)||"more".equals(a.screen)?ColorfulArt.icon(a,id,color):ColorfulArt.command(a,id,color);d.setBounds(0,0,a.dp(28),a.dp(28));b.setCompoundDrawablesRelative(d,null,null,null);b.setCompoundDrawablePadding(a.dp(8));}
+    Button button(int label,int fill,int fg,Runnable run){
+        Button b=button(a.getString(label),fill,fg,run);
+        int id=iconFor(label);
+        if(id!=0){int tint=id==R.drawable.ic_delete&&fill==a.surface?a.danger:fg;if(tint!=fg)b.setTextColor(tint);icon(b,id,tint);}
+        return b;
+    }
+    int iconFor(int label){
+        if(label==R.string.notification_diagnostics)return R.drawable.ic_notification;
+        if(label==R.string.native_shortcuts)return R.drawable.ic_shortcut;
+        if(label==R.string.senior_icon_style||label==R.string.ui_theme_6ae1bc)return R.drawable.ic_palette;
+        if(label==R.string.senior_preview)return R.drawable.ic_home;
+        if(label==R.string.ess_backup_restore||label==R.string.senior_backup)return R.drawable.ic_save;
+        if(label==R.string.senior_restore||label==R.string.ess_undo_home_layout)return R.drawable.ic_restore;
+        if(label==R.string.ess_application_info)return R.drawable.ic_settings;
+        if(label==R.string.ui_protection_and_accessibility_a8ec37)return R.drawable.ic_shield;
+        if(label==R.string.ui_photos_and_videos_501fcb||label==R.string.ui_contact_photo_size_2a4a48)return R.drawable.ic_photo;
+        if(label==R.string.ui_home_columns_c6ec13||label==R.string.ui_choose_home_functions_c74fc7||label==R.string.ui_custom_home_apps_1437b5)return R.drawable.ic_apps;
+        if(label==R.string.ui_quick_contacts_on_home_9852ef)return R.drawable.ic_contacts;
+        if(label==R.string.ui_reorder_home_buttons_9a11c2)return R.drawable.ic_sort;
+        if(label==R.string.ui_essential_home_8_functions_ca03f0||label==R.string.ui_restore_full_home_23a73c)return R.drawable.ic_home;
+        for(int i=0;i<COMMAND_LABELS.length;i++)if(COMMAND_LABELS[i]==label)return COMMAND_ICONS[i];
+        return 0;
+    }
     void bind(Button b,Runnable run){HoldPress.cancel(b);b.setOnClickListener(v->{if(a.prefs.getBoolean("haptic",true))HoldPress.feedback(v,HapticFeedbackConstants.VIRTUAL_KEY);run.run();});}
     /** Detached TextViews need LayoutParams before manual measurement. Once measured,
      *  subsequent text/style updates may invoke TextView.checkForRelayout(). */

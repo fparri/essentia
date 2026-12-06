@@ -42,6 +42,12 @@ final class NativeLogic {
     static boolean validDialInput(String input){return input!=null&&input.matches("\\+?[0-9*# ()-]+")&&input.matches(".*[0-9*#].*");}
     static boolean validPhone(String input){if(input==null)return false;String p=input.trim();return p.matches("\\+?[0-9 ()-]+")&&p.replaceAll("[^0-9]","").length()>=2;}
     static boolean matches(String query,String name,String number){String q=ContactMatch.normalize(query);if(q.isEmpty())return true;if(ContactMatch.normalize(name==null?"":name).contains(q))return true;String digits=q.replaceAll("[^0-9]","");return !digits.isEmpty()&&q.matches("[+0-9 ()-]+")&&number!=null&&number.replaceAll("[^0-9]","").contains(digits);}
+    static int adaptiveColumns(int preferred,int width,int minimumCell){
+        int count=columns(preferred,width);
+        int minimum=Math.max(48,minimumCell);
+        while(count>1&&width<count*minimum+(count-1)*8)count--;
+        return count;
+    }
     static int columns(int preferred,int width){int cols=Math.max(1,Math.min(3,preferred));while(cols>1&&width<cols*48+(cols-1)*8)cols--;return cols;}
     static int batteryColor(int percent){return percent<=20?0xffFF8585:percent<50?0xffFFD166:0xff91F0A6;}
     static int contentWidth(int screenWidth,boolean home){int limit=home?900:700;return screenWidth>limit?limit:0;}

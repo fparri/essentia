@@ -402,4 +402,7 @@
     <string name="ess_battery_plugged">" · เชื่อมต่ออยู่ ไม่ได้ชาร์จ"</string>
     <string name="ess_battery_remaining">อีกประมาณ %1$s จึงจะชาร์จเต็ม</string>
     <string name="ess_older_calls">โหลดการโทรก่อนหน้า</string>
+    <string name="ess_undo_home_layout">เลิกทำการเปลี่ยนแปลงหน้าหลักล่าสุด</string>
+    <string name="ess_application_info">ข้อมูลแอป</string>
+    <string name="ess_confirm_home_layout">แทนที่การจัดวางหน้าหลักปัจจุบันหรือไม่ แอปและรายชื่อติดต่อโปรดจะยังคงอยู่</string>
 </resources>

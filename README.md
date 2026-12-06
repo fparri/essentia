@@ -28,7 +28,7 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone requests the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.29, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.30, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -62,3 +62,5 @@ The Home respects the selected 1–3 columns, including narrow screens where min
 Settings → Backup and restore groups export and import. Permissions are requested when you open or use the relevant function; Android handles approvals. Added apps and native shortcuts receive a coordinated background automatically. Change it in Settings → Home buttons → Custom home apps; Automatic restores the calculated color. The classic and high-contrast styles take precedence.
 
 Call history groups consecutive calls by day and loads older calls on demand. Duplicate numbers are collapsed only in the contact display. Quick controls show actual charging state and estimated time to full when available.
+
+**0.9.30 — Native UX Refinement:** cleaner secondary surfaces, visible settings values, Home preview with direct controls, confirmation of Home presets and one-step layout-order undo. The app picker uses recycled rows and returns to shortcut management. Quick controls show percentages and refresh values in place. Gallery highlights photos/videos and the current album. Contact photos use the system picker when available.

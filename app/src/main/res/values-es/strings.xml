@@ -406,4 +406,7 @@
     <string name="ess_battery_plugged">" · Conectada, sin cargar"</string>
     <string name="ess_battery_remaining">Aprox. %1$s hasta la carga completa</string>
     <string name="ess_older_calls">Cargar llamadas anteriores</string>
+    <string name="ess_undo_home_layout">Deshacer último cambio de inicio</string>
+    <string name="ess_application_info">Información de la aplicación</string>
+    <string name="ess_confirm_home_layout">¿Sustituir la disposición actual de inicio? Se conservarán las aplicaciones y los contactos favoritos.</string>
 </resources>

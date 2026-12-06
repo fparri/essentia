@@ -412,4 +412,7 @@
     <string name="ess_battery_plugged">" · متصلة، لا يتم الشحن"</string>
     <string name="ess_battery_remaining">حوالي %1$s حتى اكتمال الشحن</string>
     <string name="ess_older_calls">تحميل المكالمات الأقدم</string>
+    <string name="ess_undo_home_layout">التراجع عن آخر تغيير للشاشة الرئيسية</string>
+    <string name="ess_application_info">معلومات التطبيق</string>
+    <string name="ess_confirm_home_layout">هل تريد استبدال التخطيط الحالي للشاشة الرئيسية؟ سيتم الاحتفاظ بالتطبيقات وجهات الاتصال المفضلة.</string>
 </resources>

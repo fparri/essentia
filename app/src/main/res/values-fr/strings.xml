@@ -406,4 +406,7 @@
     <string name="ess_battery_plugged">" · Branchée, sans charge"</string>
     <string name="ess_battery_remaining">Environ %1$s avant la charge complète</string>
     <string name="ess_older_calls">Afficher les appels précédents</string>
+    <string name="ess_undo_home_layout">Annuler la dernière modification de l’accueil</string>
+    <string name="ess_application_info">Informations sur l’application</string>
+    <string name="ess_confirm_home_layout">Remplacer la disposition actuelle de l’accueil ? Vos applications et contacts favoris seront conservés.</string>
 </resources>

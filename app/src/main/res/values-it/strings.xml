@@ -406,4 +406,7 @@
     <string name="ess_battery_plugged">" · Collegata, non in carica"</string>
     <string name="ess_battery_remaining">Circa %1$s al completamento della carica</string>
     <string name="ess_older_calls">Carica chiamate precedenti</string>
+    <string name="ess_undo_home_layout">Annulla ultima modifica Home</string>
+    <string name="ess_application_info">Informazioni applicazione</string>
+    <string name="ess_confirm_home_layout">Sostituire la disposizione attuale della Home? Le app e i contatti preferiti saranno conservati.</string>
 </resources>

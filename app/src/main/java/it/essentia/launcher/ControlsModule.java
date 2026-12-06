@@ -16,6 +16,8 @@ final class ControlsModule {
     private TextView batteryInfo;
     void refreshBattery(Intent b){if(batteryInfo!=null&&batteryInfo.isAttachedToWindow())batteryInfo.setText(a.batteryLabel(b));}
     private boolean brightnessAsked;private Integer pendingBrightness;
+    private Button ringerButton;
+    private final java.util.List<Runnable> valueReaders=new java.util.ArrayList<>();
     ControlsModule(MainActivity activity){a=activity;}
     private CameraManager manager;private String flashId;private Button torchButton;private boolean available,pendingTorch;
     private final CameraManager.TorchCallback callback=new CameraManager.TorchCallback(){@Override public void onTorchModeChanged(String id,boolean enabled){if(manager!=null&&id.equals(flashId)){available=true;torch=enabled;refreshTorch();if(pendingTorch){pendingTorch=false;applyTorch();}}}@Override public void onTorchModeUnavailable(String id){if(manager!=null&&id.equals(flashId)){available=false;pendingTorch=false;refreshTorch();}}};
@@ -33,19 +35,113 @@ final class ControlsModule {
             int next=RingerCycle.next(am.getRingerMode());am.setRingerMode(next);
             if(am.getRingerMode()!=next){a.unavailable();return;}
             Toast.makeText(a,ringerLabel(),Toast.LENGTH_SHORT).show();
-            if("home".equals(a.screen))a.refreshAudio();else show();
+            if("home".equals(a.screen))a.refreshAudio();else refreshValues();
         }catch(SecurityException e){a.dialog().setTitle(a.getString(R.string.ui_change_not_allowed_2c57aa)).setMessage(a.getString(R.string.ui_android_may_require_do_not_disturb_access_15e511)).setNegativeButton(a.getString(R.string.ui_close_a3be8a),null).setPositiveButton(a.getString(R.string.ui_sound_settings_14ca65),(dd,ww)->a.external(new Intent(Settings.ACTION_SOUND_SETTINGS))).show();}
         catch(RuntimeException e){a.unavailable();}
     }
-    void show(){brightnessAsked=false;pendingBrightness=null;a.start("controls",a.getString(R.string.ui_quick_controls_68ffef));batteryInfo=a.text(a.batteryLabel(),16,a.muted,false);a.add(a.body,batteryInfo,14);LinearLayout connections=a.horizontal();Button wifi=a.button(a.getString(R.string.ui_wi_fi_780ff7),a.surface,a.ink,()->a.external(new Intent(Build.VERSION.SDK_INT>=29?Settings.Panel.ACTION_WIFI:Settings.ACTION_WIFI_SETTINGS)));Button bt=a.button(a.getString(R.string.ui_bluetooth_c3b414),a.surface,a.ink,()->a.external(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));a.styleHomeTile(wifi,(a.highContrast()||a.classicIcons())?ColorfulArt.icon(a,R.drawable.ic_wifi,a.ink):a.getDrawable(R.drawable.art_wifi).mutate());a.styleHomeTile(bt,(a.highContrast()||a.classicIcons())?ColorfulArt.icon(a,R.drawable.ic_bluetooth,a.ink):a.getDrawable(R.drawable.art_bluetooth).mutate());a.addNav(connections,wifi,0);a.addNav(connections,bt,8);a.add(a.body,connections,10);a.action(ringerLabel(),this::cycleRinger);a.heading(a.getString(R.string.ui_brightness_bcb582));if(!Settings.System.canWrite(a)){a.info(a.getString(R.string.ui_this_changes_brightness_only_in_essentia_t_5dafc4));}
-        int current=Settings.System.getInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS,128);slider(current,255,n->brightness(Math.max(10,n)),this::requestBrightness);
-        a.action(a.getString(R.string.ui_automatic_brightness_11b580),()->{brightness(-1);requestBrightness();});
-        AudioManager am=a.getSystemService(AudioManager.class);if(am==null)return;volume(am,a.getString(R.string.ui_media_82dabd),AudioManager.STREAM_MUSIC);volume(am,a.getString(R.string.ui_ringtone_13951e),AudioManager.STREAM_RING);volume(am,a.getString(R.string.ui_alarms_2d4937),AudioManager.STREAM_ALARM);}
-    private void brightness(int value){WindowManager.LayoutParams p=a.getWindow().getAttributes();p.screenBrightness=value<0?-1:value/255f;a.getWindow().setAttributes(p);if(Settings.System.canWrite(a)){pendingBrightness=null;try{Settings.System.putInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS_MODE,value<0?Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC:Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);if(value>=0)Settings.System.putInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS,value);}catch(RuntimeException ignored){}}else pendingBrightness=value;}
-    private void requestBrightness(){if(pendingBrightness!=null&&!brightnessAsked&&!Settings.System.canWrite(a)){brightnessAsked=true;a.external(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,Uri.parse("package:"+a.getPackageName())));}}
-    void resumeBrightness(){if(pendingBrightness!=null&&Settings.System.canWrite(a))brightness(pendingBrightness);}
-    private void volume(AudioManager am,String name,int stream){a.heading(name);slider(am.getStreamVolume(stream),am.getStreamMaxVolume(stream),n->{try{am.setStreamVolume(stream,n,0);}catch(RuntimeException e){Toast.makeText(a,a.getString(R.string.ui_adjustment_not_allowed_9523c7),Toast.LENGTH_SHORT).show();}});}
+    void leaveScreen(){disconnect();valueReaders.clear();batteryInfo=null;ringerButton=null;}
+    void show(){
+        brightnessAsked=false;pendingBrightness=null;valueReaders.clear();
+        a.start("controls",a.getString(R.string.ui_quick_controls_68ffef));
+        batteryInfo=a.text(a.batteryLabel(),Typography.LABEL,a.ink,true);
+        batteryInfo.setPadding(a.dp(16),a.dp(12),a.dp(16),a.dp(12));
+        batteryInfo.setBackground(a.design.shape(a.surface,a.highContrast()?a.line:0,16));
+        a.add(a.body,batteryInfo,12);
+        LinearLayout connections=a.horizontal();
+        if(a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_WIFI)){
+            Button wifi=a.button(R.string.ui_wi_fi_780ff7,a.surface,a.ink,()->a.external(new Intent(Build.VERSION.SDK_INT>=29?Settings.Panel.ACTION_WIFI:Settings.ACTION_WIFI_SETTINGS)));
+            a.addNav(connections,wifi,0);
+        }
+        if(a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_BLUETOOTH)){
+            Button bluetooth=a.button(R.string.ui_bluetooth_c3b414,a.surface,a.ink,()->a.external(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));
+            a.addNav(connections,bluetooth,connections.getChildCount()==0?0:8);
+        }
+        if(connections.getChildCount()>0)a.add(a.body,connections,12);
+        AudioManager am=a.getSystemService(AudioManager.class);
+        ringerButton=null;
+        if(am!=null&&!am.isVolumeFixed()){
+            ringerButton=a.button(ringerLabel(),a.surface,a.ink,this::cycleRinger);
+            a.add(a.body,ringerButton,12);refreshRinger();
+        }
+        a.heading(a.getString(R.string.ui_brightness_bcb582));
+        TextView localOnly=a.text(a.getString(R.string.ui_this_changes_brightness_only_in_essentia_t_5dafc4),Typography.SECONDARY,a.muted,false);a.add(a.body,localOnly,8);valueReaders.add(()->localOnly.setVisibility(Settings.System.canWrite(a)?android.view.View.GONE:android.view.View.VISIBLE));
+        slider(255,this::currentBrightness,n->previewBrightness(Math.max(10,n)),this::finishBrightness);
+        Button automatic=a.button(R.string.ui_automatic_brightness_11b580,a.surface,a.ink,()->{previewBrightness(-1);finishBrightness();refreshValues();});
+        a.add(a.body,automatic,12);
+        valueReaders.add(()->{
+            boolean auto=pendingBrightness!=null?pendingBrightness<0:Settings.System.getInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS_MODE,0)==Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC;
+            automatic.setText((auto?"✓  ":"")+a.getString(R.string.ui_automatic_brightness_11b580));
+            automatic.setSelected(auto);
+        });
+        if(am!=null&&!am.isVolumeFixed()){
+            volume(am,a.getString(R.string.ui_media_82dabd),AudioManager.STREAM_MUSIC);
+            volume(am,a.getString(R.string.ui_ringtone_13951e),AudioManager.STREAM_RING);
+            volume(am,a.getString(R.string.ui_alarms_2d4937),AudioManager.STREAM_ALARM);
+        }
+        refreshValues();
+    }
+    private void refreshRinger(){
+        if(ringerButton==null)return;
+        AudioManager am=a.getSystemService(AudioManager.class);
+        int mode=am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();
+        ringerButton.setText(ringerLabel());
+        a.design.icon(ringerButton,mode==AudioManager.RINGER_MODE_SILENT?R.drawable.ic_silent:mode==AudioManager.RINGER_MODE_VIBRATE?R.drawable.ic_vibrate:R.drawable.ic_sound,a.ink);
+    }
+    void refreshValues(){
+        if(!"controls".equals(a.screen))return;
+        refreshRinger();
+        for(Runnable reader:valueReaders)try{reader.run();}catch(RuntimeException ignored){}
+    }
+    private int currentBrightness(){
+        float value=a.getWindow().getAttributes().screenBrightness;
+        return value>=0?Math.round(value*255):Settings.System.getInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS,128);
+    }
+    private void previewBrightness(int value){
+        WindowManager.LayoutParams p=a.getWindow().getAttributes();p.screenBrightness=value<0?-1:value/255f;a.getWindow().setAttributes(p);
+        pendingBrightness=value;
+    }
+    private void finishBrightness(){
+        if(pendingBrightness==null)return;
+        if(Settings.System.canWrite(a)){
+            int value=pendingBrightness;
+            try{
+                boolean ok=Settings.System.putInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS_MODE,value<0?Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC:Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+                if(ok&&value>=0)ok=Settings.System.putInt(a.getContentResolver(),Settings.System.SCREEN_BRIGHTNESS,value);
+                if(ok)pendingBrightness=null;else a.unavailable();
+            }catch(RuntimeException e){a.unavailable();}
+        }else if(!brightnessAsked){brightnessAsked=true;a.external(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS,Uri.parse("package:"+a.getPackageName())));}
+    }
+    void resumeBrightness(){if(pendingBrightness!=null&&Settings.System.canWrite(a))finishBrightness();}
+    private void volume(AudioManager am,String name,int stream){
+        int max=am.getStreamMaxVolume(stream);if(max<=0)return;
+        a.heading(name);
+        slider(max,()->am.getStreamVolume(stream),n->{try{am.setStreamVolume(stream,n,0);}catch(RuntimeException e){Toast.makeText(a,a.getString(R.string.ui_adjustment_not_allowed_9523c7),Toast.LENGTH_SHORT).show();}},()->{});
+    }
     interface Change{void set(int n);}
-    private void slider(int value,int max,Change change){slider(value,max,change,()->{});}
-    private void slider(int value,int max,Change change,Runnable finished){if(a.prefs.getInt("hold_ms",0)>0){int[] current={value};LinearLayout row=a.horizontal();TextView label=a.text(a.getString(R.string.ess_number_ratio,value,max),18,a.ink,true);label.setGravity(android.view.Gravity.CENTER);int step=Math.max(1,max/10);a.addNav(row,a.button("−",a.surface,a.ink,()->{current[0]=Math.max(0,current[0]-step);change.set(current[0]);label.setText(a.getString(R.string.ess_number_ratio,current[0],max));finished.run();}),0);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));a.addNav(row,a.button("+",a.surface,a.ink,()->{current[0]=Math.min(max,current[0]+step);change.set(current[0]);label.setText(a.getString(R.string.ess_number_ratio,current[0],max));finished.run();}),0);a.add(a.body,row,8);return;}SeekBar bar=new SeekBar(a);bar.setMax(max);bar.setProgress(value);bar.setMinimumHeight(a.dp(60));bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){private boolean tracking;public void onProgressChanged(SeekBar b,int n,boolean user){if(user){change.set(n);if(!tracking)finished.run();}}public void onStartTrackingTouch(SeekBar b){tracking=true;}public void onStopTrackingTouch(SeekBar b){tracking=false;finished.run();}});a.add(a.body,bar,12);}
+    private void slider(int max,java.util.function.IntSupplier read,Change change,Runnable finished){
+        LinearLayout panel=a.vertical();panel.setPadding(a.dp(12),a.dp(8),a.dp(12),a.dp(8));panel.setBackground(a.design.shape(a.surface,a.highContrast()?a.line:0,16));
+        TextView label=a.text("",Typography.LABEL,a.ink,true);label.setGravity(android.view.Gravity.CENTER);
+        java.text.NumberFormat percent=java.text.NumberFormat.getPercentInstance(a.locale());
+        java.util.function.IntConsumer show=n->label.setText(percent.format(Math.max(0,Math.min(max,n))/(double)max));
+        int value=Math.max(0,Math.min(max,read.getAsInt()));show.accept(value);
+        if(a.prefs.getInt("hold_ms",0)>0){
+            LinearLayout row=a.horizontal();int step=Math.max(1,max/10);
+            a.addNav(row,a.button("−",a.surface,a.ink,()->{change.set(Math.max(0,read.getAsInt()-step));finished.run();refreshValues();}),0);
+            label.setMinHeight(a.dp(48));label.setGravity(android.view.Gravity.CENTER);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));
+            a.addNav(row,a.button("+",a.surface,a.ink,()->{change.set(Math.min(max,read.getAsInt()+step));finished.run();refreshValues();}),0);
+            a.add(panel,row,0);valueReaders.add(()->show.accept(read.getAsInt()));
+        }else{
+            a.add(panel,label,0);
+            SeekBar bar=new SeekBar(a);bar.setMax(max);bar.setProgress(value);bar.setMinimumHeight(a.dp(60));
+            bar.setProgressTintList(android.content.res.ColorStateList.valueOf(a.accent));bar.setThumbTintList(android.content.res.ColorStateList.valueOf(a.accent));
+            boolean[] tracking={false};
+            bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+                public void onProgressChanged(SeekBar b,int n,boolean user){if(user){change.set(n);show.accept(n);if(!tracking[0]){finished.run();b.post(()->refreshValues());}}}
+                public void onStartTrackingTouch(SeekBar b){tracking[0]=true;}
+                public void onStopTrackingTouch(SeekBar b){tracking[0]=false;finished.run();refreshValues();}
+            });
+            valueReaders.add(()->{if(!tracking[0]){int n=read.getAsInt();bar.setProgress(n);show.accept(n);}});a.add(panel,bar,0);
+        }
+        a.add(a.body,panel,12);
+    }
 }

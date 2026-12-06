@@ -402,4 +402,7 @@
     <string name="ess_battery_plugged">" · 已連接，未充電"</string>
     <string name="ess_battery_remaining">預計 %1$s 後充滿</string>
     <string name="ess_older_calls">載入較早的通話</string>
+    <string name="ess_undo_home_layout">復原上次主畫面配置變更</string>
+    <string name="ess_application_info">應用程式資訊</string>
+    <string name="ess_confirm_home_layout">取代目前的主畫面配置？應用程式和常用聯絡人將保留。</string>
 </resources>

@@ -130,7 +130,7 @@ def main():
         before=wait_node('More functions','content-desc').get('bounds');adb('shell','input','swipe','540','1700','540','700','300');assert_fixed_home();assert wait_node('More functions','content-desc').get('bounds')==before, 'Home position changed after swipe'
         tap('Settings','content-desc');wait_node('Appearance');snapshot(args.out/'settings.png')
         reveal('Backup and restore');tap('Backup and restore');wait_node('Export settings');wait_node('Import settings');snapshot(args.out/'backup-dialog.png');adb('shell','input','keyevent','4');wait_node('Appearance')
-        tap('Home buttons');wait_node('Custom home apps');reveal('Reorder Home buttons');tap('Reorder Home buttons');wait_node('Move down Phone','content-desc');tap('Move down Phone','content-desc');wait_node('Move up Phone','content-desc');tap('Move up Phone','content-desc');reveal('Done');tap('Done');reveal('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
+        tap('Home buttons');wait_node('Custom home apps');reveal('Reorder Home buttons');tap('Reorder Home buttons');wait_node('Move down Phone','content-desc');tap('Move down Phone','content-desc');wait_node('Move up Phone','content-desc');tap('Move up Phone','content-desc');reveal('Done');tap('Done');reveal('Custom home apps');tap('Custom home apps');wait_node('Add an app');snapshot(args.out/'shortcuts.png');tap('Add an app');wait_node('Search apps');tap('Back','content-desc');wait_node('Add an app');tap('Back','content-desc');wait_node('Custom home apps');tap('Back','content-desc');wait_node('Appearance')
         reveal('Advanced settings');tap('Advanced settings');reveal('Notification diagnostics');tap('Notification diagnostics')
         wait_node('Refresh report');wait_node('Copy diagnostic report');snapshot(args.out/'notification-diagnostics.png')
         tap('Refresh report');wait_node('Copy diagnostic report')
@@ -147,13 +147,13 @@ def main():
         wait_node('Settings','content-desc')
         wait_node('More functions','content-desc');tap('More functions','content-desc');wait_node('Home','content-desc');verify_secondary_pages();wait_node('Home','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
         # Regression: three columns below 400dp, with and without labels; survive process restart.
-        tap('Settings','content-desc');tap('Home buttons');tap('Home columns: 2');tap('Three columns')
+        tap('Settings','content-desc');tap('Home buttons');tap('Home layout preview');wait_node('Home columns, Two columns','content-desc');snapshot(args.out/'home-preview.png');tap('Back','content-desc');wait_node('Home buttons');tap('Home columns, Two columns','content-desc');tap('Three columns')
         tap('Home','content-desc');assert_three_columns();snapshot(args.out/'home-three-labels.png')
         tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home','content-desc')
         assert_three_columns(False);snapshot(args.out/'home-three-icons.png')
         adb('shell','am','force-stop',PACKAGE);start_app()
         assert_three_columns(False)
-        tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home columns: 3');tap('Two columns');tap('Home','content-desc')
+        tap('Settings','content-desc');tap('Home buttons');tap('Show app names');tap('Home columns, Three columns','content-desc');tap('Two columns');tap('Home','content-desc')
         for label,size,density,font in [('compact','720x1280','320','1.3'),('wide-short','1280x720','320','1.0')]:
             adb('shell','wm','size',size);adb('shell','wm','density',density);adb('shell','settings','put','system','font_scale',font)
             adb('shell','am','force-stop',PACKAGE);start_app()

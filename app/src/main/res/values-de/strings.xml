@@ -404,4 +404,7 @@
     <string name="ess_battery_plugged">" · Angeschlossen, lädt nicht"</string>
     <string name="ess_battery_remaining">Noch ca. %1$s bis zur vollständigen Ladung</string>
     <string name="ess_older_calls">Ältere Anrufe laden</string>
+    <string name="ess_undo_home_layout">Letzte Startbildschirmänderung rückgängig</string>
+    <string name="ess_application_info">App-Info</string>
+    <string name="ess_confirm_home_layout">Aktuelle Startbildschirmanordnung ersetzen? Apps und bevorzugte Kontakte bleiben erhalten.</string>
 </resources>

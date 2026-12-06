@@ -200,3 +200,20 @@ for workflow_name in ('android.yml', 'smoke.yml'):
     assert 'platforms;android-36' in workflow_text
     assert 'android-37' not in workflow_text and 'essentiaTarget37' not in workflow_text
 print('OK: compile/target SDK 36 aligned with both workflows')
+
+# Native UX: explicit command IDs, safe layout undo, and one shared media picker.
+design = (main/'java/it/essentia/launcher/NativeDesign.java').read_text()
+people = (main/'java/it/essentia/launcher/PeopleModule.java').read_text()
+shortcuts = (main/'java/it/essentia/launcher/ShortcutModule.java').read_text()
+controls = (main/'java/it/essentia/launcher/ControlsModule.java').read_text()
+gallery = (main/'java/it/essentia/launcher/GalleryModule.java').read_text()
+assert 'iconFor(int label)' in design and 'iconFor(String' not in design and 'iconByLabel' not in design
+assert 'RippleDrawable' in design and 'design.colorful(b,ICONS[i])' in activity
+assert 'saveTileOrder(next);homeSettings();' in activity and 'canUndoTiles()' in activity
+assert 'case "native_shortcuts", "shortcut_picker", "site_picker" -> shortcuts.manage()' in activity
+assert 'void pickMedia(String type,int request)' in activity and 'a.pickMedia("image/*",CONTACT_PHOTO)' in people
+assert 'NativeList list=new NativeList(a,a.body)' in shortcuts.split('void choose(){',1)[1].split('private void add(',1)[0]
+assert 'ACTION_APPLICATION_DETAILS_SETTINGS' in shortcuts
+assert 'previewBrightness' in controls and 'finishBrightness' in controls and 'else refreshValues();' in controls
+assert 'trashFirst' in gallery and 'void backToGallery(){reload();}' in gallery
+print('OK: native UX, explicit icons, reversible Home layout, separate selectors, shared Photo Picker, in-place controls, gallery navigation')
