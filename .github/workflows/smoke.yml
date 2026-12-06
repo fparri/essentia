@@ -7,12 +7,7 @@ on:
         required: true
         default: '36'
         type: choice
-        options: ['26', '30', '36', '37']
-      target37:
-        description: Test Android 17 target behavior (candidate only)
-        required: true
-        default: false
-        type: boolean
+        options: ['26', '30', '36']
 permissions:
   contents: read
 jobs:
@@ -40,17 +35,15 @@ jobs:
           test -n "$SDK"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
-          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-37' 'build-tools;36.0.0' 'platform-tools' 'emulator' "system-images;android-$API;google_apis;x86_64"
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' "system-images;android-$API;google_apis;x86_64"
           if [[ ! -e /dev/kvm ]]; then echo '::error::KVM unavailable on runner'; exit 1; fi
           sudo chmod a+rw /dev/kvm
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n essentia-ci -k "system-images;android-$API;google_apis;x86_64"
       - name: Build optimized release and sign with ephemeral test key
-        env:
-          TARGET37: ${{ inputs.target37 }}
         shell: bash
         run: |
           set -euo pipefail
-          bash ./gradlew --daemon --stacktrace "-PessentiaTarget37=$TARGET37" :app:verifyNoRuntimeLibraries :app:lintRelease :app:assembleRelease
+          bash ./gradlew --daemon --stacktrace :app:verifyNoRuntimeLibraries :app:lintRelease :app:assembleRelease
           mkdir -p smoke-results
           key="$RUNNER_TEMP/essentia-smoke.p12"
           keytool -genkeypair -storetype PKCS12 -keystore "$key" -storepass smoke-test-only -keypass smoke-test-only -alias smoke -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Essentia CI test only'
@@ -78,6 +71,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Essentia-smoke-api-${{ inputs.api }}-target37-${{ inputs.target37 }}
+          name: Essentia-smoke-api-${{ inputs.api }}
           path: smoke-results/
           if-no-files-found: warn

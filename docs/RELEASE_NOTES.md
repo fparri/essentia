@@ -5,7 +5,7 @@
 - Reconcile interrupted trash requests by observing MediaStore only; ambiguous access remains conservative.
 - Per-read phone normalization cache; localized time and durations; no new dependencies or permissions.
 - Verified Gradle wrapper bootstrap, pinned CI action commits, optional independent signing certificate fingerprint, full-draw timing and extended tests.
-- AGP 9.5.1, Gradle 9.6.1 and target 36 retained for this application release. Separate toolchain candidate; target 37 remains manual-test only.
+- SDK availability hotfix: compile and target SDK 36, ordinary and smoke workflows aligned. AGP 9.5.1 and Gradle 9.6.1 retained. API 37 and separate toolchain candidate deferred until the ordinary build succeeds.
 - Local checks passed; Android compile, Lint, emulator and real-device validation still required.
 
 # Essentia 0.9.28 — Native Refinement (beta)

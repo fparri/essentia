@@ -190,3 +190,13 @@ assert 'TrashIdentity.reconcileObserved' in recovery and 'getExternalVolumeNames
 assert '2*1024*1024' in (main/'java/it/essentia/launcher/ShortcutModule.java').read_text()
 assert 'EXPECTED_APK_CERT_SHA256' in (root/'.github/workflows/android.yml').read_text()
 print('OK: Home reuse, bounded call refresh, observed trash recovery, local caches, startup timing and certificate guard')
+
+# Keep both build paths on the verified SDK baseline.
+app_gradle = (root / 'app/build.gradle').read_text()
+assert re.search(r'(?m)^\s*compileSdk\s+36\s*$', app_gradle)
+assert re.search(r'(?m)^\s*targetSdk\s+36\s*$', app_gradle)
+for workflow_name in ('android.yml', 'smoke.yml'):
+    workflow_text = (root / '.github/workflows' / workflow_name).read_text()
+    assert 'platforms;android-36' in workflow_text
+    assert 'android-37' not in workflow_text and 'essentiaTarget37' not in workflow_text
+print('OK: compile/target SDK 36 aligned with both workflows')

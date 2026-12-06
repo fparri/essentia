@@ -1,5 +1,7 @@
 # Essentia 0.9.29 — Native Efficiency
 
+> SDK36 hotfix: the original configuration described below is historical. The corrected build uses compileSdk 36 and targetSdk 36, including the manual smoke workflow (API 26/30/36). API 37 testing and the 0.9.30 candidate are deferred. No application source changes.
+
 ## Base e perimetro
 
 Base: Essentia-0.9.28-NativeRefinement-GitHub.zip. VersionCode 39; Java 17; minSdk 26; compileSdk 37; targetSdk ordinario 36, test manuale 37. AGP 9.5.1 e Gradle 9.6.1 invariati. Nessun nuovo permesso, servizio, menu, dipendenza runtime dichiarata o accesso a API interne. Application ID, Manifest, procedura di firma, licenza Apache 2.0 e NOTICE preservati. Interfacce di selezione app/scorciatoie distinte; regole, badge, servizio, contatori e cancellazione notifiche non modificati.
