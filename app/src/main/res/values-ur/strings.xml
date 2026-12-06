@@ -4,10 +4,8 @@
         <item quantity="one">"چھوٹی ہوئی کال: %1$d"</item>
         <item quantity="other">"چھوٹی ہوئی کالز: %1$d"</item>
     </plurals>
-    <string name="call_prefix" formatted="false">"کال کریں"</string>
     <string name="confirm_tiles" formatted="false">"فنکشن کھولنے سے پہلے تصدیق کریں"</string>
     <string name="notice_name" formatted="false">"Essentia کی اطلاعات"</string>
-    <string name="open_prefix" formatted="false">"کھولیں"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 سیکنڈ"</string>
     <string name="ui_1_5_seconds_07055e" formatted="false">"1.5 سیکنڈ"</string>
     <string name="ui_1_second_4bd971" formatted="false">"1 سیکنڈ"</string>
@@ -18,7 +16,6 @@
     <string name="ui_add_a_favorite_95fd70" formatted="false">"ایک پسندیدہ رابطہ شامل کریں"</string>
     <string name="ui_add_an_app_34a9e9" formatted="false">"ایپ شامل کریں"</string>
     <string name="ui_add_favorite_0c0618" formatted="false">"پسندیدہ میں شامل کریں"</string>
-    <string name="ui_add_favorites_4b62e7" formatted="false">"پسندیدہ رابطے شامل کریں"</string>
     <string name="ui_add_to_favorites_b5037a" formatted="false">"پسندیدہ میں شامل کریں"</string>
     <string name="ui_add_website_ea91e7" formatted="false">"ویب سائٹ شامل کریں"</string>
     <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"ترتیب بدلنے کی اجازت نہیں"</string>
@@ -29,18 +26,14 @@
     <string name="ui_all_apps_3e2c98" formatted="false">"تمام ایپس"</string>
     <string name="ui_all_f89ce8" formatted="false">"تمام"</string>
     <string name="ui_all_items_8d6302" formatted="false">"تمام اشیا"</string>
-    <string name="ui_all_items_e7a30e" formatted="false">"تمام اشیا · "</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"رابطہ تبدیل کرنے سے پہلے رابطوں تک رسائی کی اجازت دیں۔"</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"رابطے دیکھنے کی اجازت دیں۔"</string>
-    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"رابطے تلاش کرنے کی اجازت دیں"</string>
-    <string name="ui_allow_gallery_access_f42064" formatted="false">"گیلری تک رسائی دیں"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"اطلاعات تک رسائی دیں"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"رابطے پڑھنے کی اجازت دیں۔"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"یہ فنکشن استعمال کرنے کے لیے مطلوبہ رسائی کی اجازت دیں۔"</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android کی رسائی کی سہولت کی ترتیبات"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android کے متحرک رنگ"</string>
     <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android کو پریشان نہ کریں موڈ کی اجازت درکار ہو سکتی ہے۔ آپ فون کی آواز کی ترتیبات میں موڈ بدل سکتے ہیں۔"</string>
-    <string name="ui_android_settings_5fd471" formatted="false">"Android کی ترتیبات"</string>
     <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">"۔ Android اصل رابطے کا ڈیٹا حذف کیے بغیر اسے مشترکہ طور پر دکھائے گا۔"</string>
     <string name="ui_app_unavailable_d1ace4" formatted="false">"ایپ دستیاب نہیں"</string>
     <string name="ui_appearance_2e7c5b" formatted="false">"ظاہری شکل"</string>
@@ -49,11 +42,6 @@
     <string name="ui_automatic_brightness_11b580" formatted="false">"خودکار چمک"</string>
     <string name="ui_az_20ec7e" formatted="false">"اشاریہ"</string>
     <string name="ui_back_83c968" formatted="false">"واپس"</string>
-    <string name="ui_back_to_albums_ab67cd" formatted="false">"البمز پر واپس جائیں"</string>
-    <string name="ui_back_to_contacts_b94d37" formatted="false">"رابطوں پر واپس جائیں"</string>
-    <string name="ui_back_to_gallery_530591" formatted="false">"گیلری پر واپس جائیں"</string>
-    <string name="ui_back_to_home_5b9dca" formatted="false">"ہوم"</string>
-    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"پچھلی اسکرین پر واپس"</string>
     <string name="ui_battery_530c1c" formatted="false">"بیٹری "</string>
     <string name="ui_battery_a1c868" formatted="false">"بیٹری: "</string>
     <string name="ui_battery_information_unavailable_491b2a" formatted="false">"بیٹری: معلومات دستیاب نہیں"</string>
@@ -63,10 +51,8 @@
     <string name="ui_button_vibration_266025" formatted="false">"بٹن کی وائبریشن"</string>
     <string name="ui_call_4ca746" formatted="false">"کال کریں "</string>
     <string name="ui_call_727b37" formatted="false">"کال کریں"</string>
-    <string name="ui_call_92ebbf" formatted="false">"کال کریں "</string>
     <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"اس رابطے کی کال کی سرگزشت"</string>
     <string name="ui_calls_822820" formatted="false">"کالز"</string>
-    <string name="ui_calls_99_25bbd2" formatted="false">"کالز · 99+"</string>
     <string name="ui_calls_e305cd" formatted="false">"کالز · "</string>
     <string name="ui_camera_28dd22" formatted="false">"کیمرہ"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"منسوخ"</string>
@@ -80,25 +66,18 @@
     <string name="ui_check_the_details_8b876b" formatted="false">"تفصیلات چیک کریں"</string>
     <string name="ui_choose_a_function_8b0892" formatted="false">"سہولت منتخب کریں"</string>
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"حرف منتخب کریں"</string>
-    <string name="ui_choose_a_photo_0f8271" formatted="false">"تصویر منتخب کریں"</string>
-    <string name="ui_choose_a_video_4f3f01" formatted="false">"ویڈیو منتخب کریں"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"رابطوں سے منتخب کریں"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"ہوم اسکرین کے فنکشن منتخب کریں"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"تصویر منتخب کریں"</string>
-    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"منتخب کریں کہ Essentia کون سا ڈیٹا دکھا سکتا ہے۔ رسائی مسترد کرنے پر بھی دیگر فنکشن کام کریں گے۔"</string>
-    <string name="ui_clear_all_bc457e" formatted="false">"سب مٹائیں"</string>
     <string name="ui_clock_abe3a9" formatted="false">"گھڑی"</string>
     <string name="ui_close_a3be8a" formatted="false">"بند کریں"</string>
-    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"کمانڈ سمجھ میں نہیں آئی۔ کوئی ایک مثال آزمائیں۔"</string>
     <string name="ui_contact_index_374cfd" formatted="false">"اشاریہ"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"رابطوں کی تصاویر کا سائز"</string>
     <string name="ui_contact_photos_b0f1ac" formatted="false">"رابطوں کی تصاویر"</string>
     <string name="ui_contacts_1afd65" formatted="false">"رابطے"</string>
     <string name="ui_contacts_d7192d" formatted="false">"رابطے"</string>
     <string name="ui_contacts_inaccessible_b91815" formatted="false">"رابطوں تک رسائی نہیں"</string>
-    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"رابطوں، تصاویر اور مائیکروفون تک رسائی"</string>
     <string name="ui_contacts_unavailable_49bc8f" formatted="false">"رابطے دستیاب نہیں"</string>
-    <string name="ui_continue_08ccec" formatted="false">"جاری رکھیں"</string>
     <string name="ui_continue_without_3108bd" formatted="false">"اجازت کے بغیر جاری رکھیں"</string>
     <string name="ui_controls_f0452e" formatted="false">"کنٹرول"</string>
     <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"منتخب تصویر پڑھی نہیں جا سکی۔"</string>
@@ -127,10 +106,7 @@
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"کال کرنے سے پہلے فون نمبر درج کریں۔"</string>
     <string name="ui_enter_international_prefix_125c95" formatted="false">"بین الاقوامی سابقہ + درج کریں"</string>
     <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"فون ایپ میں مقامی ہنگامی نمبر درج کریں۔"</string>
-    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 بیٹا"</string>
     <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"سادہ ہوم اسکرین (8 فنکشن)"</string>
-    <string name="ui_ethernet_23946c" formatted="false">"ایتھرنیٹ"</string>
-    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"مثالیں: رابطے, WhatsApp, تصاویر, ٹارچ, اطلاعات, موسم, مسڈ کالز, کنٹرول, تمام ایپس. کال کریں + فون نمبر."</string>
     <string name="ui_extra_large_22dc66" formatted="false">"بہت بڑا"</string>
     <string name="ui_favorites_b6ac34" formatted="false">"پسندیدہ"</string>
     <string name="ui_finish_selection_67b8a2" formatted="false">"انتخاب مکمل کریں ("</string>
@@ -141,7 +117,6 @@
     <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"ٹارچ دستیاب نہیں۔ دوبارہ کوشش کریں۔"</string>
     <string name="ui_function_unavailable_2a6404" formatted="false">"فنکشن دستیاب نہیں"</string>
     <string name="ui_functions_458ab2" formatted="false">"فنکشنز"</string>
-    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"گیلری میں تبدیلی · تازہ کریں"</string>
     <string name="ui_general_android_settings_8aada8" formatted="false">"Android کی عمومی ترتیبات"</string>
     <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"رابطوں کے حصے پر جائیں"</string>
     <string name="ui_go_to_section_d7a7cc" formatted="false">"، حصے پر جائیں"</string>
@@ -155,19 +130,15 @@
     <string name="ui_home_buttons_b667b2" formatted="false">"ہوم اسکرین کے بٹن"</string>
     <string name="ui_home_columns_b07060" formatted="false">"ہوم اسکرین کے کالم: "</string>
     <string name="ui_home_columns_c6ec13" formatted="false">"ہوم اسکرین کے کالم"</string>
-    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"ہوم اسکرین اسکرول نہیں ہوتی۔ جو فنکشن نہیں سما سکتے وہ مزید فنکشنز میں ہیں۔ پہلے دکھانے والے بٹن منتخب کریں اور ترتیب دیں۔ فوری رابطے باقی جگہ لیتے ہیں اور رابطوں اور مزید فنکشنز میں ہمیشہ دستیاب ہیں۔"</string>
     <string name="ui_home_functions_781a08" formatted="false">"ہوم اسکرین کے فنکشن"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"کتنے رابطے؟"</string>
-    <string name="ui_i_heard_411ea6" formatted="false">"سنا گیا: "</string>
 
     <string name="ui_incoming_96421c" formatted="false">"موصولہ"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Uriah Shaul Mandel کے BaldPhone سے متاثر ایک آزاد نئی عمل درآمد۔ Apache 2.0۔ کوئی بیرونی ایپ لائبریری نہیں۔"</string>
     <string name="ui_internet_66c06c" formatted="false">"انٹرنیٹ"</string>
     <string name="ui_item_fd1904" formatted="false">"شے"</string>
-    <string name="ui_items_37983e" formatted="false">"اشیا "</string>
     <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" اشیا کوڑے دان میں منتقل ہوں گی اور دستیاب رہنے تک بحال کی جا سکتی ہیں۔"</string>
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" اشیا ہمیشہ کے لیے حذف ہو جائیں گی۔ انہیں بحال نہیں کر سکتے۔"</string>
-    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" اشیا دستیاب ہونے کی صورت میں گیلری میں واپس آئیں گی۔"</string>
     <string name="ui_keep_08be33" formatted="false">"رکھیں"</string>
     <string name="ui_large_0b6d3b" formatted="false">"بڑا"</string>
     <string name="ui_large_4e81c7" formatted="false">"بڑا"</string>
@@ -184,12 +155,10 @@
     <string name="ui_loading_contact_bfb5bb" formatted="false">"رابطہ لوڈ ہو رہا ہے…"</string>
     <string name="ui_loading_contacts_f64c15" formatted="false">"رابطے لوڈ ہو رہے ہیں…"</string>
     <string name="ui_loading_photo_a3490d" formatted="false">"تصویر لوڈ ہو رہی ہے…"</string>
-    <string name="ui_low_198ad9" formatted="false">" کم"</string>
     <string name="ui_low_68a8af" formatted="false">"، بیٹری کم"</string>
     <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · بیٹری کم ہے، چارجر لگائیں"</string>
     <string name="ui_manage_60bf39" formatted="false">"انتظام"</string>
     <string name="ui_manage_contacts_9e0313" formatted="false">"رابطوں کا انتظام"</string>
-    <string name="ui_manage_photo_access_cee304" formatted="false">"تصاویر تک رسائی کا انتظام"</string>
     <string name="ui_maps_d85c4d" formatted="false">"نقشے"</string>
     <string name="ui_media_82dabd" formatted="false">"میڈیا"</string>
     <string name="ui_messages_1e554f" formatted="false">"پیغامات"</string>
@@ -198,17 +167,11 @@
     <string name="ui_missed_b558b2" formatted="false">"مسڈ"</string>
     <string name="ui_missed_calls_2d9a91" formatted="false">"، چھوٹی ہوئی کالز"</string>
     <string name="ui_missed_calls_d578d2" formatted="false">"مسڈ کالز"</string>
-    <string name="ui_mobile_b1d702" formatted="false">"موبائل نیٹ ورک"</string>
-    <string name="ui_mobile_data_cd32d0" formatted="false">"موبائل ڈیٹا"</string>
     <string name="ui_more_functions_13a8b4" formatted="false">"مزید سہولیات"</string>
-    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"مزید فنکشنز · انتباہات"</string>
     <string name="ui_move_down_ed83b6" formatted="false">"نیچے منتقل کریں"</string>
-    <string name="ui_move_to_trash_0ff368" formatted="false">"ردی کی ٹوکری میں بھیجیں"</string>
     <string name="ui_move_to_trash_c2aa83" formatted="false">"ردی کی ٹوکری میں بھیجیں؟"</string>
     <string name="ui_move_up_c3c3af" formatted="false">"اوپر منتقل کریں"</string>
     <string name="ui_name_13030d" formatted="false">"نام"</string>
-    <string name="ui_network_ddb12c" formatted="false">"نیٹ ورک ?"</string>
-    <string name="ui_network_e82f8a" formatted="false">"نیٹ ورک"</string>
     <string name="ui_new_contact_312b98" formatted="false">"نیا رابطہ"</string>
     <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"نئی تصویر منتخب · بدلیں"</string>
     <string name="ui_newest_first_a56cf1" formatted="false">"نئی پہلے"</string>
@@ -216,17 +179,12 @@
     <string name="ui_next_5d6a4e" formatted="false">"اگلے"</string>
     <string name="ui_next_5f6405" formatted="false">"اگلے"</string>
     <string name="ui_next_page_9c8c33" formatted="false">"اگلا صفحہ"</string>
-    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"کوڑے دان میں کوئی قابل رسائی شے نہیں۔"</string>
-    <string name="ui_no_albums_found_cbd07b" formatted="false">"کوئی البم نہیں ملا"</string>
     <string name="ui_no_apps_found_987d1c" formatted="false">"کوئی ایپ نہیں ملی"</string>
     <string name="ui_no_calls_5a9069" formatted="false">"کوئی کال نہیں"</string>
-    <string name="ui_no_command_recognized_4b87d7" formatted="false">"کوئی کمانڈ سمجھ میں نہیں آئی۔"</string>
     <string name="ui_no_contacts_77e1f6" formatted="false">"، کوئی رابطہ نہیں"</string>
     <string name="ui_no_contacts_found_6b7323" formatted="false">"کوئی رابطہ نہیں ملا"</string>
     <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"تلاش سے ملتا ہوا کوئی رابطہ نہیں۔"</string>
     <string name="ui_no_items_0afbcf" formatted="false">"کوئی شے نہیں"</string>
-    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"اس البم میں کوئی شے نہیں۔"</string>
-    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"ملتا ہوا رابطہ نہیں ملا۔"</string>
     <string name="ui_no_missed_calls_5bddbf" formatted="false">"کوئی مسڈ کال نہیں"</string>
     <string name="ui_no_notifications_to_display_b5b903" formatted="false">"کوئی اطلاع نہیں۔"</string>
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"ایک سے زیادہ رابطوں کا کوئی مشترکہ نمبر نہیں۔"</string>
@@ -234,15 +192,12 @@
     <string name="ui_none_34bd5b" formatted="false">"کوئی نہیں"</string>
 
     <string name="ui_notification_2def34" formatted="false">"اطلاع"</string>
-    <string name="ui_notification_settings_270283" formatted="false">"اطلاعات کی ترتیبات"</string>
     <string name="ui_notifications_4d0418" formatted="false">"اطلاعات"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" اطلاعات دیکھنے کے لیے"</string>
     <string name="ui_notifications_to_review_b801a1" formatted="false">"، اطلاعات دیکھنے کے لیے"</string>
     <string name="ui_number_on_home_58d60a" formatted="false">"ہوم اسکرین پر تعداد: "</string>
     <string name="ui_number_unavailable_8285b7" formatted="false">"نمبر دستیاب نہیں"</string>
-    <string name="ui_of_1c7910" formatted="false">" میں سے "</string>
     <string name="ui_off_7cb66d" formatted="false">"بند"</string>
-    <string name="ui_offline_e01fa7" formatted="false">"آف لائن"</string>
     <string name="ui_ok_1896db" formatted="false">"ٹھیک ہے"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"پرانی پہلے"</string>
 
@@ -259,9 +214,7 @@
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"کارروائی ناکام۔ دوبارہ کوشش کریں۔"</string>
     <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"کارروائی ناکام۔ دوبارہ کوشش کریں یا اجازتیں چیک کریں۔"</string>
     <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"ان اشیا پر کارروائی کی اجازت نہیں۔"</string>
-    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"اختیاری: قربت کا سینسر رکاوٹ اور بار بار ٹچ محسوس کرے تو صرف ہوم اسکرین پر ٹچ کچھ دیر کے لیے روک دیتا ہے۔"</string>
     <string name="ui_other_2cfd1e" formatted="false">"دیگر"</string>
-    <string name="ui_other_content_e8e6dc" formatted="false">"دیگر مواد"</string>
     <string name="ui_other_ef204e" formatted="false">"دیگر"</string>
     <string name="ui_other_fields_android_editor_548d8f" formatted="false">"دیگر فیلڈز · Android ایڈیٹر"</string>
     <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" دیگر فنکشن دستیاب رہیں گے۔"</string>
@@ -269,8 +222,7 @@
     <string name="ui_other_number_optional_5d2082" formatted="false">"دوسرا نمبر (اختیاری)"</string>
     <string name="ui_other_numbers_71e379" formatted="false">"دیگر نمبر"</string>
     <string name="ui_outgoing_04fc33" formatted="false">"کی گئی"</string>
-    <string name="ui_page_10a28b" formatted="false">"صفحہ "</string>
-    <string name="ui_page_1_c61d2d" formatted="false">"صفحہ 1"</string>
+    <string name="ess_page_position">"صفحہ %1$d میں سے %2$d"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"اجازت مسترد۔ کوئی رابطہ تبدیل نہیں ہوا۔"</string>
     <string name="ui_phone_398dc6" formatted="false">"فون"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"فون نمبر"</string>
@@ -280,26 +232,19 @@
     <string name="ui_photo_unavailable_471f3c" formatted="false">"تصویر دستیاب نہیں"</string>
     <string name="ui_photo_unavailable_f33215" formatted="false">"تصویر دستیاب نہیں"</string>
     <string name="ui_photos_0f5e4f" formatted="false">"تصاویر"</string>
-    <string name="ui_photos_5cfd00" formatted="false">"تصاویر · "</string>
     <string name="ui_photos_and_videos_501fcb" formatted="false">"تصاویر اور ویڈیوز"</string>
-    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"آپ کی ڈیوائس پر تصاویر اور ویڈیوز۔ گیلری تک رسائی اختیاری ہے۔"</string>
     <string name="ui_play_pause_577a66" formatted="false">"چلائیں / روکیں"</string>
     <string name="ui_possible_duplicates_a0ea23" formatted="false">"ممکنہ نقل رابطے"</string>
     <string name="ui_previous_4dfefd" formatted="false">"پچھلے"</string>
-    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"فہرستوں میں پچھلا اور اگلا بٹن"</string>
     <string name="ui_previous_c4ae4b" formatted="false">"پچھلے"</string>
     <string name="ui_previous_page_ce4de3" formatted="false">"پچھلا صفحہ"</string>
     <string name="ui_privacy_cf0148" formatted="false">"رازداری"</string>
-    <string name="ui_processing_2133d7" formatted="false">"کارروائی جاری…"</string>
     <string name="ui_protect_home_edges_5b2c1f" formatted="false">"ہوم اسکرین کے کناروں کی حفاظت"</string>
-    <string name="ui_protected_7c09ef" formatted="false">"محفوظ"</string>
     <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"حفاظت اور رسائی کی سہولت"</string>
     <string name="ui_quick_contacts_74b175" formatted="false">"فوری رابطے"</string>
     <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"ہوم اسکرین پر فوری رابطے"</string>
     <string name="ui_quick_controls_68ffef" formatted="false">"فوری کنٹرول"</string>
-    <string name="ui_ready_eb72a6" formatted="false">"تیار"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"حالیہ کالز"</string>
-    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"شناخت ناکام۔ دوبارہ کوشش کریں یا کمانڈ لکھیں۔"</string>
 
     <string name="ui_refresh_album_6dc843" formatted="false">"البم تازہ کریں"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"رابطے تازہ کریں"</string>
@@ -315,19 +260,13 @@
     <string name="ui_restore_2f4de6" formatted="false">"بحال کریں"</string>
     <string name="ui_restore_full_home_23a73c" formatted="false">"مکمل ہوم اسکرین بحال کریں"</string>
     <string name="ui_restore_items_8b883a" formatted="false">"اشیا بحال کریں؟"</string>
-    <string name="ui_restore_selected_2abf4f" formatted="false">"منتخب اشیا بحال کریں"</string>
-    <string name="ui_restore_selected_b6512d" formatted="false">"منتخب اشیا بحال کریں ("</string>
-    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"یہ اشیا بحال نہیں ہو سکتیں۔"</string>
     <string name="ui_ringtone_13951e" formatted="false">"رنگ ٹون"</string>
-    <string name="ui_ringtone_mode_48d404" formatted="false">"رنگ ٹون موڈ"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"رنگ ٹون فعال"</string>
-    <string name="ui_rows_902e01" formatted="false">" قطاریں"</string>
 
     <string name="ui_save_c5965d" formatted="false">"محفوظ کریں"</string>
     <string name="ui_save_contact_921501" formatted="false">"رابطہ محفوظ کریں"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"محفوظ کرنے میں ناکامی"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"شارٹ کٹ محفوظ کریں"</string>
-    <string name="ui_search_albums_964e1f" formatted="false">"البم تلاش کریں"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"ایپس تلاش کریں"</string>
 
     <string name="ui_search_name_or_number_3ad478" formatted="false">"نام یا نمبر تلاش کریں"</string>
@@ -337,7 +276,6 @@
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"دو مختلف کارڈ منتخب کریں۔"</string>
     <string name="ui_selected_phone_c4fc98" formatted="false">"منتخب فون نمبر"</string>
     <string name="ui_send_sms_76877a" formatted="false">"ایس ایم ایس بھیجیں"</string>
-    <string name="ui_service_unavailable_f52a51" formatted="false">"سروس دستیاب نہیں۔"</string>
     <string name="ui_set_alarm_c9ffb5" formatted="false">"الارم لگائیں"</string>
     <string name="ui_set_as_home_screen_68f796" formatted="false">"ہوم اسکرین مقرر کریں"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"رابطہ مقرر کریں "</string>
@@ -345,36 +283,28 @@
 
     <string name="ui_settings_8f710a" formatted="false">"ترتیبات"</string>
     <string name="ui_share_525fa6" formatted="false">"شیئر کریں"</string>
-    <string name="ui_share_selected_21d9a6" formatted="false">"منتخب اشیا شیئر کریں ("</string>
     <string name="ui_shortcut_unavailable_900611" formatted="false">"شارٹ کٹ دستیاب نہیں"</string>
     <string name="ui_show_alarms_95be32" formatted="false">"الارم دکھائیں"</string>
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"ہوم اسکرین پر رنگ ٹون موڈ دکھائیں"</string>
-    <string name="ui_show_signal_and_connection_fec535" formatted="false">"سگنل اور کنکشن دکھائیں"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"ہوم اسکرین پر SOS دکھائیں"</string>
 
-    <string name="ui_signal_118fe6" formatted="false">"سگنل "</string>
-    <string name="ui_signal_b005e4" formatted="false">"سگنل نامعلوم"</string>
     <string name="ui_silent_9e59d6" formatted="false">"خاموش"</string>
     <string name="ui_smart_touch_protection_home_75574e" formatted="false">"سمارٹ ٹچ حفاظت (ہوم اسکرین)"</string>
     <string name="ui_sort_items_b26da8" formatted="false">"اشیا ترتیب دیں"</string>
-    <string name="ui_sort_recent_name_0128f6" formatted="false">"ترتیب: حالیہ / نام"</string>
     <string name="ui_sos_help_b82a5c" formatted="false">"SOS · مدد"</string>
     <string name="ui_sound_mode_1ff7ac" formatted="false">"آواز کا موڈ: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"آواز کی ترتیبات"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"آوازیں اور وائبریشن"</string>
-    <string name="ui_speak_now_b8e305" formatted="false">"اب بولیں"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"معیاری"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"یہیں رہیں"</string>
     <string name="ui_system_c00416" formatted="false">"سسٹم"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"سسٹم کے رابطے"</string>
-    <string name="ui_system_voice_recognition_e290d4" formatted="false">"سسٹم کی آواز کی شناخت"</string>
     <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"نام کے پہلے حرف پر ٹیپ کریں۔"</string>
     <string name="ui_tap_to_change_f9652e" formatted="false">"۔ بدلنے کے لیے ٹیپ کریں۔"</string>
     <string name="ui_text_size_516474" formatted="false">"متن کا سائز"</string>
     <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"رابطے کا کارڈ بدل چکا ہو گا یا صرف پڑھنے کے لیے ہو سکتا ہے۔ سسٹم ایڈیٹر استعمال کریں۔"</string>
     <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"فائل تک رسائی نہیں یا تصویر کا فارمیٹ معاون نہیں۔"</string>
-    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"انسٹال شدہ سروس آڈیو آن لائن بھیج سکتی ہے۔ Essentia آڈیو ریکارڈ یا محفوظ نہیں کرتا۔"</string>
     <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"تصویر ابھی لوڈ ہو رہی ہے۔"</string>
     <string name="ui_theme_6a7797" formatted="false">"تھیم: "</string>
     <string name="ui_theme_6ae1bc" formatted="false">"تھیم"</string>
@@ -394,24 +324,18 @@
     <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"کالز دیکھنے کے لیے Essentia کو کال لاگ پڑھنے کی اجازت دیں۔"</string>
     <string name="ui_trash_c5f731" formatted="false">"ردی کی ٹوکری"</string>
     <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"اس مواد کے لیے کوڑے دان دستیاب نہیں۔"</string>
-    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"دی گئی اجازتوں کے تحت دکھائی دینے والی کوڑے دان کی اشیا۔ Android کچھ ہی فائلیں دکھا سکتا ہے اور مدت پوری ہونے پر انہیں حذف کر سکتا ہے۔ بحالی کے لیے سسٹم کی تصدیق ضروری ہے۔"</string>
-    <string name="ui_trash_recover_items_845601" formatted="false">"کوڑے دان · اشیا بحال کریں"</string>
     <string name="ui_trusted_people_00e246" formatted="false">"قابل اعتماد لوگ"</string>
     <string name="ui_try_again_f36077" formatted="false">"دوبارہ کوشش"</string>
     <string name="ui_turn_off_flashlight_1735ae" formatted="false">"ٹارچ بند کریں"</string>
     <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"ٹارچ آن کریں"</string>
     <string name="ui_two_columns_91e60d" formatted="false">"دو کالم"</string>
-    <string name="ui_type_a_command_c4ace9" formatted="false">"کمانڈ لکھیں"</string>
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"اسکرین کے اوپری حصے سے رکاوٹ ہٹا کر دوبارہ کوشش کریں۔"</string>
     <string name="ui_unknown_number_33052e" formatted="false">"نامعلوم نمبر"</string>
-    <string name="ui_unnamed_db7a26" formatted="false">"بے نام"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"بہت بڑا"</string>
     <string name="ui_very_large_e22f70" formatted="false">"بہت بڑا"</string>
     <string name="ui_vibration_5f261d" formatted="false">"وائبریشن"</string>
-    <string name="ui_videos_0fb517" formatted="false">"ویڈیوز · "</string>
     <string name="ui_videos_bc17c1" formatted="false">"ویڈیوز"</string>
-    <string name="ui_voice_assistant_f47ec7" formatted="false">"صوتی معاون"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"رابطے لوڈ ہونے کا انتظار کریں، پھر دوبارہ کوشش کریں۔"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"تصویر کا انتظار کریں"</string>
 
@@ -419,7 +343,6 @@
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp کے لیے بین الاقوامی کوڈ والا نمبر ضروری ہے۔"</string>
-    <string name="ui_which_contact_203c20" formatted="false">"کون سا رابطہ؟"</string>
     <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
     <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"لکھنے کی اجازت مسترد۔ سسٹم ایڈیٹر استعمال کر سکتے ہیں۔"</string>
     <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"شے دستیاب رہنے تک کوڑے دان سے بحال کر سکتے ہیں۔"</string>
@@ -435,17 +358,11 @@
     <string name="ess_clear_calls_confirm">کیا پوری کال ہسٹری حذف کریں؟</string>
     <string name="ess_clear_notices">اطلاعات صاف کریں</string>
     <string name="ess_clear_notices_confirm">کیا تمام قابل حذف اطلاعات صاف کریں؟</string>
-    <string name="ess_voice_favorites">پسندیدہ درخواستیں</string>
-    <string name="ess_add_request">درخواست شامل کریں</string>
-    <string name="ess_request_name">بٹن کا نام</string>
-    <string name="ess_request">درخواست</string>
-    <string name="ess_place_assistant">معاون</string>
+
     <string name="ess_place_more">مزید سہولیات</string>
     <string name="ess_place_home">ہوم</string>
-    <string name="ess_save_request">درخواست محفوظ کریں</string>
-    <string name="ess_search_request">انٹرنیٹ پر تلاش کریں؟</string>
-    <string name="ess_manage_requests">درخواستوں کا انتظام</string>
-    <string name="ess_remove_request">درخواست حذف کریں؟</string>
+
+
     <string name="senior_icon_style" formatted="false">"آئیکن کا انداز"</string>
     <string name="senior_illustrated" formatted="false">"تصویری"</string>
     <string name="senior_classic" formatted="false">"روایتی"</string>
@@ -459,12 +376,15 @@
     <string name="senior_file_error" formatted="false">"ترتیبات کی فائل غلط ہے یا پڑھی نہیں جا سکتی۔"</string>
     <string name="show_app_labels">ایپس کے نام دکھائیں</string>
     <string name="dial_suggestions" formatted="false">"نمبر کی تجاویز"</string>
-    <string name="dial_more">"مزید %1$d رابطے"</string>
+    <plurals name="dial_more">
+        <item quantity="one">"مزید %1$d رابطہ"</item>
+        <item quantity="other">"مزید %1$d رابطے"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"البمز"</string>
     <string name="gallery_options" formatted="false">"اختیارات"</string>
     <string name="gallery_trash_option" formatted="false">"گیلری کی ردی کی ٹوکری"</string>
-    <string name="gallery_disable_warning" formatted="false">"Essentia کی ردی کی ٹوکری میں موجود تصاویر اور ویڈیوز مستقل حذف ہو جائیں گی۔ کیا اسے بند کریں؟"</string>
-    <string name="gallery_full_access" formatted="false">"ردی کی ٹوکری محفوظ طریقے سے خالی کرنے کے لیے Android کی ترتیبات میں تصاویر اور ویڈیوز تک مکمل رسائی دیں۔"</string>
+
+
     <string name="nav_labels">نیویگیشن لیبل</string>
 
     <string name="assistant_shortcut_help">Essentia کو ڈیفالٹ ہوم ایپ بنائیں۔ اسسٹنٹ ایپ میں شارٹ کٹ بنائیں اور یہاں جوڑیں۔</string>
@@ -480,4 +400,8 @@
     <string name="ess_backup_restore" formatted="false">"بیک اپ اور بحالی"</string>
     <string name="ess_tile_color" formatted="false">"پس منظر کا رنگ"</string>
     <string name="ess_auto_color" formatted="false">"خودکار"</string>
+    <string name="ess_battery_full">" · مکمل چارج"</string>
+    <string name="ess_battery_plugged">" · منسلک، چارج نہیں ہو رہی"</string>
+    <string name="ess_battery_remaining">مکمل چارج ہونے میں تقریباً %1$s</string>
+    <string name="ess_older_calls">پرانی کالیں لوڈ کریں</string>
 </resources>

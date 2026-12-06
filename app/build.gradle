@@ -1,14 +1,15 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'it.essentia.launcher'
-    compileSdk 36
+    compileSdk 37
     buildToolsVersion "36.0.0"
     defaultConfig {
         applicationId 'it.essentia.launcher'
         minSdk 26
-        targetSdk 36
-        versionCode 34
-        versionName '0.9.24'
+        // API 37 remains a manual test candidate until device compatibility is confirmed.
+        targetSdk = providers.gradleProperty("essentiaTarget37").orElse("false").get() == "true" ? 37 : 36
+        versionCode 39
+        versionName '0.9.29'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }

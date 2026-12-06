@@ -3,10 +3,8 @@
     <plurals name="missed_calls_count">
         <item quantity="other">"부재중 전화: %1$d"</item>
     </plurals>
-    <string name="call_prefix" formatted="false">"전화 걸기"</string>
     <string name="confirm_tiles" formatted="false">"기능을 열기 전에 확인"</string>
     <string name="notice_name" formatted="false">"Essentia 알림"</string>
-    <string name="open_prefix" formatted="false">"열기"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5초"</string>
     <string name="ui_1_5_seconds_07055e" formatted="false">"1.5초"</string>
     <string name="ui_1_second_4bd971" formatted="false">"1초"</string>
@@ -17,7 +15,6 @@
     <string name="ui_add_a_favorite_95fd70" formatted="false">"즐겨찾기 하나 추가"</string>
     <string name="ui_add_an_app_34a9e9" formatted="false">"앱 추가"</string>
     <string name="ui_add_favorite_0c0618" formatted="false">"즐겨찾기 추가"</string>
-    <string name="ui_add_favorites_4b62e7" formatted="false">"즐겨찾기 추가"</string>
     <string name="ui_add_to_favorites_b5037a" formatted="false">"즐겨찾기에 추가"</string>
     <string name="ui_add_website_ea91e7" formatted="false">"웹사이트 추가"</string>
     <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"조정할 수 없음"</string>
@@ -28,18 +25,14 @@
     <string name="ui_all_apps_3e2c98" formatted="false">"모든 앱"</string>
     <string name="ui_all_f89ce8" formatted="false">"전체"</string>
     <string name="ui_all_items_8d6302" formatted="false">"모든 항목"</string>
-    <string name="ui_all_items_e7a30e" formatted="false">"모든 항목 · "</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"연락처를 수정하기 전에 연락처 접근을 허용하세요."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"연락처를 보려면 접근을 허용하세요."</string>
-    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"연락처 검색 허용"</string>
-    <string name="ui_allow_gallery_access_f42064" formatted="false">"갤러리 접근 허용"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"알림 접근 허용"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"연락처 읽기 권한을 허용하세요."</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"이 기능을 사용하려면 요청된 접근 권한을 허용하세요."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android 접근성 설정"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Android 동적 색상"</string>
     <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android에서 방해 금지 모드 접근 권한이 필요할 수 있습니다. 휴대전화 소리 설정에서 모드를 변경할 수 있습니다."</string>
-    <string name="ui_android_settings_5fd471" formatted="false">"Android 설정"</string>
     <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">". Android는 원래 연락처 데이터를 삭제하지 않고 표시를 합칩니다."</string>
     <string name="ui_app_unavailable_d1ace4" formatted="false">"앱을 사용할 수 없음"</string>
     <string name="ui_appearance_2e7c5b" formatted="false">"모양"</string>
@@ -48,11 +41,6 @@
     <string name="ui_automatic_brightness_11b580" formatted="false">"자동 밝기"</string>
     <string name="ui_az_20ec7e" formatted="false">"색인"</string>
     <string name="ui_back_83c968" formatted="false">"뒤로"</string>
-    <string name="ui_back_to_albums_ab67cd" formatted="false">"앨범으로 돌아가기"</string>
-    <string name="ui_back_to_contacts_b94d37" formatted="false">"연락처로 돌아가기"</string>
-    <string name="ui_back_to_gallery_530591" formatted="false">"갤러리로 돌아가기"</string>
-    <string name="ui_back_to_home_5b9dca" formatted="false">"홈"</string>
-    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"이전 화면으로"</string>
     <string name="ui_battery_530c1c" formatted="false">"배터리 "</string>
     <string name="ui_battery_a1c868" formatted="false">"배터리: "</string>
     <string name="ui_battery_information_unavailable_491b2a" formatted="false">"배터리: 정보를 확인할 수 없음"</string>
@@ -62,10 +50,8 @@
     <string name="ui_button_vibration_266025" formatted="false">"버튼 진동"</string>
     <string name="ui_call_4ca746" formatted="false">"전화 걸기 "</string>
     <string name="ui_call_727b37" formatted="false">"전화 걸기"</string>
-    <string name="ui_call_92ebbf" formatted="false">"전화 걸기 "</string>
     <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"이 연락처의 통화 기록"</string>
     <string name="ui_calls_822820" formatted="false">"통화"</string>
-    <string name="ui_calls_99_25bbd2" formatted="false">"통화 · 99+"</string>
     <string name="ui_calls_e305cd" formatted="false">"통화 · "</string>
     <string name="ui_camera_28dd22" formatted="false">"카메라"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"취소"</string>
@@ -79,25 +65,18 @@
     <string name="ui_check_the_details_8b876b" formatted="false">"세부 정보를 확인하세요"</string>
     <string name="ui_choose_a_function_8b0892" formatted="false">"기능 선택"</string>
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"글자 선택"</string>
-    <string name="ui_choose_a_photo_0f8271" formatted="false">"사진 선택"</string>
-    <string name="ui_choose_a_video_4f3f01" formatted="false">"동영상 선택"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"연락처에서 선택"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"홈 기능 선택"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"사진 선택"</string>
-    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Essentia에서 표시할 수 있는 데이터를 선택하세요. 접근을 거부해도 다른 기능은 계속 작동합니다."</string>
-    <string name="ui_clear_all_bc457e" formatted="false">"모두 지우기"</string>
     <string name="ui_clock_abe3a9" formatted="false">"시계"</string>
     <string name="ui_close_a3be8a" formatted="false">"닫기"</string>
-    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"명령을 인식하지 못했습니다. 예시 중 하나를 시도하세요."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"색인"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"연락처 사진 크기"</string>
     <string name="ui_contact_photos_b0f1ac" formatted="false">"연락처 사진"</string>
     <string name="ui_contacts_1afd65" formatted="false">"연락처"</string>
     <string name="ui_contacts_d7192d" formatted="false">"연락처"</string>
     <string name="ui_contacts_inaccessible_b91815" formatted="false">"연락처에 접근할 수 없음"</string>
-    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"연락처, 사진 및 마이크 접근"</string>
     <string name="ui_contacts_unavailable_49bc8f" formatted="false">"연락처를 사용할 수 없음"</string>
-    <string name="ui_continue_08ccec" formatted="false">"계속"</string>
     <string name="ui_continue_without_3108bd" formatted="false">"허용하지 않고 계속"</string>
     <string name="ui_controls_f0452e" formatted="false">"제어"</string>
     <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"선택한 이미지를 읽을 수 없습니다."</string>
@@ -126,10 +105,7 @@
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"전화를 걸기 전에 전화번호를 입력하세요."</string>
     <string name="ui_enter_international_prefix_125c95" formatted="false">"국제전화 접두사 + 입력"</string>
     <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"전화 앱에서 현지 긴급 전화번호를 입력하세요."</string>
-    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 베타"</string>
     <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"간편 홈 (기능 8개)"</string>
-    <string name="ui_ethernet_23946c" formatted="false">"이더넷"</string>
-    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"예시: 연락처, WhatsApp, 사진, 손전등, 알림, 날씨, 부재중 전화, 제어, 모든 앱. 전화 걸기 + 전화번호."</string>
     <string name="ui_extra_large_22dc66" formatted="false">"매우 크게"</string>
     <string name="ui_favorites_b6ac34" formatted="false">"즐겨찾기"</string>
     <string name="ui_finish_selection_67b8a2" formatted="false">"선택 완료 ("</string>
@@ -140,7 +116,6 @@
     <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"손전등을 사용할 수 없습니다. 다시 시도하세요."</string>
     <string name="ui_function_unavailable_2a6404" formatted="false">"기능을 사용할 수 없음"</string>
     <string name="ui_functions_458ab2" formatted="false">"기능"</string>
-    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"갤러리 변경됨 · 새로 고침"</string>
     <string name="ui_general_android_settings_8aada8" formatted="false">"Android 일반 설정"</string>
     <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"연락처 구역으로 이동"</string>
     <string name="ui_go_to_section_d7a7cc" formatted="false">", 구역으로 이동"</string>
@@ -154,19 +129,15 @@
     <string name="ui_home_buttons_b667b2" formatted="false">"홈 버튼"</string>
     <string name="ui_home_columns_b07060" formatted="false">"홈 열 수: "</string>
     <string name="ui_home_columns_c6ec13" formatted="false">"홈 열 수"</string>
-    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"홈은 스크롤되지 않습니다. 공간이 부족한 기능은 기타 기능에 있습니다. 먼저 표시할 버튼을 선택하고 정렬하세요. 빠른 연락처는 남은 공간을 사용하며 연락처와 기타 기능에서 언제든 이용할 수 있습니다."</string>
     <string name="ui_home_functions_781a08" formatted="false">"홈 기능"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"연락처 몇 개?"</string>
-    <string name="ui_i_heard_411ea6" formatted="false">"인식한 내용: "</string>
 
     <string name="ui_incoming_96421c" formatted="false">"수신"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Uriah Shaul Mandel의 BaldPhone에서 영감을 받은 독립적인 재구현입니다. Apache 2.0. 외부 앱 라이브러리가 없습니다."</string>
     <string name="ui_internet_66c06c" formatted="false">"인터넷"</string>
     <string name="ui_item_fd1904" formatted="false">"항목"</string>
-    <string name="ui_items_37983e" formatted="false">"항목 "</string>
     <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" 개 항목을 휴지통으로 이동합니다. 남아 있는 동안 복원할 수 있습니다."</string>
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" 개 항목이 영구 삭제됩니다. 복원할 수 없습니다."</string>
-    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" 개 항목이 아직 남아 있으면 갤러리로 돌아갑니다."</string>
     <string name="ui_keep_08be33" formatted="false">"유지"</string>
     <string name="ui_large_0b6d3b" formatted="false">"크게"</string>
     <string name="ui_large_4e81c7" formatted="false">"크게"</string>
@@ -183,12 +154,10 @@
     <string name="ui_loading_contact_bfb5bb" formatted="false">"연락처 불러오는 중…"</string>
     <string name="ui_loading_contacts_f64c15" formatted="false">"연락처 불러오는 중…"</string>
     <string name="ui_loading_photo_a3490d" formatted="false">"사진 불러오는 중…"</string>
-    <string name="ui_low_198ad9" formatted="false">" 낮음"</string>
     <string name="ui_low_68a8af" formatted="false">", 배터리 부족"</string>
     <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · 배터리 부족, 충전기를 연결하세요"</string>
     <string name="ui_manage_60bf39" formatted="false">"관리"</string>
     <string name="ui_manage_contacts_9e0313" formatted="false">"연락처 관리"</string>
-    <string name="ui_manage_photo_access_cee304" formatted="false">"사진 접근 관리"</string>
     <string name="ui_maps_d85c4d" formatted="false">"지도"</string>
     <string name="ui_media_82dabd" formatted="false">"미디어"</string>
     <string name="ui_messages_1e554f" formatted="false">"메시지"</string>
@@ -197,17 +166,11 @@
     <string name="ui_missed_b558b2" formatted="false">"부재중"</string>
     <string name="ui_missed_calls_2d9a91" formatted="false">", 부재중 전화"</string>
     <string name="ui_missed_calls_d578d2" formatted="false">"부재중 전화"</string>
-    <string name="ui_mobile_b1d702" formatted="false">"모바일 네트워크"</string>
-    <string name="ui_mobile_data_cd32d0" formatted="false">"모바일 데이터"</string>
     <string name="ui_more_functions_13a8b4" formatted="false">"더 많은 기능"</string>
-    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"기타 기능 · 알림"</string>
     <string name="ui_move_down_ed83b6" formatted="false">"아래로 이동"</string>
-    <string name="ui_move_to_trash_0ff368" formatted="false">"휴지통으로 이동"</string>
     <string name="ui_move_to_trash_c2aa83" formatted="false">"휴지통으로 이동할까요?"</string>
     <string name="ui_move_up_c3c3af" formatted="false">"위로 이동"</string>
     <string name="ui_name_13030d" formatted="false">"이름"</string>
-    <string name="ui_network_ddb12c" formatted="false">"네트워크 ?"</string>
-    <string name="ui_network_e82f8a" formatted="false">"네트워크"</string>
     <string name="ui_new_contact_312b98" formatted="false">"새 연락처"</string>
     <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"새 사진 선택됨 · 변경"</string>
     <string name="ui_newest_first_a56cf1" formatted="false">"최신순"</string>
@@ -215,17 +178,12 @@
     <string name="ui_next_5d6a4e" formatted="false">"다음"</string>
     <string name="ui_next_5f6405" formatted="false">"다음"</string>
     <string name="ui_next_page_9c8c33" formatted="false">"다음 페이지"</string>
-    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"휴지통에 접근할 수 있는 항목이 없습니다."</string>
-    <string name="ui_no_albums_found_cbd07b" formatted="false">"앨범 없음"</string>
     <string name="ui_no_apps_found_987d1c" formatted="false">"앱을 찾을 수 없음"</string>
     <string name="ui_no_calls_5a9069" formatted="false">"통화 없음"</string>
-    <string name="ui_no_command_recognized_4b87d7" formatted="false">"명령을 인식하지 못했습니다."</string>
     <string name="ui_no_contacts_77e1f6" formatted="false">", 연락처 없음"</string>
     <string name="ui_no_contacts_found_6b7323" formatted="false">"연락처 없음"</string>
     <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"검색과 일치하는 연락처가 없습니다."</string>
     <string name="ui_no_items_0afbcf" formatted="false">"항목 없음"</string>
-    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"이 앨범에 항목이 없습니다."</string>
-    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"일치하는 연락처가 없습니다."</string>
     <string name="ui_no_missed_calls_5bddbf" formatted="false">"부재중 전화 없음"</string>
     <string name="ui_no_notifications_to_display_b5b903" formatted="false">"알림이 없습니다."</string>
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"여러 연락처가 공유하는 번호가 없습니다."</string>
@@ -233,15 +191,12 @@
     <string name="ui_none_34bd5b" formatted="false">"없음"</string>
 
     <string name="ui_notification_2def34" formatted="false">"알림"</string>
-    <string name="ui_notification_settings_270283" formatted="false">"알림 설정"</string>
     <string name="ui_notifications_4d0418" formatted="false">"알림"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" 개의 확인할 알림"</string>
     <string name="ui_notifications_to_review_b801a1" formatted="false">", 확인할 알림"</string>
     <string name="ui_number_on_home_58d60a" formatted="false">"홈 표시 개수: "</string>
     <string name="ui_number_unavailable_8285b7" formatted="false">"번호를 사용할 수 없음"</string>
-    <string name="ui_of_1c7910" formatted="false">" / "</string>
     <string name="ui_off_7cb66d" formatted="false">"꺼짐"</string>
-    <string name="ui_offline_e01fa7" formatted="false">"오프라인"</string>
     <string name="ui_ok_1896db" formatted="false">"확인"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"오래된 순"</string>
 
@@ -258,9 +213,7 @@
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"작업에 실패했습니다. 다시 시도하세요."</string>
     <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"작업에 실패했습니다. 다시 시도하거나 권한을 확인하세요."</string>
     <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"이 항목에서는 작업이 허용되지 않습니다."</string>
-    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"선택 사항: 근접 센서가 장애물과 반복 터치를 감지하면 홈 화면에서만 잠시 터치를 차단합니다."</string>
     <string name="ui_other_2cfd1e" formatted="false">"기타"</string>
-    <string name="ui_other_content_e8e6dc" formatted="false">"기타 콘텐츠"</string>
     <string name="ui_other_ef204e" formatted="false">"기타"</string>
     <string name="ui_other_fields_android_editor_548d8f" formatted="false">"기타 항목 · Android 편집기"</string>
     <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" 다른 기능은 계속 사용할 수 있습니다."</string>
@@ -268,8 +221,7 @@
     <string name="ui_other_number_optional_5d2082" formatted="false">"다른 번호 (선택 사항)"</string>
     <string name="ui_other_numbers_71e379" formatted="false">"다른 번호"</string>
     <string name="ui_outgoing_04fc33" formatted="false">"발신"</string>
-    <string name="ui_page_10a28b" formatted="false">"페이지 "</string>
-    <string name="ui_page_1_c61d2d" formatted="false">"1페이지"</string>
+    <string name="ess_page_position">"페이지 %1$d / %2$d"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"권한이 거부되었습니다. 연락처는 변경되지 않았습니다."</string>
     <string name="ui_phone_398dc6" formatted="false">"전화"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"전화번호"</string>
@@ -279,26 +231,19 @@
     <string name="ui_photo_unavailable_471f3c" formatted="false">"사진을 사용할 수 없음"</string>
     <string name="ui_photo_unavailable_f33215" formatted="false">"사진을 사용할 수 없음"</string>
     <string name="ui_photos_0f5e4f" formatted="false">"사진"</string>
-    <string name="ui_photos_5cfd00" formatted="false">"사진 · "</string>
     <string name="ui_photos_and_videos_501fcb" formatted="false">"사진 및 동영상"</string>
-    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"기기의 사진 및 동영상입니다. 갤러리 접근은 선택 사항입니다."</string>
     <string name="ui_play_pause_577a66" formatted="false">"재생 / 일시정지"</string>
     <string name="ui_possible_duplicates_a0ea23" formatted="false">"중복 가능성이 있는 연락처"</string>
     <string name="ui_previous_4dfefd" formatted="false">"이전"</string>
-    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"목록에 이전 및 다음 버튼 표시"</string>
     <string name="ui_previous_c4ae4b" formatted="false">"이전"</string>
     <string name="ui_previous_page_ce4de3" formatted="false">"이전 페이지"</string>
     <string name="ui_privacy_cf0148" formatted="false">"개인정보"</string>
-    <string name="ui_processing_2133d7" formatted="false">"처리 중…"</string>
     <string name="ui_protect_home_edges_5b2c1f" formatted="false">"홈 화면 가장자리 보호"</string>
-    <string name="ui_protected_7c09ef" formatted="false">"보호됨"</string>
     <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"보호 및 접근성"</string>
     <string name="ui_quick_contacts_74b175" formatted="false">"빠른 연락처"</string>
     <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"홈의 빠른 연락처"</string>
     <string name="ui_quick_controls_68ffef" formatted="false">"빠른 설정"</string>
-    <string name="ui_ready_eb72a6" formatted="false">"준비 완료"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"최근 통화"</string>
-    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"인식에 실패했습니다. 다시 시도하거나 명령을 입력하세요."</string>
 
     <string name="ui_refresh_album_6dc843" formatted="false">"앨범 새로 고침"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"연락처 새로 고침"</string>
@@ -314,19 +259,13 @@
     <string name="ui_restore_2f4de6" formatted="false">"복원"</string>
     <string name="ui_restore_full_home_23a73c" formatted="false">"전체 홈 복원"</string>
     <string name="ui_restore_items_8b883a" formatted="false">"항목을 복원할까요?"</string>
-    <string name="ui_restore_selected_2abf4f" formatted="false">"선택 항목 복원"</string>
-    <string name="ui_restore_selected_b6512d" formatted="false">"선택 항목 복원 ("</string>
-    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"이 항목은 복원할 수 없습니다."</string>
     <string name="ui_ringtone_13951e" formatted="false">"벨소리"</string>
-    <string name="ui_ringtone_mode_48d404" formatted="false">"벨소리 모드"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"벨소리 켜짐"</string>
-    <string name="ui_rows_902e01" formatted="false">" 행"</string>
 
     <string name="ui_save_c5965d" formatted="false">"저장"</string>
     <string name="ui_save_contact_921501" formatted="false">"연락처 저장"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"저장 실패"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"바로가기 저장"</string>
-    <string name="ui_search_albums_964e1f" formatted="false">"앨범 검색"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"앱 검색"</string>
 
     <string name="ui_search_name_or_number_3ad478" formatted="false">"이름 또는 번호 검색"</string>
@@ -336,7 +275,6 @@
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"서로 다른 두 카드를 선택하세요."</string>
     <string name="ui_selected_phone_c4fc98" formatted="false">"선택한 전화번호"</string>
     <string name="ui_send_sms_76877a" formatted="false">"SMS 보내기"</string>
-    <string name="ui_service_unavailable_f52a51" formatted="false">"서비스를 사용할 수 없습니다."</string>
     <string name="ui_set_alarm_c9ffb5" formatted="false">"알람 설정"</string>
     <string name="ui_set_as_home_screen_68f796" formatted="false">"홈 화면으로 설정"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"연락처 지정 "</string>
@@ -344,36 +282,28 @@
 
     <string name="ui_settings_8f710a" formatted="false">"설정"</string>
     <string name="ui_share_525fa6" formatted="false">"공유"</string>
-    <string name="ui_share_selected_21d9a6" formatted="false">"선택 항목 공유 ("</string>
     <string name="ui_shortcut_unavailable_900611" formatted="false">"바로가기를 사용할 수 없음"</string>
     <string name="ui_show_alarms_95be32" formatted="false">"알람 표시"</string>
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"홈에 벨소리 모드 표시"</string>
-    <string name="ui_show_signal_and_connection_fec535" formatted="false">"신호 및 연결 표시"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"홈에 SOS 표시"</string>
 
-    <string name="ui_signal_118fe6" formatted="false">"신호 "</string>
-    <string name="ui_signal_b005e4" formatted="false">"신호 알 수 없음"</string>
     <string name="ui_silent_9e59d6" formatted="false">"무음"</string>
     <string name="ui_smart_touch_protection_home_75574e" formatted="false">"스마트 터치 보호 (홈)"</string>
     <string name="ui_sort_items_b26da8" formatted="false">"항목 정렬"</string>
-    <string name="ui_sort_recent_name_0128f6" formatted="false">"정렬: 최근 / 이름"</string>
     <string name="ui_sos_help_b82a5c" formatted="false">"SOS · 도움"</string>
     <string name="ui_sound_mode_1ff7ac" formatted="false">"소리 모드: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"소리 설정"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"소리 및 진동"</string>
-    <string name="ui_speak_now_b8e305" formatted="false">"지금 말하세요"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"기본"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"여기에 머무르기"</string>
     <string name="ui_system_c00416" formatted="false">"시스템"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"시스템 연락처"</string>
-    <string name="ui_system_voice_recognition_e290d4" formatted="false">"시스템 음성 인식"</string>
     <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"이름의 첫 글자를 누르세요."</string>
     <string name="ui_tap_to_change_f9652e" formatted="false">". 눌러서 변경하세요."</string>
     <string name="ui_text_size_516474" formatted="false">"글자 크기"</string>
     <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"연락처 카드가 변경되었거나 읽기 전용일 수 있습니다. 시스템 편집기를 사용하세요."</string>
     <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"파일에 접근할 수 없거나 지원하지 않는 이미지입니다."</string>
-    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"설치된 서비스가 오디오를 온라인으로 전송할 수 있습니다. Essentia는 오디오를 녹음하거나 저장하지 않습니다."</string>
     <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"사진을 아직 불러오는 중입니다."</string>
     <string name="ui_theme_6a7797" formatted="false">"테마: "</string>
     <string name="ui_theme_6ae1bc" formatted="false">"테마"</string>
@@ -393,24 +323,18 @@
     <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"통화를 보려면 Essentia의 통화 기록 읽기를 허용하세요."</string>
     <string name="ui_trash_c5f731" formatted="false">"휴지통"</string>
     <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"이 콘텐츠에는 휴지통을 사용할 수 없습니다."</string>
-    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"부여된 권한으로 볼 수 있는 휴지통 항목입니다. Android는 일부 파일만 표시하고 기간이 만료되면 삭제할 수 있습니다. 복원에는 시스템 확인이 필요합니다."</string>
-    <string name="ui_trash_recover_items_845601" formatted="false">"휴지통 · 항목 복원"</string>
     <string name="ui_trusted_people_00e246" formatted="false">"신뢰하는 사람"</string>
     <string name="ui_try_again_f36077" formatted="false">"다시 시도"</string>
     <string name="ui_turn_off_flashlight_1735ae" formatted="false">"손전등 끄기"</string>
     <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"손전등 켜기"</string>
     <string name="ui_two_columns_91e60d" formatted="false">"두 열"</string>
-    <string name="ui_type_a_command_c4ace9" formatted="false">"명령 입력"</string>
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"화면 상단을 가린 물체를 치우고 다시 시도하세요."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"알 수 없는 번호"</string>
-    <string name="ui_unnamed_db7a26" formatted="false">"이름 없음"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"매우 크게"</string>
     <string name="ui_very_large_e22f70" formatted="false">"매우 크게"</string>
     <string name="ui_vibration_5f261d" formatted="false">"진동"</string>
-    <string name="ui_videos_0fb517" formatted="false">"동영상 · "</string>
     <string name="ui_videos_bc17c1" formatted="false">"동영상"</string>
-    <string name="ui_voice_assistant_f47ec7" formatted="false">"음성 도우미"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"연락처를 불러올 때까지 기다린 후 다시 시도하세요."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"사진 불러오기 대기"</string>
 
@@ -418,7 +342,6 @@
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp에는 국제전화 국가 코드가 포함된 번호가 필요합니다."</string>
-    <string name="ui_which_contact_203c20" formatted="false">"어떤 연락처인가요?"</string>
     <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
     <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"쓰기 권한이 거부되었습니다. 시스템 편집기를 사용할 수 있습니다."</string>
     <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"항목이 휴지통에 남아 있는 동안 복원할 수 있습니다."</string>
@@ -434,17 +357,11 @@
     <string name="ess_clear_calls_confirm">모든 통화 기록을 삭제할까요?</string>
     <string name="ess_clear_notices">알림 지우기</string>
     <string name="ess_clear_notices_confirm">지울 수 있는 모든 알림을 삭제할까요?</string>
-    <string name="ess_voice_favorites">즐겨찾는 요청</string>
-    <string name="ess_add_request">요청 추가</string>
-    <string name="ess_request_name">버튼 이름</string>
-    <string name="ess_request">요청</string>
-    <string name="ess_place_assistant">어시스턴트</string>
+
     <string name="ess_place_more">더 많은 기능</string>
     <string name="ess_place_home">홈</string>
-    <string name="ess_save_request">요청 저장</string>
-    <string name="ess_search_request">웹에서 검색할까요?</string>
-    <string name="ess_manage_requests">요청 관리</string>
-    <string name="ess_remove_request">요청을 삭제할까요?</string>
+
+
     <string name="senior_icon_style" formatted="false">"아이콘 스타일"</string>
     <string name="senior_illustrated" formatted="false">"그림형"</string>
     <string name="senior_classic" formatted="false">"기본형"</string>
@@ -458,12 +375,14 @@
     <string name="senior_file_error" formatted="false">"설정 파일이 잘못되었거나 읽을 수 없습니다."</string>
     <string name="show_app_labels">앱 이름 표시</string>
     <string name="dial_suggestions" formatted="false">"번호 추천"</string>
-    <string name="dial_more">"연락처 %1$d개 더 보기"</string>
+    <plurals name="dial_more">
+        <item quantity="other">"연락처 %1$d개 더 보기"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"앨범"</string>
     <string name="gallery_options" formatted="false">"옵션"</string>
     <string name="gallery_trash_option" formatted="false">"갤러리 휴지통"</string>
-    <string name="gallery_disable_warning" formatted="false">"Essentia 휴지통의 사진과 동영상이 영구 삭제됩니다. 휴지통을 끄시겠습니까?"</string>
-    <string name="gallery_full_access" formatted="false">"휴지통을 안전하게 비우려면 Android 설정에서 사진 및 동영상에 대한 전체 접근을 허용하세요."</string>
+
+
     <string name="nav_labels">탐색 버튼 이름</string>
 
     <string name="assistant_shortcut_help">Essentia를 기본 홈 앱으로 설정하세요. 어시스턴트 앱에서 바로가기를 만들고 여기에 연결하세요.</string>
@@ -479,4 +398,8 @@
     <string name="ess_backup_restore" formatted="false">"백업 및 복원"</string>
     <string name="ess_tile_color" formatted="false">"배경색"</string>
     <string name="ess_auto_color" formatted="false">"자동"</string>
+    <string name="ess_battery_full">" · 충전 완료"</string>
+    <string name="ess_battery_plugged">" · 연결됨, 충전 중 아님"</string>
+    <string name="ess_battery_remaining">완충까지 약 %1$s</string>
+    <string name="ess_older_calls">이전 통화 불러오기</string>
 </resources>

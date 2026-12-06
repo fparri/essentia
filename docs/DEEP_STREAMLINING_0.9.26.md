@@ -1,0 +1,25 @@
+# Essentia 0.9.26 — Deep Streamlining
+
+Base: Essentia 0.9.25-LintResourceStreamlining-GitHub.zip. This is a source beta, not a compiled or tested APK. The application ID, Java 17, min SDK 26, compile/target SDK 36, AGP 8.13.0, Gradle 8.13, manifest and production signing workflow are unchanged. No app/runtime library is declared or newly introduced.
+
+## Changes and rationale
+
+- **Legacy removal:** delete RequestFavorites, associated UI, assistant mapping methods, old startup migrations and the legacy command icon mappings. Nine obsolete string keys and the unreferenced `ic_plus` drawable are removed after static reference checks. System assistant launch policy, native shortcuts, web links, people editor, duplicate contacts, call-log functions and notification diagnostics remain. Old beta preference values may remain inert until a settings restore or app-data reset; no repetitive migration has been introduced. Old request-only links are deliberately excluded from the visible Home and new backup. Previously imported native shortcuts use their existing native keys and are not removed.
+- **Gallery:** turning off trash changes only the preference, never calls a delete request and never clears tracked identifiers. Existing tracked trashed media remain reachable for restoration while Android retains them. New explicit deletion still requires confirmation. The confirmed owned journal and pending-operation removal use one checked SharedPreferences commit. The old purge result code is handled only to finish a possible previously initiated Android operation; there is no new purge action. Android or a provider may expire media; this is not a permanent archive. Commit failure is reported; physical storage or process failure cannot be certified away.
+- **Hardware/availability:** skip signal UI and monitoring on non-telephony devices; guard requests for camera flash, disable an unsupported flashlight tile instead of changing Home positions; show no service for missing active subscription; stop telephony observation when permission is absent. Mark unavailable installed-application components with the existing localized message, retaining the stored shortcut and color so reinstallation of the same component can recover it. Native shortcut role/access failures use existing safe fallback messages. No automatic deletion of Home links. Broader vendor/provider cases require device tests.
+- **Shared shortcut handling:** one deletion path for app, website and native shortcut metadata and Home order. Existing app, native-shortcut and website selection interfaces remain separate; existing icon/color machinery remains shared. No new abstraction solely to reduce line count.
+- **Home reorder:** up/down controls directly beside each row, disabled at boundaries, preserve scroll offset, persist order. Existing hold-to-activate handling is used; not a new gesture or drag-and-drop system.
+- **Backup:** include `gallery_trash` but never export journal URIs or pending state. Validate site URLs and native shortcut package/ID presence before importing; discard orphan metadata, filter stale order keys, ignore retired request and older known fields. Format remains version 1. A previously exported incomplete shortcut may now be rejected rather than silently restored; back up before updating. Existing file picker and confirmation remain.
+- **Release smoke:** optional manual GitHub workflow builds a minified/resource-shrunk release APK, checks runtime classpath and Lint, uses an ephemeral test signing key and existing UIAutomator/ADB script, checks direct reorder/undo and keeps mapping and test logs. Ordinary CI remains unchanged. This test clears only its dedicated emulator profile, never a physical phone.
+
+## Verification
+
+- 15 groups of existing pure Java tests run locally and passed.
+- Javac syntax parsing of 46 application Java sources passed; not Android symbol/type checking.
+- Static policy/resource/component/locale and new regression checks passed; 369 translatable entries, 24 locale tags (regional inheritance), no missing effective keys. No native-speaker review.
+- No new Android permissions, service, runtime dependency declaration or production signing change. Runtime resolution and final APK permissions must still be confirmed by CI.
+- Android SDK, adb and an emulator are unavailable in this environment. Full Android compilation, R8, Lint, smoke workflow execution and hardware/backup behavior have not been verified. New report is necessary for the final Lint review.
+
+## Upgrade and manual checks
+
+Apply the full source or the incremental archive from exactly 0.9.25; remove the listed retired Java/drawable files. Preserve the repository, .git, signing secrets and installed app data. Compile 0.9.26 first. On an emulator or test phone, test startup, Home reorder, native shortcuts (separate pickers), permission denial, app reinstallation, backup/restore and trash using disposable media. Do not start a system media operation immediately before upgrading. Run the separate emulator workflow on 26, 30, 36 and 37. Only move to the toolchain candidate after successful validation of this release.

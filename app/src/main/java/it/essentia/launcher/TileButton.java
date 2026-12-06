@@ -7,7 +7,7 @@ import android.widget.Button;
 /** A fixed label band and independently centered artwork, even when labels wrap. */
 final class TileButton extends Button {
     boolean tile;
-    TileButton(MainActivity a){super(a);}
+    TileButton(android.content.Context context){super(context);}
     @Override protected void onDraw(Canvas canvas){
         Drawable d=getCompoundDrawables()[1];
         if((!tile&&length()!=0)||d==null){super.onDraw(canvas);return;}

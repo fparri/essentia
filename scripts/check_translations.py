@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[1]
 res=root/'app/src/main/res'
 base=res/'values/strings.xml'
 # Supported full catalogs; English is the unqualified fallback.
-REQUIRED_LOCALES=set('it es fr pt de zh hi ar ru in ja bn ur tr ko vi pl th uk b+zh+Hant'.split())
+REQUIRED_LOCALES=set('it es fr pt de zh hi ar ru b+id ja bn ur tr ko vi pl th uk b+zh+Hant'.split())
 REGIONAL_PARENTS={'b+es+419':'es','es-rUS':'es','pt-rPT':'pt'}
 
 def catalog(path):

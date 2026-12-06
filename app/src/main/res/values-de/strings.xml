@@ -4,10 +4,8 @@
         <item quantity="one">"%1$d verpasster Anruf"</item>
         <item quantity="other">"%1$d verpasste Anrufe"</item>
     </plurals>
-    <string name="call_prefix" formatted="false">"anrufen"</string>
     <string name="confirm_tiles" formatted="false">"Vor dem Öffnen einer Funktion bestätigen"</string>
     <string name="notice_name" formatted="false">"Essentia-Benachrichtigungen"</string>
-    <string name="open_prefix" formatted="false">"öffnen"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 Sekunden"</string>
     <string name="ui_1_5_seconds_07055e" formatted="false">"1,5 Sekunden"</string>
     <string name="ui_1_second_4bd971" formatted="false">"1 Sekunde"</string>
@@ -18,7 +16,6 @@
     <string name="ui_add_a_favorite_95fd70" formatted="false">"Einen Favoriten hinzufügen"</string>
     <string name="ui_add_an_app_34a9e9" formatted="false">"Eine App hinzufügen"</string>
     <string name="ui_add_favorite_0c0618" formatted="false">"Favorit hinzufügen"</string>
-    <string name="ui_add_favorites_4b62e7" formatted="false">"Favoriten hinzufügen"</string>
     <string name="ui_add_to_favorites_b5037a" formatted="false">"Zu Favoriten hinzufügen"</string>
     <string name="ui_add_website_ea91e7" formatted="false">"Webseite hinzufügen"</string>
     <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"Anpassung nicht erlaubt"</string>
@@ -29,18 +26,14 @@
     <string name="ui_all_apps_3e2c98" formatted="false">"Alle Apps"</string>
     <string name="ui_all_f89ce8" formatted="false">"Alle"</string>
     <string name="ui_all_items_8d6302" formatted="false">"Alle Elemente"</string>
-    <string name="ui_all_items_e7a30e" formatted="false">"Alle Elemente · "</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Erlauben Sie den Kontaktzugriff vor dem Bearbeiten des Kontakts."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Erlauben Sie den Zugriff auf Ihre Kontakte."</string>
-    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Kontaktsuche erlauben"</string>
-    <string name="ui_allow_gallery_access_f42064" formatted="false">"Zugriff auf Galerie erlauben"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"Zugriff auf Mitteilungen erlauben"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Erlauben Sie den Lesezugriff auf Kontakte."</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Erlauben Sie den angeforderten Zugriff, um diese Funktion zu nutzen."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Android-Einstellungen für Bedienungshilfen"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Dynamische Android-Farben"</string>
     <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android kann Zugriff auf Nicht stören verlangen. Sie können den Modus in den Toneinstellungen des Telefons ändern."</string>
-    <string name="ui_android_settings_5fd471" formatted="false">"Android-Einstellungen"</string>
     <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">". Android führt die Anzeige zusammen, ohne die ursprünglichen Kontaktdaten zu löschen."</string>
     <string name="ui_app_unavailable_d1ace4" formatted="false">"App nicht verfügbar"</string>
     <string name="ui_appearance_2e7c5b" formatted="false">"Darstellung"</string>
@@ -49,11 +42,6 @@
     <string name="ui_automatic_brightness_11b580" formatted="false">"Automatische Helligkeit"</string>
     <string name="ui_az_20ec7e" formatted="false">"A–Z"</string>
     <string name="ui_back_83c968" formatted="false">"Zurück"</string>
-    <string name="ui_back_to_albums_ab67cd" formatted="false">"Zurück zu Alben"</string>
-    <string name="ui_back_to_contacts_b94d37" formatted="false">"Zurück zu Kontakten"</string>
-    <string name="ui_back_to_gallery_530591" formatted="false">"Zurück zur Galerie"</string>
-    <string name="ui_back_to_home_5b9dca" formatted="false">"Startseite"</string>
-    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"Zum vorherigen Bildschirm"</string>
     <string name="ui_battery_530c1c" formatted="false">"Akku "</string>
     <string name="ui_battery_a1c868" formatted="false">"Akku: "</string>
     <string name="ui_battery_information_unavailable_491b2a" formatted="false">"Akku: Informationen nicht verfügbar"</string>
@@ -63,10 +51,8 @@
     <string name="ui_button_vibration_266025" formatted="false">"Tastenvibration"</string>
     <string name="ui_call_4ca746" formatted="false">"Anrufen "</string>
     <string name="ui_call_727b37" formatted="false">"Anrufen"</string>
-    <string name="ui_call_92ebbf" formatted="false">"Anrufen "</string>
     <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"Anrufliste für diesen Kontakt"</string>
     <string name="ui_calls_822820" formatted="false">"Anrufe"</string>
-    <string name="ui_calls_99_25bbd2" formatted="false">"Anrufe · 99+"</string>
     <string name="ui_calls_e305cd" formatted="false">"Anrufe · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Kamera"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Abbrechen"</string>
@@ -80,25 +66,18 @@
     <string name="ui_check_the_details_8b876b" formatted="false">"Prüfen Sie die Angaben"</string>
     <string name="ui_choose_a_function_8b0892" formatted="false">"Funktion wählen"</string>
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"Buchstaben wählen"</string>
-    <string name="ui_choose_a_photo_0f8271" formatted="false">"Foto auswählen"</string>
-    <string name="ui_choose_a_video_4f3f01" formatted="false">"Video auswählen"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"Aus Kontakten auswählen"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"Funktionen der Startseite auswählen"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"Foto auswählen"</string>
-    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Wählen Sie, welche Daten Essentia anzeigen darf. Wenn Sie den Zugriff verweigern, funktionieren andere Funktionen weiterhin."</string>
-    <string name="ui_clear_all_bc457e" formatted="false">"Alles löschen"</string>
     <string name="ui_clock_abe3a9" formatted="false">"Uhr"</string>
     <string name="ui_close_a3be8a" formatted="false">"Schließen"</string>
-    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Befehl nicht erkannt. Versuchen Sie eines der Beispiele."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"Kontaktindex"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"Größe der Kontaktfotos"</string>
     <string name="ui_contact_photos_b0f1ac" formatted="false">"Kontaktfotos"</string>
     <string name="ui_contacts_1afd65" formatted="false">"Kontakte"</string>
     <string name="ui_contacts_d7192d" formatted="false">"Kontakte"</string>
     <string name="ui_contacts_inaccessible_b91815" formatted="false">"Kontakte nicht zugänglich"</string>
-    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"Zugriff auf Kontakte, Fotos und Mikrofon"</string>
     <string name="ui_contacts_unavailable_49bc8f" formatted="false">"Kontakte nicht verfügbar"</string>
-    <string name="ui_continue_08ccec" formatted="false">"Weiter"</string>
     <string name="ui_continue_without_3108bd" formatted="false">"Ohne Zugriff fortfahren"</string>
     <string name="ui_controls_f0452e" formatted="false">"Steuerung"</string>
     <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"Das ausgewählte Bild konnte nicht gelesen werden."</string>
@@ -127,10 +106,7 @@
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Geben Sie vor dem Anrufen eine Telefonnummer ein."</string>
     <string name="ui_enter_international_prefix_125c95" formatted="false">"Internationale Vorwahl + eingeben"</string>
     <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"Geben Sie die örtliche Notrufnummer in der Telefon-App ein."</string>
-    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 Beta"</string>
     <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"Einfache Startseite (8 Funktionen)"</string>
-    <string name="ui_ethernet_23946c" formatted="false">"Ethernet"</string>
-    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"Beispiele: Kontakte, WhatsApp, Fotos, Taschenlampe, Mitteilungen, Wetter, Verpasste Anrufe, Steuerung, Alle Apps. anrufen + Telefonnummer."</string>
     <string name="ui_extra_large_22dc66" formatted="false">"Sehr groß"</string>
     <string name="ui_favorites_b6ac34" formatted="false">"Favoriten"</string>
     <string name="ui_finish_selection_67b8a2" formatted="false">"Auswahl abschließen ("</string>
@@ -141,7 +117,6 @@
     <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"Taschenlampe nicht verfügbar. Versuchen Sie es erneut."</string>
     <string name="ui_function_unavailable_2a6404" formatted="false">"Funktion nicht verfügbar"</string>
     <string name="ui_functions_458ab2" formatted="false">"Funktionen"</string>
-    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"Galerie geändert · Aktualisieren"</string>
     <string name="ui_general_android_settings_8aada8" formatted="false">"Allgemeine Android-Einstellungen"</string>
     <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"Zu einem Kontaktabschnitt springen"</string>
     <string name="ui_go_to_section_d7a7cc" formatted="false">", zum Abschnitt springen"</string>
@@ -155,19 +130,15 @@
     <string name="ui_home_buttons_b667b2" formatted="false">"Schaltflächen der Startseite"</string>
     <string name="ui_home_columns_b07060" formatted="false">"Spalten der Startseite: "</string>
     <string name="ui_home_columns_c6ec13" formatted="false">"Spalten der Startseite"</string>
-    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"Die Startseite ist nicht scrollbar. Funktionen, die nicht hineinpassen, stehen unter Weitere Funktionen. Wählen und ordnen Sie die Schaltflächen, die zuerst erscheinen sollen. Schnellkontakte nutzen den übrigen Platz und sind immer unter Kontakte und Weitere Funktionen verfügbar."</string>
     <string name="ui_home_functions_781a08" formatted="false">"Funktionen der Startseite"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Wie viele Kontakte?"</string>
-    <string name="ui_i_heard_411ea6" formatted="false">"Ich habe gehört: "</string>
 
     <string name="ui_incoming_96421c" formatted="false">"Eingehend"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Unabhängige Neuimplementierung, inspiriert von BaldPhone von Uriah Shaul Mandel. Apache 2.0. Keine externen App-Bibliotheken."</string>
     <string name="ui_internet_66c06c" formatted="false">"Internet"</string>
     <string name="ui_item_fd1904" formatted="false">"Element"</string>
-    <string name="ui_items_37983e" formatted="false">"Elemente "</string>
     <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" Elemente werden in den Papierkorb verschoben und können wiederhergestellt werden, solange sie verfügbar sind."</string>
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" Elemente werden endgültig gelöscht. Sie können sie nicht wiederherstellen."</string>
-    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" Elemente werden in die Galerie zurückverschoben, sofern sie noch verfügbar sind."</string>
     <string name="ui_keep_08be33" formatted="false">"Behalten"</string>
     <string name="ui_large_0b6d3b" formatted="false">"Groß"</string>
     <string name="ui_large_4e81c7" formatted="false">"Groß"</string>
@@ -184,12 +155,10 @@
     <string name="ui_loading_contact_bfb5bb" formatted="false">"Kontakt wird geladen…"</string>
     <string name="ui_loading_contacts_f64c15" formatted="false">"Kontakte werden geladen…"</string>
     <string name="ui_loading_photo_a3490d" formatted="false">"Foto wird geladen…"</string>
-    <string name="ui_low_198ad9" formatted="false">" Niedrig"</string>
     <string name="ui_low_68a8af" formatted="false">", niedrig"</string>
     <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · Niedrig, Ladegerät anschließen"</string>
     <string name="ui_manage_60bf39" formatted="false">"Verwalten"</string>
     <string name="ui_manage_contacts_9e0313" formatted="false">"Kontakte verwalten"</string>
-    <string name="ui_manage_photo_access_cee304" formatted="false">"Fotozugriff verwalten"</string>
     <string name="ui_maps_d85c4d" formatted="false">"Karten"</string>
     <string name="ui_media_82dabd" formatted="false">"Medien"</string>
     <string name="ui_messages_1e554f" formatted="false">"Nachrichten"</string>
@@ -198,17 +167,11 @@
     <string name="ui_missed_b558b2" formatted="false">"Verpasst"</string>
     <string name="ui_missed_calls_2d9a91" formatted="false">", verpasste Anrufe"</string>
     <string name="ui_missed_calls_d578d2" formatted="false">"Verpasste Anrufe"</string>
-    <string name="ui_mobile_b1d702" formatted="false">"Mobilfunk"</string>
-    <string name="ui_mobile_data_cd32d0" formatted="false">"Mobile Daten"</string>
     <string name="ui_more_functions_13a8b4" formatted="false">"Weitere Funktionen"</string>
-    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"Weitere Funktionen · Hinweise"</string>
     <string name="ui_move_down_ed83b6" formatted="false">"Nach unten verschieben"</string>
-    <string name="ui_move_to_trash_0ff368" formatted="false">"In Papierkorb verschieben"</string>
     <string name="ui_move_to_trash_c2aa83" formatted="false">"In Papierkorb verschieben?"</string>
     <string name="ui_move_up_c3c3af" formatted="false">"Nach oben verschieben"</string>
     <string name="ui_name_13030d" formatted="false">"Vorname"</string>
-    <string name="ui_network_ddb12c" formatted="false">"Netz ?"</string>
-    <string name="ui_network_e82f8a" formatted="false">"Netz"</string>
     <string name="ui_new_contact_312b98" formatted="false">"Neuer Kontakt"</string>
     <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"Neues Foto ausgewählt · Ändern"</string>
     <string name="ui_newest_first_a56cf1" formatted="false">"Neueste zuerst"</string>
@@ -216,17 +179,12 @@
     <string name="ui_next_5d6a4e" formatted="false">"Weiter"</string>
     <string name="ui_next_5f6405" formatted="false">"Weiter"</string>
     <string name="ui_next_page_9c8c33" formatted="false">"Nächste Seite"</string>
-    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"Keine zugänglichen Elemente im Papierkorb."</string>
-    <string name="ui_no_albums_found_cbd07b" formatted="false">"Keine Alben gefunden"</string>
     <string name="ui_no_apps_found_987d1c" formatted="false">"Keine Apps gefunden"</string>
     <string name="ui_no_calls_5a9069" formatted="false">"Keine Anrufe"</string>
-    <string name="ui_no_command_recognized_4b87d7" formatted="false">"Kein Befehl erkannt."</string>
     <string name="ui_no_contacts_77e1f6" formatted="false">", keine Kontakte"</string>
     <string name="ui_no_contacts_found_6b7323" formatted="false">"Keine Kontakte gefunden"</string>
     <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"Keine Kontakte entsprechen der Suche."</string>
     <string name="ui_no_items_0afbcf" formatted="false">"Keine Elemente"</string>
-    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"Keine Elemente in diesem Album."</string>
-    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"Kein passender Kontakt."</string>
     <string name="ui_no_missed_calls_5bddbf" formatted="false">"Keine verpassten Anrufe"</string>
     <string name="ui_no_notifications_to_display_b5b903" formatted="false">"Keine Mitteilungen."</string>
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Keine Nummer wird von mehreren Kontakten verwendet."</string>
@@ -234,15 +192,12 @@
     <string name="ui_none_34bd5b" formatted="false">"Keine"</string>
 
     <string name="ui_notification_2def34" formatted="false">"Benachrichtigung"</string>
-    <string name="ui_notification_settings_270283" formatted="false">"Benachrichtigungseinstellungen"</string>
     <string name="ui_notifications_4d0418" formatted="false">"Mitteilungen"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" Benachrichtigungen zum Prüfen"</string>
     <string name="ui_notifications_to_review_b801a1" formatted="false">", Benachrichtigungen zum Prüfen"</string>
     <string name="ui_number_on_home_58d60a" formatted="false">"Anzahl auf der Startseite: "</string>
     <string name="ui_number_unavailable_8285b7" formatted="false">"Nummer nicht verfügbar"</string>
-    <string name="ui_of_1c7910" formatted="false">" von "</string>
     <string name="ui_off_7cb66d" formatted="false">"Aus"</string>
-    <string name="ui_offline_e01fa7" formatted="false">"Offline"</string>
     <string name="ui_ok_1896db" formatted="false">"OK"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Älteste zuerst"</string>
 
@@ -259,9 +214,7 @@
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Vorgang fehlgeschlagen. Versuchen Sie es erneut."</string>
     <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"Vorgang fehlgeschlagen. Versuchen Sie es erneut oder prüfen Sie die Berechtigungen."</string>
     <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"Vorgang für diese Elemente nicht erlaubt."</string>
-    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"Optional: Erkennt der Näherungssensor ein Hindernis und wiederholte Berührungen, werden Berührungen nur auf der Startseite kurz blockiert."</string>
     <string name="ui_other_2cfd1e" formatted="false">"Andere"</string>
-    <string name="ui_other_content_e8e6dc" formatted="false">"Andere Inhalte"</string>
     <string name="ui_other_ef204e" formatted="false">"Andere"</string>
     <string name="ui_other_fields_android_editor_548d8f" formatted="false">"Weitere Felder · Android-Editor"</string>
     <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" Andere Funktionen bleiben verfügbar."</string>
@@ -269,8 +222,7 @@
     <string name="ui_other_number_optional_5d2082" formatted="false">"Weitere Nummer (optional)"</string>
     <string name="ui_other_numbers_71e379" formatted="false">"Weitere Nummern"</string>
     <string name="ui_outgoing_04fc33" formatted="false">"Ausgehend"</string>
-    <string name="ui_page_10a28b" formatted="false">"Seite "</string>
-    <string name="ui_page_1_c61d2d" formatted="false">"Seite 1"</string>
+    <string name="ess_page_position">"Seite %1$d von %2$d"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"Berechtigung verweigert. Es wurden keine Kontakte geändert."</string>
     <string name="ui_phone_398dc6" formatted="false">"Telefon"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"Telefonnummer"</string>
@@ -280,26 +232,19 @@
     <string name="ui_photo_unavailable_471f3c" formatted="false">"Foto nicht verfügbar"</string>
     <string name="ui_photo_unavailable_f33215" formatted="false">"Foto nicht verfügbar"</string>
     <string name="ui_photos_0f5e4f" formatted="false">"Fotos"</string>
-    <string name="ui_photos_5cfd00" formatted="false">"Fotos · "</string>
     <string name="ui_photos_and_videos_501fcb" formatted="false">"Fotos und Videos"</string>
-    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"Fotos und Videos auf Ihrem Gerät. Der Galeriezugriff ist optional."</string>
     <string name="ui_play_pause_577a66" formatted="false">"Wiedergabe / Pause"</string>
     <string name="ui_possible_duplicates_a0ea23" formatted="false">"Mögliche Duplikate"</string>
     <string name="ui_previous_4dfefd" formatted="false">"Zurück"</string>
-    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"Zurück- und Weiter-Schaltflächen in Listen"</string>
     <string name="ui_previous_c4ae4b" formatted="false">"Zurück"</string>
     <string name="ui_previous_page_ce4de3" formatted="false">"Vorherige Seite"</string>
     <string name="ui_privacy_cf0148" formatted="false">"Datenschutz"</string>
-    <string name="ui_processing_2133d7" formatted="false">"Wird verarbeitet…"</string>
     <string name="ui_protect_home_edges_5b2c1f" formatted="false">"Ränder der Startseite schützen"</string>
-    <string name="ui_protected_7c09ef" formatted="false">"Geschützt"</string>
     <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"Schutz und Barrierefreiheit"</string>
     <string name="ui_quick_contacts_74b175" formatted="false">"Schnellkontakte"</string>
     <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"Schnellkontakte auf der Startseite"</string>
     <string name="ui_quick_controls_68ffef" formatted="false">"Schnelleinstellungen"</string>
-    <string name="ui_ready_eb72a6" formatted="false">"Bereit"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Letzte Anrufe"</string>
-    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Erkennung fehlgeschlagen. Versuchen Sie es erneut oder geben Sie den Befehl ein."</string>
 
     <string name="ui_refresh_album_6dc843" formatted="false">"Album aktualisieren"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Kontakte aktualisieren"</string>
@@ -315,19 +260,13 @@
     <string name="ui_restore_2f4de6" formatted="false">"Wiederherstellen"</string>
     <string name="ui_restore_full_home_23a73c" formatted="false">"Vollständige Startseite wiederherstellen"</string>
     <string name="ui_restore_items_8b883a" formatted="false">"Elemente wiederherstellen?"</string>
-    <string name="ui_restore_selected_2abf4f" formatted="false">"Auswahl wiederherstellen"</string>
-    <string name="ui_restore_selected_b6512d" formatted="false">"Auswahl wiederherstellen ("</string>
-    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"Wiederherstellung für diese Elemente nicht verfügbar."</string>
     <string name="ui_ringtone_13951e" formatted="false">"Klingelton"</string>
-    <string name="ui_ringtone_mode_48d404" formatted="false">"Klingelmodus"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Klingelton an"</string>
-    <string name="ui_rows_902e01" formatted="false">" Zeilen"</string>
 
     <string name="ui_save_c5965d" formatted="false">"Speichern"</string>
     <string name="ui_save_contact_921501" formatted="false">"Kontakt speichern"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Speichern fehlgeschlagen"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Verknüpfung speichern"</string>
-    <string name="ui_search_albums_964e1f" formatted="false">"Alben suchen"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Apps suchen"</string>
 
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Name oder Nummer suchen"</string>
@@ -337,7 +276,6 @@
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Wählen Sie zwei verschiedene Einträge aus."</string>
     <string name="ui_selected_phone_c4fc98" formatted="false">"Ausgewähltes Telefon"</string>
     <string name="ui_send_sms_76877a" formatted="false">"SMS senden"</string>
-    <string name="ui_service_unavailable_f52a51" formatted="false">"Dienst nicht verfügbar."</string>
     <string name="ui_set_alarm_c9ffb5" formatted="false">"Wecker stellen"</string>
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Als Startbildschirm festlegen"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Kontakt zuweisen "</string>
@@ -345,36 +283,28 @@
 
     <string name="ui_settings_8f710a" formatted="false">"Einstellungen"</string>
     <string name="ui_share_525fa6" formatted="false">"Teilen"</string>
-    <string name="ui_share_selected_21d9a6" formatted="false">"Auswahl teilen ("</string>
     <string name="ui_shortcut_unavailable_900611" formatted="false">"Verknüpfung nicht verfügbar"</string>
     <string name="ui_show_alarms_95be32" formatted="false">"Wecker anzeigen"</string>
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Klingelmodus auf Startseite anzeigen"</string>
-    <string name="ui_show_signal_and_connection_fec535" formatted="false">"Signal und Verbindung anzeigen"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"SOS auf Startseite anzeigen"</string>
 
-    <string name="ui_signal_118fe6" formatted="false">"Signal "</string>
-    <string name="ui_signal_b005e4" formatted="false">"Signal ?"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Lautlos"</string>
     <string name="ui_smart_touch_protection_home_75574e" formatted="false">"Intelligenter Berührungsschutz (Startseite)"</string>
     <string name="ui_sort_items_b26da8" formatted="false">"Elemente sortieren"</string>
-    <string name="ui_sort_recent_name_0128f6" formatted="false">"Sortierung: aktuell / Name"</string>
     <string name="ui_sos_help_b82a5c" formatted="false">"SOS · Hilfe"</string>
     <string name="ui_sound_mode_1ff7ac" formatted="false">"Tonmodus: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"Toneinstellungen"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Töne und Vibration"</string>
-    <string name="ui_speak_now_b8e305" formatted="false">"Jetzt sprechen"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"Standard"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Hier bleiben"</string>
     <string name="ui_system_c00416" formatted="false">"System"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"Systemkontakte"</string>
-    <string name="ui_system_voice_recognition_e290d4" formatted="false">"System-Spracherkennung"</string>
     <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"Tippen Sie auf den Anfangsbuchstaben des Namens."</string>
     <string name="ui_tap_to_change_f9652e" formatted="false">". Zum Ändern antippen."</string>
     <string name="ui_text_size_516474" formatted="false">"Textgröße"</string>
     <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"Der Kontakteintrag wurde möglicherweise geändert oder ist schreibgeschützt. Verwenden Sie den Systemeditor."</string>
     <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"Die Datei ist nicht zugänglich oder kein unterstütztes Bild."</string>
-    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"Der installierte Dienst kann Audiodaten online senden. Essentia zeichnet die Audiodaten nicht auf und speichert sie nicht."</string>
     <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"Das Foto wird noch geladen."</string>
     <string name="ui_theme_6a7797" formatted="false">"Design: "</string>
     <string name="ui_theme_6ae1bc" formatted="false">"Design"</string>
@@ -394,24 +324,18 @@
     <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"Erlauben Sie Essentia zum Anzeigen von Anrufen den Lesezugriff auf die Anrufliste."</string>
     <string name="ui_trash_c5f731" formatted="false">"Papierkorb"</string>
     <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"Papierkorb für diesen Inhalt nicht verfügbar."</string>
-    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"Papierkorbelemente, die mit den erteilten Berechtigungen sichtbar sind. Android zeigt möglicherweise nur einige Dateien an und löscht sie nach Ablauf. Die Wiederherstellung erfordert eine Systembestätigung."</string>
-    <string name="ui_trash_recover_items_845601" formatted="false">"Papierkorb · Elemente wiederherstellen"</string>
     <string name="ui_trusted_people_00e246" formatted="false">"Vertrauenspersonen"</string>
     <string name="ui_try_again_f36077" formatted="false">"Erneut versuchen"</string>
     <string name="ui_turn_off_flashlight_1735ae" formatted="false">"Taschenlampe ausschalten"</string>
     <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"Taschenlampe einschalten"</string>
     <string name="ui_two_columns_91e60d" formatted="false">"Zwei Spalten"</string>
-    <string name="ui_type_a_command_c4ace9" formatted="false">"Befehl eingeben"</string>
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Decken Sie den oberen Bildschirmrand frei und versuchen Sie es erneut."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"Unbekannte Nummer"</string>
-    <string name="ui_unnamed_db7a26" formatted="false">"Ohne Namen"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"Sehr groß"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Sehr groß"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Vibration"</string>
-    <string name="ui_videos_0fb517" formatted="false">"Videos · "</string>
     <string name="ui_videos_bc17c1" formatted="false">"Videos"</string>
-    <string name="ui_voice_assistant_f47ec7" formatted="false">"Sprachassistent"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Warten Sie, bis die Kontakte geladen sind, und versuchen Sie es erneut."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Auf Foto warten"</string>
 
@@ -419,7 +343,6 @@
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp benötigt eine Nummer mit internationaler Vorwahl."</string>
-    <string name="ui_which_contact_203c20" formatted="false">"Welcher Kontakt?"</string>
     <string name="ui_wi_fi_780ff7" formatted="false">"WLAN"</string>
     <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"Schreibzugriff verweigert. Sie können den Systemeditor verwenden."</string>
     <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"Sie können das Element aus dem Papierkorb wiederherstellen, solange es verfügbar ist."</string>
@@ -435,17 +358,11 @@
     <string name="ess_clear_calls_confirm">Gesamte Anrufliste löschen?</string>
     <string name="ess_clear_notices">Benachrichtigungen löschen</string>
     <string name="ess_clear_notices_confirm">Alle löschbaren Benachrichtigungen entfernen?</string>
-    <string name="ess_voice_favorites">Favorisierte Anfragen</string>
-    <string name="ess_add_request">Anfrage hinzufügen</string>
-    <string name="ess_request_name">Name der Schaltfläche</string>
-    <string name="ess_request">Anfrage</string>
-    <string name="ess_place_assistant">Assistent</string>
+
     <string name="ess_place_more">Weitere Funktionen</string>
     <string name="ess_place_home">Startseite</string>
-    <string name="ess_save_request">Anfrage speichern</string>
-    <string name="ess_search_request">Im Internet suchen?</string>
-    <string name="ess_manage_requests">Anfragen verwalten</string>
-    <string name="ess_remove_request">Anfrage löschen?</string>
+
+
     <string name="senior_icon_style" formatted="false">"Symbolstil"</string>
     <string name="senior_illustrated" formatted="false">"Illustriert"</string>
     <string name="senior_classic" formatted="false">"Klassisch"</string>
@@ -459,12 +376,15 @@
     <string name="senior_file_error" formatted="false">"Ungültige oder unlesbare Einstellungsdatei."</string>
     <string name="show_app_labels">App-Namen anzeigen</string>
     <string name="dial_suggestions" formatted="false">"Nummernvorschläge"</string>
-    <string name="dial_more">"%1$d weitere Kontakte"</string>
+    <plurals name="dial_more">
+        <item quantity="one">"%1$d weiterer Kontakt"</item>
+        <item quantity="other">"%1$d weitere Kontakte"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"Alben"</string>
     <string name="gallery_options" formatted="false">"Optionen"</string>
     <string name="gallery_trash_option" formatted="false">"Galerie-Papierkorb"</string>
-    <string name="gallery_disable_warning" formatted="false">"Fotos und Videos im Papierkorb von Essentia werden endgültig gelöscht. Papierkorb deaktivieren?"</string>
-    <string name="gallery_full_access" formatted="false">"Erlauben Sie in den Android-Einstellungen den vollständigen Zugriff auf Fotos und Videos, um den Papierkorb sicher zu leeren."</string>
+
+
     <string name="nav_labels">Navigationsbeschriftungen</string>
 
     <string name="assistant_shortcut_help">Legen Sie Essentia als Standard-Startbildschirm fest. Erstellen Sie eine Verknüpfung in der Assistenten-App und ordnen Sie sie hier zu.</string>
@@ -480,4 +400,8 @@
     <string name="ess_backup_restore" formatted="false">"Sichern und wiederherstellen"</string>
     <string name="ess_tile_color" formatted="false">"Hintergrundfarbe"</string>
     <string name="ess_auto_color" formatted="false">"Automatisch"</string>
+    <string name="ess_battery_full">" · Vollständig geladen"</string>
+    <string name="ess_battery_plugged">" · Angeschlossen, lädt nicht"</string>
+    <string name="ess_battery_remaining">Noch ca. %1$s bis zur vollständigen Ladung</string>
+    <string name="ess_older_calls">Ältere Anrufe laden</string>
 </resources>

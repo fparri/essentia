@@ -64,7 +64,7 @@ assert "tap('Refresh report')" in smoke
 print('OK: current smoke diagnostic flow')
 
 # LocaleConfig must match actual language catalogs, including the regional overlays.
-locale_map = {'in':'id', 'b+zh+Hant':'zh-Hant', 'b+es+419':'es-419', 'es-rUS':'es-US', 'pt-rPT':'pt-PT'}
+locale_map = {'in':'id', 'b+id':'id', 'b+zh+Hant':'zh-Hant', 'b+es+419':'es-419', 'es-rUS':'es-US', 'pt-rPT':'pt-PT'}
 expected = {'en'} | {locale_map.get(f.parent.name[7:],f.parent.name[7:]) for f in (main/'res').glob('values-*/strings.xml')}
 locale_file=ET.parse(main/'res/xml/locales_config.xml').getroot()
 assert {x.get(ns+'name') for x in locale_file.findall('locale')} == expected
@@ -114,3 +114,79 @@ assert re.search(r'if\s*\(Build\.VERSION\.SDK_INT\s*>=\s*31\)\s*\{\s*try\s*\{\s*
 assert network.count('new Modern()') == 1
 assert 'Build.VERSION.SDK_INT>=31&&callback!=null' in network
 print('OK: native Back dispatcher and guarded API 31 telephony callback')
+
+# 0.9.25 resource streamlining: weak gesture ownership, trash API guards and native icon resources.
+hold=(main/'java/it/essentia/launcher/HoldPress.java').read_text()
+assert 'static java.lang.ref.WeakReference<HoldPress> owner=' in hold
+assert 'static HoldPress owner' not in hold and 'owner.clear()' in hold
+assert 'v::performClick' in hold and 'list.performItemClick(' in hold
+assert 'active.removeCallbacks(tick)' in hold
+assert not (main/'res/drawable/ic_check.xml').exists()
+gallery=(main/'java/it/essentia/launcher/GalleryModule.java').read_text()
+for method in ('private List<Item> trackedTrash()','private String mediaIdentity(Uri uri)'):
+    body=gallery.split(method,1)[1]
+    assert body.index('Build.VERSION.SDK_INT<30') < body.index('MediaStore.QUERY_ARG_MATCH_TRASHED')
+assert not (main/'res/mipmap-anydpi-v26').exists()
+icon_base=ET.parse(main/'res/mipmap-anydpi/ic_launcher_adaptive.xml').getroot()
+icon33=ET.parse(main/'res/mipmap-anydpi-v33/ic_launcher_adaptive.xml').getroot()
+assert icon_base.find('monochrome') is None
+assert icon33.find('monochrome').get(ns+'drawable')=='@drawable/ic_launcher_monochrome'
+assert all(icon_base.find(t).attrib==icon33.find(t).attrib for t in ('foreground','background'))
+assert not (main/'res/values-in').exists() and (main/'res/values-b+id/strings.xml').exists()
+for locale in ('it','fr','es','pt'):
+    catalog=ET.parse(main/f'res/values-{locale}/strings.xml').getroot()
+    assert catalog.find("plurals[@name='missed_calls_count']/item[@quantity='many']") is not None
+assert 'R.plurals.dial_more' in (main/'java/it/essentia/launcher/DialSuggestions.java').read_text()
+print('OK: weak HoldPress ownership, guarded trash queries, plurals and adaptive monochrome icon')
+
+# Deep streamlining: never delete media when disabling trash; preserve native shortcuts.
+assert not list(main.rglob('RequestFavorites.java'))
+assert not re.search(r'\bRequestFavorites\b|migration_020|migration_0911|migration_0917|migrateLegacy\(',activity)
+assert 'void disableTrash()' in gallery
+block=gallery.split('private void disableTrash()',1)[1].split('@android.annotation.TargetApi',1)[0]
+assert 'createDeleteRequest' not in block and 'remove("gallery_trash_uris")' not in block and 'putBoolean("gallery_trash",false)' in block
+assert 'private boolean finishOperation(Set<String> owned)' in gallery and 'if(!finishOperation(owned))' in gallery
+assert '"gallery_trash"' in transfer and 'Missing website URL' in transfer and 'Incomplete native shortcut' in transfer
+assert 'void removeTile(String key)' in (main/'java/it/essentia/launcher/ShortcutModule.java').read_text()
+assert 'Collections.swap(keys,index,dest)' in activity and 'restoreScrollAt(scroll)' in activity
+assert 'FEATURE_TELEPHONY' in network
+assert 'FEATURE_CAMERA_FLASH' in (main/'java/it/essentia/launcher/ControlsModule.java').read_text()
+assert ':app:assembleRelease' in (root/'.github/workflows/smoke.yml').read_text()
+print('OK: legacy removed, non-destructive trash switch, backup relationships, direct reorder and release smoke')
+
+# Keep label/icon correspondence after deleting legacy command resources.
+design=(main/'java/it/essentia/launcher/NativeDesign.java').read_text()
+assert len(re.search(r'COMMAND_LABELS=\{([^}]+)\}',design).group(1).split(','))==len(re.search(r'COMMAND_ICONS=\{([^}]+)\}',design).group(1).split(','))
+
+# Native refinement: bounded call pages and native-only hardware, without touching notification policy.
+people=(main/'java/it/essentia/launcher/PeopleModule.java').read_text()
+assert 'CALL_PAGE_SIZE=50' in people and 'CallLog.Calls.LIMIT_PARAM_KEY' in people
+assert 'CallLog.Calls.DATE+" DESC, "+CallLog.Calls._ID+" DESC"' in people
+assert 'rows.size()>=limit' in people and 'displayNumbers(contactPage(q,0,Integer.MAX_VALUE).rows)' in people
+assert 'PhoneNumberUtils::formatNumberToE164' in people
+assert 'PhoneIdentity.region(tm.getSimCountryIso(),tm.getNetworkCountryIso())' in people
+assert 'Build.VERSION.SDK_INT>=28&&b.getIntExtra(BatteryManager.EXTRA_STATUS' in activity
+assert 'dp(20),charging)' in activity
+controls=(main/'java/it/essentia/launcher/ControlsModule.java').read_text()
+assert 'CameraCharacteristics.LENS_FACING_BACK' in controls and 'flashId=rear!=null?rear:fallback' in controls
+notice=(main/'java/it/essentia/launcher/NoticeModule.java').read_text()
+assert 'Build.VERSION.SDK_INT>=30&&n.extras!=null' in notice and 'getMessagesFromBundleArray(bundles)' in notice
+assert 'NoticeService.markSeen(rows)' in notice and 'service.cancelAllNotifications()' in notice
+callbacks=(main/'java/it/essentia/launcher/DataEvents.java').read_text()
+assert re.search(r'service.registerCallback\(launcherCallback,\s*h\);\s*launcher\s*=\s*service;\s*return;',callbacks)
+assert 'launcher.unregisterCallback(launcherCallback)' in callbacks
+assert 'performHapticFeedback(android.view.HapticFeedbackConstants.REJECT)' in (main/'java/it/essentia/launcher/TouchGuard.java').read_text()
+print('OK: native battery and torch, bounded call log, notification presentation, exclusive launcher subscriptions and TouchGuard feedback')
+
+# Native efficiency regressions: keep release identity and notification policy; bounded refresh and recovery.
+assert 'homeKeySnapshot.equals(homeKeys())' in activity and '!homeDirty' in activity
+assert 'dataEvents.stop()' not in activity.split('protected void onPause()',1)[1].split('onWindowFocusChanged',1)[0]
+assert 'reportFullyDrawn()' in activity and 'addOnDrawListener' in activity
+assert 'retainedCallCount' in people and 'preserveThrough' in people and 'visibleCallIds' in people
+assert 'PhoneIdentity.Normalizer' in people
+recovery=gallery.split('private Set<String> reconcilePending',1)[1].split('private void journalError',1)[0]
+assert 'createDeleteRequest' not in recovery and '.delete(' not in recovery
+assert 'TrashIdentity.reconcileObserved' in recovery and 'getExternalVolumeNames' in recovery
+assert '2*1024*1024' in (main/'java/it/essentia/launcher/ShortcutModule.java').read_text()
+assert 'EXPECTED_APK_CERT_SHA256' in (root/'.github/workflows/android.yml').read_text()
+print('OK: Home reuse, bounded call refresh, observed trash recovery, local caches, startup timing and certificate guard')

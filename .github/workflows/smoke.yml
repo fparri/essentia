@@ -8,6 +8,11 @@ on:
         default: '36'
         type: choice
         options: ['26', '30', '36', '37']
+      target37:
+        description: Test Android 17 target behavior (candidate only)
+        required: true
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -15,12 +20,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Verify pinned Gradle wrapper
+        run: python3 scripts/verify_build_integrity.py
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
       - name: Prepare SDK and emulator
         env:
           API: ${{ inputs.api }}
@@ -31,12 +40,24 @@ jobs:
           test -n "$SDK"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "$SDK/platform-tools" >> "$GITHUB_PATH"
-          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' "system-images;android-$API;google_apis;x86_64"
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-37' 'build-tools;36.0.0' 'platform-tools' 'emulator' "system-images;android-$API;google_apis;x86_64"
           if [[ ! -e /dev/kvm ]]; then echo '::error::KVM unavailable on runner'; exit 1; fi
           sudo chmod a+rw /dev/kvm
           echo no | "$SDK/cmdline-tools/latest/bin/avdmanager" create avd --force -n essentia-ci -k "system-images;android-$API;google_apis;x86_64"
-      - name: Build debug APK
-        run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
+      - name: Build optimized release and sign with ephemeral test key
+        env:
+          TARGET37: ${{ inputs.target37 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash ./gradlew --daemon --stacktrace "-PessentiaTarget37=$TARGET37" :app:verifyNoRuntimeLibraries :app:lintRelease :app:assembleRelease
+          mkdir -p smoke-results
+          key="$RUNNER_TEMP/essentia-smoke.p12"
+          keytool -genkeypair -storetype PKCS12 -keystore "$key" -storepass smoke-test-only -keypass smoke-test-only -alias smoke -keyalg RSA -keysize 2048 -validity 30 -dname 'CN=Essentia CI test only'
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks "$key" --ks-pass pass:smoke-test-only --ks-key-alias smoke --out "$RUNNER_TEMP/essentia-smoke.apk" app/build/outputs/apk/release/app-release-unsigned.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$RUNNER_TEMP/essentia-smoke.apk"
+          rm -f "$key"
+          cp app/build/outputs/mapping/release/mapping.txt smoke-results/
       - name: Boot and run smoke test
         shell: bash
         run: |
@@ -52,11 +73,11 @@ jobs:
           done
           [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
           adb shell input keyevent 82
-          python3 scripts/smoke_device.py app/build/outputs/apk/debug/app-debug.apk
+          python3 scripts/smoke_device.py "$RUNNER_TEMP/essentia-smoke.apk"
       - name: Upload screenshots and logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Essentia-smoke-api-${{ inputs.api }}
+          name: Essentia-smoke-api-${{ inputs.api }}-target37-${{ inputs.target37 }}
           path: smoke-results/
           if-no-files-found: warn

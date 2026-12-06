@@ -36,9 +36,16 @@ final class PeopleModule {
         }catch(RuntimeException e){throw new IllegalStateException(a.getString(R.string.ui_contacts_inaccessible_b91815),e);}return new ContactPage(rows,false);
     }
     private List<Person> numbersFor(long id){List<Person> rows=new ArrayList<>();if(!canRead()||id<0)return rows;try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},"contact_id=?",new String[]{Long.toString(id)},"_id ASC",a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String n=c.getString(0),p=c.getString(1);if(p==null||p.isEmpty())continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);rows.add(row);}}return rows;}
-    private List<Person> favoriteMatches(List<Person> favorites){List<Person> matches=new ArrayList<>();if(!canRead()||favorites.isEmpty())return matches;Set<String> wanted=new HashSet<>();for(Person p:favorites)wanted.add(norm(p.number()));try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},null,null,null,a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String n=c.getString(0),p=c.getString(1);if(p==null||!wanted.contains(norm(p)))continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);matches.add(row);}}return matches;}
-    private String norm(String s){return android.telephony.PhoneNumberUtils.normalizeNumber(s);}
-    private Person withPhoto(Person p,List<Person> all){Person found=null;for(Person q:all)if(norm(q.number()).equals(norm(p.number()))&&ContactMatch.normalize(q.name()).equals(ContactMatch.normalize(p.name()))){if(found!=null&&found.id()!=q.id())return p;found=q;}if(found!=null){Person q=found;Person match=new Person(p.name(),p.number(),q.photo(),p.lookup(),q.id());match.dataId=q.dataId;match.rawId=q.rawId;return match;}return p;}
+    private List<Person> favoriteMatches(List<Person> favorites){PhoneIdentity.Normalizer numbers=normalizer();List<Person> matches=new ArrayList<>();if(!canRead()||favorites.isEmpty())return matches;Set<String> wanted=new HashSet<>();for(Person p:favorites)wanted.add(numbers.key(p.number()));try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},null,null,null,a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String n=c.getString(0),p=c.getString(1);if(p==null||!wanted.contains(numbers.key(p)))continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);matches.add(row);}}return matches;}
+    private volatile String phoneRegion="";
+    String phoneRegion(){return phoneRegion;}
+    void refreshPhoneRegion(){String region="";try{android.telephony.TelephonyManager tm=a.getSystemService(android.telephony.TelephonyManager.class);if(tm!=null)region=PhoneIdentity.region(tm.getSimCountryIso(),tm.getNetworkCountryIso());}catch(RuntimeException ignored){}phoneRegion=region;}
+    private String international(String number){return PhoneIdentity.international(number,phoneRegion,android.telephony.PhoneNumberUtils::formatNumberToE164);}
+    private String norm(String number){String canonical=international(number);return canonical!=null?canonical:PhoneIdentity.localKey(number);}
+    private PhoneIdentity.Normalizer normalizer(){return new PhoneIdentity.Normalizer(phoneRegion,android.telephony.PhoneNumberUtils::formatNumberToE164);}
+
+    private List<Person> displayNumbers(List<Person> original){PhoneIdentity.Normalizer numbers=normalizer();Map<String,Person> unique=new LinkedHashMap<>();for(Person p:original){String number=numbers.key(p.number());String key=p.id()+"\n"+(number.isEmpty()?p.number():number);Person old=unique.get(key);if(old==null||((old.photo()==null||old.photo().isEmpty())&&p.photo()!=null&&!p.photo().isEmpty()))unique.put(key,p);}return new ArrayList<>(unique.values());}
+    private Person withPhoto(Person p,List<Person> all){PhoneIdentity.Normalizer numbers=normalizer();Person found=null;for(Person q:all)if(numbers.key(q.number()).equals(numbers.key(p.number()))&&ContactMatch.normalize(q.name()).equals(ContactMatch.normalize(p.name()))){if(found!=null&&found.id()!=q.id())return p;found=q;}if(found!=null){Person q=found;Person match=new Person(p.name(),p.number(),q.photo(),p.lookup(),q.id());match.dataId=q.dataId;match.rawId=q.rawId;return match;}return p;}
     private final android.util.LruCache<String,Bitmap> photoCache=new android.util.LruCache<String,Bitmap>(2*1024*1024){@Override protected int sizeOf(String key,Bitmap b){return b.getByteCount();}};
     private long photoGeneration;
     synchronized void clearPhotos(){photoGeneration++;photoCache.evictAll();}
@@ -83,7 +90,7 @@ final class PeopleModule {
         if(!"contacts".equals(a.screen)||contactsList!=list)return;
         int token=++contactGeneration;String q=contactQuery;contactsReady=false;alphabetPositions.clear();
         list.setRows(Collections.singletonList(new NativeList.Row(a.getString(R.string.ui_loading_contacts_f64c15),a.muted,()->{})),0,0);
-        final LocaleContactIndex index=new LocaleContactIndex(a.locale());a.loadRead("contacts",()->{List<Person> rows=contactPage(q,0,Integer.MAX_VALUE).rows;index.sort(rows,Person::name);return rows;},people->{
+        final LocaleContactIndex index=new LocaleContactIndex(a.locale());a.loadRead("contacts",()->{List<Person> rows=displayNumbers(contactPage(q,0,Integer.MAX_VALUE).rows);index.sort(rows,Person::name);return rows;},people->{
             if(token!=contactGeneration||list!=contactsList)return;
             ArrayList<NativeList.Row> rows=new ArrayList<>();String last="";
             contactIndex=index;for(Person p:people){String letter=index.section(p.name());if(!letter.equals(last)){alphabetPositions.put(letter,rows.size());rows.add(new NativeList.Row(letter+"   ·   "+a.getString(R.string.ui_az_20ec7e),a.accent,this::alphabet));last=letter;}rows.add(contactRow(p,()->openDetail(p)));}
@@ -97,8 +104,8 @@ final class PeopleModule {
         final NativeList list=contactsList;final Map<String,Integer> positions=new LinkedHashMap<>(alphabetPositions);final List<String> letters=contactIndex==null?new ArrayList<>(positions.keySet()):contactIndex.labels();
         AlphabetPicker.show(a,contactSearch,letters,positions,a.getString(R.string.ui_tap_the_first_letter_of_the_name_6a57d5),a.getString(R.string.ui_no_contacts_77e1f6),letter->{Integer current=alphabetPositions.get(letter);if(contactsList==list&&contactsReady&&current!=null)list.jump(current);});
     }
-    void saveState(android.os.Bundle b){rememberLists();b.putString("contactQuery",contactQuery);b.putInt("contactFirst",contactFirst);b.putInt("contactTop",contactTop);b.putInt("favFirst",favFirst);b.putInt("favTop",favTop);b.putInt("callOffset",callOffset);b.putInt("callFirst",callFirst);b.putInt("callTop",callTop);b.putBoolean("onlyMissed",onlyMissed);}
-    void restoreState(android.os.Bundle b){contactQuery=b.getString("contactQuery","");contactFirst=b.getInt("contactFirst");contactTop=b.getInt("contactTop");favFirst=b.getInt("favFirst");favTop=b.getInt("favTop");callOffset=0;callFirst=b.getInt("callFirst");callTop=b.getInt("callTop");onlyMissed=b.getBoolean("onlyMissed");}
+    void saveState(android.os.Bundle b){rememberLists();b.putString("contactQuery",contactQuery);b.putInt("contactFirst",contactFirst);b.putInt("contactTop",contactTop);b.putInt("favFirst",favFirst);b.putInt("favTop",favTop);b.putInt("callFirst",callFirst);b.putInt("callTop",callTop);b.putBoolean("onlyMissed",onlyMissed);b.putInt("retainedCallCount",retainedCallCount);}
+    void restoreState(android.os.Bundle b){contactQuery=b.getString("contactQuery","");contactFirst=b.getInt("contactFirst");contactTop=b.getInt("contactTop");favFirst=b.getInt("favFirst");favTop=b.getInt("favTop");callFirst=b.getInt("callFirst");callTop=b.getInt("callTop");onlyMissed=b.getBoolean("onlyMissed");retainedCallCount=Math.max(CALL_PAGE_SIZE,b.getInt("retainedCallCount",CALL_PAGE_SIZE));}
     void restoreRecent(){showCalls(null,onlyMissed);}
 
     static final int CONTACT_PHOTO=220;
@@ -174,7 +181,7 @@ final class PeopleModule {
         if(!a.permissions.has(Manifest.permission.READ_CALL_LOG)){missed=-1;a.missedLabel();return;}
         a.loadRead("missed",()->{try(Cursor c=a.getContentResolver().query(CallLog.Calls.CONTENT_URI,new String[]{CallLog.Calls._ID},CallLog.Calls.TYPE+"=? AND "+CallLog.Calls.NEW+"=1",new String[]{String.valueOf(CallLog.Calls.MISSED_TYPE)},null,a.readSignal())){return c==null?-1:c.getCount();}catch(RuntimeException e){return -1;}},n->{missed=n;a.missedLabel();});
     }
-    private void detail(Person p){a.start("contact_detail",p.name());Button profile=card(p,()->{});profile.setClickable(false);profile.setFocusable(false);profile.setOnTouchListener(null);a.add(a.body,profile,14);a.primary(a.getString(R.string.ui_call_727b37),()->a.dial(p.number()));a.action(a.getString(R.string.ui_send_sms_76877a),()->a.external(new Intent(Intent.ACTION_SENDTO,Uri.fromParts("smsto",p.number(),null))));a.action(a.getString(R.string.ui_open_whatsapp_chat_b05cb2),()->{String number=norm(p.number());if(!number.startsWith("+")){a.info(a.getString(R.string.ui_whatsapp_needs_a_number_with_an_internatio_b17b5e));return;}Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/"+number.substring(1))).setPackage("com.whatsapp");if(!a.launch(i))a.external(new Intent(Intent.ACTION_VIEW,i.getData()).setPackage("com.whatsapp.w4b"));});
+    private void detail(Person p){a.start("contact_detail",p.name());Button profile=card(p,()->{});profile.setClickable(false);profile.setFocusable(false);profile.setOnTouchListener(null);a.add(a.body,profile,14);a.primary(a.getString(R.string.ui_call_727b37),()->a.dial(p.number()));a.action(a.getString(R.string.ui_send_sms_76877a),()->a.external(new Intent(Intent.ACTION_SENDTO,Uri.fromParts("smsto",p.number(),null))));a.action(a.getString(R.string.ui_open_whatsapp_chat_b05cb2),()->{String number=international(p.number());if(number==null){a.info(a.getString(R.string.ui_whatsapp_needs_a_number_with_an_internatio_b17b5e));return;}Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/"+number.substring(1))).setPackage("com.whatsapp");if(!a.launch(i))a.external(new Intent(Intent.ACTION_VIEW,i.getData()).setPackage("com.whatsapp.w4b"));});
         if(p.lookup()!=null&&p.lookup().startsWith("fav_"))a.action(a.getString(R.string.ui_remove_from_favorites_7f61db),()->{a.prefs.edit().remove(p.lookup()).apply();backToList();});else a.action(a.getString(R.string.ui_add_to_favorites_b5037a),()->{for(Person f:favorites())if(norm(f.number()).equals(norm(p.number()))){backToList();return;}addFavorite(p.name(),p.number());backToList();});
         if(p.id()>=0){a.action(a.getString(R.string.ui_edit_contact_06cfca),()->editContact(p));if(canRead())a.loadRead(()->numbersFor(p.id()),rows->{List<Person> numbers=new ArrayList<>();Set<String> used=new HashSet<>();for(Person q:rows)if(q.id()==p.id()&&used.add(norm(q.number())))numbers.add(q);if(numbers.size()>1){a.heading(a.getString(R.string.ui_other_numbers_71e379));for(Person q:numbers)if(!norm(q.number()).equals(norm(p.number())))a.action(q.number(),()->detail(q));}});}a.action(a.getString(R.string.ui_call_history_for_this_contact_6174b1),()->history(p));
     }
@@ -186,27 +193,93 @@ final class PeopleModule {
     private void choosePair(List<Person> rows){pendingPair=rows;if(!a.permit(Manifest.permission.WRITE_CONTACTS,218))return;pendingPair=null;String[] labels=rows.stream().map(p->p.name()+" · "+p.number()).toArray(String[]::new);a.dialog().setTitle(a.getString(R.string.ui_first_card_57557e)).setItems(labels,(d,i)->a.dialog().setTitle(a.getString(R.string.ui_second_card_d4b864)).setItems(labels,(dd,j)->{if(i==j){a.info(a.getString(R.string.ui_select_two_different_cards_4d2a7c));return;}Person x=rows.get(i),y=rows.get(j);a.dialog().setTitle(a.getString(R.string.ui_link_contacts_a112be)).setMessage(x.name()+" + "+y.name()+a.getString(R.string.ui_android_will_combine_the_display_without_d_b3bf78)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_link_2671bb),(ddd,w)->a.load(()->link(x,y),ok->{if(ok)duplicates();else a.info(a.getString(R.string.ui_linking_failed_contact_cards_may_have_chan_a7404c));})).show();}).show()).show();}
     private boolean link(Person x,Person y){try{if(x.rawId<0||y.rawId<0||x.rawId==y.rawId||!stillContact(x)||!stillContact(y))return false;ContentValues values=new ContentValues();values.put(ContactsContract.AggregationExceptions.TYPE,ContactsContract.AggregationExceptions.TYPE_KEEP_TOGETHER);values.put(ContactsContract.AggregationExceptions.RAW_CONTACT_ID1,x.rawId);values.put(ContactsContract.AggregationExceptions.RAW_CONTACT_ID2,y.rawId);return a.getContentResolver().update(ContactsContract.AggregationExceptions.CONTENT_URI,values,null,null)>0;}catch(RuntimeException e){return false;}}
     private boolean stillContact(Person p){try(Cursor c=a.getContentResolver().query(ContentUris.withAppendedId(ContactsContract.RawContacts.CONTENT_URI,p.rawId),new String[]{"contact_id","deleted"},null,null,null)){return c!=null&&c.moveToFirst()&&c.getLong(0)==p.id()&&c.getInt(1)==0;}}
-    private static final class CallRow{final String label,number;final boolean missed;final int type;CallRow(String l,String n,int t){label=l;number=n;type=t;missed=t==CallLog.Calls.MISSED_TYPE;}}
-    private static final class CallPage{final List<CallRow> rows;final boolean more;CallPage(List<CallRow> r,boolean m){rows=r;more=m;}}
-    private CallPage recentRows(int offset,Person person,boolean onlyMissed){List<CallRow> rows=new ArrayList<>();Set<String> numbers=new HashSet<>();if(person!=null){numbers.add(norm(person.number()));if(person.id()>=0&&canRead())for(Person p:numbersFor(person.id()))if(p.id()==person.id())numbers.add(norm(p.number()));}int skipped=0;
-        try(Cursor c=a.getContentResolver().query(CallLog.Calls.CONTENT_URI,new String[]{CallLog.Calls.NUMBER,CallLog.Calls.CACHED_NAME,CallLog.Calls.TYPE,CallLog.Calls.DATE},onlyMissed?CallLog.Calls.TYPE+"=?":null,onlyMissed?new String[]{String.valueOf(CallLog.Calls.MISSED_TYPE)}:null,CallLog.Calls.DATE+" DESC, "+CallLog.Calls._ID+" DESC",a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String number=c.getString(0),name=c.getString(1);if(person!=null&&(number==null||!numbers.contains(norm(number))))continue;if(skipped<offset){skipped++;continue;}int t=c.getInt(2);String type=t==CallLog.Calls.INCOMING_TYPE?a.getString(R.string.ui_incoming_96421c):t==CallLog.Calls.OUTGOING_TYPE?a.getString(R.string.ui_outgoing_04fc33):t==CallLog.Calls.MISSED_TYPE?a.getString(R.string.ui_missed_0b6ad3):a.getString(R.string.ui_other_2cfd1e);String when=java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT,a.locale()).format(new Date(c.getLong(3)));rows.add(new CallRow((name==null?Objects.toString(number,a.getString(R.string.ui_unknown_number_33052e)):name)+"\n"+type+" · "+when,number,t));}}return new CallPage(rows,false);}
-    private Person historyPerson;private int callOffset,callFirst,callTop;private boolean onlyMissed;private NativeList callsList;private int callGeneration;private boolean callsReady;
-    void refreshRecent(){if(callsList==null&&a.permissions.has(Manifest.permission.READ_CALL_LOG)&&("recent".equals(a.screen)||"contact_history".equals(a.screen))){showCalls(historyPerson,onlyMissed);return;}if(callsList!=null&&callsReady){callFirst=callsList.first();callTop=callsList.top();renderCalls(callsList);}}
+    private static final int CALL_PAGE_SIZE=50;
+    private static final class CallRow {
+        final long id,date;final String name,number,key,account,component;final int type,presentation;
+        CallRow(long id,long date,String name,String number,String key,int type,int presentation,String component,String account){this.id=id;this.date=date;this.name=name;this.number=number;this.key=key;this.type=type;this.presentation=presentation;this.component=component;this.account=account;}
+        boolean missed(){return type==CallLog.Calls.MISSED_TYPE;}
+    }
+    private static final class CallPage{final List<CallRow> rows;final boolean more,failed;CallPage(List<CallRow> r,boolean m,boolean f){rows=r;more=m;failed=f;}}
+    private CallPage recentRows(CallRow before,Person person,boolean onlyMissed,int limit,CallRow preserveThrough){
+        int ceiling=preserveThrough==null?limit:(int)Math.min(Integer.MAX_VALUE-1L,(long)limit+CALL_PAGE_SIZE);
+        PhoneIdentity.Normalizer identity=normalizer();
+        List<CallRow> rows=new ArrayList<>();Set<String> numbers=new HashSet<>();
+        try{
+            if(person!=null){numbers.add(identity.key(person.number()));if(person.id()>=0&&canRead())for(Person p:numbersFor(person.id()))numbers.add(identity.key(p.number()));numbers.remove("");}
+            List<String> conditions=new ArrayList<>(),args=new ArrayList<>();
+            if(onlyMissed){conditions.add(CallLog.Calls.TYPE+"=?");args.add(String.valueOf(CallLog.Calls.MISSED_TYPE));}
+            if(before!=null){conditions.add("("+CallLog.Calls.DATE+"<? OR ("+CallLog.Calls.DATE+"=? AND "+CallLog.Calls._ID+"<?))");args.add(Long.toString(before.date));args.add(Long.toString(before.date));args.add(Long.toString(before.id));}
+            Uri uri=CallLog.Calls.CONTENT_URI;
+            // Contact history needs canonical matching before limiting; stop after 51 matching rows.
+            if(person==null)uri=uri.buildUpon().appendQueryParameter(CallLog.Calls.LIMIT_PARAM_KEY,Integer.toString(ceiling+1)).build();
+            try(Cursor c=a.getContentResolver().query(uri,new String[]{CallLog.Calls._ID,CallLog.Calls.DATE,CallLog.Calls.CACHED_NAME,CallLog.Calls.NUMBER,CallLog.Calls.TYPE,CallLog.Calls.NUMBER_PRESENTATION,CallLog.Calls.PHONE_ACCOUNT_COMPONENT_NAME,CallLog.Calls.PHONE_ACCOUNT_ID},conditions.isEmpty()?null:String.join(" AND ",conditions),args.isEmpty()?null:args.toArray(new String[0]),CallLog.Calls.DATE+" DESC, "+CallLog.Calls._ID+" DESC",a.readSignal())){
+                if(c==null)return new CallPage(Collections.emptyList(),false,true);
+                while(c.moveToNext()){a.checkRead();String number=c.getString(3),key=identity.key(number);int presentation=c.getInt(5);if(person!=null&&(presentation!=CallLog.Calls.PRESENTATION_ALLOWED||!numbers.contains(key)))continue;if(rows.size()>=limit){
+                    CallRow tail=rows.get(rows.size()-1);
+                    if(preserveThrough==null||rows.size()>=ceiling||CallGrouping.atOrBefore(tail.date,tail.id,preserveThrough.date,preserveThrough.id))return new CallPage(rows,true,false);
+                }rows.add(new CallRow(c.getLong(0),c.getLong(1),c.getString(2),number,key,c.getInt(4),presentation,c.getString(6),c.getString(7)));}
+            }
+            return new CallPage(rows,false,false);
+        }catch(android.os.OperationCanceledException e){throw e;}catch(RuntimeException e){return new CallPage(Collections.emptyList(),false,true);}
+    }
+    private Person historyPerson;private int callFirst,callTop;private boolean onlyMissed;private NativeList callsList;private int callGeneration;private boolean retryAppend;private int retainedCallCount=CALL_PAGE_SIZE;private final List<Long> visibleCallIds=new ArrayList<>();private boolean callsReady,callsLoading,callsMore,callsFailed;private final List<CallRow> loadedCalls=new ArrayList<>();
+    void refreshRecent(){if(!a.permissions.has(Manifest.permission.READ_CALL_LOG))return;if(callsList==null){showCalls(historyPerson,onlyMissed);return;}callFirst=callsList.first();callTop=callsList.top();renderCalls(callsList,false);}
     void recent(){openCalls(null,false);}
     void recentMissed(){openCalls(null,true);}
     private void history(Person p){openCalls(p,false);}
-    private void openCalls(Person p,boolean filter){if(historyPerson!=p||onlyMissed!=filter){callsList=null;callOffset=callFirst=callTop=0;}historyPerson=p;onlyMissed=filter;showCalls(p,filter,true);}
+    private void openCalls(Person p,boolean filter){if(historyPerson!=p||onlyMissed!=filter){callsList=null;callFirst=callTop=0;retainedCallCount=CALL_PAGE_SIZE;}historyPerson=p;onlyMissed=filter;showCalls(p,filter,true);}
     private void showCalls(Person p,boolean filter){showCalls(p,filter,false);}
     private void showCalls(Person p,boolean filter,boolean ask){historyPerson=p;onlyMissed=filter;a.start(p==null?"recent":"contact_history",p==null?(filter?a.getString(R.string.ui_missed_calls_d578d2):a.getString(R.string.ui_recent_calls_7b4daf)):a.getString(R.string.ui_calls_e305cd)+p.name());
         if(!a.permissions.has(Manifest.permission.READ_CALL_LOG)){callsList=null;a.info(a.getString(R.string.ui_to_view_calls_allow_essentia_to_read_the_c_aa6792));if(ask)a.permit(Manifest.permission.READ_CALL_LOG,202);a.action(a.getString(R.string.ui_open_phone_5f3bbc),()->{if(p==null)a.openSystemCalls();else a.dial(p.number());});return;}
         if(p==null){LinearLayout nav=a.horizontal();a.addNav(nav,a.button(filter?a.getString(R.string.ui_all_f89ce8):a.getString(R.string.ui_missed_b558b2),a.surface,a.ink,()->openCalls(null,!filter)),0);a.addNav(nav,a.button(a.getString(R.string.ui_phone_398dc6),a.surface,a.ink,a::openSystemCalls),6);a.add(a.body,nav,6);}
         if(p==null)a.action(a.getString(R.string.ess_clear_calls),this::confirmClearCalls);
-        NativeList list=new NativeList(a,a.body);callsList=list;callsReady=false;renderCalls(list);
+        NativeList list=new NativeList(a,a.body);callsList=list;callsReady=false;loadedCalls.clear();renderCalls(list,false);
     }
-    void confirmClearCalls(){a.dialog().setTitle(a.getString(R.string.ess_clear_calls)).setMessage(a.getString(R.string.ess_clear_calls_confirm)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ess_clear_calls),(d,w)->{if(a.permit(Manifest.permission.WRITE_CALL_LOG,220)){a.load(()->a.getContentResolver().delete(CallLog.Calls.CONTENT_URI,null,null),n->{callFirst=callTop=0;refreshRecent();refreshMissed();});}}).show();}
+    void confirmClearCalls(){a.dialog().setTitle(a.getString(R.string.ess_clear_calls)).setMessage(a.getString(R.string.ess_clear_calls_confirm)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ess_clear_calls),(d,w)->{if(a.permit(Manifest.permission.WRITE_CALL_LOG,220)){a.load(()->a.getContentResolver().delete(CallLog.Calls.CONTENT_URI,null,null),n->{callFirst=callTop=0;retainedCallCount=CALL_PAGE_SIZE;loadedCalls.clear();renderCalls(callsList,false);refreshMissed();});}}).show();}
     void callsPermissionResult(){showCalls(historyPerson,onlyMissed);}
     void backFromHistory(){if(historyPerson!=null)detail(historyPerson);else show();}
-    private void renderCalls(NativeList list){boolean keep=callsReady;callsReady=false;int token=++callGeneration;Person p=historyPerson;boolean filter=onlyMissed;if(!keep)list.setRows(Collections.singletonList(new NativeList.Row(a.getString(R.string.ui_loading_calls_fac978),a.muted,()->{})),0,0);a.loadRead("recent",()->recentRows(0,p,filter),page->{if(token!=callGeneration||callsList!=list)return;ArrayList<NativeList.Row> rows=new ArrayList<>();for(CallRow row:page.rows)rows.add(new NativeList.Row(row.label,row.missed?a.danger:a.ink,()->{if(row.number!=null&&NativeLogic.validPhone(row.number))a.dial(row.number);else a.message(a.getString(R.string.ui_number_unavailable_8285b7),a.getString(R.string.ui_you_cannot_call_back_this_number_from_the_6f8c81));},()->a.highContrast()?ColorfulArt.icon(a,R.drawable.ic_recent,row.missed?a.danger:a.accent):a.getDrawable(row.missed?R.drawable.art_call_missed:row.type==CallLog.Calls.INCOMING_TYPE?R.drawable.art_call_incoming:row.type==CallLog.Calls.OUTGOING_TYPE?R.drawable.art_call_outgoing:R.drawable.art_recent).mutate(),36));if(rows.isEmpty())rows.add(new NativeList.Row(filter?a.getString(R.string.ui_no_missed_calls_5bddbf):a.getString(R.string.ui_no_calls_5a9069),a.muted,()->{}));list.setRows(rows,callFirst,callTop);callsReady=true;});}
-
-
+    private String callType(CallRow row){return a.getString(row.type==CallLog.Calls.INCOMING_TYPE?R.string.ui_incoming_96421c:row.type==CallLog.Calls.OUTGOING_TYPE?R.string.ui_outgoing_04fc33:row.missed()?R.string.ui_missed_0b6ad3:R.string.ui_other_2cfd1e);}
+    private String callName(CallRow row){if(row.presentation!=CallLog.Calls.PRESENTATION_ALLOWED)return a.getString(R.string.ui_unknown_number_33052e);return row.name==null||row.name.trim().isEmpty()?Objects.toString(row.number,a.getString(R.string.ui_unknown_number_33052e)):row.name;}
+    private boolean callable(CallRow row){return row.presentation==CallLog.Calls.PRESENTATION_ALLOWED&&NativeLogic.validPhone(row.number);}
+    private void dialCall(CallRow row){if(callable(row))a.dial(row.number);else a.message(a.getString(R.string.ui_number_unavailable_8285b7),a.getString(R.string.ui_you_cannot_call_back_this_number_from_the_6f8c81));}
+    private boolean sameGroup(CallRow x,CallRow y,java.time.ZoneId zone){return CallGrouping.same(x.key,y.key,x.type,y.type,x.date,y.date,zone,callable(x)&&callable(y),Objects.equals(x.account,y.account)&&Objects.equals(x.component,y.component));}
+    private void openGroup(List<CallRow> group){CallRow first=group.get(0);if(group.size()==1){dialCall(first);return;}java.text.DateFormat day=java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM,a.locale()),time=android.text.format.DateFormat.getTimeFormat(a);String[] details=new String[group.size()];for(int i=0;i<group.size();i++){CallRow row=group.get(i);details[i]=callType(row)+" · "+day.format(new Date(row.date))+" · "+time.format(new Date(row.date))+"\n"+callName(row)+"\n"+a.getString(R.string.ui_call_4ca746)+row.number;}a.dialog().setTitle(callName(first)).setItems(details,(d,i)->dialCall(group.get(i))).setNegativeButton(a.getString(R.string.ui_close_a3be8a),null).show();}
+    private void displayCalls(NativeList list){displayCalls(list,-1);}
+    private void displayCalls(NativeList list,long anchor){
+        visibleCallIds.clear();int anchorIndex=-1;
+        ArrayList<NativeList.Row> rows=new ArrayList<>();java.time.ZoneId zone=java.time.ZoneId.systemDefault();java.text.DateFormat day=java.text.DateFormat.getDateInstance(java.text.DateFormat.FULL,a.locale()),time=android.text.format.DateFormat.getTimeFormat(a);java.time.LocalDate lastDay=null;
+        for(int i=0;i<loadedCalls.size();){CallRow first=loadedCalls.get(i);java.time.LocalDate date=CallGrouping.day(first.date,zone);if(!date.equals(lastDay)){rows.add(new NativeList.Row(day.format(new Date(first.date)),a.muted,null));visibleCallIds.add(-1L);lastDay=date;}int end=i+1;while(end<loadedCalls.size()&&sameGroup(first,loadedCalls.get(end),zone))end++;List<CallRow> group=new ArrayList<>(loadedCalls.subList(i,end));for(CallRow member:group)if(member.id==anchor)anchorIndex=rows.size();visibleCallIds.add(first.id);String count=group.size()>1?" ("+java.text.NumberFormat.getIntegerInstance(a.locale()).format(group.size())+")":"";String label=callName(first)+count+"\n"+callType(first)+" · "+time.format(new Date(first.date));rows.add(new NativeList.Row(label,first.missed()?a.danger:a.ink,()->openGroup(group),()->a.highContrast()?ColorfulArt.icon(a,R.drawable.ic_recent,first.missed()?a.danger:a.accent):a.getDrawable(first.missed()?R.drawable.art_call_missed:first.type==CallLog.Calls.INCOMING_TYPE?R.drawable.art_call_incoming:first.type==CallLog.Calls.OUTGOING_TYPE?R.drawable.art_call_outgoing:R.drawable.art_recent).mutate(),36));i=end;}
+        if(rows.isEmpty()&&!callsLoading&&!callsFailed)rows.add(new NativeList.Row(a.getString(onlyMissed?R.string.ui_no_missed_calls_5bddbf:R.string.ui_no_calls_5a9069),a.muted,null));
+        if(callsLoading)rows.add(new NativeList.Row(a.getString(R.string.ui_loading_calls_fac978),a.muted,null));else if(callsFailed)rows.add(new NativeList.Row(a.getString(R.string.ui_operation_failed_try_again_ca1d91),a.danger,()->renderCalls(list,retryAppend)));else if(callsMore)rows.add(new NativeList.Row(a.getString(R.string.ess_older_calls),a.accent,()->renderCalls(list,true)));
+        if(anchorIndex>=0)callFirst=anchorIndex;
+        list.setRows(rows,callFirst,callTop);
+    }
+    private void renderCalls(NativeList list,boolean append){
+        if(list==null||callsList!=list||!("recent".equals(a.screen)||"contact_history".equals(a.screen)))return;
+        if(append&&callsLoading)return;
+        if(append){callFirst=list.first();callTop=list.top();}
+        CallRow before=append&&!loadedCalls.isEmpty()?loadedCalls.get(loadedCalls.size()-1):null;
+        int limit=append?CALL_PAGE_SIZE:Math.min(Integer.MAX_VALUE-1,Math.max(retainedCallCount,loadedCalls.size()));
+        CallRow preserveThrough=!append&&!loadedCalls.isEmpty()?loadedCalls.get(loadedCalls.size()-1):null;
+        callsLoading=true;callsFailed=false;callsReady=false;
+        int token=++callGeneration;
+        Person p=historyPerson;boolean filter=onlyMissed;
+        displayCalls(list);
+        a.loadRead("recent",()->recentRows(before,p,filter,limit,preserveThrough),page->{
+            if(token!=callGeneration||callsList!=list)return;
+            long anchor=-1;
+            if(!loadedCalls.isEmpty()){
+                callFirst=list.first();callTop=list.top();
+                // Keep the first visible call stable even if new rows or headers were inserted.
+                if(callFirst<visibleCallIds.size()&&callFirst>=0)anchor=visibleCallIds.get(callFirst);
+            }
+            callsLoading=false;callsFailed=page.failed;retryAppend=append;
+            if(!page.failed){
+                if(!append)loadedCalls.clear();
+                loadedCalls.addAll(page.rows);callsMore=page.more;
+                retainedCallCount=Math.max(CALL_PAGE_SIZE,loadedCalls.size());
+            }
+            callsReady=true;displayCalls(list,anchor);
+        });
+    }
 }

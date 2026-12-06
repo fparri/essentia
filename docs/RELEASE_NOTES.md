@@ -1,3 +1,51 @@
+# Essentia 0.9.29 — Native Efficiency (beta)
+
+- Event-driven Home invalidation, bounded temporary app icon cache, selective updates and conservative fallbacks.
+- Call-log refresh keeps the loaded depth and visible group where possible; bounded headroom for incoming calls.
+- Reconcile interrupted trash requests by observing MediaStore only; ambiguous access remains conservative.
+- Per-read phone normalization cache; localized time and durations; no new dependencies or permissions.
+- Verified Gradle wrapper bootstrap, pinned CI action commits, optional independent signing certificate fingerprint, full-draw timing and extended tests.
+- AGP 9.5.1, Gradle 9.6.1 and target 36 retained for this application release. Separate toolchain candidate; target 37 remains manual-test only.
+- Local checks passed; Android compile, Lint, emulator and real-device validation still required.
+
+# Essentia 0.9.28 — Native Refinement (beta)
+
+- Real battery charge status and native estimate on API 28+, shown in Quick controls; rear flash preferred with hardware fallback.
+- Visual number deduplication within an aggregated contact; native E.164 matching with conservative SIM/network country policy and WhatsApp integration.
+- Call log keyset pagination (50 entries + lookahead), daily headers, consecutive groups, original callback numbers and individual details.
+- Notification title/text fallbacks only. Native launcher events with exclusive broadcast fallback; TouchGuard feedback without new system overlays.
+- 373 translatable entries; 24 locale tags; no new permissions, runtime libraries or toolchain changes.
+- Local JVM and static checks passed; Android build, Lint, emulator and device testing remain required.
+
+# Essentia 0.9.27 — Modern Android (candidate)
+
+- Separate migration to AGP 9.5.1, Gradle 9.6.1 and compile SDK 37; Java 17 and min SDK 26 remain.
+- Default target remains 36 until compatibility tests pass. The manual smoke workflow can test target 37.
+- Java-only, no new app dependencies. Keep existing wrapper bootstrap until it can be regenerated against the verified distribution.
+- External ADB performance snapshot script; no device telemetry or system-stat resets.
+- New Lint and Android compatibility results not yet available.
+
+# Essentia 0.9.26 — Deep Streamlining (beta)
+
+- Remove legacy saved voice requests and obsolete startup migrations. System assistant and native shortcuts remain independent.
+- Trash disable is non-destructive; existing tracked media remain restorable while Android retains them. Confirmed journal changes use one checked commit.
+- Direct Home reorder buttons; common shortcut removal; unavailable application labels and hardware guards.
+- Backup includes trash preference, excludes journal, validates cross-references and ignores retired voice request fields.
+- On-demand optimized release smoke test uses a disposable key. Normal CI unchanged.
+- 369 translatable entries; 24 locales retained.
+- Toolchain unchanged; Android build and device validation pending.
+
+# Essentia 0.9.25 — Lint & Resource Streamlining (beta)
+
+- Based on the successful 0.9.24 Lint Final build (0 errors, 112 warnings). Remove 78 unused string keys across all locales and one unused drawable after reference checks. Consolidate the page description into one formatted string. 378 translatable entries, down from 457; 24 locale tags retained.
+- Replace static strong HoldPress ownership with weak ownership; preserve hold timing, cancellation and native click/item-click dispatch. Protect Android 11 trash queries at the method boundary. Preserve synchronous trash journal persistence.
+- Complete missed-call plural quantities and use native quantity resources for additional contact suggestions. Localize numeric display and page formatting. Use an explicit BCP 47 Indonesian resource qualifier; keep the existing `id` locale tag.
+- Add Android 13+ monochrome adaptive icon using the existing mark; retain the full-color icon on all supported versions. Move the API 26 base icon to unqualified anydpi. Use a standard Context constructor for programmatic tiles.
+- No new features, permissions or runtime dependencies. Version code 35; application ID, SDK, signing and optimized CI unchanged.
+- Static and pure Java checks performed locally; Android build, Lint, rendering, real-device testing and new APK measurements pending. See [LINT_AUDIT_0.9.25.md](LINT_AUDIT_0.9.25.md).
+
+---
+
 # Essentia 0.9.24 — Startup & CI Streamlining (beta)
 
 - Fix cold-start crash: initialize decor before edge-to-edge configuration and use the View's nullable insets controller after setting content; retry on window focus. Keep API 26–29 fallback.

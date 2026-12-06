@@ -267,3 +267,21 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Import the previous settings JSON; permissions, launcher role and OS-pinned shortcuts may need to be set again. Old and new application IDs cannot be updated in place.
 - Compare GitHub job timings only with similar cache conditions; check lint, runtime file report and final signed APK.
 - Commands in older test sections use the current ID; use the matching installed ID for historical builds.
+
+
+## 0.9.25 resource and Lint regression
+
+- Install signed 0.9.25 over 0.9.24; preserve settings, shortcut colors, permissions and launcher role. Verify cold start.
+- Hold-protected tiles and dialog lists: confirm a sustained touch activates once, short/moved/multi-touch gestures do not activate, and leaving a screen during a hold never triggers the old action. Test disabled controls and contact detail.
+- On API 26–29, gallery opens and trash stays unavailable. On API 30+, test move, cancel, restore and permanent deletion of disposable media, including Activity recreation.
+- Check battery label, protected slider ratios, pagination and one/multiple additional contacts; check Arabic/RTL and Indonesian per-app language selection on API 33+.
+- Confirm original full-color launcher icon and themed variant in a launcher that supports themed icons on API 33+.
+- Compare new full Lint report with the successful 0.9.24 report, retaining intentional native API and compatibility warnings.
+
+## 0.9.26 — Deep Streamlining
+
+- Export a backup from 0.9.25 first. Install 0.9.26 as a signed update; verify settings and all native shortcuts. Legacy saved text requests are intentionally excluded, not converted.
+- On a disposable image, move it to trash, disable trash, verify no deletion prompt and restore it from the gallery trash. Re-enable trash. Check cancelled operations and pending journal during Activity recreation. On API 26/29 ensure no native trash option.
+- Reorder Home tiles using arrows; verify scrolling, boundary buttons and persistence; app and shortcut pickers remain separate. Test missing/reinstalled app, native shortcut revoked, no flash and no SIM.
+- Export/import the trash setting and manual/automatic colors; old version-1 backup with obsolete keys imports only supported fields. Reject malformed or incomplete shortcut metadata. Never import pending/trash media IDs.
+- Run Android emulator smoke test on API 26, 30, 36 and 37. The script resets the test emulator profile and never uses the production signing key.

@@ -64,8 +64,4 @@ final class ExternalAssistant {
         try{Intent i=new Intent(Intent.ACTION_ASSIST);ComponentName target=realPreferred(i,a.getPackageManager().queryIntentActivities(i,PackageManager.MATCH_DEFAULT_ONLY));return target==null?null:target.getPackageName();}catch(RuntimeException e){return null;}
     }
     Intent googleAppIntent(){try{return a.getPackageManager().getLaunchIntentForPackage(AssistantLaunchPolicy.GOOGLE_ASSISTANT);}catch(RuntimeException e){return null;}}
-    boolean hasMapping(String key){return a.prefs.contains("assistant_shortcut_id:"+key);}
-    void run(String key,String question){if(hasMapping(key)){if(!a.shortcuts.launchNative(a.prefs.getString("assistant_shortcut_package:"+key,""),a.prefs.getString("assistant_shortcut_id:"+key,"")))a.shortcuts.unavailableShortcut();}else freeQuery(question);}
-    void freeQuery(String question){a.dialog().setTitle(a.getString(R.string.ui_assistant_4bd9b3)).setMessage(question).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_assistant_4bd9b3),(d,w)->open()).show();}
-    void remove(String key){a.prefs.edit().remove("assistant_shortcut_package:"+key).remove("assistant_shortcut_id:"+key).remove("assistant_shortcut_label:"+key).apply();}
 }

@@ -6,10 +6,8 @@
         <item quantity="many">"%1$d пропущенных звонков"</item>
         <item quantity="other">"Пропущенные звонки: %1$d"</item>
     </plurals>
-    <string name="call_prefix" formatted="false">"позвони"</string>
     <string name="confirm_tiles" formatted="false">"Подтверждать открытие функции"</string>
     <string name="notice_name" formatted="false">"Уведомления Essentia"</string>
-    <string name="open_prefix" formatted="false">"открой"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0,5 секунды"</string>
     <string name="ui_1_5_seconds_07055e" formatted="false">"1,5 секунды"</string>
     <string name="ui_1_second_4bd971" formatted="false">"1 секунда"</string>
@@ -20,7 +18,6 @@
     <string name="ui_add_a_favorite_95fd70" formatted="false">"Добавить избранный контакт"</string>
     <string name="ui_add_an_app_34a9e9" formatted="false">"Добавить приложение"</string>
     <string name="ui_add_favorite_0c0618" formatted="false">"Добавить в избранное"</string>
-    <string name="ui_add_favorites_4b62e7" formatted="false">"Добавить избранные контакты"</string>
     <string name="ui_add_to_favorites_b5037a" formatted="false">"Добавить в избранное"</string>
     <string name="ui_add_website_ea91e7" formatted="false">"Добавить сайт"</string>
     <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"Настройка не разрешена"</string>
@@ -31,18 +28,14 @@
     <string name="ui_all_apps_3e2c98" formatted="false">"Все приложения"</string>
     <string name="ui_all_f89ce8" formatted="false">"Все"</string>
     <string name="ui_all_items_8d6302" formatted="false">"Все элементы"</string>
-    <string name="ui_all_items_e7a30e" formatted="false">"Все элементы · "</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"Разрешите доступ к контактам перед изменением контакта."</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"Разрешите доступ к контактам."</string>
-    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"Разрешить поиск контактов"</string>
-    <string name="ui_allow_gallery_access_f42064" formatted="false">"Разрешить доступ к галерее"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"Разрешить доступ к уведомлениям"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"Разрешите чтение контактов."</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"Предоставьте запрашиваемый доступ для использования этой функции."</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"Настройки специальных возможностей Android"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"Динамические цвета Android"</string>
     <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android может потребовать доступ к режиму «Не беспокоить». Режим можно изменить в настройках звука телефона."</string>
-    <string name="ui_android_settings_5fd471" formatted="false">"Настройки Android"</string>
     <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">". Android объединит отображение, не удаляя исходные данные контактов."</string>
     <string name="ui_app_unavailable_d1ace4" formatted="false">"Приложение недоступно"</string>
     <string name="ui_appearance_2e7c5b" formatted="false">"Оформление"</string>
@@ -51,11 +44,6 @@
     <string name="ui_automatic_brightness_11b580" formatted="false">"Автоматическая яркость"</string>
     <string name="ui_az_20ec7e" formatted="false">"А–Я"</string>
     <string name="ui_back_83c968" formatted="false">"Назад"</string>
-    <string name="ui_back_to_albums_ab67cd" formatted="false">"К альбомам"</string>
-    <string name="ui_back_to_contacts_b94d37" formatted="false">"К контактам"</string>
-    <string name="ui_back_to_gallery_530591" formatted="false">"К галерее"</string>
-    <string name="ui_back_to_home_5b9dca" formatted="false">"Главная"</string>
-    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"На предыдущий экран"</string>
     <string name="ui_battery_530c1c" formatted="false">"Батарея "</string>
     <string name="ui_battery_a1c868" formatted="false">"Батарея: "</string>
     <string name="ui_battery_information_unavailable_491b2a" formatted="false">"Батарея: нет данных"</string>
@@ -65,10 +53,8 @@
     <string name="ui_button_vibration_266025" formatted="false">"Вибрация кнопок"</string>
     <string name="ui_call_4ca746" formatted="false">"Позвонить "</string>
     <string name="ui_call_727b37" formatted="false">"Позвонить"</string>
-    <string name="ui_call_92ebbf" formatted="false">"Позвонить "</string>
     <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"История звонков этого контакта"</string>
     <string name="ui_calls_822820" formatted="false">"Вызовы"</string>
-    <string name="ui_calls_99_25bbd2" formatted="false">"Звонки · 99+"</string>
     <string name="ui_calls_e305cd" formatted="false">"Звонки · "</string>
     <string name="ui_camera_28dd22" formatted="false">"Камера"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"Отмена"</string>
@@ -82,25 +68,18 @@
     <string name="ui_check_the_details_8b876b" formatted="false">"Проверьте данные"</string>
     <string name="ui_choose_a_function_8b0892" formatted="false">"Выберите функцию"</string>
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"Выберите букву"</string>
-    <string name="ui_choose_a_photo_0f8271" formatted="false">"Выбрать фото"</string>
-    <string name="ui_choose_a_video_4f3f01" formatted="false">"Выбрать видео"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"Выбрать из контактов"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"Выбрать функции главного экрана"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"Выбрать фото"</string>
-    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"Выберите, какие данные Essentia может показывать. При отказе в доступе другие функции продолжат работать."</string>
-    <string name="ui_clear_all_bc457e" formatted="false">"Очистить всё"</string>
     <string name="ui_clock_abe3a9" formatted="false">"Часы"</string>
     <string name="ui_close_a3be8a" formatted="false">"Закрыть"</string>
-    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"Команда не распознана. Попробуйте один из примеров."</string>
     <string name="ui_contact_index_374cfd" formatted="false">"А–Я"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"Размер фото контактов"</string>
     <string name="ui_contact_photos_b0f1ac" formatted="false">"Фото контактов"</string>
     <string name="ui_contacts_1afd65" formatted="false">"Контакты"</string>
     <string name="ui_contacts_d7192d" formatted="false">"Контакты"</string>
     <string name="ui_contacts_inaccessible_b91815" formatted="false">"Нет доступа к контактам"</string>
-    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"Доступ к контактам, фото и микрофону"</string>
     <string name="ui_contacts_unavailable_49bc8f" formatted="false">"Контакты недоступны"</string>
-    <string name="ui_continue_08ccec" formatted="false">"Продолжить"</string>
     <string name="ui_continue_without_3108bd" formatted="false">"Продолжить без доступа"</string>
     <string name="ui_controls_f0452e" formatted="false">"Управление"</string>
     <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"Не удалось прочитать выбранное изображение."</string>
@@ -129,10 +108,7 @@
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"Введите номер телефона перед звонком."</string>
     <string name="ui_enter_international_prefix_125c95" formatted="false">"Ввести международный префикс +"</string>
     <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"Введите местный номер экстренной службы в приложении телефона."</string>
-    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 Бета"</string>
     <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"Простой главный экран (8 функций)"</string>
-    <string name="ui_ethernet_23946c" formatted="false">"Ethernet"</string>
-    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"Примеры: Контакты, WhatsApp, Фото, Фонарик, Уведомления, Погода, Пропущенные вызовы, Управление, Все приложения. позвони + Номер телефона."</string>
     <string name="ui_extra_large_22dc66" formatted="false">"Очень крупный"</string>
     <string name="ui_favorites_b6ac34" formatted="false">"Избранное"</string>
     <string name="ui_finish_selection_67b8a2" formatted="false">"Завершить выбор ("</string>
@@ -143,7 +119,6 @@
     <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"Фонарик недоступен. Попробуйте снова."</string>
     <string name="ui_function_unavailable_2a6404" formatted="false">"Функция недоступна"</string>
     <string name="ui_functions_458ab2" formatted="false">"Функции"</string>
-    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"Галерея изменилась · Обновить"</string>
     <string name="ui_general_android_settings_8aada8" formatted="false">"Общие настройки Android"</string>
     <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"Перейти к разделу контактов"</string>
     <string name="ui_go_to_section_d7a7cc" formatted="false">", перейти к разделу"</string>
@@ -157,19 +132,15 @@
     <string name="ui_home_buttons_b667b2" formatted="false">"Кнопки главного экрана"</string>
     <string name="ui_home_columns_b07060" formatted="false">"Столбцы главного экрана: "</string>
     <string name="ui_home_columns_c6ec13" formatted="false">"Столбцы главного экрана"</string>
-    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"Главный экран не прокручивается. Не поместившиеся функции находятся в разделе «Другие функции». Выберите и упорядочьте кнопки, которые нужно показывать первыми. Быстрые контакты занимают оставшееся место и всегда доступны в контактах и других функциях."</string>
     <string name="ui_home_functions_781a08" formatted="false">"Функции главного экрана"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"Сколько контактов?"</string>
-    <string name="ui_i_heard_411ea6" formatted="false">"Распознано: "</string>
 
     <string name="ui_incoming_96421c" formatted="false">"Входящий"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"Независимая реализация, вдохновлённая BaldPhone автора Uriah Shaul Mandel. Apache 2.0. Без внешних библиотек приложения."</string>
     <string name="ui_internet_66c06c" formatted="false">"Интернет"</string>
     <string name="ui_item_fd1904" formatted="false">"Элемент"</string>
-    <string name="ui_items_37983e" formatted="false">"Элементы "</string>
     <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" — в корзину. Их можно восстановить, пока они доступны."</string>
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" — будут удалены навсегда. Восстановить их нельзя."</string>
-    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" — вернутся в галерею, если ещё доступны."</string>
     <string name="ui_keep_08be33" formatted="false">"Оставить"</string>
     <string name="ui_large_0b6d3b" formatted="false">"Большой"</string>
     <string name="ui_large_4e81c7" formatted="false">"Большой"</string>
@@ -186,12 +157,10 @@
     <string name="ui_loading_contact_bfb5bb" formatted="false">"Загрузка контакта…"</string>
     <string name="ui_loading_contacts_f64c15" formatted="false">"Загрузка контактов…"</string>
     <string name="ui_loading_photo_a3490d" formatted="false">"Загрузка фото…"</string>
-    <string name="ui_low_198ad9" formatted="false">" Низкий"</string>
     <string name="ui_low_68a8af" formatted="false">", низкий заряд"</string>
     <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · Низкий заряд, подключите зарядное устройство"</string>
     <string name="ui_manage_60bf39" formatted="false">"Управлять"</string>
     <string name="ui_manage_contacts_9e0313" formatted="false">"Управление контактами"</string>
-    <string name="ui_manage_photo_access_cee304" formatted="false">"Управление доступом к фото"</string>
     <string name="ui_maps_d85c4d" formatted="false">"Карты"</string>
     <string name="ui_media_82dabd" formatted="false">"Медиафайлы"</string>
     <string name="ui_messages_1e554f" formatted="false">"Сообщения"</string>
@@ -200,17 +169,11 @@
     <string name="ui_missed_b558b2" formatted="false">"Пропущенный"</string>
     <string name="ui_missed_calls_2d9a91" formatted="false">", пропущенные звонки"</string>
     <string name="ui_missed_calls_d578d2" formatted="false">"Пропущенные вызовы"</string>
-    <string name="ui_mobile_b1d702" formatted="false">"Мобильная сеть"</string>
-    <string name="ui_mobile_data_cd32d0" formatted="false">"Мобильные данные"</string>
     <string name="ui_more_functions_13a8b4" formatted="false">"Другие функции"</string>
-    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"Другие функции · Предупреждения"</string>
     <string name="ui_move_down_ed83b6" formatted="false">"Переместить вниз"</string>
-    <string name="ui_move_to_trash_0ff368" formatted="false">"Переместить в корзину"</string>
     <string name="ui_move_to_trash_c2aa83" formatted="false">"Переместить в корзину?"</string>
     <string name="ui_move_up_c3c3af" formatted="false">"Переместить вверх"</string>
     <string name="ui_name_13030d" formatted="false">"Имя"</string>
-    <string name="ui_network_ddb12c" formatted="false">"Сеть ?"</string>
-    <string name="ui_network_e82f8a" formatted="false">"Сеть"</string>
     <string name="ui_new_contact_312b98" formatted="false">"Новый контакт"</string>
     <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"Выбрано новое фото · Изменить"</string>
     <string name="ui_newest_first_a56cf1" formatted="false">"Сначала новые"</string>
@@ -218,17 +181,12 @@
     <string name="ui_next_5d6a4e" formatted="false">"Следующие"</string>
     <string name="ui_next_5f6405" formatted="false">"Следующие"</string>
     <string name="ui_next_page_9c8c33" formatted="false">"Следующая страница"</string>
-    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"В корзине нет доступных элементов."</string>
-    <string name="ui_no_albums_found_cbd07b" formatted="false">"Альбомы не найдены"</string>
     <string name="ui_no_apps_found_987d1c" formatted="false">"Приложения не найдены"</string>
     <string name="ui_no_calls_5a9069" formatted="false">"Нет вызовов"</string>
-    <string name="ui_no_command_recognized_4b87d7" formatted="false">"Команда не распознана."</string>
     <string name="ui_no_contacts_77e1f6" formatted="false">", нет контактов"</string>
     <string name="ui_no_contacts_found_6b7323" formatted="false">"Контакты не найдены"</string>
     <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"Нет контактов, соответствующих поиску."</string>
     <string name="ui_no_items_0afbcf" formatted="false">"Нет элементов"</string>
-    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"В этом альбоме нет элементов."</string>
-    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"Подходящий контакт не найден."</string>
     <string name="ui_no_missed_calls_5bddbf" formatted="false">"Нет пропущенных вызовов"</string>
     <string name="ui_no_notifications_to_display_b5b903" formatted="false">"Нет уведомлений."</string>
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"Нет номеров, общих для нескольких контактов."</string>
@@ -236,15 +194,12 @@
     <string name="ui_none_34bd5b" formatted="false">"Нет"</string>
 
     <string name="ui_notification_2def34" formatted="false">"Уведомление"</string>
-    <string name="ui_notification_settings_270283" formatted="false">"Настройки уведомлений"</string>
     <string name="ui_notifications_4d0418" formatted="false">"Уведомления"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" уведомлений для просмотра"</string>
     <string name="ui_notifications_to_review_b801a1" formatted="false">", уведомления для просмотра"</string>
     <string name="ui_number_on_home_58d60a" formatted="false">"Количество на главном экране: "</string>
     <string name="ui_number_unavailable_8285b7" formatted="false">"Номер недоступен"</string>
-    <string name="ui_of_1c7910" formatted="false">" из "</string>
     <string name="ui_off_7cb66d" formatted="false">"Выкл."</string>
-    <string name="ui_offline_e01fa7" formatted="false">"Нет подключения"</string>
     <string name="ui_ok_1896db" formatted="false">"ОК"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"Сначала старые"</string>
 
@@ -261,9 +216,7 @@
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"Операция не выполнена. Попробуйте снова."</string>
     <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"Операция не выполнена. Повторите попытку или проверьте разрешения."</string>
     <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"Операция для этих элементов запрещена."</string>
-    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"Необязательно: если датчик приближения обнаружит препятствие и повторные касания, касания ненадолго блокируются только на главном экране."</string>
     <string name="ui_other_2cfd1e" formatted="false">"Другие"</string>
-    <string name="ui_other_content_e8e6dc" formatted="false">"Другие материалы"</string>
     <string name="ui_other_ef204e" formatted="false">"Другие"</string>
     <string name="ui_other_fields_android_editor_548d8f" formatted="false">"Другие поля · Редактор Android"</string>
     <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" Другие функции остаются доступными."</string>
@@ -271,8 +224,7 @@
     <string name="ui_other_number_optional_5d2082" formatted="false">"Другой номер (необязательно)"</string>
     <string name="ui_other_numbers_71e379" formatted="false">"Другие номера"</string>
     <string name="ui_outgoing_04fc33" formatted="false">"Исходящий"</string>
-    <string name="ui_page_10a28b" formatted="false">"Страница "</string>
-    <string name="ui_page_1_c61d2d" formatted="false">"Страница 1"</string>
+    <string name="ess_page_position">"Страница %1$d из %2$d"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"В разрешении отказано. Контакты не изменены."</string>
     <string name="ui_phone_398dc6" formatted="false">"Телефон"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"Номер телефона"</string>
@@ -282,26 +234,19 @@
     <string name="ui_photo_unavailable_471f3c" formatted="false">"Фото недоступно"</string>
     <string name="ui_photo_unavailable_f33215" formatted="false">"Фото недоступно"</string>
     <string name="ui_photos_0f5e4f" formatted="false">"Фото"</string>
-    <string name="ui_photos_5cfd00" formatted="false">"Фото · "</string>
     <string name="ui_photos_and_videos_501fcb" formatted="false">"Фото и видео"</string>
-    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"Фото и видео на устройстве. Доступ к галерее необязателен."</string>
     <string name="ui_play_pause_577a66" formatted="false">"Воспроизвести / Пауза"</string>
     <string name="ui_possible_duplicates_a0ea23" formatted="false">"Возможные дубликаты"</string>
     <string name="ui_previous_4dfefd" formatted="false">"Предыдущие"</string>
-    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"Кнопки «Назад» и «Далее» в списках"</string>
     <string name="ui_previous_c4ae4b" formatted="false">"Предыдущие"</string>
     <string name="ui_previous_page_ce4de3" formatted="false">"Предыдущая страница"</string>
     <string name="ui_privacy_cf0148" formatted="false">"Конфиденциальность"</string>
-    <string name="ui_processing_2133d7" formatted="false">"Обработка…"</string>
     <string name="ui_protect_home_edges_5b2c1f" formatted="false">"Защищать края главного экрана"</string>
-    <string name="ui_protected_7c09ef" formatted="false">"Защищено"</string>
     <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"Защита и специальные возможности"</string>
     <string name="ui_quick_contacts_74b175" formatted="false">"Быстрые контакты"</string>
     <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"Быстрые контакты на главном экране"</string>
     <string name="ui_quick_controls_68ffef" formatted="false">"Быстрые настройки"</string>
-    <string name="ui_ready_eb72a6" formatted="false">"Готово"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"Недавние вызовы"</string>
-    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"Не удалось распознать. Попробуйте снова или введите команду."</string>
 
     <string name="ui_refresh_album_6dc843" formatted="false">"Обновить альбом"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"Обновить контакты"</string>
@@ -317,19 +262,13 @@
     <string name="ui_restore_2f4de6" formatted="false">"Восстановить"</string>
     <string name="ui_restore_full_home_23a73c" formatted="false">"Восстановить полный главный экран"</string>
     <string name="ui_restore_items_8b883a" formatted="false">"Восстановить элементы?"</string>
-    <string name="ui_restore_selected_2abf4f" formatted="false">"Восстановить выбранное"</string>
-    <string name="ui_restore_selected_b6512d" formatted="false">"Восстановить выбранное ("</string>
-    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"Восстановление этих элементов недоступно."</string>
     <string name="ui_ringtone_13951e" formatted="false">"Звонок"</string>
-    <string name="ui_ringtone_mode_48d404" formatted="false">"Режим звонка"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"Звонок включён"</string>
-    <string name="ui_rows_902e01" formatted="false">" строк"</string>
 
     <string name="ui_save_c5965d" formatted="false">"Сохранить"</string>
     <string name="ui_save_contact_921501" formatted="false">"Сохранить контакт"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"Не удалось сохранить"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"Сохранить ярлык"</string>
-    <string name="ui_search_albums_964e1f" formatted="false">"Поиск альбомов"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"Поиск приложений"</string>
 
     <string name="ui_search_name_or_number_3ad478" formatted="false">"Поиск имени или номера"</string>
@@ -339,7 +278,6 @@
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"Выберите две разные карточки."</string>
     <string name="ui_selected_phone_c4fc98" formatted="false">"Выбранный телефон"</string>
     <string name="ui_send_sms_76877a" formatted="false">"Отправить SMS"</string>
-    <string name="ui_service_unavailable_f52a51" formatted="false">"Сервис недоступен."</string>
     <string name="ui_set_alarm_c9ffb5" formatted="false">"Установить будильник"</string>
     <string name="ui_set_as_home_screen_68f796" formatted="false">"Установить как главный экран"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"Назначить контакт "</string>
@@ -347,36 +285,28 @@
 
     <string name="ui_settings_8f710a" formatted="false">"Настройки"</string>
     <string name="ui_share_525fa6" formatted="false">"Поделиться"</string>
-    <string name="ui_share_selected_21d9a6" formatted="false">"Поделиться выбранным ("</string>
     <string name="ui_shortcut_unavailable_900611" formatted="false">"Ярлык недоступен"</string>
     <string name="ui_show_alarms_95be32" formatted="false">"Показать будильники"</string>
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"Показывать режим звонка на главном экране"</string>
-    <string name="ui_show_signal_and_connection_fec535" formatted="false">"Показывать сигнал и подключение"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"Показывать SOS на главном экране"</string>
 
-    <string name="ui_signal_118fe6" formatted="false">"Сигнал "</string>
-    <string name="ui_signal_b005e4" formatted="false">"Сигнал неизвестен"</string>
     <string name="ui_silent_9e59d6" formatted="false">"Без звука"</string>
     <string name="ui_smart_touch_protection_home_75574e" formatted="false">"Умная защита от касаний (главный экран)"</string>
     <string name="ui_sort_items_b26da8" formatted="false">"Сортировать элементы"</string>
-    <string name="ui_sort_recent_name_0128f6" formatted="false">"Сортировка: недавние / имя"</string>
     <string name="ui_sos_help_b82a5c" formatted="false">"SOS · Помощь"</string>
     <string name="ui_sound_mode_1ff7ac" formatted="false">"Режим звука: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"Настройки звука"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"Звуки и вибрация"</string>
-    <string name="ui_speak_now_b8e305" formatted="false">"Говорите"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"Стандартный"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"Остаться здесь"</string>
     <string name="ui_system_c00416" formatted="false">"Системная"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"Системные контакты"</string>
-    <string name="ui_system_voice_recognition_e290d4" formatted="false">"Системное распознавание речи"</string>
     <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"Нажмите на первую букву имени."</string>
     <string name="ui_tap_to_change_f9652e" formatted="false">". Нажмите для изменения."</string>
     <string name="ui_text_size_516474" formatted="false">"Размер текста"</string>
     <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"Карточка контакта могла измениться или доступна только для чтения. Используйте системный редактор."</string>
     <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"Файл недоступен или формат изображения не поддерживается."</string>
-    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"Установленный сервис может передавать звук через Интернет. Essentia не записывает и не хранит звук."</string>
     <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"Фото ещё загружается."</string>
     <string name="ui_theme_6a7797" formatted="false">"Тема: "</string>
     <string name="ui_theme_6ae1bc" formatted="false">"Тема"</string>
@@ -396,24 +326,18 @@
     <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"Для просмотра звонков разрешите Essentia читать журнал вызовов."</string>
     <string name="ui_trash_c5f731" formatted="false">"Корзина"</string>
     <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"Корзина для этого содержимого недоступна."</string>
-    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"Элементы корзины видны в пределах предоставленных разрешений. Android может показывать только часть файлов и удалять их по истечении срока. Для восстановления требуется системное подтверждение."</string>
-    <string name="ui_trash_recover_items_845601" formatted="false">"Корзина · Восстановить элементы"</string>
     <string name="ui_trusted_people_00e246" formatted="false">"Доверенные люди"</string>
     <string name="ui_try_again_f36077" formatted="false">"Повторить"</string>
     <string name="ui_turn_off_flashlight_1735ae" formatted="false">"Выключить фонарик"</string>
     <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"Включить фонарик"</string>
     <string name="ui_two_columns_91e60d" formatted="false">"Два столбца"</string>
-    <string name="ui_type_a_command_c4ace9" formatted="false">"Введите команду"</string>
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"Освободите верхнюю часть экрана и попробуйте снова."</string>
     <string name="ui_unknown_number_33052e" formatted="false">"Неизвестный номер"</string>
-    <string name="ui_unnamed_db7a26" formatted="false">"Без имени"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"Очень большой"</string>
     <string name="ui_very_large_e22f70" formatted="false">"Очень большой"</string>
     <string name="ui_vibration_5f261d" formatted="false">"Вибрация"</string>
-    <string name="ui_videos_0fb517" formatted="false">"Видео · "</string>
     <string name="ui_videos_bc17c1" formatted="false">"Видео"</string>
-    <string name="ui_voice_assistant_f47ec7" formatted="false">"Голосовой помощник"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"Дождитесь загрузки контактов и повторите попытку."</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"Дождитесь загрузки фото"</string>
 
@@ -421,7 +345,6 @@
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"Для WhatsApp нужен номер с международным кодом."</string>
-    <string name="ui_which_contact_203c20" formatted="false">"Какой контакт?"</string>
     <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
     <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"Доступ на запись запрещён. Можно использовать системный редактор."</string>
     <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"Элемент можно восстановить из корзины, пока он доступен."</string>
@@ -437,17 +360,11 @@
     <string name="ess_clear_calls_confirm">Удалить всю историю вызовов?</string>
     <string name="ess_clear_notices">Очистить уведомления</string>
     <string name="ess_clear_notices_confirm">Удалить все доступные для удаления уведомления?</string>
-    <string name="ess_voice_favorites">Избранные запросы</string>
-    <string name="ess_add_request">Добавить запрос</string>
-    <string name="ess_request_name">Название кнопки</string>
-    <string name="ess_request">Запрос</string>
-    <string name="ess_place_assistant">Помощник</string>
+
     <string name="ess_place_more">Другие функции</string>
     <string name="ess_place_home">Главная</string>
-    <string name="ess_save_request">Сохранить запрос</string>
-    <string name="ess_search_request">Искать в интернете?</string>
-    <string name="ess_manage_requests">Управление запросами</string>
-    <string name="ess_remove_request">Удалить запрос?</string>
+
+
     <string name="senior_icon_style" formatted="false">"Стиль значков"</string>
     <string name="senior_illustrated" formatted="false">"Иллюстрированные"</string>
     <string name="senior_classic" formatted="false">"Классические"</string>
@@ -461,12 +378,17 @@
     <string name="senior_file_error" formatted="false">"Недопустимый или нечитаемый файл настроек."</string>
     <string name="show_app_labels">Показывать названия приложений</string>
     <string name="dial_suggestions" formatted="false">"Подсказки номеров"</string>
-    <string name="dial_more">"Ещё %1$d контактов"</string>
+    <plurals name="dial_more">
+        <item quantity="one">"Ещё %1$d контакт"</item>
+        <item quantity="few">"Ещё %1$d контакта"</item>
+        <item quantity="many">"Ещё %1$d контактов"</item>
+        <item quantity="other">"Ещё %1$d контактов"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"Альбомы"</string>
     <string name="gallery_options" formatted="false">"Параметры"</string>
     <string name="gallery_trash_option" formatted="false">"Корзина галереи"</string>
-    <string name="gallery_disable_warning" formatted="false">"Фото и видео в корзине Essentia будут удалены навсегда. Отключить корзину?"</string>
-    <string name="gallery_full_access" formatted="false">"Разрешите полный доступ к фото и видео в настройках Android, чтобы безопасно очистить корзину."</string>
+
+
     <string name="nav_labels">Подписи навигации</string>
 
     <string name="assistant_shortcut_help">Назначьте Essentia главным экраном по умолчанию. Создайте ярлык в приложении помощника и свяжите его здесь.</string>
@@ -482,4 +404,8 @@
     <string name="ess_backup_restore" formatted="false">"Резервное копирование и восстановление"</string>
     <string name="ess_tile_color" formatted="false">"Цвет фона"</string>
     <string name="ess_auto_color" formatted="false">"Автоматически"</string>
+    <string name="ess_battery_full">" · Полностью заряжена"</string>
+    <string name="ess_battery_plugged">" · Подключена, не заряжается"</string>
+    <string name="ess_battery_remaining">До полной зарядки около %1$s</string>
+    <string name="ess_older_calls">Загрузить более ранние вызовы</string>
 </resources>

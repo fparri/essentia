@@ -40,3 +40,8 @@ git push origin v0.9.10
 ```
 
 The publish job uses the signed artifact only and adds the APK and SHA-256 checksum to a GitHub prerelease. It requires both secrets for a tagged build. Do not reuse an already published tag. For a new application release, increase `versionName` and `versionCode`. No personal access token is needed by this workflow.
+
+
+## Independent certificate pin (0.9.29+)
+
+The two signing secrets remain unchanged. Set the optional repository **variable** `EXPECTED_APK_CERT_SHA256` (Settings > Secrets and variables > Actions > Variables) to the SHA-256 certificate fingerprint of an independently trusted, already installed/released signed Essentia APK. This is a public certificate digest, not a private key, password or APK file hash. Obtain it with `apksigner verify --print-certs Essentia-0.9.28.apk` and copy `Signer #1 certificate SHA-256 digest`. The workflow fails before upload on a mismatch. Without the variable it verifies the signature, records the fingerprint and warns that the signing identity is not independently pinned. The digest is included in `reports/apk-signing-certificate.txt`.

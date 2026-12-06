@@ -9,12 +9,16 @@
     <string name="ui_delete_digit_cbd489" formatted="false">"Apagar algarismo"</string>
     <string name="ui_call_727b37" formatted="false">"Ligar"</string>
     <string name="dial_suggestions" formatted="false">"Sugestões de números"</string>
-    <string name="dial_more">"Mais %1$d contactos"</string>
+    <plurals name="dial_more">
+        <item quantity="one">"Mais %1$d contacto"</item>
+        <item quantity="many">"Mais %1$d contactos"</item>
+        <item quantity="other">"Mais %1$d contactos"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"Álbuns"</string>
     <string name="gallery_options" formatted="false">"Opções"</string>
     <string name="gallery_trash_option" formatted="false">"Caixote do lixo da galeria"</string>
-    <string name="gallery_disable_warning" formatted="false">"As fotografias e vídeos no caixote do lixo do Essentia serão eliminados definitivamente. Desativar o caixote?"</string>
-    <string name="gallery_full_access" formatted="false">"Permita o acesso completo a fotografias e vídeos nas definições do Android para esvaziar o caixote em segurança."</string>
+
+
     <string name="notification_diagnostics">"Diagnóstico de notificações"</string>
     <string name="notification_diagnostics_help">"Relatório técnico em inglês, só de leitura. Inclui nomes de pacotes de aplicações, não o conteúdo das mensagens. Copie e partilhe apenas se desejar."</string>
     <string name="notification_diagnostics_refresh">"Atualizar relatório"</string>

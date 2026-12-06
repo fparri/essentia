@@ -10,8 +10,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:
           distribution: temurin
           java-version: '17'
@@ -26,14 +28,16 @@ jobs:
           fi
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           echo "Android SDK: $SDK"
-          if [[ ! -f "$SDK/platforms/android-36/android.jar" || ! -x "$SDK/build-tools/36.0.0/apksigner" ]]; then
+          if [[ ! -f "$SDK/platforms/android-37/android.jar" || ! -x "$SDK/build-tools/36.0.0/apksigner" ]]; then
             echo "Installing missing SDK packages"
-            "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-36' 'build-tools;36.0.0'
+            "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" 'platforms;android-37' 'build-tools;36.0.0'
           fi
-          test -f "$SDK/platforms/android-36/android.jar"
+          test -f "$SDK/platforms/android-37/android.jar"
           test -x "$SDK/build-tools/36.0.0/apksigner"
-          echo "Android SDK 36 and Build Tools 36.0.0 ready"
-      - uses: gradle/actions/setup-gradle@v4
+          echo "Android SDK 37 and Build Tools 36.0.0 ready"
+      - name: Verify pinned Gradle wrapper
+        run: python3 scripts/verify_build_integrity.py
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
       - name: Verify source policy
         run: python3 scripts/verify_project.py
       - name: Translation catalog and placeholders
@@ -75,6 +79,7 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
           KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          EXPECTED_APK_CERT_SHA256: ${{ vars.EXPECTED_APK_CERT_SHA256 }}
         run: |
           set -euo pipefail
           if [[ -z "$KEYSTORE_B64" && -z "$KS_PASS" ]]; then
@@ -112,14 +117,15 @@ jobs:
           # apksigner selects the alias automatically when there is only one signing key.
           "$signer" sign --ks "$key" --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$apk" "$release/app-release-unsigned.apk"
           unset KS_PASS
-          "$signer" verify --verbose --print-certs "$apk"
+          "$signer" verify --verbose --print-certs "$apk" | tee app/build/reports/apk-signing-certificate.txt
+          python3 scripts/verify_build_integrity.py --certificate app/build/reports/apk-signing-certificate.txt
           echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
           echo "signed=true" >> "$GITHUB_OUTPUT"
       - name: APK size and SHA-256 report
         run: python3 scripts/apk_report.py
       - name: Upload build reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Essentia-build-reports
           path: |
@@ -128,18 +134,19 @@ jobs:
             app/build/reports/lint-results-release.*
             app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
             app/build/reports/apk-permissions.txt
+            app/build/reports/apk-signing-certificate.txt
             app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: warn
       - name: Upload unsigned release APK (no signing secrets)
         if: success() && steps.sign.outputs.signed != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Essentia-unsigned
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
       - name: Upload signed release APK
         if: steps.sign.outputs.signed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Essentia-signed
           path: ${{ steps.sign.outputs.apk_path }}
@@ -151,14 +158,16 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
       - name: Check version tag
         shell: bash
         run: |
           set -euo pipefail
           expected="v$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)"
           [[ "$GITHUB_REF_NAME" == "$expected" ]] || { echo "::error::Tag must match $expected"; exit 1; }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: Essentia-signed
           path: release

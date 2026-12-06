@@ -3,10 +3,8 @@
     <plurals name="missed_calls_count">
         <item quantity="other">"สายที่ไม่ได้รับ: %1$d"</item>
     </plurals>
-    <string name="call_prefix" formatted="false">"โทร"</string>
     <string name="confirm_tiles" formatted="false">"ยืนยันก่อนเปิดฟังก์ชัน"</string>
     <string name="notice_name" formatted="false">"การแจ้งเตือนของ Essentia"</string>
-    <string name="open_prefix" formatted="false">"เปิด"</string>
     <string name="ui_0_5_seconds_c1b640" formatted="false">"0.5 วินาที"</string>
     <string name="ui_1_5_seconds_07055e" formatted="false">"1.5 วินาที"</string>
     <string name="ui_1_second_4bd971" formatted="false">"1 วินาที"</string>
@@ -17,7 +15,6 @@
     <string name="ui_add_a_favorite_95fd70" formatted="false">"เพิ่มรายชื่อโปรดหนึ่งรายชื่อ"</string>
     <string name="ui_add_an_app_34a9e9" formatted="false">"เพิ่มแอป"</string>
     <string name="ui_add_favorite_0c0618" formatted="false">"เพิ่มรายการโปรด"</string>
-    <string name="ui_add_favorites_4b62e7" formatted="false">"เพิ่มรายชื่อโปรด"</string>
     <string name="ui_add_to_favorites_b5037a" formatted="false">"เพิ่มในรายการโปรด"</string>
     <string name="ui_add_website_ea91e7" formatted="false">"เพิ่มเว็บไซต์"</string>
     <string name="ui_adjustment_not_allowed_9523c7" formatted="false">"ไม่อนุญาตให้ปรับ"</string>
@@ -28,18 +25,14 @@
     <string name="ui_all_apps_3e2c98" formatted="false">"แอปทั้งหมด"</string>
     <string name="ui_all_f89ce8" formatted="false">"ทั้งหมด"</string>
     <string name="ui_all_items_8d6302" formatted="false">"รายการทั้งหมด"</string>
-    <string name="ui_all_items_e7a30e" formatted="false">"รายการทั้งหมด · "</string>
     <string name="ui_allow_contact_access_before_editing_the_co_089434" formatted="false">"อนุญาตให้เข้าถึงรายชื่อก่อนแก้ไขรายชื่อ"</string>
     <string name="ui_allow_contact_access_to_view_your_contacts_5ebe49" formatted="false">"อนุญาตให้เข้าถึงรายชื่อของคุณ"</string>
-    <string name="ui_allow_contact_search_0b8b3e" formatted="false">"อนุญาตให้ค้นหารายชื่อ"</string>
-    <string name="ui_allow_gallery_access_f42064" formatted="false">"อนุญาตการเข้าถึงแกลเลอรี"</string>
     <string name="ui_allow_notification_access_2fd097" formatted="false">"อนุญาตการเข้าถึงการแจ้งเตือน"</string>
     <string name="ui_allow_read_access_from_contacts_46d1cc" formatted="false">"อนุญาตให้อ่านรายชื่อ"</string>
     <string name="ui_allow_the_requested_access_to_use_this_fun_795743" formatted="false">"อนุญาตการเข้าถึงที่ร้องขอเพื่อใช้ฟังก์ชันนี้"</string>
     <string name="ui_android_accessibility_settings_4db01a" formatted="false">"การตั้งค่าการช่วยการเข้าถึงของ Android"</string>
     <string name="ui_android_dynamic_colors_caced9" formatted="false">"สีแบบไดนามิกของ Android"</string>
     <string name="ui_android_may_require_do_not_disturb_access_15e511" formatted="false">"Android อาจต้องการสิทธิ์เข้าถึงโหมดห้ามรบกวน คุณเปลี่ยนโหมดได้ในการตั้งค่าเสียงของโทรศัพท์"</string>
-    <string name="ui_android_settings_5fd471" formatted="false">"การตั้งค่า Android"</string>
     <string name="ui_android_will_combine_the_display_without_d_b3bf78" formatted="false">" Android จะรวมการแสดงผลโดยไม่ลบข้อมูลรายชื่อเดิม"</string>
     <string name="ui_app_unavailable_d1ace4" formatted="false">"ไม่สามารถใช้แอปได้"</string>
     <string name="ui_appearance_2e7c5b" formatted="false">"รูปลักษณ์"</string>
@@ -48,11 +41,6 @@
     <string name="ui_automatic_brightness_11b580" formatted="false">"ความสว่างอัตโนมัติ"</string>
     <string name="ui_az_20ec7e" formatted="false">"ดัชนี"</string>
     <string name="ui_back_83c968" formatted="false">"ย้อนกลับ"</string>
-    <string name="ui_back_to_albums_ab67cd" formatted="false">"กลับไปที่อัลบั้ม"</string>
-    <string name="ui_back_to_contacts_b94d37" formatted="false">"กลับไปที่รายชื่อ"</string>
-    <string name="ui_back_to_gallery_530591" formatted="false">"กลับไปที่แกลเลอรี"</string>
-    <string name="ui_back_to_home_5b9dca" formatted="false">"หน้าหลัก"</string>
-    <string name="ui_back_to_previous_screen_6f9945" formatted="false">"กลับหน้าก่อนหน้า"</string>
     <string name="ui_battery_530c1c" formatted="false">"แบตเตอรี่ "</string>
     <string name="ui_battery_a1c868" formatted="false">"แบตเตอรี่: "</string>
     <string name="ui_battery_information_unavailable_491b2a" formatted="false">"แบตเตอรี่: ไม่มีข้อมูล"</string>
@@ -62,10 +50,8 @@
     <string name="ui_button_vibration_266025" formatted="false">"การสั่นของปุ่ม"</string>
     <string name="ui_call_4ca746" formatted="false">"โทร "</string>
     <string name="ui_call_727b37" formatted="false">"โทร"</string>
-    <string name="ui_call_92ebbf" formatted="false">"โทร "</string>
     <string name="ui_call_history_for_this_contact_6174b1" formatted="false">"ประวัติการโทรของรายชื่อนี้"</string>
     <string name="ui_calls_822820" formatted="false">"การโทร"</string>
-    <string name="ui_calls_99_25bbd2" formatted="false">"การโทร · 99+"</string>
     <string name="ui_calls_e305cd" formatted="false">"การโทร · "</string>
     <string name="ui_camera_28dd22" formatted="false">"กล้อง"</string>
     <string name="ui_cancel_6c3de5" formatted="false">"ยกเลิก"</string>
@@ -79,25 +65,18 @@
     <string name="ui_check_the_details_8b876b" formatted="false">"ตรวจสอบรายละเอียด"</string>
     <string name="ui_choose_a_function_8b0892" formatted="false">"เลือกฟังก์ชัน"</string>
     <string name="ui_choose_a_letter_7b69ab" formatted="false">"เลือกตัวอักษร"</string>
-    <string name="ui_choose_a_photo_0f8271" formatted="false">"เลือกรูปภาพ"</string>
-    <string name="ui_choose_a_video_4f3f01" formatted="false">"เลือกวิดีโอ"</string>
     <string name="ui_choose_from_contacts_ea530f" formatted="false">"เลือกจากรายชื่อ"</string>
     <string name="ui_choose_home_functions_c74fc7" formatted="false">"เลือกฟังก์ชันหน้าหลัก"</string>
     <string name="ui_choose_photo_b95885" formatted="false">"เลือกรูปภาพ"</string>
-    <string name="ui_choose_which_data_essentia_can_show_if_you_b37156" formatted="false">"เลือกข้อมูลที่ Essentia สามารถแสดงได้ หากปฏิเสธการเข้าถึง ฟังก์ชันอื่นยังใช้งานได้"</string>
-    <string name="ui_clear_all_bc457e" formatted="false">"ล้างทั้งหมด"</string>
     <string name="ui_clock_abe3a9" formatted="false">"นาฬิกา"</string>
     <string name="ui_close_a3be8a" formatted="false">"ปิด"</string>
-    <string name="ui_command_not_recognized_try_one_of_the_exam_780e52" formatted="false">"ไม่รู้จักคำสั่ง ลองใช้คำสั่งตัวอย่าง"</string>
     <string name="ui_contact_index_374cfd" formatted="false">"ดัชนี"</string>
     <string name="ui_contact_photo_size_2a4a48" formatted="false">"ขนาดรูปภาพรายชื่อ"</string>
     <string name="ui_contact_photos_b0f1ac" formatted="false">"รูปภาพรายชื่อ"</string>
     <string name="ui_contacts_1afd65" formatted="false">"รายชื่อ"</string>
     <string name="ui_contacts_d7192d" formatted="false">"รายชื่อ"</string>
     <string name="ui_contacts_inaccessible_b91815" formatted="false">"ไม่สามารถเข้าถึงรายชื่อ"</string>
-    <string name="ui_contacts_photos_and_microphone_access_871a4d" formatted="false">"การเข้าถึงรายชื่อ รูปภาพ และไมโครโฟน"</string>
     <string name="ui_contacts_unavailable_49bc8f" formatted="false">"ไม่สามารถใช้รายชื่อได้"</string>
-    <string name="ui_continue_08ccec" formatted="false">"ดำเนินการต่อ"</string>
     <string name="ui_continue_without_3108bd" formatted="false">"ดำเนินการต่อโดยไม่อนุญาต"</string>
     <string name="ui_controls_f0452e" formatted="false">"การควบคุม"</string>
     <string name="ui_could_not_read_the_selected_image_96d70c" formatted="false">"อ่านรูปภาพที่เลือกไม่ได้"</string>
@@ -126,10 +105,7 @@
     <string name="ui_enter_a_phone_number_before_calling_3b46c4" formatted="false">"ป้อนหมายเลขโทรศัพท์ก่อนโทร"</string>
     <string name="ui_enter_international_prefix_125c95" formatted="false">"ป้อนรหัสโทรศัพท์ระหว่างประเทศ +"</string>
     <string name="ui_enter_the_local_emergency_number_in_the_sy_3bc1da" formatted="false">"กรอกหมายเลขฉุกเฉินในพื้นที่ในแอปโทรศัพท์"</string>
-    <string name="ui_essentia_0_9_9_beta_1d49b3" formatted="false">"Essentia · 0.9.10 เบต้า"</string>
     <string name="ui_essential_home_8_functions_ca03f0" formatted="false">"หน้าหลักแบบง่าย (8 ฟังก์ชัน)"</string>
-    <string name="ui_ethernet_23946c" formatted="false">"อีเทอร์เน็ต"</string>
-    <string name="ui_examples_contacts_whatsapp_photos_flashlig_dec00e" formatted="false">"ตัวอย่าง: รายชื่อ, WhatsApp, รูปภาพ, ไฟฉาย, การแจ้งเตือน, สภาพอากาศ, สายที่ไม่ได้รับ, การควบคุม, แอปทั้งหมด. โทร + หมายเลขโทรศัพท์."</string>
     <string name="ui_extra_large_22dc66" formatted="false">"ใหญ่พิเศษ"</string>
     <string name="ui_favorites_b6ac34" formatted="false">"รายการโปรด"</string>
     <string name="ui_finish_selection_67b8a2" formatted="false">"เลือกเสร็จแล้ว ("</string>
@@ -140,7 +116,6 @@
     <string name="ui_flashlight_unavailable_try_again_1d5d7d" formatted="false">"ไม่สามารถใช้ไฟฉายได้ ลองอีกครั้ง"</string>
     <string name="ui_function_unavailable_2a6404" formatted="false">"ไม่สามารถใช้ฟังก์ชันได้"</string>
     <string name="ui_functions_458ab2" formatted="false">"ฟังก์ชัน"</string>
-    <string name="ui_gallery_changed_refresh_a0f32f" formatted="false">"แกลเลอรีเปลี่ยนแปลง · รีเฟรช"</string>
     <string name="ui_general_android_settings_8aada8" formatted="false">"การตั้งค่าทั่วไปของ Android"</string>
     <string name="ui_go_to_a_contact_section_5d7b37" formatted="false">"ไปยังส่วนของรายชื่อ"</string>
     <string name="ui_go_to_section_d7a7cc" formatted="false">", ไปยังส่วน"</string>
@@ -154,19 +129,15 @@
     <string name="ui_home_buttons_b667b2" formatted="false">"ปุ่มหน้าหลัก"</string>
     <string name="ui_home_columns_b07060" formatted="false">"จำนวนคอลัมน์หน้าหลัก: "</string>
     <string name="ui_home_columns_c6ec13" formatted="false">"จำนวนคอลัมน์หน้าหลัก"</string>
-    <string name="ui_home_does_not_scroll_functions_that_do_not_fc4955" formatted="false">"หน้าหลักไม่เลื่อน ฟังก์ชันที่แสดงไม่พออยู่ในฟังก์ชันเพิ่มเติม เลือกและจัดลำดับปุ่มที่ต้องการเห็นก่อน รายชื่อด่วนใช้พื้นที่ที่เหลือและอยู่ในรายชื่อและฟังก์ชันเพิ่มเติมเสมอ"</string>
     <string name="ui_home_functions_781a08" formatted="false">"ฟังก์ชันหน้าหลัก"</string>
     <string name="ui_how_many_contacts_da5dae" formatted="false">"รายชื่อกี่รายการ"</string>
-    <string name="ui_i_heard_411ea6" formatted="false">"ได้ยินว่า: "</string>
 
     <string name="ui_incoming_96421c" formatted="false">"สายเข้า"</string>
     <string name="ui_independent_reimplementation_inspired_by_b_9e331b" formatted="false">"พัฒนาใหม่อย่างเป็นอิสระโดยได้แรงบันดาลใจจาก BaldPhone ของ Uriah Shaul Mandel ใบอนุญาต Apache 2.0 ไม่มีไลบรารีแอปภายนอก"</string>
     <string name="ui_internet_66c06c" formatted="false">"อินเทอร์เน็ต"</string>
     <string name="ui_item_fd1904" formatted="false">"รายการ"</string>
-    <string name="ui_items_37983e" formatted="false">"รายการ "</string>
     <string name="ui_items_will_be_moved_to_the_trash_and_can_b_d5e4a2" formatted="false">" รายการจะถูกย้ายไปถังขยะและกู้คืนได้ตราบใดที่ยังมีอยู่"</string>
     <string name="ui_items_will_be_permanently_deleted_you_cann_ad30e8" formatted="false">" รายการจะถูกลบถาวร คุณจะกู้คืนไม่ได้"</string>
-    <string name="ui_items_will_return_to_the_gallery_if_still_24f6f6" formatted="false">" รายการจะกลับไปยังแกลเลอรีหากยังมีอยู่"</string>
     <string name="ui_keep_08be33" formatted="false">"เก็บไว้"</string>
     <string name="ui_large_0b6d3b" formatted="false">"ใหญ่"</string>
     <string name="ui_large_4e81c7" formatted="false">"ใหญ่"</string>
@@ -183,12 +154,10 @@
     <string name="ui_loading_contact_bfb5bb" formatted="false">"กำลังโหลดรายชื่อ…"</string>
     <string name="ui_loading_contacts_f64c15" formatted="false">"กำลังโหลดรายชื่อทั้งหมด…"</string>
     <string name="ui_loading_photo_a3490d" formatted="false">"กำลังโหลดรูปภาพ…"</string>
-    <string name="ui_low_198ad9" formatted="false">" ต่ำ"</string>
     <string name="ui_low_68a8af" formatted="false">", แบตเตอรี่ต่ำ"</string>
     <string name="ui_low_connect_a_charger_11a2cc" formatted="false">" · แบตเตอรี่ต่ำ เสียบที่ชาร์จ"</string>
     <string name="ui_manage_60bf39" formatted="false">"จัดการ"</string>
     <string name="ui_manage_contacts_9e0313" formatted="false">"จัดการรายชื่อ"</string>
-    <string name="ui_manage_photo_access_cee304" formatted="false">"จัดการการเข้าถึงรูปภาพ"</string>
     <string name="ui_maps_d85c4d" formatted="false">"แผนที่"</string>
     <string name="ui_media_82dabd" formatted="false">"สื่อ"</string>
     <string name="ui_messages_1e554f" formatted="false">"ข้อความ"</string>
@@ -197,17 +166,11 @@
     <string name="ui_missed_b558b2" formatted="false">"ไม่ได้รับ"</string>
     <string name="ui_missed_calls_2d9a91" formatted="false">", สายที่ไม่ได้รับ"</string>
     <string name="ui_missed_calls_d578d2" formatted="false">"สายที่ไม่ได้รับ"</string>
-    <string name="ui_mobile_b1d702" formatted="false">"เครือข่ายมือถือ"</string>
-    <string name="ui_mobile_data_cd32d0" formatted="false">"ข้อมูลมือถือ"</string>
     <string name="ui_more_functions_13a8b4" formatted="false">"ฟังก์ชันอื่น"</string>
-    <string name="ui_more_functions_alerts_eff1f8" formatted="false">"ฟังก์ชันเพิ่มเติม · การแจ้งเตือน"</string>
     <string name="ui_move_down_ed83b6" formatted="false">"ย้ายลง"</string>
-    <string name="ui_move_to_trash_0ff368" formatted="false">"ย้ายไปถังขยะ"</string>
     <string name="ui_move_to_trash_c2aa83" formatted="false">"ย้ายไปถังขยะหรือไม่"</string>
     <string name="ui_move_up_c3c3af" formatted="false">"ย้ายขึ้น"</string>
     <string name="ui_name_13030d" formatted="false">"ชื่อ"</string>
-    <string name="ui_network_ddb12c" formatted="false">"เครือข่าย ?"</string>
-    <string name="ui_network_e82f8a" formatted="false">"เครือข่าย"</string>
     <string name="ui_new_contact_312b98" formatted="false">"รายชื่อใหม่"</string>
     <string name="ui_new_photo_selected_change_e73cd5" formatted="false">"เลือกรูปใหม่แล้ว · เปลี่ยน"</string>
     <string name="ui_newest_first_a56cf1" formatted="false">"ใหม่สุดก่อน"</string>
@@ -215,17 +178,12 @@
     <string name="ui_next_5d6a4e" formatted="false">"ถัดไป"</string>
     <string name="ui_next_5f6405" formatted="false">"ถัดไป"</string>
     <string name="ui_next_page_9c8c33" formatted="false">"หน้าถัดไป"</string>
-    <string name="ui_no_accessible_items_in_trash_2b5370" formatted="false">"ไม่มีรายการที่เข้าถึงได้ในถังขยะ"</string>
-    <string name="ui_no_albums_found_cbd07b" formatted="false">"ไม่พบอัลบั้ม"</string>
     <string name="ui_no_apps_found_987d1c" formatted="false">"ไม่พบแอป"</string>
     <string name="ui_no_calls_5a9069" formatted="false">"ไม่มีสายโทรเข้าออก"</string>
-    <string name="ui_no_command_recognized_4b87d7" formatted="false">"ไม่รู้จักคำสั่ง"</string>
     <string name="ui_no_contacts_77e1f6" formatted="false">", ไม่มีรายชื่อ"</string>
     <string name="ui_no_contacts_found_6b7323" formatted="false">"ไม่พบรายชื่อ"</string>
     <string name="ui_no_contacts_match_the_search_32683d" formatted="false">"ไม่มีรายชื่อที่ตรงกับการค้นหา"</string>
     <string name="ui_no_items_0afbcf" formatted="false">"ไม่มีรายการ"</string>
-    <string name="ui_no_items_in_this_album_02f7e7" formatted="false">"ไม่มีรายการในอัลบั้มนี้"</string>
-    <string name="ui_no_matching_contact_6d9cd1" formatted="false">"ไม่พบรายชื่อที่ตรงกัน"</string>
     <string name="ui_no_missed_calls_5bddbf" formatted="false">"ไม่มีสายที่ไม่ได้รับ"</string>
     <string name="ui_no_notifications_to_display_b5b903" formatted="false">"ไม่มีการแจ้งเตือน"</string>
     <string name="ui_no_number_shared_by_multiple_contacts_6c58bf" formatted="false">"ไม่มีหมายเลขที่ใช้ร่วมกันหลายรายชื่อ"</string>
@@ -233,15 +191,12 @@
     <string name="ui_none_34bd5b" formatted="false">"ไม่มี"</string>
 
     <string name="ui_notification_2def34" formatted="false">"การแจ้งเตือน"</string>
-    <string name="ui_notification_settings_270283" formatted="false">"การตั้งค่าการแจ้งเตือน"</string>
     <string name="ui_notifications_4d0418" formatted="false">"การแจ้งเตือน"</string>
     <string name="ui_notifications_to_review_918673" formatted="false">" การแจ้งเตือนที่ต้องตรวจสอบ"</string>
     <string name="ui_notifications_to_review_b801a1" formatted="false">", การแจ้งเตือนที่ต้องตรวจสอบ"</string>
     <string name="ui_number_on_home_58d60a" formatted="false">"จำนวนบนหน้าหลัก: "</string>
     <string name="ui_number_unavailable_8285b7" formatted="false">"ไม่มีหมายเลข"</string>
-    <string name="ui_of_1c7910" formatted="false">" จาก "</string>
     <string name="ui_off_7cb66d" formatted="false">"ปิด"</string>
-    <string name="ui_offline_e01fa7" formatted="false">"ออฟไลน์"</string>
     <string name="ui_ok_1896db" formatted="false">"ตกลง"</string>
     <string name="ui_oldest_first_9f703b" formatted="false">"เก่าสุดก่อน"</string>
 
@@ -258,9 +213,7 @@
     <string name="ui_operation_failed_try_again_ca1d91" formatted="false">"ดำเนินการไม่สำเร็จ ลองอีกครั้ง"</string>
     <string name="ui_operation_failed_try_again_or_check_permis_35b56a" formatted="false">"ดำเนินการไม่สำเร็จ ลองอีกครั้งหรือตรวจสอบสิทธิ์"</string>
     <string name="ui_operation_not_allowed_on_these_items_b94abd" formatted="false">"ไม่อนุญาตให้ดำเนินการกับรายการเหล่านี้"</string>
-    <string name="ui_optional_when_the_proximity_sensor_detects_1b201c" formatted="false">"ไม่บังคับ: เมื่อเซ็นเซอร์ตรวจจับระยะใกล้พบสิ่งกีดขวางและการสัมผัสซ้ำ จะระงับการสัมผัสชั่วคราวเฉพาะหน้าหลัก"</string>
     <string name="ui_other_2cfd1e" formatted="false">"อื่น ๆ"</string>
-    <string name="ui_other_content_e8e6dc" formatted="false">"เนื้อหาอื่น ๆ"</string>
     <string name="ui_other_ef204e" formatted="false">"อื่น ๆ"</string>
     <string name="ui_other_fields_android_editor_548d8f" formatted="false">"ช่องข้อมูลอื่น · ตัวแก้ไข Android"</string>
     <string name="ui_other_functions_remain_available_b35a7b" formatted="false">" ฟังก์ชันอื่นยังใช้งานได้"</string>
@@ -268,8 +221,7 @@
     <string name="ui_other_number_optional_5d2082" formatted="false">"หมายเลขอื่น (ไม่บังคับ)"</string>
     <string name="ui_other_numbers_71e379" formatted="false">"หมายเลขอื่น ๆ"</string>
     <string name="ui_outgoing_04fc33" formatted="false">"สายออก"</string>
-    <string name="ui_page_10a28b" formatted="false">"หน้า "</string>
-    <string name="ui_page_1_c61d2d" formatted="false">"หน้า 1"</string>
+    <string name="ess_page_position">"หน้า %1$d จาก %2$d"</string>
     <string name="ui_permission_denied_no_contacts_were_changed_908218" formatted="false">"ถูกปฏิเสธสิทธิ์ ไม่มีรายชื่อถูกเปลี่ยนแปลง"</string>
     <string name="ui_phone_398dc6" formatted="false">"โทรศัพท์"</string>
     <string name="ui_phone_number_13d97f" formatted="false">"หมายเลขโทรศัพท์"</string>
@@ -279,26 +231,19 @@
     <string name="ui_photo_unavailable_471f3c" formatted="false">"ไม่สามารถใช้รูปภาพได้"</string>
     <string name="ui_photo_unavailable_f33215" formatted="false">"ไม่สามารถใช้รูปภาพได้"</string>
     <string name="ui_photos_0f5e4f" formatted="false">"รูปภาพ"</string>
-    <string name="ui_photos_5cfd00" formatted="false">"รูปภาพ · "</string>
     <string name="ui_photos_and_videos_501fcb" formatted="false">"รูปภาพและวิดีโอ"</string>
-    <string name="ui_photos_and_videos_on_your_device_gallery_a_271069" formatted="false">"รูปภาพและวิดีโอในอุปกรณ์ของคุณ การเข้าถึงแกลเลอรีไม่บังคับ"</string>
     <string name="ui_play_pause_577a66" formatted="false">"เล่น / หยุดชั่วคราว"</string>
     <string name="ui_possible_duplicates_a0ea23" formatted="false">"รายชื่อที่อาจซ้ำกัน"</string>
     <string name="ui_previous_4dfefd" formatted="false">"ก่อนหน้า"</string>
-    <string name="ui_previous_and_next_buttons_in_lists_4f09d2" formatted="false">"ปุ่มก่อนหน้าและถัดไปในรายการ"</string>
     <string name="ui_previous_c4ae4b" formatted="false">"ก่อนหน้า"</string>
     <string name="ui_previous_page_ce4de3" formatted="false">"หน้าก่อนหน้า"</string>
     <string name="ui_privacy_cf0148" formatted="false">"ความเป็นส่วนตัว"</string>
-    <string name="ui_processing_2133d7" formatted="false">"กำลังประมวลผล…"</string>
     <string name="ui_protect_home_edges_5b2c1f" formatted="false">"ป้องกันขอบหน้าหลัก"</string>
-    <string name="ui_protected_7c09ef" formatted="false">"ได้รับการป้องกัน"</string>
     <string name="ui_protection_and_accessibility_a8ec37" formatted="false">"การป้องกันและการช่วยการเข้าถึง"</string>
     <string name="ui_quick_contacts_74b175" formatted="false">"รายชื่อด่วน"</string>
     <string name="ui_quick_contacts_on_home_9852ef" formatted="false">"รายชื่อด่วนบนหน้าหลัก"</string>
     <string name="ui_quick_controls_68ffef" formatted="false">"การควบคุมด่วน"</string>
-    <string name="ui_ready_eb72a6" formatted="false">"พร้อม"</string>
     <string name="ui_recent_calls_7b4daf" formatted="false">"สายล่าสุด"</string>
-    <string name="ui_recognition_failed_try_again_or_type_the_c_1cca82" formatted="false">"รู้จำไม่สำเร็จ ลองอีกครั้งหรือพิมพ์คำสั่ง"</string>
 
     <string name="ui_refresh_album_6dc843" formatted="false">"รีเฟรชอัลบั้ม"</string>
     <string name="ui_refresh_contacts_485c0c" formatted="false">"รีเฟรชรายชื่อ"</string>
@@ -314,19 +259,13 @@
     <string name="ui_restore_2f4de6" formatted="false">"กู้คืน"</string>
     <string name="ui_restore_full_home_23a73c" formatted="false">"คืนค่าหน้าหลักแบบเต็ม"</string>
     <string name="ui_restore_items_8b883a" formatted="false">"กู้คืนรายการหรือไม่"</string>
-    <string name="ui_restore_selected_2abf4f" formatted="false">"กู้คืนรายการที่เลือก"</string>
-    <string name="ui_restore_selected_b6512d" formatted="false">"กู้คืนรายการที่เลือก ("</string>
-    <string name="ui_restore_unavailable_for_these_items_24aaa5" formatted="false">"ไม่สามารถกู้คืนรายการเหล่านี้ได้"</string>
     <string name="ui_ringtone_13951e" formatted="false">"เสียงเรียกเข้า"</string>
-    <string name="ui_ringtone_mode_48d404" formatted="false">"โหมดเสียงเรียกเข้า"</string>
     <string name="ui_ringtone_on_3fed78" formatted="false">"เปิดเสียงเรียกเข้า"</string>
-    <string name="ui_rows_902e01" formatted="false">" แถว"</string>
 
     <string name="ui_save_c5965d" formatted="false">"บันทึก"</string>
     <string name="ui_save_contact_921501" formatted="false">"บันทึกรายชื่อ"</string>
     <string name="ui_save_failed_77ca39" formatted="false">"บันทึกไม่สำเร็จ"</string>
     <string name="ui_save_shortcut_de0ebb" formatted="false">"บันทึกทางลัด"</string>
-    <string name="ui_search_albums_964e1f" formatted="false">"ค้นหาอัลบั้ม"</string>
     <string name="ui_search_apps_aabaa0" formatted="false">"ค้นหาแอป"</string>
 
     <string name="ui_search_name_or_number_3ad478" formatted="false">"ค้นหาชื่อหรือหมายเลข"</string>
@@ -336,7 +275,6 @@
     <string name="ui_select_two_different_cards_4d2a7c" formatted="false">"เลือกบัตรสองใบที่ต่างกัน"</string>
     <string name="ui_selected_phone_c4fc98" formatted="false">"หมายเลขโทรศัพท์ที่เลือก"</string>
     <string name="ui_send_sms_76877a" formatted="false">"ส่ง SMS"</string>
-    <string name="ui_service_unavailable_f52a51" formatted="false">"ไม่สามารถใช้บริการได้"</string>
     <string name="ui_set_alarm_c9ffb5" formatted="false">"ตั้งนาฬิกาปลุก"</string>
     <string name="ui_set_as_home_screen_68f796" formatted="false">"ตั้งเป็นหน้าหลัก"</string>
     <string name="ui_set_contact_d3ce8f" formatted="false">"กำหนดรายชื่อ "</string>
@@ -344,36 +282,28 @@
 
     <string name="ui_settings_8f710a" formatted="false">"การตั้งค่า"</string>
     <string name="ui_share_525fa6" formatted="false">"แชร์"</string>
-    <string name="ui_share_selected_21d9a6" formatted="false">"แชร์รายการที่เลือก ("</string>
     <string name="ui_shortcut_unavailable_900611" formatted="false">"ไม่สามารถใช้ทางลัดได้"</string>
     <string name="ui_show_alarms_95be32" formatted="false">"แสดงนาฬิกาปลุก"</string>
     <string name="ui_show_ringtone_mode_on_home_af89b4" formatted="false">"แสดงโหมดเสียงเรียกเข้าบนหน้าหลัก"</string>
-    <string name="ui_show_signal_and_connection_fec535" formatted="false">"แสดงสัญญาณและการเชื่อมต่อ"</string>
     <string name="ui_show_sos_on_home_68a578" formatted="false">"แสดง SOS บนหน้าหลัก"</string>
 
-    <string name="ui_signal_118fe6" formatted="false">"สัญญาณ "</string>
-    <string name="ui_signal_b005e4" formatted="false">"ไม่ทราบสัญญาณ"</string>
     <string name="ui_silent_9e59d6" formatted="false">"เงียบ"</string>
     <string name="ui_smart_touch_protection_home_75574e" formatted="false">"การป้องกันการสัมผัสอัจฉริยะ (หน้าหลัก)"</string>
     <string name="ui_sort_items_b26da8" formatted="false">"เรียงรายการ"</string>
-    <string name="ui_sort_recent_name_0128f6" formatted="false">"เรียงตาม: ล่าสุด / ชื่อ"</string>
     <string name="ui_sos_help_b82a5c" formatted="false">"SOS · ขอความช่วยเหลือ"</string>
     <string name="ui_sound_mode_1ff7ac" formatted="false">"โหมดเสียง: "</string>
     <string name="ui_sound_settings_14ca65" formatted="false">"การตั้งค่าเสียง"</string>
     <string name="ui_sounds_and_vibration_eee0c5" formatted="false">"เสียงและการสั่น"</string>
-    <string name="ui_speak_now_b8e305" formatted="false">"พูดได้เลย"</string>
 
     <string name="ui_standard_2dfa66" formatted="false">"มาตรฐาน"</string>
     <string name="ui_stay_here_48a9a8" formatted="false">"อยู่ที่นี่"</string>
     <string name="ui_system_c00416" formatted="false">"ระบบ"</string>
     <string name="ui_system_contacts_d134a2" formatted="false">"รายชื่อของระบบ"</string>
-    <string name="ui_system_voice_recognition_e290d4" formatted="false">"การรู้จำเสียงของระบบ"</string>
     <string name="ui_tap_the_first_letter_of_the_name_6a57d5" formatted="false">"แตะตัวอักษรแรกของชื่อ"</string>
     <string name="ui_tap_to_change_f9652e" formatted="false">" แตะเพื่อเปลี่ยน"</string>
     <string name="ui_text_size_516474" formatted="false">"ขนาดข้อความ"</string>
     <string name="ui_the_contact_card_may_have_changed_or_be_re_287540" formatted="false">"บัตรรายชื่ออาจเปลี่ยนแปลงหรืออ่านได้อย่างเดียว ใช้ตัวแก้ไขของระบบ"</string>
     <string name="ui_the_file_is_inaccessible_or_not_a_supporte_a6a703" formatted="false">"ไม่สามารถเข้าถึงไฟล์หรือไม่รองรับรูปแบบรูปภาพ"</string>
-    <string name="ui_the_installed_service_may_send_audio_onlin_127b6c" formatted="false">"บริการที่ติดตั้งอาจส่งเสียงออนไลน์ Essentia ไม่บันทึกหรือจัดเก็บเสียง"</string>
     <string name="ui_the_photo_is_still_loading_3027e2" formatted="false">"กำลังโหลดรูปภาพอยู่"</string>
     <string name="ui_theme_6a7797" formatted="false">"ธีม: "</string>
     <string name="ui_theme_6ae1bc" formatted="false">"ธีม"</string>
@@ -393,24 +323,18 @@
     <string name="ui_to_view_calls_allow_essentia_to_read_the_c_aa6792" formatted="false">"หากต้องการดูการโทร ให้อนุญาต Essentia อ่านประวัติการโทร"</string>
     <string name="ui_trash_c5f731" formatted="false">"ถังขยะ"</string>
     <string name="ui_trash_is_unavailable_for_this_content_75bccc" formatted="false">"ไม่สามารถใช้ถังขยะกับเนื้อหานี้ได้"</string>
-    <string name="ui_trash_items_visible_with_granted_permissio_f98dd5" formatted="false">"รายการในถังขยะที่มองเห็นได้ตามสิทธิ์ที่ได้รับ Android อาจแสดงเพียงบางไฟล์และลบเมื่อหมดอายุ การกู้คืนต้องยืนยันกับระบบ"</string>
-    <string name="ui_trash_recover_items_845601" formatted="false">"ถังขยะ · กู้คืนรายการ"</string>
     <string name="ui_trusted_people_00e246" formatted="false">"บุคคลที่ไว้ใจ"</string>
     <string name="ui_try_again_f36077" formatted="false">"ลองอีกครั้ง"</string>
     <string name="ui_turn_off_flashlight_1735ae" formatted="false">"ปิดไฟฉาย"</string>
     <string name="ui_turn_on_flashlight_cd24e3" formatted="false">"เปิดไฟฉาย"</string>
     <string name="ui_two_columns_91e60d" formatted="false">"สองคอลัมน์"</string>
-    <string name="ui_type_a_command_c4ace9" formatted="false">"พิมพ์คำสั่ง"</string>
     <string name="ui_uncover_the_top_of_the_screen_and_try_agai_cfa4ef" formatted="false">"นำสิ่งที่บังด้านบนของหน้าจอออกแล้วลองอีกครั้ง"</string>
     <string name="ui_unknown_number_33052e" formatted="false">"หมายเลขไม่รู้จัก"</string>
-    <string name="ui_unnamed_db7a26" formatted="false">"ไม่มีชื่อ"</string>
 
     <string name="ui_very_large_5a16c2" formatted="false">"ใหญ่มาก"</string>
     <string name="ui_very_large_e22f70" formatted="false">"ใหญ่มาก"</string>
     <string name="ui_vibration_5f261d" formatted="false">"สั่น"</string>
-    <string name="ui_videos_0fb517" formatted="false">"วิดีโอ · "</string>
     <string name="ui_videos_bc17c1" formatted="false">"วิดีโอ"</string>
-    <string name="ui_voice_assistant_f47ec7" formatted="false">"ผู้ช่วยเสียง"</string>
     <string name="ui_wait_for_contacts_to_load_then_try_again_cc407b" formatted="false">"รอให้โหลดรายชื่อเสร็จแล้วลองอีกครั้ง"</string>
     <string name="ui_wait_for_the_photo_f0dadb" formatted="false">"รอรูปภาพ"</string>
 
@@ -418,7 +342,6 @@
 
     <string name="ui_whatsapp_b336fc" formatted="false">"WhatsApp"</string>
     <string name="ui_whatsapp_needs_a_number_with_an_internatio_b17b5e" formatted="false">"WhatsApp ต้องการหมายเลขที่มีรหัสโทรศัพท์ระหว่างประเทศ"</string>
-    <string name="ui_which_contact_203c20" formatted="false">"รายชื่อใด"</string>
     <string name="ui_wi_fi_780ff7" formatted="false">"Wi-Fi"</string>
     <string name="ui_write_access_denied_you_can_use_the_system_a759dc" formatted="false">"ถูกปฏิเสธสิทธิ์เขียน คุณสามารถใช้ตัวแก้ไขของระบบ"</string>
     <string name="ui_you_can_recover_the_item_from_trash_while_a4b3ea" formatted="false">"กู้คืนรายการจากถังขยะได้ตราบใดที่ยังมีอยู่"</string>
@@ -434,17 +357,11 @@
     <string name="ess_clear_calls_confirm">ลบประวัติการโทรทั้งหมดหรือไม่</string>
     <string name="ess_clear_notices">ล้างการแจ้งเตือน</string>
     <string name="ess_clear_notices_confirm">ล้างการแจ้งเตือนทั้งหมดที่ลบได้หรือไม่</string>
-    <string name="ess_voice_favorites">คำขอโปรด</string>
-    <string name="ess_add_request">เพิ่มคำขอ</string>
-    <string name="ess_request_name">ชื่อปุ่ม</string>
-    <string name="ess_request">คำขอ</string>
-    <string name="ess_place_assistant">ผู้ช่วย</string>
+
     <string name="ess_place_more">ฟังก์ชันเพิ่มเติม</string>
     <string name="ess_place_home">หน้าหลัก</string>
-    <string name="ess_save_request">บันทึกคำขอ</string>
-    <string name="ess_search_request">ค้นหาบนอินเทอร์เน็ตหรือไม่</string>
-    <string name="ess_manage_requests">จัดการคำขอ</string>
-    <string name="ess_remove_request">ลบคำขอหรือไม่</string>
+
+
     <string name="senior_icon_style" formatted="false">"รูปแบบไอคอน"</string>
     <string name="senior_illustrated" formatted="false">"ภาพประกอบ"</string>
     <string name="senior_classic" formatted="false">"คลาสสิก"</string>
@@ -458,12 +375,14 @@
     <string name="senior_file_error" formatted="false">"ไฟล์การตั้งค่าไม่ถูกต้องหรืออ่านไม่ได้"</string>
     <string name="show_app_labels">แสดงชื่อแอป</string>
     <string name="dial_suggestions" formatted="false">"คำแนะนำหมายเลข"</string>
-    <string name="dial_more">"อีก %1$d รายชื่อ"</string>
+    <plurals name="dial_more">
+        <item quantity="other">"อีก %1$d รายชื่อ"</item>
+    </plurals>
     <string name="gallery_albums" formatted="false">"อัลบั้ม"</string>
     <string name="gallery_options" formatted="false">"ตัวเลือก"</string>
     <string name="gallery_trash_option" formatted="false">"ถังขยะรูปภาพ"</string>
-    <string name="gallery_disable_warning" formatted="false">"รูปภาพและวิดีโอในถังขยะของ Essentia จะถูกลบถาวร ปิดถังขยะหรือไม่"</string>
-    <string name="gallery_full_access" formatted="false">"อนุญาตการเข้าถึงรูปภาพและวิดีโอทั้งหมดในการตั้งค่า Android เพื่อล้างถังขยะอย่างปลอดภัย"</string>
+
+
     <string name="nav_labels">ป้ายกำกับการนำทาง</string>
 
     <string name="assistant_shortcut_help">ตั้ง Essentia เป็นแอปหน้าหลักเริ่มต้น สร้างทางลัดในแอปผู้ช่วยแล้วเชื่อมโยงที่นี่</string>
@@ -479,4 +398,8 @@
     <string name="ess_backup_restore" formatted="false">"สำรองและกู้คืนข้อมูล"</string>
     <string name="ess_tile_color" formatted="false">"สีพื้นหลัง"</string>
     <string name="ess_auto_color" formatted="false">"อัตโนมัติ"</string>
+    <string name="ess_battery_full">" · ชาร์จเต็มแล้ว"</string>
+    <string name="ess_battery_plugged">" · เชื่อมต่ออยู่ ไม่ได้ชาร์จ"</string>
+    <string name="ess_battery_remaining">อีกประมาณ %1$s จึงจะชาร์จเต็ม</string>
+    <string name="ess_older_calls">โหลดการโทรก่อนหน้า</string>
 </resources>

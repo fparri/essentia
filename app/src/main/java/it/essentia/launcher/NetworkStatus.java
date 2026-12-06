@@ -21,9 +21,12 @@ final class NetworkStatus {
         return Build.VERSION.SDK_INT>=29 ? SubscriptionManager.isValidSubscriptionId(id) : id>=0;
     }
 
+    boolean supported(){return a.getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY);}
+
     void start(){
         stop();
         // Never prompt here: the user can request access from the signal indicator.
+        if(!supported())return;
         if(a.checkSelfPermission(Manifest.permission.READ_PHONE_STATE)!=PackageManager.PERMISSION_GRANTED)return;
         try{
             tm=a.getSystemService(TelephonyManager.class);
@@ -38,6 +41,7 @@ final class NetworkStatus {
                 }catch(SecurityException ignored){}catch(RuntimeException ignored){}
             }
             if(validSubscription(sub))tm=tm.createForSubscriptionId(sub);
+            else {service=ServiceState.STATE_OUT_OF_SERVICE;return;}
             if(Build.VERSION.SDK_INT>=28){
                 SignalStrength s=tm.getSignalStrength();
                 if(s!=null)signal=s.getLevel();
@@ -78,9 +82,10 @@ final class NetworkStatus {
         }
         tm=null;listener=null;callback=null;signal=-1;service=-1;
     }
-    void ensureStarted(){if(tm==null)start();}
+    void ensureStarted(){if(a.checkSelfPermission(Manifest.permission.READ_PHONE_STATE)!=PackageManager.PERMISSION_GRANTED){stop();return;}if(tm==null)start();}
     void checkSubscription(){
         if(tm==null)return;
+        if(a.checkSelfPermission(Manifest.permission.READ_PHONE_STATE)!=PackageManager.PERMISSION_GRANTED){stop();a.refreshNetwork();return;}
         try{if(voiceSub!=SubscriptionManager.getDefaultVoiceSubscriptionId())start();}
         catch(RuntimeException ignored){stop();}
     }
