@@ -39,7 +39,7 @@ Java 17; min/compile/target SDK **26/36/36**; AGP **9.5.1**; Gradle **9.6.1**; B
 
 ### Dispositivi e prove
 
-- **0.9.34 corrente:** 19 gruppi Java PASS; controlli statici UX aggiunti. Righe informative non interattive, chiavi ricerca app riutilizzate, ancore lista app e impostazioni, focus input, retry esplicito rubrica, conteggio selezione localizzato. Build Android e collaudo aperti. Report `docs/native_user_experience_0.9.34.md`.
+- **0.9.34 Native User Experience (prima del compile hotfix):** 19 gruppi Java PASS; controlli statici UX aggiunti. Righe informative non interattive, chiavi ricerca app riutilizzate, ancore lista app e impostazioni, focus input, retry esplicito rubrica, conteggio selezione localizzato. Build Android e collaudo aperti. Report `docs/native_user_experience_0.9.34.md`.
 - **0.9.33 storica:** 19 gruppi Java con `javac --release 17` su JDK21, inclusi 108 nuovi controlli; build Android e collaudo aperti. Stima batteria asincrona con ticket e guardia lifecycle, ordine deterministico preferiti, misure pager riutilizzate, dialoghi colonne/scala condivisi, export coerente da snapshot. Nessun nuovo permesso o formato. Report `docs/native_streamlining_0.9.33.md`.
 
 - **Samsung Galaxy A32 5G**, ROM custom GSI: installazione di una precedente build Essentia riuscita secondo il committente. **POCO F6**, HyperOS: installazione di una precedente build bloccata con Play Protect attivo, riuscita dopo disattivazione temporanea, secondo il committente. Non attribuire versioni OS, motivo specifico del blocco, firma differente o incompatibilità hardware non dimostrati. Ripristinare protezioni, verificare firma/APK, acquisire eventuale errore ADB e ricorrere al canale Google per falsi positivi, anche per APK esterni a Play. Nessun workaround per aggirare Play Protect. Servizio notifiche è possibile fattore, non causa accertata. Non assumere esito di ricorso o pubblicazione su Google Play. In prospettiva Play Store, valutare restrizioni registro chiamate e altri accessi sensibili senza trasformare Essentia in dialer fittizio.
@@ -189,3 +189,14 @@ Usare `docs/RELEASE_CHECKLIST.md` e `docs/TEST_PLAN.md`, aggiornando i riferimen
 ### Consegna
 
 Fornire ZIP sorgente completo pronto per GitHub, ZIP incrementale dalla baseline dichiarata con elenco file nuovi/modificati/da eliminare, istruzioni applicazione (anche file nascosti `.github`), report tecnico con decisioni, prove eseguite, risultati e limiti, MASTER_PROMPT consolidato. Verificare CRC/integrità ZIP e equivalenza incremento+baseline rispetto al completo, includere LICENSE e NOTICE, escludere cache, build, chiavi/secret, dati personali, log privati e benchmark personali. VersionName/VersionCode monotoni per release successive: prossima release ordinaria almeno 0.9.35 / 45, hotfix pre-pubblicazione può restare su stessa versione solo se esplicitato, non riusare tag pubblici o fingere upgrade compatibile. APK soltanto se realmente compilato, firmato con chiave autorizzata e verificato; altrimenti consegnare sorgente e chiarire stato. In assenza di istruzioni sulla rimozione, preservare tutte le funzioni. Qualità prima della versione.
+
+
+### 0.9.34 Compile Hotfix (corrente)
+
+VersionName 0.9.34, VersionCode 44 invariati. Base esclusiva: essentia-0.9.34-native-user-experience-github.zip.
+
+CI utente: compileReleaseJavaWithJavac FAILED, 8 errori. Rimosso duplicato isResumed; ripristinati overload loadQuiet con chiave e cancelRead, usando ScreenReads e la cancellazione delle code worker/photoWorker. Le letture quiet rimangono quiet e le scritture non vengono cancellate. Aggiunto controllo statico mirato delle firme e del collegamento di cancellazione.
+
+Verifiche locali PASS: verify_project.py, verify_build_integrity.py, check_translations.py --strict, test_logic.sh (19 gruppi). JDK 21 con target 17. SDK Android non disponibile: compilazione Android, Lint, R8, firma e collaudo non verificati. Nessun cambiamento a toolchain, manifest, firma, notifiche, UI o preferenze. I warning Gradle non sono stati modificati.
+
+Applicare update sopra 0.9.34; nessun file da eliminare. Ripetere la CI originale.

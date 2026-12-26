@@ -275,3 +275,11 @@ assert "appList=null;appsReady=false;" in ux_main
 assert "ui_try_again_f36077,()->a.permit(Manifest.permission.READ_CONTACTS,201)" in ux_people
 assert "state_focused" in (ux_root / "NativeDesign.java").read_text()
 print("OK: native UX status rows, search reuse, list context, explicit permission retry and input focus")
+
+# Compile-hotfix wiring guard (not a substitute for Android javac).
+import re
+assert len(re.findall(r"\bboolean\s+isResumed\s*\(\s*\)", ux_main)) == 1
+assert "void loadQuiet(String key," in ux_main
+assert "void cancelRead(String key){screenReads.cancel(key);pruneObsoleteReads();}" in ux_main
+assert "photoWorker.getQueue().removeIf(ScreenReads::obsolete)" in ux_main
+print("OK: compile-hotfix method signatures and cancellation wiring")

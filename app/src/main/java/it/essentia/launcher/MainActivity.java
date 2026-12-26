@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     LinearLayout bottomNav;
     final ExternalAssistant assistant=new ExternalAssistant(this);
     private final java.util.concurrent.ThreadPoolExecutor worker=new java.util.concurrent.ThreadPoolExecutor(2,2,30,java.util.concurrent.TimeUnit.SECONDS,new java.util.concurrent.LinkedBlockingQueue<>());
-    private boolean resumed; boolean isResumed(){return resumed;} private boolean firstResume=true;
+    private boolean resumed; private boolean firstResume=true;
     private boolean homeDirty=true, fullyDrawn;
     boolean isResumed(){return resumed;}
     void invalidateHome(){homeDirty=true;}
@@ -60,10 +60,17 @@ public class MainActivity extends Activity {
     <T> void loadRead(java.util.concurrent.Callable<T> task, java.util.function.Consumer<T> done) {loadRead(null,task,done);}
     <T> void loadRead(String key,java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done){
         ScreenReads.Ticket ticket=screenReads.ticket(key);
-        if(key!=null)worker.getQueue().removeIf(ScreenReads::obsolete);
+        if(key!=null)pruneObsoleteReads();
         submit(task,done,true,ticket);
     }
-    <T> void loadQuiet(java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done){submit(task,done,false,screenReads.ticket(null));}
+    <T> void loadQuiet(java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done){loadQuiet(null,task,done);}
+    <T> void loadQuiet(String key,java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done){
+        ScreenReads.Ticket ticket=screenReads.ticket(key);
+        if(key!=null)pruneObsoleteReads();
+        submit(task,done,false,ticket);
+    }
+    void cancelRead(String key){screenReads.cancel(key);pruneObsoleteReads();}
+    private void pruneObsoleteReads(){worker.getQueue().removeIf(ScreenReads::obsolete);photoWorker.getQueue().removeIf(ScreenReads::obsolete);}
     private boolean resultCurrent(LinearLayout target,ScreenReads.Ticket ticket){return !isDestroyed()&&!isFinishing()&&body==target&&(ticket==null||ticket.valid());}
     private <T> void submit(java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done,boolean report,ScreenReads.Ticket ticket){
         LinearLayout target=body;
