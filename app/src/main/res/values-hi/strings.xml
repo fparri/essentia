@@ -407,4 +407,5 @@
     <string name="ess_undo_home_layout">होम का पिछला बदलाव वापस लें</string>
     <string name="ess_application_info">ऐप की जानकारी</string>
     <string name="ess_confirm_home_layout">होम का मौजूदा लेआउट बदलें? आपके ऐप और पसंदीदा संपर्क बने रहेंगे।</string>
+    <string name="ess_dnd_access">परेशान न करें मोड का एक्सेस दें</string>
 </resources>

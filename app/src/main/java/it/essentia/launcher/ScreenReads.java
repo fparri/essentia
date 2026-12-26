@@ -41,6 +41,10 @@ final class ScreenReads {
         if (old != null) old.cancel();
         return next;
     }
+    void cancel(String key) {
+        Ticket old = latest.remove(key);
+        if (old != null) old.cancel();
+    }
     void reset() {
         screen.cancel();
         for (Ticket ticket : latest.values()) ticket.cancel();

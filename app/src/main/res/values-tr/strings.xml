@@ -407,4 +407,5 @@
     <string name="ess_undo_home_layout">Son ana ekran değişikliğini geri al</string>
     <string name="ess_application_info">Uygulama bilgileri</string>
     <string name="ess_confirm_home_layout">Mevcut ana ekran düzeni değiştirilsin mi? Uygulamalarınız ve favori kişileriniz korunacak.</string>
+    <string name="ess_dnd_access">Rahatsız Etmeyin erişimine izin ver</string>
 </resources>

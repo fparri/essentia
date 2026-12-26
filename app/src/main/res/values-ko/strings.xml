@@ -405,4 +405,5 @@
     <string name="ess_undo_home_layout">홈 화면의 마지막 변경 취소</string>
     <string name="ess_application_info">앱 정보</string>
     <string name="ess_confirm_home_layout">현재 홈 화면 배치를 바꾸시겠습니까? 앱과 즐겨찾는 연락처는 유지됩니다.</string>
+    <string name="ess_dnd_access">방해 금지 모드 접근 허용</string>
 </resources>

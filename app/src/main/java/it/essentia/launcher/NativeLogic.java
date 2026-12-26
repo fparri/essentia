@@ -34,6 +34,8 @@ final class NativeLogic {
     static boolean nonRinging(String mode){return !"Suoneria attiva".equals(mode);}
     static String compactRinger(String mode){return nonRinging(mode)?mode:"Suoneria";}
     static int reliableMissed(int logCount,int noticeCount){return logCount>=0?logCount:Math.max(0,noticeCount);}
+    static long chargeMinutes(long ms){return ms<=0?0:1+(ms-1)/60000;}
+    static java.util.LinkedHashSet<String> preferredKeys(java.util.Collection<String> available,String saved){java.util.List<String> sorted=new java.util.ArrayList<>(available);java.util.Collections.sort(sorted);java.util.LinkedHashSet<String> result=new java.util.LinkedHashSet<>(orderedKeys(saved,sorted.toArray(new String[0])));result.addAll(sorted);return result;}
     static java.util.List<String> orderedKeys(String saved,String[] known){java.util.Set<String> valid=new java.util.HashSet<>(java.util.Arrays.asList(known));java.util.LinkedHashSet<String> ordered=new java.util.LinkedHashSet<>();if(saved!=null)for(String key:saved.split(","))if(valid.contains(key))ordered.add(key);return new java.util.ArrayList<>(ordered);}
     static String countLabel(String label,int count){return count<=0?label:label+" · "+(count>99?"99+":Integer.toString(count));}
     private static double channel(int v){double n=v/255.0;return n<=0.04045?n/12.92:Math.pow((n+0.055)/1.055,2.4);}
@@ -41,7 +43,21 @@ final class NativeLogic {
     static double contrast(int a,int b){double x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
     static boolean validDialInput(String input){return input!=null&&input.matches("\\+?[0-9*# ()-]+")&&input.matches(".*[0-9*#].*");}
     static boolean validPhone(String input){if(input==null)return false;String p=input.trim();return p.matches("\\+?[0-9 ()-]+")&&p.replaceAll("[^0-9]","").length()>=2;}
-    static boolean matches(String query,String name,String number){String q=ContactMatch.normalize(query);if(q.isEmpty())return true;if(ContactMatch.normalize(name==null?"":name).contains(q))return true;String digits=q.replaceAll("[^0-9]","");return !digits.isEmpty()&&q.matches("[+0-9 ()-]+")&&number!=null&&number.replaceAll("[^0-9]","").contains(digits);}
+    static final class ContactQuery {
+        private final String text, digits;
+        ContactQuery(String query) {
+            text = ContactMatch.normalize(query);
+            digits = text.matches("[+0-9 ()-]+") ? phoneDigits(text) : "";
+        }
+        boolean matches(String normalizedName, String numberDigits) {
+            return text.isEmpty() || normalizedName.contains(text)
+                    || (!digits.isEmpty() && numberDigits.contains(digits));
+        }
+    }
+    static String phoneDigits(String number) { return number == null ? "" : number.replaceAll("[^0-9]", ""); }
+    static boolean matches(String query,String name,String number) {
+        return new ContactQuery(query).matches(ContactMatch.normalize(name), phoneDigits(number));
+    }
     static int adaptiveColumns(int preferred,int width,int minimumCell){
         int count=columns(preferred,width);
         int minimum=Math.max(48,minimumCell);

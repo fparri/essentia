@@ -143,7 +143,7 @@ final class GalleryModule {
         TextView albumLabel=a.text((compact?a.getString(videoFilter?R.string.ui_videos_bc17c1:R.string.ui_photos_0f5e4f)+" · ":"")+album,Typography.SECONDARY,a.ink,true);a.add(toolBar,albumLabel,4);a.add(a.body,toolBar,3);
         selectionBar=a.horizontal();control(selectionBar,R.string.ui_cancel_6c3de5,R.drawable.ic_close,false,()->setSelecting(false));selectionCount=a.text("0",20,a.ink,true);selectionCount.setGravity(Gravity.CENTER);selectionCount.setMinHeight(a.dp(52));selectionBar.addView(selectionCount,new LinearLayout.LayoutParams(0,-2,1));shareSelection=control(selectionBar,R.string.ui_share_525fa6,R.drawable.ic_share,false,this::shareSelected);deleteSelection=Build.VERSION.SDK_INT>=30?control(selectionBar,R.string.ui_delete_6b177b,R.drawable.ic_delete,false,this::deleteSelected):null;a.add(a.body,selectionBar,3);updateSelectionBar();
         boolean video=videoFilter;int sort=sortMode;String filter=albumFilter;LinearLayout loading=a.loading(a.getString(R.string.ui_loading_album_7d0e29));a.loadRead(()->{checkMediaGeneration();List<Item> all=new ArrayList<>();read(all,video);all.sort(sort==2?Comparator.comparing(i->Objects.toString(i.name(),""),String.CASE_INSENSITIVE_ORDER):sort==1?Comparator.comparingLong(Item::date):Comparator.comparingLong(Item::date).reversed());return all;},items->{a.body.removeView(loading);available=items;albums.setEnabled(true);List<Item> visible=new ArrayList<>();for(Item i:items)if(filter==null||filter.equals(i.album()))visible.add(i);currentItems=visible;selected.retainAll(visible.stream().map(Item::uri).collect(java.util.stream.Collectors.toSet()));fromAlbum=true;renderGrid(visible,0,false);updateSelectionBar();});}
-    private void updateSelectionBar(){if(selectionBar==null)return;selectionBar.setVisibility(selecting?View.VISIBLE:View.GONE);toolBar.setVisibility(selecting?View.GONE:View.VISIBLE);selectionCount.setText(java.text.NumberFormat.getIntegerInstance(a.locale()).format(selected.size()));selectionCount.setContentDescription(a.getString(R.string.ui_finish_selection_67b8a2)+selected.size()+")");shareSelection.setEnabled(!selected.isEmpty());if(deleteSelection!=null)deleteSelection.setEnabled(!selected.isEmpty());}
+    private void updateSelectionBar(){if(selectionBar==null)return;selectionBar.setVisibility(selecting?View.VISIBLE:View.GONE);toolBar.setVisibility(selecting?View.GONE:View.VISIBLE);String count=java.text.NumberFormat.getIntegerInstance(a.locale()).format(selected.size());selectionCount.setText(count);selectionCount.setContentDescription(a.getString(R.string.ui_finish_selection_67b8a2)+count+")");shareSelection.setEnabled(!selected.isEmpty());if(deleteSelection!=null)deleteSelection.setEnabled(!selected.isEmpty());}
     boolean exitSelection(){if(!selecting)return false;setSelecting(false);return true;}
     private void setSelecting(boolean value){selecting=value;selected.clear();updateSelectionBar();if(grid!=null)for(int i=0;i<grid.getChildCount();i++){View row=grid.getChildAt(i);if(row instanceof LinearLayout)for(int j=0;j<((LinearLayout)row).getChildCount();j++){View cell=((LinearLayout)row).getChildAt(j);if(cell instanceof MediaCell)((MediaCell)cell).updateCheck();}}}
     private List<Item> available=Collections.emptyList();
@@ -210,7 +210,44 @@ final class GalleryModule {
         }
         if(request!=DELETE&&request!=LEGACY_DELETE)return false;if(result==Activity.RESULT_OK){if(request==LEGACY_DELETE&&pendingDelete!=null){Uri uri=pendingDelete;pendingDelete=null;delete(uri);}else{selected.clear();selecting=false;reload();}}else pendingDelete=null;return true;}
     private void read(List<Item> list,boolean video){Uri base=video?MediaStore.Video.Media.EXTERNAL_CONTENT_URI:MediaStore.Images.Media.EXTERNAL_CONTENT_URI;String[] projection=Build.VERSION.SDK_INT>=29?new String[]{"_id","_display_name","bucket_display_name","date_added","volume_name"}:new String[]{"_id","_display_name","bucket_display_name","date_added"};if(video){projection=Arrays.copyOf(projection,projection.length+1);projection[projection.length-1]="duration";}try(Cursor c=a.getContentResolver().query(base,projection,null,null,"date_added DESC",a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String album=c.getString(2);String volume=Build.VERSION.SDK_INT>=29?c.getString(4):null;Uri actual=volume==null?base:video?MediaStore.Video.Media.getContentUri(volume):MediaStore.Images.Media.getContentUri(volume);list.add(new Item(ContentUris.withAppendedId(actual,c.getLong(0)),c.getString(1),album==null?a.getString(R.string.ui_other_ef204e):album,video,c.getLong(3),video?c.getLong(projection.length-1):0));}}catch(SecurityException ignored){/* Other media type may still be accessible. */}}
-    private Bitmap thumbnail(Item item,int pixels,android.os.CancellationSignal signal)throws Exception{int size=MediaRows.thumbnailPixels(pixels);if(Build.VERSION.SDK_INT>=29)return a.getContentResolver().loadThumbnail(item.uri(),new Size(size,size),signal);if(!item.video()){android.graphics.BitmapFactory.Options o=new android.graphics.BitmapFactory.Options();o.inJustDecodeBounds=true;try(java.io.InputStream input=a.getContentResolver().openInputStream(item.uri())){android.graphics.BitmapFactory.decodeStream(input,null,o);}o.inSampleSize=1;while(Math.max(o.outWidth,o.outHeight)/(o.inSampleSize*2)>=size)o.inSampleSize*=2;o.inJustDecodeBounds=false;try(java.io.InputStream input=a.getContentResolver().openInputStream(item.uri())){Bitmap bitmap=android.graphics.BitmapFactory.decodeStream(input,null,o);return MediaOrientation.apply(a,item.uri(),bitmap);}}long id=ContentUris.parseId(item.uri());return MediaStore.Video.Thumbnails.getThumbnail(a.getContentResolver(),id,MediaStore.Video.Thumbnails.MINI_KIND,null);}
+    private Bitmap thumbnail(Item item,int pixels,android.os.CancellationSignal signal)throws Exception {
+        int size=MediaRows.thumbnailPixels(pixels);
+        signal.throwIfCanceled();
+        if(Build.VERSION.SDK_INT>=29)
+            return a.getContentResolver().loadThumbnail(item.uri(),new Size(size,size),signal);
+        if(!item.video()) {
+            if(Build.VERSION.SDK_INT>=28) {
+                try {
+                    Bitmap result=android.graphics.ImageDecoder.decodeBitmap(
+                            android.graphics.ImageDecoder.createSource(a.getContentResolver(),item.uri()),
+                            (decoder,info,source)->{
+                                signal.throwIfCanceled();
+                                int w=info.getSize().getWidth(),h=info.getSize().getHeight();
+                                int[] target=MediaRows.fitSize(w,h,size);
+                                decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+                                if(target[0]!=w||target[1]!=h)decoder.setTargetSize(target[0],target[1]);
+                            });
+                    if(signal.isCanceled()){result.recycle();signal.throwIfCanceled();}
+                    return result; // ImageDecoder has already applied orientation.
+                }catch(java.io.IOException|IllegalArgumentException ex){signal.throwIfCanceled();} // Legacy decoder fallback.
+            }
+            android.graphics.BitmapFactory.Options o=new android.graphics.BitmapFactory.Options();
+            o.inJustDecodeBounds=true;
+            try(java.io.InputStream input=a.getContentResolver().openInputStream(item.uri())){android.graphics.BitmapFactory.decodeStream(input,null,o);}
+            if(o.outWidth<=0||o.outHeight<=0)return null;
+            o.inSampleSize=1;while(Math.max(o.outWidth,o.outHeight)/(o.inSampleSize*2)>=size)o.inSampleSize*=2;
+            o.inJustDecodeBounds=false;
+            signal.throwIfCanceled();
+            try(java.io.InputStream input=a.getContentResolver().openInputStream(item.uri())){
+                Bitmap bitmap=android.graphics.BitmapFactory.decodeStream(input,null,o);
+                if(signal.isCanceled()){if(bitmap!=null)bitmap.recycle();signal.throwIfCanceled();}
+                return MediaOrientation.apply(a,item.uri(),bitmap);
+            }
+        }
+        // Provider-generated video thumbnails may already be rotated. Do not rotate twice.
+        long id=ContentUris.parseId(item.uri());
+        return MediaStore.Video.Thumbnails.getThumbnail(a.getContentResolver(),id,MediaStore.Video.Thumbnails.MINI_KIND,null);
+    }
     private void delete(Uri uri){try{if(Build.VERSION.SDK_INT>=30&&MediaStore.AUTHORITY.equals(uri.getAuthority())&&uri.getPath()!=null&&!uri.getPath().contains("/picker/")){PendingIntent pi=MediaStore.createDeleteRequest(a.getContentResolver(),Collections.singletonList(uri));a.startIntentSenderForResult(pi.getIntentSender(),DELETE,null,0,0,0);return;}if(android.provider.DocumentsContract.isDocumentUri(a,uri)){if(android.provider.DocumentsContract.deleteDocument(a.getContentResolver(),uri)){reload();return;}}else if(MediaStore.AUTHORITY.equals(uri.getAuthority())&&!String.valueOf(uri.getPath()).contains("/picker/")){if(Build.VERSION.SDK_INT<=28&&!has(Manifest.permission.WRITE_EXTERNAL_STORAGE)){a.info(a.getString(R.string.ui_to_delete_on_this_android_version_allow_wr_48fc1e));pendingDelete=uri;a.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE},213);return;}if(a.getContentResolver().delete(uri,null,null)>0){reload();return;}}a.info(a.getString(R.string.ui_this_item_cannot_be_deleted_here_open_it_f_04d0a0));}catch(SecurityException e){if(Build.VERSION.SDK_INT==29&&e instanceof RecoverableSecurityException){try{pendingDelete=uri;a.startIntentSenderForResult(((RecoverableSecurityException)e).getUserAction().getActionIntent().getIntentSender(),LEGACY_DELETE,null,0,0,0);return;}catch(Exception ignored){}}a.info(a.getString(R.string.ui_deletion_not_authorized_select_the_item_fr_614d19));}catch(Exception e){a.info(a.getString(R.string.ui_deletion_unavailable_for_this_item_8c4eda));}}
     void retryLegacy(){if(pendingDelete!=null){Uri uri=pendingDelete;pendingDelete=null;delete(uri);}}
 }

@@ -405,4 +405,5 @@
     <string name="ess_undo_home_layout">復原上次主畫面配置變更</string>
     <string name="ess_application_info">應用程式資訊</string>
     <string name="ess_confirm_home_layout">取代目前的主畫面配置？應用程式和常用聯絡人將保留。</string>
+    <string name="ess_dnd_access">允許存取勿擾模式</string>
 </resources>

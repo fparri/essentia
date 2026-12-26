@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 package it.essentia.launcher;
 import android.Manifest;
+import android.app.NotificationManager;
+import android.os.Vibrator;
 import android.content.*;
 import android.hardware.camera2.*;
 import android.media.*;
 import android.net.Uri;
 import android.os.Build;
+import android.os.BatteryManager;
 import android.provider.Settings;
 import android.view.WindowManager;
 import android.widget.*;
@@ -14,7 +17,13 @@ final class ControlsModule {
     private final MainActivity a;
     private boolean torch=false;
     private TextView batteryInfo;
-    void refreshBattery(Intent b){if(batteryInfo!=null&&batteryInfo.isAttachedToWindow())batteryInfo.setText(a.batteryLabel(b));}
+    private long batteryRequest;
+    void refreshBattery(Intent b){
+        if(batteryInfo==null)return;
+        String label=a.batteryLabel(b);batteryInfo.setText(label);long request=++batteryRequest;
+        if(b==null||Build.VERSION.SDK_INT<28||b.getIntExtra(BatteryManager.EXTRA_STATUS,0)!=BatteryManager.BATTERY_STATUS_CHARGING)return;
+        a.loadRead("battery-estimate",a::batteryEstimate,ms->{if(a.isResumed()&&request==batteryRequest&&batteryInfo!=null&&batteryInfo.isAttachedToWindow())batteryInfo.setText(a.batteryEstimateLabel(label,ms));});
+    }
     private boolean brightnessAsked;private Integer pendingBrightness;
     private Button ringerButton;
     private final java.util.List<Runnable> valueReaders=new java.util.ArrayList<>();
@@ -23,30 +32,117 @@ final class ControlsModule {
     private final CameraManager.TorchCallback callback=new CameraManager.TorchCallback(){@Override public void onTorchModeChanged(String id,boolean enabled){if(manager!=null&&id.equals(flashId)){available=true;torch=enabled;refreshTorch();if(pendingTorch){pendingTorch=false;applyTorch();}}}@Override public void onTorchModeUnavailable(String id){if(manager!=null&&id.equals(flashId)){available=false;pendingTorch=false;refreshTorch();}}};
     private void refreshTorch(){if(torchButton!=null&&torchButton.isAttachedToWindow()){torchButton.setText(torch?a.getString(R.string.ui_turn_off_flashlight_1735ae):a.getString(R.string.ui_turn_on_flashlight_cd24e3));torchButton.setEnabled(available||a.checkSelfPermission(Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED);}}
     void connect(){if(manager!=null||a.checkSelfPermission(Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED)return;try{CameraManager cm=a.getSystemService(CameraManager.class);if(cm==null)return;String fallback=null,rear=null;for(String id:cm.getCameraIdList()){try{CameraCharacteristics c=cm.getCameraCharacteristics(id);if(!Boolean.TRUE.equals(c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)))continue;if(fallback==null)fallback=id;if(Integer.valueOf(CameraCharacteristics.LENS_FACING_BACK).equals(c.get(CameraCharacteristics.LENS_FACING))){rear=id;break;}}catch(CameraAccessException|RuntimeException ignored){}}flashId=rear!=null?rear:fallback;if(flashId==null)return;manager=cm;cm.registerTorchCallback(callback,new android.os.Handler(android.os.Looper.getMainLooper()));}catch(CameraAccessException|RuntimeException ignored){manager=null;}}
-    void disconnect(){if(manager!=null){try{manager.unregisterTorchCallback(callback);}catch(RuntimeException ignored){}manager=null;}available=false;pendingTorch=false;}
+    void disconnect(){batteryRequest++;if(manager!=null){try{manager.unregisterTorchCallback(callback);}catch(RuntimeException ignored){}manager=null;}available=false;pendingTorch=false;}
     void toggleTorch(){if(!a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_FLASH)){a.unavailable();return;}if(!a.permit(Manifest.permission.CAMERA,205))return;connect();if(manager==null){Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_089310),Toast.LENGTH_SHORT).show();return;}if(!available){pendingTorch=true;new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->{if(pendingTorch){pendingTorch=false;Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_try_again_1d5d7d),Toast.LENGTH_SHORT).show();}},1500);return;}applyTorch();}
     private void applyTorch(){if(manager==null||!available)return;try{manager.setTorchMode(flashId,!torch);}catch(Exception e){a.unavailable();}}
     void dialTone(String key){int index="0123456789*#".indexOf(key);if(index<0)return;AudioManager audio=a.getSystemService(AudioManager.class);if(audio==null||audio.getRingerMode()!=AudioManager.RINGER_MODE_NORMAL)return;try{ToneGenerator t=new ToneGenerator(AudioManager.STREAM_DTMF,45);t.startTone(index,100);a.getWindow().getDecorView().postDelayed(t::release,180);}catch(RuntimeException ignored){}}
-    boolean isRinging(){AudioManager am=a.getSystemService(AudioManager.class);return am==null||am.getRingerMode()==AudioManager.RINGER_MODE_NORMAL;}
-    String ringerLabel(){AudioManager am=a.getSystemService(AudioManager.class);int mode=am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();return mode==AudioManager.RINGER_MODE_SILENT?a.getString(R.string.ui_silent_9e59d6):mode==AudioManager.RINGER_MODE_VIBRATE?a.getString(R.string.ui_vibration_5f261d):a.getString(R.string.ui_ringtone_on_3fed78);}
+    int ringerMode(){AudioManager am=a.getSystemService(AudioManager.class);return am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();}
+    String ringerLabel(){return ringerLabel(ringerMode());}
+    String ringerLabel(int mode){
+        return a.getString(mode==AudioManager.RINGER_MODE_SILENT?R.string.ui_silent_9e59d6:
+                mode==AudioManager.RINGER_MODE_VIBRATE?R.string.ui_vibration_5f261d:R.string.ui_ringtone_on_3fed78);
+    }
+    private boolean hasVibrator(){
+        Vibrator vibrator=a.getSystemService(Vibrator.class);
+        return vibrator!=null&&vibrator.hasVibrator();
+    }
+    private boolean hasPolicyAccess(){
+        NotificationManager nm=a.getSystemService(NotificationManager.class);
+        return nm!=null&&nm.isNotificationPolicyAccessGranted();
+    }
     void cycleRinger(){
         try{
-            AudioManager am=a.getSystemService(AudioManager.class);if(am==null){a.unavailable();return;}
-            int next=RingerCycle.next(am.getRingerMode());am.setRingerMode(next);
-            if(am.getRingerMode()!=next){a.unavailable();return;}
-            Toast.makeText(a,ringerLabel(),Toast.LENGTH_SHORT).show();
-            if("home".equals(a.screen))a.refreshAudio();else refreshValues();
-        }catch(SecurityException e){a.dialog().setTitle(a.getString(R.string.ui_change_not_allowed_2c57aa)).setMessage(a.getString(R.string.ui_android_may_require_do_not_disturb_access_15e511)).setNegativeButton(a.getString(R.string.ui_close_a3be8a),null).setPositiveButton(a.getString(R.string.ui_sound_settings_14ca65),(dd,ww)->a.external(new Intent(Settings.ACTION_SOUND_SETTINGS))).show();}
-        catch(RuntimeException e){a.unavailable();}
+            AudioManager am=a.getSystemService(AudioManager.class);
+            if(am==null||am.isVolumeFixed()){a.unavailable();return;}
+            requestRinger(am,RingerCycle.next(am.getRingerMode(),hasVibrator()),true);
+        }catch(RuntimeException e){a.unavailable();}
     }
-    void leaveScreen(){disconnect();valueReaders.clear();batteryInfo=null;ringerButton=null;}
+    private final android.os.Handler audioHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+    private boolean watchingAudio;
+    private final Runnable audioRefresh=this::runAudioRefresh;
+    private void runAudioRefresh(){if(a.isResumed())refreshAudioState();}
+    private final android.database.ContentObserver audioObserver=new android.database.ContentObserver(audioHandler){
+        @Override public void onChange(boolean self,Uri uri){scheduleAudioRefresh();}
+    };
+    void scheduleAudioRefresh(){
+        if(!a.isResumed()||!("controls".equals(a.screen)||"home".equals(a.screen)))return;
+        audioHandler.removeCallbacks(audioRefresh);audioHandler.postDelayed(audioRefresh,150);
+    }
+    void startAudioWatch(){
+        if(!a.isResumed()||!"controls".equals(a.screen)){stopAudioWatch();return;}
+        if(watchingAudio)return;
+        try{a.getContentResolver().registerContentObserver(Settings.System.CONTENT_URI,true,audioObserver);watchingAudio=true;}catch(RuntimeException ignored){}
+    }
+    void stopAudioWatch(){
+        audioHandler.removeCallbacks(audioRefresh);
+        if(watchingAudio){try{a.getContentResolver().unregisterContentObserver(audioObserver);}catch(RuntimeException ignored){}watchingAudio=false;}
+    }
+    private void refreshAudioState(){
+        if("home".equals(a.screen))a.refreshAudio();
+        else refreshValues();
+    }
+    private void requestRinger(AudioManager am,int requested,boolean offerAlternative){
+        try{
+            if(am.isVolumeFixed()){a.unavailable();return;}
+            if(am.getRingerMode()!=requested){
+                // Named framework constants also satisfy AudioManager's IntDef contract.
+                switch(requested){
+                    case AudioManager.RINGER_MODE_SILENT:am.setRingerMode(AudioManager.RINGER_MODE_SILENT);break;
+                    case AudioManager.RINGER_MODE_VIBRATE:am.setRingerMode(AudioManager.RINGER_MODE_VIBRATE);break;
+                    case AudioManager.RINGER_MODE_NORMAL:am.setRingerMode(AudioManager.RINGER_MODE_NORMAL);break;
+                    default:return;
+                }
+            }
+        }catch(SecurityException denied){
+            // Android can reject a transition affecting Do Not Disturb. Never bypass it.
+        }catch(RuntimeException e){a.unavailable();return;}
+        int actual=am.getRingerMode();
+        refreshAudioState();scheduleAudioRefresh();
+        if(actual==requested){
+            Toast.makeText(a,ringerLabel(actual),Toast.LENGTH_SHORT).show();
+        }else{
+            showRingerRecovery(am,actual,requested,offerAlternative);
+        }
+    }
+    private void showRingerRecovery(AudioManager am,int actual,int requested,boolean offerAlternative){
+        if(a.isFinishing()||a.isDestroyed())return;
+        if(hasPolicyAccess()){
+            // Access is not a guarantee: OEM, fixed-volume or other policy can still refuse.
+            a.dialog().setTitle(R.string.ui_change_not_allowed_2c57aa)
+                    .setNegativeButton(R.string.ui_close_a3be8a,null)
+                    .setPositiveButton(R.string.ui_sound_settings_14ca65,(d,w)->openSoundSettings()).show();
+            return;
+        }
+        int alternative=offerAlternative?RingerCycle.alternative(actual,requested,hasVibrator()):-1;
+        java.util.List<String> labels=new java.util.ArrayList<>();
+        java.util.List<Runnable> actions=new java.util.ArrayList<>();
+        labels.add(a.getString(R.string.ess_dnd_access));
+        actions.add(()->{
+            if(!a.launch(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)))openSoundSettings();
+        });
+        if(alternative>=0){
+            labels.add(ringerLabel(alternative));
+            actions.add(()->{
+                try{requestRinger(am,alternative,false);}catch(RuntimeException e){a.unavailable();}
+            });
+        }
+        labels.add(a.getString(R.string.ui_sound_settings_14ca65));
+        actions.add(this::openSoundSettings);
+        // Explicit choice: never turn sound on automatically after a rejected silent request.
+        a.dialog().setTitle(R.string.ui_android_may_require_do_not_disturb_access_15e511)
+                .setItems(labels.toArray(new String[0]),(d,w)->actions.get(w).run())
+                .setNegativeButton(R.string.ui_close_a3be8a,null).show();
+    }
+    private void openSoundSettings(){a.external(new Intent(Settings.ACTION_SOUND_SETTINGS));}
+    void leaveScreen(){batteryRequest++;disconnect();valueReaders.clear();batteryInfo=null;ringerButton=null;}
     void show(){
         brightnessAsked=false;pendingBrightness=null;valueReaders.clear();
         a.start("controls",a.getString(R.string.ui_quick_controls_68ffef));
-        batteryInfo=a.text(a.batteryLabel(),Typography.LABEL,a.ink,true);
+        batteryInfo=a.text("",Typography.LABEL,a.ink,true);
         batteryInfo.setPadding(a.dp(16),a.dp(12),a.dp(16),a.dp(12));
         batteryInfo.setBackground(a.design.shape(a.surface,a.highContrast()?a.line:0,16));
         a.add(a.body,batteryInfo,12);
+        refreshBattery(a.registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
         LinearLayout connections=a.horizontal();
         if(a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_WIFI)){
             Button wifi=a.button(R.string.ui_wi_fi_780ff7,a.surface,a.ink,()->a.external(new Intent(Build.VERSION.SDK_INT>=29?Settings.Panel.ACTION_WIFI:Settings.ACTION_WIFI_SETTINGS)));
@@ -82,14 +178,13 @@ final class ControlsModule {
     }
     private void refreshRinger(){
         if(ringerButton==null)return;
-        AudioManager am=a.getSystemService(AudioManager.class);
-        int mode=am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();
-        ringerButton.setText(ringerLabel());
+        int mode=ringerMode();
+        ringerButton.setText(ringerLabel(mode));
         a.design.icon(ringerButton,mode==AudioManager.RINGER_MODE_SILENT?R.drawable.ic_silent:mode==AudioManager.RINGER_MODE_VIBRATE?R.drawable.ic_vibrate:R.drawable.ic_sound,a.ink);
     }
     void refreshValues(){
         if(!"controls".equals(a.screen))return;
-        refreshRinger();
+        try{refreshRinger();}catch(RuntimeException ignored){}
         for(Runnable reader:valueReaders)try{reader.run();}catch(RuntimeException ignored){}
     }
     private int currentBrightness(){
@@ -126,9 +221,9 @@ final class ControlsModule {
         int value=Math.max(0,Math.min(max,read.getAsInt()));show.accept(value);
         if(a.prefs.getInt("hold_ms",0)>0){
             LinearLayout row=a.horizontal();int step=Math.max(1,max/10);
-            a.addNav(row,a.button("−",a.surface,a.ink,()->{change.set(Math.max(0,read.getAsInt()-step));finished.run();refreshValues();}),0);
+            a.addNav(row,a.button("−",a.surface,a.ink,()->{change.set(Math.max(0,read.getAsInt()-step));finished.run();refreshValues();scheduleAudioRefresh();}),0);
             label.setMinHeight(a.dp(48));label.setGravity(android.view.Gravity.CENTER);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));
-            a.addNav(row,a.button("+",a.surface,a.ink,()->{change.set(Math.min(max,read.getAsInt()+step));finished.run();refreshValues();}),0);
+            a.addNav(row,a.button("+",a.surface,a.ink,()->{change.set(Math.min(max,read.getAsInt()+step));finished.run();refreshValues();scheduleAudioRefresh();}),0);
             a.add(panel,row,0);valueReaders.add(()->show.accept(read.getAsInt()));
         }else{
             a.add(panel,label,0);
@@ -136,9 +231,9 @@ final class ControlsModule {
             bar.setProgressTintList(android.content.res.ColorStateList.valueOf(a.accent));bar.setThumbTintList(android.content.res.ColorStateList.valueOf(a.accent));
             boolean[] tracking={false};
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
-                public void onProgressChanged(SeekBar b,int n,boolean user){if(user){change.set(n);show.accept(n);if(!tracking[0]){finished.run();b.post(()->refreshValues());}}}
+                public void onProgressChanged(SeekBar b,int n,boolean user){if(user){change.set(n);show.accept(read.getAsInt());if(!tracking[0]){finished.run();b.post(()->refreshValues());scheduleAudioRefresh();}}}
                 public void onStartTrackingTouch(SeekBar b){tracking[0]=true;}
-                public void onStopTrackingTouch(SeekBar b){tracking[0]=false;finished.run();refreshValues();}
+                public void onStopTrackingTouch(SeekBar b){tracking[0]=false;finished.run();refreshValues();scheduleAudioRefresh();}
             });
             valueReaders.add(()->{if(!tracking[0]){int n=read.getAsInt();bar.setProgress(n);show.accept(n);}});a.add(panel,bar,0);
         }

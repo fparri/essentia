@@ -411,4 +411,5 @@
     <string name="ess_undo_home_layout">Скасувати останню зміну головного екрана</string>
     <string name="ess_application_info">Відомості про додаток</string>
     <string name="ess_confirm_home_layout">Замінити поточне розташування на головному екрані? Додатки й обрані контакти буде збережено.</string>
+    <string name="ess_dnd_access">Дозволити доступ до режиму «Не турбувати»</string>
 </resources>

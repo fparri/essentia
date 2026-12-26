@@ -162,10 +162,12 @@ assert len(re.search(r'COMMAND_LABELS=\{([^}]+)\}',design).group(1).split(','))=
 people=(main/'java/it/essentia/launcher/PeopleModule.java').read_text()
 assert 'CALL_PAGE_SIZE=50' in people and 'CallLog.Calls.LIMIT_PARAM_KEY' in people
 assert 'CallLog.Calls.DATE+" DESC, "+CallLog.Calls._ID+" DESC"' in people
-assert 'rows.size()>=limit' in people and 'displayNumbers(contactPage(q,0,Integer.MAX_VALUE).rows)' in people
+assert 'displayNumbers(matches)' in people and 'ContactSnapshot<>(MAX_CACHED_CONTACT_ROWS)' in people and 'setLazyRows(result.items.size()' in people
 assert 'PhoneNumberUtils::formatNumberToE164' in people
 assert 'PhoneIdentity.region(tm.getSimCountryIso(),tm.getNetworkCountryIso())' in people
-assert 'Build.VERSION.SDK_INT>=28&&b.getIntExtra(BatteryManager.EXTRA_STATUS' in activity
+assert 'if(Build.VERSION.SDK_INT<28)return -1' in activity
+assert 'computeChargeTimeRemaining()' in activity
+assert 'a.loadRead("battery-estimate",a::batteryEstimate' in (main/'java/it/essentia/launcher/ControlsModule.java').read_text()
 assert 'dp(20),charging)' in activity
 controls=(main/'java/it/essentia/launcher/ControlsModule.java').read_text()
 assert 'CameraCharacteristics.LENS_FACING_BACK' in controls and 'flashId=rear!=null?rear:fallback' in controls
@@ -217,3 +219,59 @@ assert 'ACTION_APPLICATION_DETAILS_SETTINGS' in shortcuts
 assert 'previewBrightness' in controls and 'finishBrightness' in controls and 'else refreshValues();' in controls
 assert 'trashFirst' in gallery and 'void backToGallery(){reload();}' in gallery
 print('OK: native UX, explicit icons, reversible Home layout, separate selectors, shared Photo Picker, in-place controls, gallery navigation')
+
+# Contact avatars use a single proportional circular renderer, including placeholders.
+portrait = (main/'java/it/essentia/launcher/PortraitDrawable.java').read_text()
+dial_suggestions = (main/'java/it/essentia/launcher/DialSuggestions.java').read_text()
+assert 'BitmapDrawable' not in people
+assert 'bindAvatar(button, contactAvatar(bitmap)' in people
+assert '()->contactAvatar(p),photoSize()' in people
+assert 'Drawable portrait=contactAvatar(bitmap)' in people
+assert 'Drawable icon=contactPlaceholder()' in people
+assert 'a.people.contactPlaceholder()' in dial_suggestions
+assert 'a.people.contactAvatar(bmp)' in dial_suggestions and '()->a.people.contactAvatar(p)' in dial_suggestions
+assert 'matrix.setScale(scale, scale)' in portrait
+assert '2 * radius / Math.min(bitmap.getWidth(), bitmap.getHeight())' in portrait
+assert 'Math.min(bounds.width(), bounds.height()) / 2f' in portrait
+assert 'canvas.drawCircle(centerX, centerY, radius, paint)' in portrait
+print('OK: shared circular center-crop avatars and native placeholders')
+
+# Ringer permission is special access, requested only after an explicit blocked transition.
+assert 'android.permission.ACCESS_NOTIFICATION_POLICY' in permissions
+controls=(main/'java/it/essentia/launcher/ControlsModule.java').read_text()
+assert 'isNotificationPolicyAccessGranted()' in controls
+assert 'Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS' in controls
+assert 'RingerCycle.alternative(actual,requested,hasVibrator())' in controls
+assert 'requestRinger(am,alternative,false)' in controls
+for forbidden in ('setInterruptionFilter(', 'setNotificationPolicy(', 'addAutomaticZenRule(', 'updateAutomaticZenRule(', 'removeAutomaticZenRule('):
+    assert forbidden not in controls, forbidden
+assert 'ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS' not in activity
+print('OK: contextual ringer policy access, explicit alternate, no direct DND rule changes')
+
+# Native consolidation wiring (not a device or provider test).
+assert 'contacts.publish(token,rows)' in people and 'a.cancelRead("contacts")' in people
+assert 'void cancel(String key)' in (main/'java/it/essentia/launcher/ScreenReads.java').read_text()
+assert 'a.people.invalidateContacts()' in callbacks and 'a.people.cancelContactReads()' in callbacks
+assert 'videoState.suspend()' in activity and 'view.stopPlayback()' in activity and 'videoHost.removeView(view)' in activity
+assert 'suspendVideo();' in activity.split('protected void onPause()',1)[1].split('super.onPause()',1)[0]
+assert 'ImageDecoder.decodeBitmap' in gallery and 'MediaOrientation.apply(a,item.uri(),bitmap)' in gallery
+assert 'MediaOrientation.apply(a,uri,bitmap)' in people
+assert 'Settings.System.CONTENT_URI' in controls and 'unregisterContentObserver(audioObserver)' in controls
+assert 'android.media.VOLUME_CHANGED_ACTION' not in controls
+print('OK: shared contact snapshot, cancellable query, lazy rows, video lifecycle, orientation and audio wiring')
+
+# Native User Experience: distinguish status rows, retain list context and native input focus.
+ux_root = Path(__file__).resolve().parents[1] / "app/src/main/java/it/essentia/launcher"
+ux_list = (ux_root / "NativeList.java").read_text()
+ux_main = (ux_root / "MainActivity.java").read_text()
+ux_people = (ux_root / "PeopleModule.java").read_text()
+ux_shortcuts = (ux_root / "ShortcutModule.java").read_text()
+assert "getViewTypeCount(){return 2;}" in ux_list
+assert "return rows.get(i).action!=null;" in ux_list
+assert "if(row.action==null){TextView status=" in ux_list
+assert "replaceRows(new AbstractList<Row>()" in ux_list
+assert "row.searchKey().contains(q)" in ux_main and "row.searchKey().contains(q)" in ux_shortcuts
+assert "appList=null;appsReady=false;" in ux_main
+assert "ui_try_again_f36077,()->a.permit(Manifest.permission.READ_CONTACTS,201)" in ux_people
+assert "state_focused" in (ux_root / "NativeDesign.java").read_text()
+print("OK: native UX status rows, search reuse, list context, explicit permission retry and input focus")

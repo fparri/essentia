@@ -405,4 +405,5 @@
     <string name="ess_undo_home_layout">Hoàn tác thay đổi màn hình chính gần nhất</string>
     <string name="ess_application_info">Thông tin ứng dụng</string>
     <string name="ess_confirm_home_layout">Thay thế bố cục màn hình chính hiện tại? Ứng dụng và danh bạ yêu thích sẽ được giữ lại.</string>
+    <string name="ess_dnd_access">Cho phép truy cập chế độ Không làm phiền</string>
 </resources>

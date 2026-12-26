@@ -409,4 +409,5 @@
     <string name="ess_undo_home_layout">Deshacer último cambio de inicio</string>
     <string name="ess_application_info">Información de la aplicación</string>
     <string name="ess_confirm_home_layout">¿Sustituir la disposición actual de inicio? Se conservarán las aplicaciones y los contactos favoritos.</string>
+    <string name="ess_dnd_access">Permitir acceso a No molestar</string>
 </resources>

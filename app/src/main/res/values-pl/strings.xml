@@ -411,4 +411,5 @@
     <string name="ess_undo_home_layout">Cofnij ostatnią zmianę ekranu głównego</string>
     <string name="ess_application_info">Informacje o aplikacji</string>
     <string name="ess_confirm_home_layout">Zastąpić bieżący układ ekranu głównego? Aplikacje i ulubione kontakty zostaną zachowane.</string>
+    <string name="ess_dnd_access">Zezwól na dostęp do trybu Nie przeszkadzać</string>
 </resources>

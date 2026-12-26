@@ -285,3 +285,27 @@ The temporary diagnostic screen was removed in 0.9.20. For current releases test
 - Reorder Home tiles using arrows; verify scrolling, boundary buttons and persistence; app and shortcut pickers remain separate. Test missing/reinstalled app, native shortcut revoked, no flash and no SIM.
 - Export/import the trash setting and manual/automatic colors; old version-1 backup with obsolete keys imports only supported fields. Reject malformed or incomplete shortcut metadata. Never import pending/trash media IDs.
 - Run Android emulator smoke test on API 26, 30, 36 and 37. The script resets the test emulator profile and never uses the production signing key.
+
+## 0.9.31 — Ringer mode regression (device tests pending)
+
+- On Home and Quick controls, cycle ring → vibrate → silent → ring with DND access granted. Check the actual system mode, label/icon and notification counts. Test without a vibrator (ring/silent) and fixed-volume devices where available.
+- With access denied or revoked, ordinary allowed changes must still work without prompting. When a change is blocked, the protected dialog offers system DND access, an explicit alternative when available, sound settings and Close. Declining or closing must not activate another mode. Select an alternative, verify actual state and ensure a second refusal offers settings without recursively cycling.
+- Grant access using system settings, return, check state without an automatic change, then retry explicitly. Revoke and repeat. If the access settings Activity is unavailable, test sound-settings fallback.
+- Repeat with DND manually enabled and a scheduled mode active; confirm no direct rule/exception/schedule edits by Essentia. Android may change DND through the ringer transition itself. Test on POCO HyperOS and A32 GSI. Preserve HoldPress (including recovery dialog), TouchGuard and notification functionality.
+
+
+## 0.9.32 Native Consolidation — verifiche dispositivo aperte
+
+Con contatti/media sintetici, senza effettuare chiamate:
+- Rubriche da 0, 100, 4096 e oltre 4096 righe telefoniche, più numeri e omonimi; accenti, RTL, caratteri non latini, ricerca per nome/sottostringa numerica. Verificare primo/ultimo risultato, indice #/A–Z e scroll; nessuna perdita rispetto alla 0.9.31. Ripetere ricerca/apertura e tornare da dettaglio mentre provider aggiorna i dati, con input rapido e debounce. Modifica/aggiunta/unione da Android, revoca e nuova concessione dei permessi, modifica regione e manual refresh: niente foto/risultati obsoleti. Preferiti Home ed elenco, suggerimenti numerici: criteri invariati; nessun T9.
+- Video locale breve, lungo, verticale e orizzontale, sorgente lenta o senza supporto: play/pause, fine e replay, uscita immediata mentre prepara, Home/app esterna/schermo spento, ritorno senza audio automatico, replay esplicito da posizione salvata, errore e riprova, navigazione foto/video e condivisione. Controllare risorse con ADB dumpsys media.player se disponibile; non usare file personali.
+- Foto di test asimmetriche con marker sui quattro angoli e EXIF 1–8, incluse mirror, verticale/orizzontale, senza EXIF e file malformati. Confrontare griglia, preview e foto contatto su API26/27, 28, 29/36. Per video con metadata rotazione verificare thumbnail provider senza doppia rotazione.
+- Audio: cambiare con slider, +/- con pressione prolungata, tasti volume, pannello HDMI/Bluetooth se disponibile e impostazioni Android; confrontare label, icone, letture effettive e comportamento DND concesso/negato/revocato. Drag non deve saltare; dopo rilascio riallineamento. Nessun osservatore audio fuori da Controlli rapidi.
+- Eseguire CI ordinaria e smoke manuale già esistente separatamente (API26/30/36), più prove API28/29 reali o emulatori se disponibili. Misurare latenza apertura e ricerca, RAM e tempo di ritorno per la stessa rubrica sulle due release; non dedurre guadagni dai soli test JVM. I test sintetici locali non validano Android provider, audio HAL, rendering o codec.
+
+## 0.9.33 — prove aperte
+
+- Batteria: collegare/scollegare durante stima, uscire e rientrare nei controlli, Android 8/9+.
+- Altre funzioni: cambiare pagina, orientamento, dimensione font e fallback.
+- Preferiti: duplicati stesso package, ordine, app non disponibile, backup e ripristino.
+- Revoca camera mentre in background; dialoghi colonne/scala, TouchGuard e HoldPress.

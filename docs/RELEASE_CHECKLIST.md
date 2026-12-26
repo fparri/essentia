@@ -3,15 +3,16 @@
 Questa è una beta: non spuntare i controlli non eseguiti.
 
 ## Verifiche locali
-- [x] Parsing sintattico Java 17, XML, manifest e risorse (non compilazione Android)
-- [x] 15 gruppi di test Java senza librerie (0.9.23)
+- [x] Controlli statici XML, manifest, risorse e policy (0.9.33; non compilazione Android)
+- [x] 19 gruppi Java senza librerie (0.9.33; JDK21 --release 17), incluso RingerCycle e NativeConsolidation (573 asserzioni)
 - [x] Nessuna dipendenza applicativa dichiarata e nessun permesso Internet
 
+- [ ] Raffronto esatto CI JDK17 / Android SDK36: non eseguito localmente.
+
 ## Gate su GitHub
-- [ ] APK debug compilato e firmato
 - [ ] APK release R8 compilato, firmato con chiave permanente e verificato
 - [ ] Report dimensione, dipendenze, permessi APK e SHA-256; esito Lint e lintVital
-- [ ] Smoke test emulatore API 26, 30, 36, 37
+- [ ] Smoke test emulatore API 26, 30, 36
 - [ ] Prova aggiornamento firmato senza perdita impostazioni
 
 ## Gate su dispositivi
@@ -33,7 +34,9 @@ I test automatizzati di avvio non coprono le operazioni con provider e permessi 
 - [ ] Verificare pagine secondarie fisse, ripristino liste/ricerche, composizione senza chiamare numeri reali, accesso a tutte le funzioni, rete sconosciuta e protezione bordi.
 
 - [ ] Verificare il microfono Home senza la diagnostica assistente; confermare ascolto effettivo sul telefono.
-- [ ] Verificare diagnostica notifiche in sola lettura; rimuoverla prima della release stabile se non più necessaria.
+- [ ] Verificare diagnostica notifiche in sola lettura; eventuale rimozione soltanto previa decisione esplicita.
 - [ ] Aggiungere screenshot reali ottenuti da un dispositivo di prova senza dati personali.
 
-- [ ] Verificare ciclo suoneria/vibrazione/silenzioso, nuovo simbolo Altre funzioni e indice alfabetico app (ricerca, caratteri accentati, RTL, font grandi).
+- [ ] Verificare ciclo suoneria/vibrazione/silenzioso con e senza accesso a Non disturbare, concessione/negazione/revoca, DND manuale o programmato, alternativa esplicita, volume fisso, assenza vibratore e ritorno dalle impostazioni senza cambio automatico; verificare anche nuovo simbolo Altre funzioni e indice alfabetico app (ricerca, caratteri accentati, RTL, font grandi).
+
+- [ ] Rubrica grande (>4096 righe), modifiche da app esterna, revoca/riacquisizione, ricerca veloce e indice, ritorno/rebuild, video pausa durante preparazione/errore/uscita, foto EXIF API26/28/29+, controlli audio da tasti e pannello di sistema (vedi TEST_PLAN.md).

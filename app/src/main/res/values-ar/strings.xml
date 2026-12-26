@@ -415,4 +415,5 @@
     <string name="ess_undo_home_layout">التراجع عن آخر تغيير للشاشة الرئيسية</string>
     <string name="ess_application_info">معلومات التطبيق</string>
     <string name="ess_confirm_home_layout">هل تريد استبدال التخطيط الحالي للشاشة الرئيسية؟ سيتم الاحتفاظ بالتطبيقات وجهات الاتصال المفضلة.</string>
+    <string name="ess_dnd_access">السماح بالوصول إلى وضع عدم الإزعاج</string>
 </resources>

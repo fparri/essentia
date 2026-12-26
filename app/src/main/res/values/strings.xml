@@ -410,4 +410,5 @@
     <string name="ess_undo_home_layout">Undo last Home layout change</string>
     <string name="ess_application_info">App info</string>
     <string name="ess_confirm_home_layout">Replace the current Home layout? Your apps and favorite contacts will be kept.</string>
+    <string name="ess_dnd_access">Allow Do Not Disturb access</string>
 </resources>

@@ -27,9 +27,16 @@ final class DataEvents {
         homeRefresh = () -> { if (visible() && "home".equals(a.screen) && a.homeNeedsRefresh()) a.home(); };
         appsRefresh = () -> { if (visible() && "apps".equals(a.screen) && appsChanged && !(a.getCurrentFocus() instanceof android.widget.EditText)) a.apps(); };
         contacts = observer(() -> {
-            a.people.clearPhotos();
+            if (!active) return;
             if (!a.people.homeFavorites().isEmpty()) dirtyHome();
             if (visible() && "contacts".equals(a.screen)) a.people.refreshIfIdle();
+            else if(visible() && "favorites".equals(a.screen))a.people.showFavorites();
+            else if(visible() && "phone".equals(a.screen))a.refreshDialContacts();
+        }, () -> {
+            a.people.invalidateContacts();
+            if(!a.people.homeFavorites().isEmpty())a.invalidateHome();
+            a.people.cancelContactReads();
+            a.invalidateDialContacts();
         });
         media = observer(() -> {
             if (visible() && "photo".equals(a.screen)) a.gallery.refreshIfIdle();
@@ -50,10 +57,13 @@ final class DataEvents {
             h.postDelayed(homeRefresh, 500);
         }
     }
-    private ContentObserver observer(Runnable task) {
+    private ContentObserver observer(Runnable task) { return observer(task, () -> {}); }
+    private ContentObserver observer(Runnable task, Runnable invalidate) {
         return new ContentObserver(h) {
             final Runnable run = () -> { if (active && !a.isDestroyed()) task.run(); };
             @Override public void onChange(boolean self, Uri uri) {
+                if(!active)return;
+                invalidate.run();
                 // Record invalidation even when the Activity is paused.
                 h.removeCallbacks(run);
                 h.postDelayed(run, 250);
@@ -103,6 +113,7 @@ final class DataEvents {
         boolean role = false;
         try { role = service != null && service.hasShortcutHostPermission(); } catch (RuntimeException ignored) { }
         if (active && c == lastContacts && r == lastCalls && m == lastMedia && role == lastRole) {
+            if(!contactsWatched&&c){a.people.invalidateContacts();a.people.cancelContactReads();a.invalidateDialContacts();}
             if ((!contactsWatched && c && !a.people.homeFavorites().isEmpty()) || (launcher == null && a.hasCustomHome())) {
                 // Broadcast fallback cannot observe every shortcut/suspension change.
                 a.invalidateHome();
@@ -112,7 +123,7 @@ final class DataEvents {
             if(launcher==null&&!packages)appsChanged=true;
             return;
         }
-        if (active) { a.invalidateHome(); a.shortcuts.clearIcons(); a.people.clearPhotos(); appsChanged = true; }
+        if (active) { a.invalidateHome(); a.shortcuts.clearIcons(); a.people.invalidateContacts();a.people.cancelContactReads();a.invalidateDialContacts(); appsChanged = true; }
         stop();
         active = true;
         lastContacts = c; lastCalls = r; lastMedia = m; lastRole = role;

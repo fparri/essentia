@@ -405,4 +405,5 @@
     <string name="ess_undo_home_layout">撤销上次主屏幕布局更改</string>
     <string name="ess_application_info">应用信息</string>
     <string name="ess_confirm_home_layout">替换当前主屏幕布局？应用和收藏联系人将保留。</string>
+    <string name="ess_dnd_access">允许访问勿扰模式</string>
 </resources>

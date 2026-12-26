@@ -28,7 +28,7 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone requests the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.30, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.34, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -43,7 +43,7 @@ To prevent accidental taps, enable hold-to-activate in Settings → Protection a
 
 Essentia follows your Android language automatically. On Android 13 and later, you can also choose its language independently in Android’s app-language settings. Its text catalog is available in 20 languages: English, Italian, Spanish, Portuguese, French, German, Chinese (simplified and traditional), Hindi, Arabic, Russian, Indonesian, Japanese, Bengali, Urdu, Turkish, Korean, Vietnamese, Polish, Thai and Ukrainian.
 
-All 373 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. Essentia uses your preferred Android keyboard. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
+All 377 translatable resource entries are present in each language. The translations are still in beta and have not been reviewed by native speakers or tested across all Android devices. English is the fallback for unsupported languages. Arabic and Urdu use right-to-left layout support; visual verification is pending. Essentia uses your preferred Android keyboard. Selected regional variants are also included. [Help improve a translation](docs/TRANSLATIONS.md).
 
 ## Privacy first
 
@@ -57,10 +57,16 @@ If you find a problem, please report the phone model, Android version, language 
 
 [Help translate Essentia](docs/TRANSLATIONS.md) · [Project and build information](docs/DEVELOPER.md)
 
-The Home respects the selected 1–3 columns, including narrow screens where minimum touch targets fit. Label visibility also applies to shortcuts; favorites retain their names. Battery status is green (50–100%), yellow (21–49%) or red (0–20%) in normal themes. The microphone tries VOICE_ASSIST (experimental), VOICE_COMMAND and ASSIST for the Android system assistant. Support depends on the device. It never changes the default assistant. Tap the sound control to cycle through ring, vibrate and silent (subject to Android restrictions). The app list has a locale-aware A–Z index. Settings → Advanced settings → Notification diagnostics shows a temporary, read-only technical report; copying is optional.
+The Home respects the selected 1–3 columns, including narrow screens where minimum touch targets fit. Label visibility also applies to shortcuts; favorites retain their names. Battery status is green (50–100%), yellow (21–49%) or red (0–20%) in normal themes. The microphone tries VOICE_ASSIST (experimental), VOICE_COMMAND and ASSIST for the Android system assistant. Support depends on the device. It never changes the default assistant. Tap the sound control to cycle through ring, vibrate and silent (vibrate is skipped if unsupported). If Android blocks the change, choose Allow Do Not Disturb access, enable Essentia in system settings, return and tap the control again. An alternative mode may be offered, or you can open sound settings. Essentia does not directly edit Do Not Disturb rules. The app list has a locale-aware A–Z index. Settings → Advanced settings → Notification diagnostics shows a temporary, read-only technical report; copying is optional.
 
 Settings → Backup and restore groups export and import. Permissions are requested when you open or use the relevant function; Android handles approvals. Added apps and native shortcuts receive a coordinated background automatically. Change it in Settings → Home buttons → Custom home apps; Automatic restores the calculated color. The classic and high-contrast styles take precedence.
 
 Call history groups consecutive calls by day and loads older calls on demand. Duplicate numbers are collapsed only in the contact display. Quick controls show actual charging state and estimated time to full when available.
 
+**0.9.32 — Native Consolidation:** shared temporary contact snapshot and lazy rows, cancellable search, explicit video resume, improved thumbnail orientation and in-place audio synchronization. No new permissions or libraries. Android build and device validation pending.
+
 **0.9.30 — Native UX Refinement:** cleaner secondary surfaces, visible settings values, Home preview with direct controls, confirmation of Home presets and one-step layout-order undo. The app picker uses recycled rows and returns to shortcut management. Quick controls show percentages and refresh values in place. Gallery highlights photos/videos and the current album. Contact photos use the system picker when available.
+
+**0.9.34 — Native User Experience:** non-interactive status rows, cached app search keys, list position retention, input focus and explicit contact permission retry. Android build and device validation pending.
+
+**0.9.33 — Native Streamlining:** asynchronous charging estimate, deterministic shortcut order, reused page measurements and consistent backup snapshot. Android build and device validation pending.

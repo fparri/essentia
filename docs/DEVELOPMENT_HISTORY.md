@@ -1,3 +1,11 @@
+# Essentia 0.9.33 — Native Streamlining (beta)
+
+Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connessione torcia al resume. 19 gruppi Java; build Android aperta. Vedi `native_streamlining_0.9.33.md`.
+
+# 0.9.32 Native Consolidation — 21 dicembre 2026
+
+Per la configurazione e la consegna correnti prevalgono MASTER_PROMPT.md, RELEASE_NOTES.md e NATIVE_CONSOLIDATION_0.9.32.md. Le istruzioni e le denominazioni nella cronologia seguente sono storiche, non comandi per la release corrente. 0.9.32 conserva SDK36, toolchain e firma della 0.9.31 e consolida rubrica, ricerca, miniature, lifecycle video e audio. Nessuna funzione rimossa.
+
 # BaldPhone Native 0.9.8 Beta — Final Pareto Edition — candidato al collaudo
 
 Launcher Android italiano, indipendente, ispirato a BaldPhone di Uriah Shaul Mandel (vedi LICENSE e NOTICE). Java 17, SDK Android nativo, nessuna dipendenza applicativa esterna, nessuna telemetria, nessuna pubblicità, nessun permesso Internet. Compatibilità dichiarata Android 8.0+ (API 26), target/compile SDK 36. Interfaccia verde petrolio con tema chiaro, scuro, automatico e contrasto elevato, font di sistema e icone vettoriali. La dimensione dell'APK è monitorata, non limitata.

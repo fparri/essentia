@@ -405,4 +405,5 @@
     <string name="ess_undo_home_layout">Urungkan perubahan terakhir layar utama</string>
     <string name="ess_application_info">Info aplikasi</string>
     <string name="ess_confirm_home_layout">Ganti tata letak layar utama saat ini? Aplikasi dan kontak favorit akan tetap tersimpan.</string>
+    <string name="ess_dnd_access">Izinkan akses Jangan Ganggu</string>
 </resources>

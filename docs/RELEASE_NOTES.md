@@ -1,3 +1,23 @@
+# Essentia 0.9.33 — Native Streamlining (beta)
+
+Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connessione torcia al resume. 19 gruppi Java; build Android aperta. Vedi `native_streamlining_0.9.33.md`.
+
+# Essentia 0.9.32 — Native Consolidation (beta)
+
+- Shared Activity-scoped contact snapshot (4096 phone rows retained maximum), normalized search and lazy list binding; no contact truncation or modification.
+- Immediate invalidation and cancellation, existing debounce, conservative full local search/index, bounded favorites path for large books.
+- Video lifecycle: explicit play after pause, stop/release on navigation, error and destruction; native thumbnails with API28 ImageDecoder, EXIF fallback API26/27.
+- Audio: read actual ringer mode once, re-query volumes after controls, focus and hardware keys; Settings observer only while quick controls are visible.
+- Same SDK/toolchain, 16 permissions, identity, signing configuration, notifications, license and separate selectors.
+- 18 local Java groups (JDK21 target17 fallback), policy, wrapper, translations and syntax passed. Android compile/Lint/firma and device checks pending. See `NATIVE_CONSOLIDATION_0.9.32.md`.
+
+# Essentia 0.9.31 — Ringer Mode Fix (beta)
+
+- Contextual Android Do Not Disturb policy access after a blocked ringer transition; explicit alternate mode and sound-settings fallback. No automatic retry or direct DND rule edits.
+- Skip vibration when no vibrator is reported; read actual mode and refresh existing UI. One explicitly authorized new manifest permission.
+- Includes 0.9.30 Native UX, Photo Picker Lint and Circular Avatar fixes. SDK36, identity, signing, protected notification logic and toolchain unchanged.
+- Local static, translation and 17 Java test groups passed; Android build and device checks pending. See `RINGER_MODE_FIX_0.9.31.md`.
+
 # Essentia 0.9.29 — Native Efficiency (beta)
 
 - Event-driven Home invalidation, bounded temporary app icon cache, selective updates and conservative fallbacks.
