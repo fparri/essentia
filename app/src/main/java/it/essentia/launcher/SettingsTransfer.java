@@ -11,7 +11,7 @@ import java.util.*;
 /** User-selected JSON file, never automatic cloud backup; validate before replacing settings. */
 final class SettingsTransfer {
     private static final int EXPORT=601,IMPORT=602,MAX=512*1024;
-    private static final Set<String> FLAGS=new HashSet<>(Arrays.asList("confirm_tiles","dial_sound","dynamic_colors","edge_guard","haptic","nav_labels","show_audio_mode","show_network","show_sos","sound","touch_guard","favorite_first","show_app_labels","dial_suggestions","gallery_trash"));
+    private static final Set<String> FLAGS=new HashSet<>(Arrays.asList("confirm_tiles","dial_sound","dynamic_colors","edge_guard","haptic","nav_labels","scroll_buttons","show_audio_mode","show_network","show_sos","sound","touch_guard","favorite_first","show_app_labels","dial_suggestions","gallery_trash"));
     private static final Set<String> STRINGS=new HashSet<>(Arrays.asList("tiles","fav_order","sos1","sos2"));
     private final MainActivity a;SettingsTransfer(MainActivity a){this.a=a;}
     void show(){a.dialog().setTitle(a.getString(R.string.ess_backup_restore)).setItems(new String[]{a.getString(R.string.senior_backup),a.getString(R.string.senior_restore)},(d,w)->{if(w==0)exportFile();else importFile();}).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).show();}

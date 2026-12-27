@@ -4,7 +4,7 @@ Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connes
 
 # 0.9.32 Native Consolidation — 21 dicembre 2026
 
-Per la configurazione e la consegna correnti prevalgono MASTER_PROMPT.md, RELEASE_NOTES.md e NATIVE_CONSOLIDATION_0.9.32.md. Le istruzioni e le denominazioni nella cronologia seguente sono storiche, non comandi per la release corrente. 0.9.32 conserva SDK36, toolchain e firma della 0.9.31 e consolida rubrica, ricerca, miniature, lifecycle video e audio. Nessuna funzione rimossa.
+Per la configurazione e la consegna correnti prevalgono master_prompt.md, release_notes.md e native_consolidation_0.9.32.md. Le istruzioni e le denominazioni nella cronologia seguente sono storiche, non comandi per la release corrente. 0.9.32 conserva SDK36, toolchain e firma della 0.9.31 e consolida rubrica, ricerca, miniature, lifecycle video e audio. Nessuna funzione rimossa.
 
 # BaldPhone Native 0.9.8 Beta — Final Pareto Edition — candidato al collaudo
 
@@ -20,7 +20,7 @@ Launcher Android italiano, indipendente, ispirato a BaldPhone di Uriah Shaul Man
 4. Controllare l'esito di **tutti** i passaggi. In caso di errore, allegare il report disponibile e le prime righe dell'errore.
 5. Impostare il launcher come Home da Impostazioni BaldPhone. Mantenere un launcher alternativo disponibile durante il collaudo.
 
-Per aggiornare un'installazione esistente è necessaria la stessa firma. GitHub runner effimeri possono creare chiavi debug diverse tra le esecuzioni; un nuovo APK debug potrebbe richiedere la disinstallazione del precedente (perdita dati). La firma release stabile è predisposta. Vedi `docs/SIGNING.md`; non è inclusa una chiave privata.
+Per aggiornare un'installazione esistente è necessaria la stessa firma. GitHub runner effimeri possono creare chiavi debug diverse tra le esecuzioni; un nuovo APK debug potrebbe richiedere la disinstallazione del precedente (perdita dati). La firma release stabile è predisposta. Vedi `docs/signing.md`; non è inclusa una chiave privata.
 
 Build locale (con SDK e JDK già installati): `./gradlew :app:assembleDebug :app:assembleRelease -x :app:lintVitalRelease` (Windows CMD: `gradlew.bat ...`).
 
@@ -58,8 +58,8 @@ La versione 0.2.1 ha rimosso il collegamento dedicato alle videochiamate dalla s
 
 ## Documentazione
 
-- `docs/FUNCTIONAL_STATUS.md`: stato dettagliato per numero originale.
-- `docs/TEST_PLAN.md`: test manuali obbligatori e limiti della verifica statica.
+- `docs/functional_status.md`: stato dettagliato per numero originale.
+- `docs/test_plan.md`: test manuali obbligatori e limiti della verifica statica.
 - `scripts/verify_project.py`: policy sorgente e manifest.
 - `scripts/apk_report.py`: report dimensione, SHA-256 e assenza di librerie native negli APK.
 
@@ -94,7 +94,7 @@ Licenza Apache-2.0. Il progetto non è la distribuzione ufficiale BaldPhone.
 
 ## Come arrivare alla 1.0
 
-Prima di un tag stabile seguire `docs/RELEASE_CHECKLIST.md`: build reali, verifica di firma e aggiornamenti, smoke test e collaudo manuale. Le modifiche fotografiche dipendono dai provider contatti; la foto aggregata può appartenere a un'altra scheda e non essere rimossa dalla modifica di una singola scheda. L’orientamento EXIF viene gestito quando leggibile; immagini con metadati non supportati possono richiedere una correzione nel visualizzatore di sistema. I campi avanzati restano delegati all'editor Android. Dopo terminazione del processo si torna in Home; preferenze e preferiti persistono, le modifiche non ancora salvate no.
+Prima di un tag stabile seguire `docs/release_checklist.md`: build reali, verifica di firma e aggiornamenti, smoke test e collaudo manuale. Le modifiche fotografiche dipendono dai provider contatti; la foto aggregata può appartenere a un'altra scheda e non essere rimossa dalla modifica di una singola scheda. L’orientamento EXIF viene gestito quando leggibile; immagini con metadati non supportati possono richiedere una correzione nel visualizzatore di sistema. I campi avanzati restano delegati all'editor Android. Dopo terminazione del processo si torna in Home; preferenze e preferiti persistono, le modifiche non ancora salvate no.
 
 ## Novità 0.9.3 — scorciatoia previsioni
 

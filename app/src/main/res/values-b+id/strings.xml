@@ -406,4 +406,7 @@
     <string name="ess_application_info">Info aplikasi</string>
     <string name="ess_confirm_home_layout">Ganti tata letak layar utama saat ini? Aplikasi dan kontak favorit akan tetap tersimpan.</string>
     <string name="ess_dnd_access">Izinkan akses Jangan Ganggu</string>
+    <string name="scroll_buttons">Tombol gulir</string>
+    <string name="scroll_up">Gulir ke atas</string>
+    <string name="scroll_down">Gulir ke bawah</string>
 </resources>

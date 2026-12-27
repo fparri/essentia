@@ -16,7 +16,7 @@ Questa è una beta: non spuntare i controlli non eseguiti.
 - [ ] Prova aggiornamento firmato senza perdita impostazioni
 
 ## Gate su dispositivi
-- [ ] Matrice completa TEST_PLAN.md, incluse autorizzazioni negate/revocate
+- [ ] Matrice completa test_plan.md, incluse autorizzazioni negate/revocate
 - [ ] Verifica UI chiaro, scuro, contrasto, font grandi, schermi stretti, tablet
 - [ ] Verifica rubrica, foto e più numeri, chiamate perse, notifiche, torcia, galleria e immissione testuale tramite IME Android
 - [ ] SOS: nascosto di default, toggle persistente, nessuno spazio residuo nella Home quando nascosto
@@ -39,4 +39,4 @@ I test automatizzati di avvio non coprono le operazioni con provider e permessi 
 
 - [ ] Verificare ciclo suoneria/vibrazione/silenzioso con e senza accesso a Non disturbare, concessione/negazione/revoca, DND manuale o programmato, alternativa esplicita, volume fisso, assenza vibratore e ritorno dalle impostazioni senza cambio automatico; verificare anche nuovo simbolo Altre funzioni e indice alfabetico app (ricerca, caratteri accentati, RTL, font grandi).
 
-- [ ] Rubrica grande (>4096 righe), modifiche da app esterna, revoca/riacquisizione, ricerca veloce e indice, ritorno/rebuild, video pausa durante preparazione/errore/uscita, foto EXIF API26/28/29+, controlli audio da tasti e pannello di sistema (vedi TEST_PLAN.md).
+- [ ] Rubrica grande (>4096 righe), modifiche da app esterna, revoca/riacquisizione, ricerca veloce e indice, ritorno/rebuild, video pausa durante preparazione/errore/uscita, foto EXIF API26/28/29+, controlli audio da tasti e pannello di sistema (vedi test_plan.md).

@@ -180,6 +180,6 @@ jobs:
           apk="release/Essentia-${GITHUB_REF_NAME#v}.apk"
           test -f "$apk"
           (cd release && sha256sum "$(basename "$apk")" > SHA256SUMS.txt)
-          args=(--verify-tag --title "Essentia ${GITHUB_REF_NAME}" --notes-file docs/RELEASE_NOTES.md)
+          args=(--verify-tag --title "Essentia ${GITHUB_REF_NAME}" --notes-file docs/release_notes.md)
           if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" "$apk" release/SHA256SUMS.txt "${args[@]}"

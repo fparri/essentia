@@ -14,7 +14,7 @@ final class NativeList {
         Row(String label,int color,Runnable action,Callable<Drawable> icon,int iconSize){this.label=label;this.color=color;this.action=action;this.icon=icon;this.iconSize=iconSize;}
     }
     final ListView view;private final MainActivity a;private List<Row> rows=Collections.emptyList();private final BaseAdapter adapter;
-    NativeList(MainActivity a,LinearLayout parent){this.a=a;view=new ListView(a);view.setDivider(new android.graphics.drawable.ColorDrawable(a.bg));view.setDividerHeight(a.dp(5));view.setClipToPadding(false);view.setPadding(0,0,0,a.dp(4));parent.addView(view,new LinearLayout.LayoutParams(-1,0,1));
+    NativeList(MainActivity a,LinearLayout parent){this.a=a;view=new ListView(a);view.setDivider(new android.graphics.drawable.ColorDrawable(a.bg));view.setDividerHeight(a.dp(5));view.setClipToPadding(false);view.setPadding(0,0,0,a.dp(4));ScrollButtons.add(a,parent,view);
         adapter=new BaseAdapter(){public int getCount(){return rows.size();}public Object getItem(int i){return rows.get(i);}public long getItemId(int i){return i;}
             @Override public boolean areAllItemsEnabled(){return false;}
             @Override public boolean isEnabled(int i){return rows.get(i).action!=null;}

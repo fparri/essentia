@@ -9,14 +9,14 @@ Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connes
 - Video lifecycle: explicit play after pause, stop/release on navigation, error and destruction; native thumbnails with API28 ImageDecoder, EXIF fallback API26/27.
 - Audio: read actual ringer mode once, re-query volumes after controls, focus and hardware keys; Settings observer only while quick controls are visible.
 - Same SDK/toolchain, 16 permissions, identity, signing configuration, notifications, license and separate selectors.
-- 18 local Java groups (JDK21 target17 fallback), policy, wrapper, translations and syntax passed. Android compile/Lint/firma and device checks pending. See `NATIVE_CONSOLIDATION_0.9.32.md`.
+- 18 local Java groups (JDK21 target17 fallback), policy, wrapper, translations and syntax passed. Android compile/Lint/firma and device checks pending. See `native_consolidation_0.9.32.md`.
 
 # Essentia 0.9.31 — Ringer Mode Fix (beta)
 
 - Contextual Android Do Not Disturb policy access after a blocked ringer transition; explicit alternate mode and sound-settings fallback. No automatic retry or direct DND rule edits.
 - Skip vibration when no vibrator is reported; read actual mode and refresh existing UI. One explicitly authorized new manifest permission.
 - Includes 0.9.30 Native UX, Photo Picker Lint and Circular Avatar fixes. SDK36, identity, signing, protected notification logic and toolchain unchanged.
-- Local static, translation and 17 Java test groups passed; Android build and device checks pending. See `RINGER_MODE_FIX_0.9.31.md`.
+- Local static, translation and 17 Java test groups passed; Android build and device checks pending. See `ringer_mode_fix_0.9.31.md`.
 
 # Essentia 0.9.29 — Native Efficiency (beta)
 
@@ -62,7 +62,7 @@ Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connes
 - Complete missed-call plural quantities and use native quantity resources for additional contact suggestions. Localize numeric display and page formatting. Use an explicit BCP 47 Indonesian resource qualifier; keep the existing `id` locale tag.
 - Add Android 13+ monochrome adaptive icon using the existing mark; retain the full-color icon on all supported versions. Move the API 26 base icon to unqualified anydpi. Use a standard Context constructor for programmatic tiles.
 - No new features, permissions or runtime dependencies. Version code 35; application ID, SDK, signing and optimized CI unchanged.
-- Static and pure Java checks performed locally; Android build, Lint, rendering, real-device testing and new APK measurements pending. See [LINT_AUDIT_0.9.25.md](LINT_AUDIT_0.9.25.md).
+- Static and pure Java checks performed locally; Android build, Lint, rendering, real-device testing and new APK measurements pending. See [lint_audit_0.9.25.md](lint_audit_0.9.25.md).
 
 ---
 
@@ -100,7 +100,7 @@ Local validation only; Android build, Lint, emulator and signed device test stil
 - Gradle Wrapper in CI, full lint report and release vital lint enabled, resolved runtime classpath and merged APK permission checks; optional API 37 smoke run. Debug-only StrictMode log diagnostics.
 - Version code 32. Java 17, min SDK 26, compile/target 36, AGP 8.13.0 / Gradle 8.13 retained for an isolated later toolchain migration. No new runtime libraries, permission or service. Application ID and signing block unchanged; existing notification logic and assistant unchanged.
 
-Local logic/static checks passed. No Android APK compilation, Lint execution, emulator run, signed-upgrade validation or performance measurement has been completed here. See `MODERNIZATION_AUDIT_0.9.22.md`.
+Local logic/static checks passed. No Android APK compilation, Lint execution, emulator run, signed-upgrade validation or performance measurement has been completed here. See `modernization_audit_0.9.22.md`.
 
 ---
 
@@ -113,7 +113,7 @@ Local logic/static checks passed. No Android APK compilation, Lint execution, em
 - Repair obsolete assistant diagnostic references in the emulator smoke test and current test plan. Smoke now exercises read-only notification diagnostics without granting permission or copying to the clipboard. Correct README catalog counts to 473.
 - No feature, setting, preference key, translation, manifest permission, application ID, signing workflow or runtime dependency changed. Version code 31.
 
-Local pure-Java tests and source checks passed; Android compilation, real-device verification and actual performance measurements are pending. See `PARETO_AUDIT_0.9.21.md`. The user’s real-use testing continues; this is not a feature freeze.
+Local pure-Java tests and source checks passed; Android compilation, real-device verification and actual performance measurements are pending. See `pareto_audit_0.9.21.md`. The user’s real-use testing continues; this is not a feature freeze.
 
 ---
 

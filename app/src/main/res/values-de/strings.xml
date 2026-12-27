@@ -408,4 +408,7 @@
     <string name="ess_application_info">App-Info</string>
     <string name="ess_confirm_home_layout">Aktuelle Startbildschirmanordnung ersetzen? Apps und bevorzugte Kontakte bleiben erhalten.</string>
     <string name="ess_dnd_access">Zugriff auf Nicht stören erlauben</string>
+    <string name="scroll_buttons">Scrolltasten</string>
+    <string name="scroll_up">Nach oben scrollen</string>
+    <string name="scroll_down">Nach unten scrollen</string>
 </resources>

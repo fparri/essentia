@@ -5,7 +5,7 @@ La Colorful UI usa icone vettoriali illustrate originali, colori stabili per fun
 
 **Il tuo smartphone, in semplicità.**
 
-[English](README.md) · [Privacy](PRIVACY.md) · [Licenza](LICENSE) · [Ultima release stabile](https://github.com/fparri/essentia/releases/latest) · [Tutte le versioni e beta](https://github.com/fparri/essentia/releases)
+[English](readme.md) · [Privacy](privacy.md) · [Licenza](LICENSE) · [Ultima release stabile](https://github.com/fparri/essentia/releases/latest) · [Tutte le versioni e beta](https://github.com/fparri/essentia/releases)
 
 Essentia è una schermata Home gratuita e open source per Android, pensata per chi desidera un telefono più chiaro, tranquillo e semplice da usare. È particolarmente adatta alle persone anziane e a chi trova complicate le interfacce tradizionali. Rimani sempre tu a decidere come usare il telefono.
 
@@ -32,7 +32,7 @@ Dalla 0.9.28 il registro chiamate mostra gruppi giornalieri e carica le chiamate
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.34 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.35 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -45,11 +45,11 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Da Android 13 puoi anche scegliere una lingua specifica per Essentia nelle impostazioni di sistema. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 377 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Essentia utilizza la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/TRANSLATIONS.md).
+Tutte le 377 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Essentia utilizza la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/translations.md).
 
 ## Rispetto della tua privacy
 
-Nessuna pubblicità, tracciamento, telemetria o registrazione di account. Essentia non ha accesso diretto a Internet. Le app esterne che scegli di aprire, compreso l’assistente vocale, possono invece usare Internet secondo le proprie impostazioni. [Informativa sulla privacy](PRIVACY.md).
+Nessuna pubblicità, tracciamento, telemetria o registrazione di account. Essentia non ha accesso diretto a Internet. Le app esterne che scegli di aprire, compreso l’assistente vocale, possono invece usare Internet secondo le proprie impostazioni. [Informativa sulla privacy](privacy.md).
 
 ## Libero e open source
 
@@ -57,7 +57,7 @@ Essentia è distribuito con licenza permissiva [Apache 2.0](LICENSE), che permet
 
 Per segnalare un problema usa la sezione Issues del repository, indicando modello del telefono, versione Android, lingua e operazioni che causano il problema. Non inserire dati personali.
 
-[Contribuisci alle traduzioni](docs/TRANSLATIONS.md) · [Informazioni tecniche](docs/DEVELOPER.md)
+[Contribuisci alle traduzioni](docs/translations.md) · [Informazioni tecniche](docs/developer.md)
 
 La Home rispetta la scelta di 1–3 colonne, anche sui display stretti se le aree di tocco rimangono sufficienti. La visibilità dei nomi si applica anche alle scorciatoie; i preferiti conservano il nome. La batteria mostra verde (50–100%), giallo (21–49%) o rosso (0–20%) nel tema normale. Il microfono tenta VOICE_ASSIST (sperimentale), VOICE_COMMAND e ASSIST per l’assistente configurato in Android. La compatibilità dipende dal dispositivo. Non viene cambiato l’assistente predefinito. Tocca il controllo audio per alternare suoneria, vibrazione e silenzioso (la vibrazione viene saltata se assente). Se Android blocca il cambio, puoi scegliere «Consenti accesso a Non disturbare», abilitare Essentia nelle impostazioni di sistema e tornare al launcher. Tocca nuovamente il controllo per cambiare modalità. Puoi anche scegliere una modalità alternativa, se proposta, oppure aprire le impostazioni audio. Non vengono cambiate direttamente le regole di Non disturbare. L’elenco delle app ha un indice alfabetico adatto alla lingua. In Impostazioni → Impostazioni avanzate → Diagnostica notifiche trovi un report tecnico temporaneo di sola lettura; copiarlo è facoltativo.
 
@@ -70,3 +70,5 @@ Impostazioni → Backup e ripristino riunisce esportazione e importazione. Le au
 **0.9.34 — Native User Experience:** righe informative non interattive, chiavi ricerca app riutilizzate, posizione liste, focus input e riprova esplicita permesso rubrica. Build Android e collaudo aperti.
 
 **0.9.33 — Native Streamlining:** stima ricarica asincrona, ordine scorciatoie deterministico, riuso misure pagine e snapshot backup coerente. Build Android e collaudo aperti.
+
+**0.9.35 — Native Accessibility:** pulsanti di scorrimento opzionali, frecce contestuali e spaziatura della data in Home.

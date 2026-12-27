@@ -283,3 +283,12 @@ assert "void loadQuiet(String key," in ux_main
 assert "void cancelRead(String key){screenReads.cancel(key);pruneObsoleteReads();}" in ux_main
 assert "photoWorker.getQueue().removeIf(ScreenReads::obsolete)" in ux_main
 print("OK: compile-hotfix method signatures and cancellation wiring")
+
+# Distribution naming and optional native scroll controls.
+assert all(p.name == p.name.lower() for p in list(root.glob('*.md')) + list((root/'docs').rglob('*.md')))
+scroll_source=(main/'java/it/essentia/launcher/ScrollButtons.java').read_text()
+assert 'getBoolean("scroll_buttons",false)' in scroll_source
+assert 'canScrollVertically(-1)' in scroll_source and 'canScrollVertically(1)' in scroll_source
+assert 'smoothScrollBy' in scroll_source and 'View.INVISIBLE' in scroll_source
+assert '"scroll_buttons"' in (main/'java/it/essentia/launcher/SettingsTransfer.java').read_text()
+print('OK: lowercase documentation and native scroll wiring')

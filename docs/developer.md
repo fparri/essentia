@@ -4,7 +4,7 @@ The Java namespace and Android application ID are now `it.essentia.launcher`. Th
 
 ## Building
 
-Run `bash scripts/test_logic.sh`, `python3 scripts/verify_project.py`, and `python3 scripts/check_translations.py --strict`. Build with Gradle 9.6.1 and the Android 36 SDK (`bash ./gradlew :app:assembleDebug`). Existing GitHub workflows build and optionally sign the release. Use [SIGNING.md](SIGNING.md) for the signing procedure and [TEST_PLAN.md](TEST_PLAN.md) for device testing. The current archive has not been compiled against the Android SDK in the authoring environment.
+Run `bash scripts/test_logic.sh`, `python3 scripts/verify_project.py`, and `python3 scripts/check_translations.py --strict`. Build with Gradle 9.6.1 and the Android 36 SDK (`bash ./gradlew :app:assembleDebug`). Existing GitHub workflows build and optionally sign the release. Use [signing.md](signing.md) for the signing procedure and [test_plan.md](test_plan.md) for device testing. The current archive has not been compiled against the Android SDK in the authoring environment.
 
 The workflow also runs `:app:verifyNoRuntimeLibraries`, `:app:lintRelease` and release assembly with vital lint enabled, in one Gradle invocation; the manual smoke workflow uses an R8-optimized APK with an ephemeral test key. Full lint failures now block the ordinary build. The merged APK permission list is checked against the manifest. The 0.9.27 migration uses AGP 9.5.1 and Gradle 9.6.1. The 0.9.29 wrapper JAR and distribution checksums are pinned. API 37 build and target testing are suspended until the SDK and emulator image are available and verified on CI.
 
@@ -14,8 +14,8 @@ Apache-2.0 remains the project license, including new contributions. Original co
 
 ## Internationalization
 
-Use native Android `R.string` and `R.plurals` resources. English fallback in `values/`, Italian in `values-it/`. All 20 base languages and Traditional Chinese have the complete extracted catalog. Regional overrides inherit base-language resources. Missing future keys fall back to English. Native-speaker review and Android rendering checks remain outstanding. See [TRANSLATIONS.md](TRANSLATIONS.md). The new Android ICU contact index and right-to-left layout need real-device verification. No Essentia IME is registered; text entry is handled by the installed Android input method. The system dialer remains responsible for calls and emergencies; only a confirmed Italian network and Android emergency-number check allow prefilling 112, otherwise the dialer opens empty.
+Use native Android `R.string` and `R.plurals` resources. English fallback in `values/`, Italian in `values-it/`. All 20 base languages and Traditional Chinese have the complete extracted catalog. Regional overrides inherit base-language resources. Missing future keys fall back to English. Native-speaker review and Android rendering checks remain outstanding. See [translations.md](translations.md). The new Android ICU contact index and right-to-left layout need real-device verification. No Essentia IME is registered; text entry is handled by the installed Android input method. The system dialer remains responsible for calls and emergencies; only a confirmed Italian network and Android emergency-number check allow prefilling 112, otherwise the dialer opens empty.
 
-The previous technical README and changelog are retained as [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md), not current user instructions.
+The previous technical README and changelog are retained as [development_history.md](development_history.md), not current user instructions.
 
 Senior First: HoldPress owns one timed gesture, cancels on lifecycle transitions, and uses a larger visual fill. SettingsTransfer uses Android SAF and a bounded, typed JSON allowlist. TileBadge and PortraitDrawable preserve icon dimensions. The layout preview shows order, not a pixel-exact Home.

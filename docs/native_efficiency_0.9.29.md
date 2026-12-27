@@ -28,7 +28,7 @@ Base: Essentia-0.9.28-NativeRefinement-GitHub.zip. VersionCode 39; Java 17; minS
 - Wrapper SHA-256: `497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7`.
 - Distribuzione Gradle 9.6.1-bin SHA-256: `9c0f7faeeb306cb14e4279a3e084ca6b596894089a0638e68a07c945a32c9e14`.
 - Verifica bloccante del JAR, URL e checksum distribuzione e pin SHA delle Actions prima di Gradle. Questo non è un audit completo delle dipendenze transitive della toolchain.
-- Firma invariata; apksigner verifica l'APK e registra il certificato. Se configurato `EXPECTED_APK_CERT_SHA256`, un certificato differente blocca la build. Se non configurato, avviso e build compatibile con le configurazioni esistenti. Vedere docs/SIGNING.md. L'impronta attesa deve provenire da una precedente build fidata, non dalla build che si intende controllare.
+- Firma invariata; apksigner verifica l'APK e registra il certificato. Se configurato `EXPECTED_APK_CERT_SHA256`, un certificato differente blocca la build. Se non configurato, avviso e build compatibile con le configurazioni esistenti. Vedere docs/signing.md. L'impronta attesa deve provenire da una precedente build fidata, non dalla build che si intende controllare.
 - Una sola invocazione Gradle nella CI ordinaria; Lint bloccante, R8, resource shrinking e controlli permessi/dipendenze preservati. Smoke release separato.
 
 ## Misurazioni

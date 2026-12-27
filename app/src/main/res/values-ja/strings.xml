@@ -406,4 +406,7 @@
     <string name="ess_application_info">アプリ情報</string>
     <string name="ess_confirm_home_layout">現在のホーム画面の配置を置き換えますか？アプリとお気に入りの連絡先は保持されます。</string>
     <string name="ess_dnd_access">サイレント モードへのアクセスを許可</string>
+    <string name="scroll_buttons">スクロールボタン</string>
+    <string name="scroll_up">上にスクロール</string>
+    <string name="scroll_down">下にスクロール</string>
 </resources>

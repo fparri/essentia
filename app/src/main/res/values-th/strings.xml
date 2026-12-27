@@ -406,4 +406,7 @@
     <string name="ess_application_info">ข้อมูลแอป</string>
     <string name="ess_confirm_home_layout">แทนที่การจัดวางหน้าหลักปัจจุบันหรือไม่ แอปและรายชื่อติดต่อโปรดจะยังคงอยู่</string>
     <string name="ess_dnd_access">อนุญาตการเข้าถึงโหมดห้ามรบกวน</string>
+    <string name="scroll_buttons">ปุ่มเลื่อน</string>
+    <string name="scroll_up">เลื่อนขึ้น</string>
+    <string name="scroll_down">เลื่อนลง</string>
 </resources>

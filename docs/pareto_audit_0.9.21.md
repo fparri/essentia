@@ -56,6 +56,6 @@ Manifest identico alla base: nessun nuovo permesso. Assenti INTERNET, microfono,
 ## Prima della 1.0
 
 1. Compilare debug/release con GitHub Actions esistenti; smoke API 26, 30, 36 su profilo dedicato.
-2. Aggiornare senza disinstallare con identica firma; eseguire le regressioni 0.9.21 in TEST_PLAN.md e continuare il collaudo personale. Evitare chiamate d'emergenza reali e dati personali nei test automatici.
+2. Aggiornare senza disinstallare con identica firma; eseguire le regressioni 0.9.21 in test_plan.md e continuare il collaudo personale. Evitare chiamate d'emergenza reali e dati personali nei test automatici.
 3. Misurare avvio/RAM/batteria/APK su build e dispositivo comparabili. Intervenire solo sui colli di bottiglia documentati.
 4. Eventuali modifiche funzionali o nuove rimozioni dopo riscontro di utilizzo. Nessun feature freeze anticipato.

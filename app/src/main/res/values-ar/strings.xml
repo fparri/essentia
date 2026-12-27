@@ -416,4 +416,7 @@
     <string name="ess_application_info">معلومات التطبيق</string>
     <string name="ess_confirm_home_layout">هل تريد استبدال التخطيط الحالي للشاشة الرئيسية؟ سيتم الاحتفاظ بالتطبيقات وجهات الاتصال المفضلة.</string>
     <string name="ess_dnd_access">السماح بالوصول إلى وضع عدم الإزعاج</string>
+    <string name="scroll_buttons">أزرار التمرير</string>
+    <string name="scroll_up">التمرير لأعلى</string>
+    <string name="scroll_down">التمرير لأسفل</string>
 </resources>

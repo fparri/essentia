@@ -44,9 +44,9 @@ CI completa; A32 e POCO F6: stati vuoti e caricamento, pressione protetta sulle 
 
 Sovrascrivere nella root della 0.9.33 esatta. Nessun file da eliminare. File modificati o aggiunti:
 
-- `MASTER_PROMPT.md`
-- `README.it.md`
-- `README.md`
+- `master_prompt.md`
+- `readme.it.md`
+- `readme.md`
 - `app/build.gradle`
 - `app/src/main/java/it/essentia/launcher/GalleryModule.java`
 - `app/src/main/java/it/essentia/launcher/MainActivity.java`

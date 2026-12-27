@@ -406,4 +406,7 @@
     <string name="ess_application_info">應用程式資訊</string>
     <string name="ess_confirm_home_layout">取代目前的主畫面配置？應用程式和常用聯絡人將保留。</string>
     <string name="ess_dnd_access">允許存取勿擾模式</string>
+    <string name="scroll_buttons">捲動按鈕</string>
+    <string name="scroll_up">向上捲動</string>
+    <string name="scroll_down">向下捲動</string>
 </resources>

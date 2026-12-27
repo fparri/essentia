@@ -51,9 +51,9 @@ SDK Android non trovato: compilazione, Lint, R8, firma APK, test Android e bench
 
 ## File modificati o aggiunti (oltre a questo report)
 
-- `MASTER_PROMPT.md`
-- `README.it.md`
-- `README.md`
+- `master_prompt.md`
+- `readme.it.md`
+- `readme.md`
 - `app/build.gradle`
 - `app/src/main/java/it/essentia/launcher/ControlsModule.java`
 - `app/src/main/java/it/essentia/launcher/MainActivity.java`
@@ -62,10 +62,10 @@ SDK Android non trovato: compilazione, Lint, R8, firma APK, test Android e bench
 - `app/src/main/java/it/essentia/launcher/PeopleModule.java`
 - `app/src/main/java/it/essentia/launcher/SettingsTransfer.java`
 - `app/src/main/java/it/essentia/launcher/ShortcutModule.java`
-- `docs/DEVELOPMENT_HISTORY.md`
-- `docs/RELEASE_CHECKLIST.md`
-- `docs/RELEASE_NOTES.md`
-- `docs/TEST_PLAN.md`
+- `docs/development_history.md`
+- `docs/release_checklist.md`
+- `docs/release_notes.md`
+- `docs/test_plan.md`
 - `scripts/test_logic.sh`
 - `scripts/verify_project.py`
 - `tests/NativeStreamliningTest.java`

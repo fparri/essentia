@@ -430,7 +430,8 @@ public class MainActivity extends Activity {
         if(fixed){root.addView(centered,new LinearLayout.LayoutParams(-1,0,1));}
         else {
             ScrollView scroll = new ScrollView(this);scrollHost=scroll;scroll.setFillViewport(true);scroll.addView(centered,new ScrollView.LayoutParams(-1,-2));
-            root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
+            if(name.equals("settings")||name.endsWith("_settings")) ScrollButtons.add(this,root,scroll);
+            else root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         }
         if(!fixedHome&&!"more".equals(name)){
             LinearLayout nav=horizontal();bottomNav=nav;nav.setPadding(dp(10),dp(3),dp(10),dp(4));
@@ -447,7 +448,7 @@ public class MainActivity extends Activity {
     LinearLayout.LayoutParams navParams(int margin){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));return p;}
     Button navButton(int label,int icon,boolean home,Runnable action){Button b=button(getString(label),surface,ink,action);design.navigation(b,home);compactControl(b,icon,getString(label),prefs.getBoolean("nav_labels",false));return b;}
     void compactControl(Button b,int icon,String label,boolean showLabel){b.setContentDescription(label);b.setText(showLabel?label:"");b.setMinLines(0);b.setMaxLines(2);b.setTextSize(showLabel?Typography.LABEL*scale:0);b.setIncludeFontPadding(showLabel);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));b.setMinWidth(dp(48));b.setMinimumWidth(dp(48));b.setPadding(dp(4),dp(5),dp(4),dp(5));b.setGravity(Gravity.CENTER);Drawable d=ColorfulArt.command(this,icon,b.getCurrentTextColor());if(b instanceof TileButton)((TileButton)b).tile=true;d.setBounds(0,0,dp(28),dp(28));b.setCompoundDrawablesRelative(null,null,null,null);b.setCompoundDrawables(null,d,null,null);b.setCompoundDrawablePadding(showLabel?dp(2):0);}
-    void mediaNavigation(Runnable previous,Runnable next){if(bottomNav==null)return;Button p=navButton(R.string.ui_previous_4dfefd,R.drawable.ic_chevron_left,false,previous==null?()->{}:previous);Button n=navButton(R.string.ui_next_07f968,R.drawable.ic_chevron_right,false,next==null?()->{}:next);p.setEnabled(previous!=null);n.setEnabled(next!=null);bottomNav.addView(p,1,navParams(6));bottomNav.addView(n,2,navParams(6));}
+    void mediaNavigation(Runnable previous,Runnable next){if(bottomNav==null)return;Button p=navButton(R.string.ui_previous_4dfefd,R.drawable.ic_chevron_left,false,previous==null?()->{}:previous);Button n=navButton(R.string.ui_next_07f968,R.drawable.ic_chevron_right,false,next==null?()->{}:next);p.setEnabled(previous!=null);n.setEnabled(next!=null);p.setVisibility(previous!=null?View.VISIBLE:View.INVISIBLE);n.setVisibility(next!=null?View.VISIBLE:View.INVISIBLE);bottomNav.addView(p,1,navParams(6));bottomNav.addView(n,2,navParams(6));}
     void addNav(LinearLayout row,Button button,int margin){
         button.setPadding(dp(6),dp(8),dp(6),dp(8));button.setMinHeight(dp(56));button.setMinimumHeight(dp(56));
         button.setTextSize(Typography.LABEL*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));row.addView(button,p);
@@ -520,7 +521,7 @@ public class MainActivity extends Activity {
         Configuration config=getResources().getConfiguration();
         homeConfig=new Configuration(config);homePrefs=homePreferences();homeDirty=false;
         boolean shortScreen=config.screenHeightDp<480;boolean tiny=config.screenHeightDp<360;
-        LinearLayout hero=vertical();hero.setPadding(dp(12),dp(6),dp(12),dp(8));design.hero(hero);
+        LinearLayout hero=vertical();hero.setPadding(dp(12),dp(4),dp(12),dp(6));design.hero(hero);
         clock=text("",shortScreen||config.screenWidthDp<350?32:Typography.CLOCK,highContrast()?ink:Color.WHITE,true);
         date=text("",Typography.SECONDARY,highContrast()?muted:Color.WHITE,false);batteryStatus=text("",Typography.STATUS,highContrast()?muted:Color.WHITE,false);
         LinearLayout status=horizontal();status.setGravity(Gravity.CENTER_VERTICAL);status.setBackground(design.shape(highContrast()?surface:0xff102C4D,0,12));status.setPadding(dp(6),dp(2),dp(6),dp(2));status.addView(batteryStatus,new LinearLayout.LayoutParams(0,-2,1));
@@ -537,7 +538,7 @@ public class MainActivity extends Activity {
         else{add(timeBlock,clock,0);add(timeBlock,date,0);}
         top.addView(timeBlock,new LinearLayout.LayoutParams(0,-2,1));
         Button mic=button("",surface,ink,assistant::open);compactControl(mic,R.drawable.ic_voice,getString(R.string.ui_assistant_4bd9b3),false);design.colorful(mic,R.drawable.ic_voice);Drawable microphone=ColorfulArt.icon(this,R.drawable.ic_voice,Color.WHITE);microphone.setBounds(0,0,dp(tiny?30:44),dp(tiny?30:44));mic.setCompoundDrawables(null,microphone,null,null);mic.setMinHeight(dp(56));mic.setMinimumHeight(dp(56));LinearLayout.LayoutParams fp=new LinearLayout.LayoutParams(dp(tiny?52:68),dp(tiny?56:68));fp.setMarginStart(dp(8));top.addView(mic,fp);
-        if(top.getParent()==null)add(hero,top,0);add(hero,status,0);if(tiny){date.setVisibility(View.GONE);clock.setTextSize(24*scale);hero.setPadding(dp(6),0,dp(6),0);}add(body,hero,6);refreshBattery();refreshClock();
+        if(top.getParent()==null)add(hero,top,tiny?0:shortScreen?4:8);add(hero,status,0);if(tiny){date.setVisibility(View.GONE);clock.setTextSize(24*scale);hero.setPadding(dp(6),0,dp(6),0);}add(body,hero,6);refreshBattery();refreshClock();
         LinearLayout grid=vertical();body.addView(grid,new LinearLayout.LayoutParams(-1,0,1));
         List<String> keys=homeKeys();homeKeySnapshot=new ArrayList<>(keys);
         List<PeopleModule.Person> favorites=people.homeFavorites();
@@ -1176,6 +1177,7 @@ public class MainActivity extends Activity {
         android.hardware.SensorManager sensors=getSystemService(android.hardware.SensorManager.class);
         if(sensors!=null&&sensors.getDefaultSensor(android.hardware.Sensor.TYPE_PROXIMITY)!=null)toggle(getString(R.string.ui_smart_touch_protection_home_75574e),"touch_guard",false);
         toggle(getString(R.string.ui_protect_home_edges_5b2c1f),"edge_guard",false);
+        toggle(getString(R.string.scroll_buttons),"scroll_buttons",false);
     }
     private void advancedSettings(){start("advanced_settings",getString(R.string.ui_advanced_settings_17abc6));
         heading(getString(R.string.ui_phone_398dc6));

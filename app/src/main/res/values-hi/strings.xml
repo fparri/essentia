@@ -408,4 +408,7 @@
     <string name="ess_application_info">ऐप की जानकारी</string>
     <string name="ess_confirm_home_layout">होम का मौजूदा लेआउट बदलें? आपके ऐप और पसंदीदा संपर्क बने रहेंगे।</string>
     <string name="ess_dnd_access">परेशान न करें मोड का एक्सेस दें</string>
+    <string name="scroll_buttons">स्क्रॉल बटन</string>
+    <string name="scroll_up">ऊपर स्क्रॉल करें</string>
+    <string name="scroll_down">नीचे स्क्रॉल करें</string>
 </resources>

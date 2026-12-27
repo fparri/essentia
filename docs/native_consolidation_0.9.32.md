@@ -14,7 +14,7 @@ VersionName 0.9.32, VersionCode 42. Base esclusiva: Essentia-0.9.31-RingerModeFi
 | 6. Miniature | loadThumbnail API29+, BitmapFactory+EXIF sulle precedenti; doppia implementazione EXIF contatto. | API28 ImageDecoder con target proporzionale e EXIF gestito dal framework, fallback a BitmapFactory/MediaOrientation; API26/27 percorso campionato con matrice 1–8. EXIF condivisa anche nell'editor foto contatto. Video legacy delegato a thumbnail nativa, senza ruotare due volte. Nessuna modifica degli originali; collaudo reale delle immagini/rotazione OEM aperto. |
 | 7. Audio | Suoneria/icona lette separatamente; aggiornamenti a rientro e alcuni eventi. | Modo reale letto una volta per render, valori effettivi dopo scrittura/drag, tasti, focus e resume. ContentObserver Settings.System registrato soltanto in Controlli rapidi mentre resumed; debounce 150 ms, unregister in pausa/uscita/destroy. Best effort, non un'API di notifica volume universale; fallback focus/tasti/rientro. Nessun accesso nuovo, regole DND e scelta esplicita 0.9.31 intatte. |
 | 8. Streamlining | Doppia EXIF, vecchio ContactPage sempre richiesto con MAX_VALUE, ripetizioni normalize/lookup. | Rimosso contenitore/metodo ContactPage inutilizzati come paging reale, consolidata lettura contatti, riutilizzata MediaOrientation; nessuna funzione rimossa. Due piccole classi pure per rendere verificabili cache e playback. |
-| 9. Regressione | 17 gruppi di test Java. | 18 gruppi; NativeConsolidationTest 573 asserzioni: generazioni, struttura cache, soglia e 50.000 righe sintetiche, parità con matching precedente, annullamento isolato, stato video, geometria orientamenti e target. RingerCycle test preesistente 12 asserzioni preservato; verifiche statiche collegamento observer, video e EXIF. Matrice reale estesa in TEST_PLAN.md. |
+| 9. Regressione | 17 gruppi di test Java. | 18 gruppi; NativeConsolidationTest 573 asserzioni: generazioni, struttura cache, soglia e 50.000 righe sintetiche, parità con matching precedente, annullamento isolato, stato video, geometria orientamenti e target. RingerCycle test preesistente 12 asserzioni preservato; verifiche statiche collegamento observer, video e EXIF. Matrice reale estesa in test_plan.md. |
 
 ## 2. Ricerca online e upstream
 Confrontato lo snapshot fornito BaldPhoneNeo-master.zip (versionName 15.2.0, versionCode 110; SHA-256 `ca7d3e49320d6553e66a0e10685a23fc3f9e185bfeda8b6f6e27bec493cf5600`). LICENSE Apache 2.0, sorgenti con copyright Damian Kuźmiak. ContactCache, PagedContactStream, ContactSearcher, VideoPlaybackManager, MediaStoreThumbnailFetcher e VolumeControl offrono idee di cache, invalidazione, lazy/paging, lifecycle e feedback audio; implementazione Essentia originale in Java nativo, nessun blocco sorgente Kotlin importato, nessuna libreria aggiunta. NOTICE e LICENSE conservati byte per byte. Non adottati Flow/coroutine, T9, cache persistente, broadcast volume interno o cambio stack.
@@ -75,14 +75,14 @@ Nuovi (5):
 - `app/src/main/java/it/essentia/launcher/ContactSnapshot.java`
 - `app/src/main/java/it/essentia/launcher/VideoPlaybackState.java`
 - `app/src/main/res/drawable/ic_pause.xml`
-- `docs/NATIVE_CONSOLIDATION_0.9.32.md`
+- `docs/native_consolidation_0.9.32.md`
 - `tests/NativeConsolidationTest.java`
 
 Modificati (23):
-- `MASTER_PROMPT.md`
-- `PRIVACY.md`
-- `README.it.md`
-- `README.md`
+- `master_prompt.md`
+- `privacy.md`
+- `readme.it.md`
+- `readme.md`
 - `app/build.gradle`
 - `app/src/main/java/it/essentia/launcher/ContactMatch.java`
 - `app/src/main/java/it/essentia/launcher/ControlsModule.java`
@@ -96,10 +96,10 @@ Modificati (23):
 - `app/src/main/java/it/essentia/launcher/NativeLogic.java`
 - `app/src/main/java/it/essentia/launcher/PeopleModule.java`
 - `app/src/main/java/it/essentia/launcher/ScreenReads.java`
-- `docs/DEVELOPMENT_HISTORY.md`
-- `docs/RELEASE_CHECKLIST.md`
-- `docs/RELEASE_NOTES.md`
-- `docs/TEST_PLAN.md`
+- `docs/development_history.md`
+- `docs/release_checklist.md`
+- `docs/release_notes.md`
+- `docs/test_plan.md`
 - `scripts/test_logic.sh`
 - `scripts/verify_project.py`
 

@@ -31,16 +31,16 @@ Screenshot del committente: la transizione audio a volte mostra «Modifica non c
 
 ## Collaudo richiesto
 
-Build CI normale, poi aggiornamento firmato senza disinstallare. Test sul POCO F6 e A32 GSI con accesso DND concesso, negato e revocato, DND manuale/pianificato, entrambe le UI e modalità effettive, chiusura del dialogo senza cambio, alternativa esplicita, rientro senza azione automatica, eventuale fallback OEM. Verificare che contatori/notifiche e protezioni dei tocchi restino invariati. Vedi docs/TEST_PLAN.md e docs/RELEASE_CHECKLIST.md. Se ancora bloccato dopo concessione, registrare modo effettivo, DND e log pertinente senza dati personali. Non disabilitare Play Protect.
+Build CI normale, poi aggiornamento firmato senza disinstallare. Test sul POCO F6 e A32 GSI con accesso DND concesso, negato e revocato, DND manuale/pianificato, entrambe le UI e modalità effettive, chiusura del dialogo senza cambio, alternativa esplicita, rientro senza azione automatica, eventuale fallback OEM. Verificare che contatori/notifiche e protezioni dei tocchi restino invariati. Vedi docs/test_plan.md e docs/release_checklist.md. Se ancora bloccato dopo concessione, registrare modo effettivo, DND e log pertinente senza dati personali. Non disabilitare Play Protect.
 
 ## Aggiornamento
 
 Lo ZIP incrementale si applica esclusivamente alla baseline Circular Avatar Hotfix. Sovrascrivere file esistenti, aggiungere nuovi, nessun file da eliminare. Se la base è incerta usare il sorgente completo. Identificativo e firma invariati; master e report inclusi.
 
 File modificati (34):
-- `PRIVACY.md`
-- `README.it.md`
-- `README.md`
+- `privacy.md`
+- `readme.it.md`
+- `readme.md`
 - `app/build.gradle`
 - `app/src/main/AndroidManifest.xml`
 - `app/src/main/java/it/essentia/launcher/ControlsModule.java`
@@ -66,15 +66,15 @@ File modificati (34):
 - `app/src/main/res/values-vi/strings.xml`
 - `app/src/main/res/values-zh/strings.xml`
 - `app/src/main/res/values/strings.xml`
-- `docs/RELEASE_CHECKLIST.md`
-- `docs/RELEASE_NOTES.md`
-- `docs/TEST_PLAN.md`
-- `docs/TRANSLATION_COVERAGE.md`
+- `docs/release_checklist.md`
+- `docs/release_notes.md`
+- `docs/test_plan.md`
+- `docs/translation_coverage.md`
 - `scripts/verify_project.py`
 - `tests/RingerCycleTest.java`
 
 File nuovi (2):
-- `MASTER_PROMPT.md`
-- `docs/RINGER_MODE_FIX_0.9.31.md`
+- `master_prompt.md`
+- `docs/ringer_mode_fix_0.9.31.md`
 
 File eliminati: nessuno.

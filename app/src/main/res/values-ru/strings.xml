@@ -412,4 +412,7 @@
     <string name="ess_application_info">О приложении</string>
     <string name="ess_confirm_home_layout">Заменить текущую раскладку главного экрана? Приложения и избранные контакты сохранятся.</string>
     <string name="ess_dnd_access">Разрешить доступ к режиму «Не беспокоить»</string>
+    <string name="scroll_buttons">Кнопки прокрутки</string>
+    <string name="scroll_up">Прокрутить вверх</string>
+    <string name="scroll_down">Прокрутить вниз</string>
 </resources>

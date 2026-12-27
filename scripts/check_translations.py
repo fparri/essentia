@@ -66,6 +66,6 @@ def main():
     if args.report:
         s='# Translation coverage\n\nCounts reflect resource entries, not native-speaker review or device testing. Regional overrides inherit their base-language resources; effective coverage excludes English fallback. English is the complete default catalog.\n\n| Locale | Explicit entries | Catalog | Effective entries | Coverage | Inherits |\n|---|---:|---:|---:|---:|---|\n'
         for loc,c,n,e,parent in rows:s+=f'| {loc} | {c} | {n} | {e} | {e/n:.1%} | {parent or "—"} |\n'
-        (root/'docs/TRANSLATION_COVERAGE.md').write_text(s,encoding='utf-8')
+        (root/'docs/translation_coverage.md').write_text(s,encoding='utf-8')
     print('OK: XML, unique keys, Java references, format arguments and catalog coverage.')
 if __name__=='__main__':main()

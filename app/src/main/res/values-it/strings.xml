@@ -410,4 +410,7 @@
     <string name="ess_application_info">Informazioni applicazione</string>
     <string name="ess_confirm_home_layout">Sostituire la disposizione attuale della Home? Le app e i contatti preferiti saranno conservati.</string>
     <string name="ess_dnd_access">Consenti accesso a Non disturbare</string>
+    <string name="scroll_buttons">Pulsanti di scorrimento</string>
+    <string name="scroll_up">Scorri verso l’alto</string>
+    <string name="scroll_down">Scorri verso il basso</string>
 </resources>

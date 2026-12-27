@@ -406,4 +406,7 @@
     <string name="ess_application_info">Thông tin ứng dụng</string>
     <string name="ess_confirm_home_layout">Thay thế bố cục màn hình chính hiện tại? Ứng dụng và danh bạ yêu thích sẽ được giữ lại.</string>
     <string name="ess_dnd_access">Cho phép truy cập chế độ Không làm phiền</string>
+    <string name="scroll_buttons">Nút cuộn</string>
+    <string name="scroll_up">Cuộn lên</string>
+    <string name="scroll_down">Cuộn xuống</string>
 </resources>

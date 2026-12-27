@@ -410,4 +410,7 @@
     <string name="ess_application_info">Informations sur l’application</string>
     <string name="ess_confirm_home_layout">Remplacer la disposition actuelle de l’accueil ? Vos applications et contacts favoris seront conservés.</string>
     <string name="ess_dnd_access">Autoriser l’accès à Ne pas déranger</string>
+    <string name="scroll_buttons">Boutons de défilement</string>
+    <string name="scroll_up">Défiler vers le haut</string>
+    <string name="scroll_down">Défiler vers le bas</string>
 </resources>

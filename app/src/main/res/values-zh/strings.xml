@@ -406,4 +406,7 @@
     <string name="ess_application_info">应用信息</string>
     <string name="ess_confirm_home_layout">替换当前主屏幕布局？应用和收藏联系人将保留。</string>
     <string name="ess_dnd_access">允许访问勿扰模式</string>
+    <string name="scroll_buttons">滚动按钮</string>
+    <string name="scroll_up">向上滚动</string>
+    <string name="scroll_down">向下滚动</string>
 </resources>

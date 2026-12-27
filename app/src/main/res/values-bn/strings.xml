@@ -408,4 +408,7 @@
     <string name="ess_application_info">অ্যাপের তথ্য</string>
     <string name="ess_confirm_home_layout">বর্তমান হোম বিন্যাস বদলাবেন? আপনার অ্যাপ ও প্রিয় পরিচিতিগুলি রাখা হবে।</string>
     <string name="ess_dnd_access">বিরক্ত করবেন না মোডের অ্যাক্সেসের অনুমতি দিন</string>
+    <string name="scroll_buttons">স্ক্রল বোতাম</string>
+    <string name="scroll_up">উপরে স্ক্রল করুন</string>
+    <string name="scroll_down">নিচে স্ক্রল করুন</string>
 </resources>
