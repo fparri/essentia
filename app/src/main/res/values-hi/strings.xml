@@ -411,4 +411,7 @@
     <string name="scroll_buttons">स्क्रॉल बटन</string>
     <string name="scroll_up">ऊपर स्क्रॉल करें</string>
     <string name="scroll_down">नीचे स्क्रॉल करें</string>
+    <string name="ess_dial_tones">टोन</string>
+    <string name="ess_dial_voice">बोले गए अंक</string>
+    <string name="ess_portrait_lock">केवल पोर्ट्रेट</string>
 </resources>

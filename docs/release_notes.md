@@ -1,3 +1,27 @@
+# Essentia 0.9.38 — Native Usability (beta)
+
+VersionCode 48. See [report](native_usability_0.9.38.md).
+
+# Essentia 0.9.37 — Native Refinement (beta)
+
+Display-only phone ranking, consistent alternate-number labels, shared TouchGuard haptic gate, callback-confirmed torch requests and gallery tap reset. VersionCode 47; 20 Java groups pass; Android build and device validation pending. See [report](native_refinement_0.9.37.md).
+
+# Essentia 0.9.36 — Native Reliability (beta)
+
+- Separate keyed, silent screen data reads from the bounded discardable preview queue; preserve screen cancellation and silent error handling.
+- Reserve a stable footprint for asynchronous list icons; invalidate recycled row bindings on data replacement.
+- Optional scroll buttons release the viewport when neither direction can scroll and reassess new top-anchored lists; boundary slots remain stable for scrolling.
+- Dial suggestions stay hidden without contacts access and recover on refresh after a grant, without additional permission prompts.
+- VersionCode 46; same identity, toolchain, 16 permissions, backup format, translations and notification logic. No new runtime libraries. Local checks and 19 Java groups pass; Android build and device testing pending. See [native_reliability_0.9.36.md](native_reliability_0.9.36.md).
+
+# Essentia 0.9.35 — Native Accessibility (beta)
+
+Optional list/settings scroll buttons (default off), contextual page and media arrows, adaptive Home date spacing, and backup flag. Source baseline; build and device validation not documented.
+
+# Essentia 0.9.34 — Native User Experience / Compile Hotfix (beta)
+
+Noninteractive status rows, native search keys and list context, explicit permission retry. Compile hotfix removed duplicate isResumed and restored keyed quiet reads and cancellation. See [compile_hotfix_0.9.34.md](compile_hotfix_0.9.34.md). Post-hotfix Android CI not documented.
+
 # Essentia 0.9.33 — Native Streamlining (beta)
 
 Consolidamento Home, paginazione, batteria, preferiti, dialoghi, backup e connessione torcia al resume. 19 gruppi Java; build Android aperta. Vedi `native_streamlining_0.9.33.md`.

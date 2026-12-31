@@ -411,4 +411,7 @@
     <string name="scroll_buttons">اسکرول بٹن</string>
     <string name="scroll_up">اوپر اسکرول کریں</string>
     <string name="scroll_down">نیچے اسکرول کریں</string>
+    <string name="ess_dial_tones">ٹون</string>
+    <string name="ess_dial_voice">بولے گئے ہندسے</string>
+    <string name="ess_portrait_lock">صرف عمودی</string>
 </resources>

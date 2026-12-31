@@ -177,7 +177,7 @@ assert 'NoticeService.markSeen(rows)' in notice and 'service.cancelAllNotificati
 callbacks=(main/'java/it/essentia/launcher/DataEvents.java').read_text()
 assert re.search(r'service.registerCallback\(launcherCallback,\s*h\);\s*launcher\s*=\s*service;\s*return;',callbacks)
 assert 'launcher.unregisterCallback(launcherCallback)' in callbacks
-assert 'performHapticFeedback(android.view.HapticFeedbackConstants.REJECT)' in (main/'java/it/essentia/launcher/TouchGuard.java').read_text()
+assert 'HoldPress.feedback(a.getWindow().getDecorView(),android.view.HapticFeedbackConstants.REJECT)' in (main/'java/it/essentia/launcher/TouchGuard.java').read_text()
 print('OK: native battery and torch, bounded call log, notification presentation, exclusive launcher subscriptions and TouchGuard feedback')
 
 # Native efficiency regressions: keep release identity and notification policy; bounded refresh and recovery.
@@ -268,7 +268,7 @@ ux_people = (ux_root / "PeopleModule.java").read_text()
 ux_shortcuts = (ux_root / "ShortcutModule.java").read_text()
 assert "getViewTypeCount(){return 2;}" in ux_list
 assert "return rows.get(i).action!=null;" in ux_list
-assert "if(row.action==null){TextView status=" in ux_list
+assert re.search(r"if\s*\(row\.action==null\)\s*\{\s*TextView status=", ux_list)
 assert "replaceRows(new AbstractList<Row>()" in ux_list
 assert "row.searchKey().contains(q)" in ux_main and "row.searchKey().contains(q)" in ux_shortcuts
 assert "appList=null;appsReady=false;" in ux_main
@@ -287,8 +287,19 @@ print("OK: compile-hotfix method signatures and cancellation wiring")
 # Distribution naming and optional native scroll controls.
 assert all(p.name == p.name.lower() for p in list(root.glob('*.md')) + list((root/'docs').rglob('*.md')))
 scroll_source=(main/'java/it/essentia/launcher/ScrollButtons.java').read_text()
-assert 'getBoolean("scroll_buttons",false)' in scroll_source
+assert re.search(r'getBoolean\("scroll_buttons",\s*false\)', scroll_source)
 assert 'canScrollVertically(-1)' in scroll_source and 'canScrollVertically(1)' in scroll_source
 assert 'smoothScrollBy' in scroll_source and 'View.INVISIBLE' in scroll_source
 assert '"scroll_buttons"' in (main/'java/it/essentia/launcher/SettingsTransfer.java').read_text()
 print('OK: lowercase documentation and native scroll wiring')
+
+# 0.9.36: scheduling policy, current row binding and native scroll/permission wiring.
+assert "ScreenReads.optionalPreview(report,ticket)?photoWorker:worker" in ux_main
+assert "return !report && ticket != null && ticket.parent == null;" in (ux_root / "ScreenReads.java").read_text()
+assert "new ColorDrawable(Color.TRANSPARENT)" in ux_list and "b.getTag()==tag" in ux_list
+assert "child.setTag(null);" in ux_list and "resetScrollControls.run();" in ux_list
+assert re.search(r"if\s*\(!before && !after\)\s*\{[^}]*up\.setVisibility\(View\.GONE\);[^}]*down\.setVisibility\(View\.GONE\);",scroll_source)
+dial_source=(ux_root / "DialSuggestions.java").read_text()
+assert 'if(!a.prefs.getBoolean("dial_suggestions",true))return;' in dial_source
+assert 'panel.setVisibility(permitted?View.VISIBLE:View.GONE);if(!permitted)return;' in dial_source
+print("OK: keyed reads survive preview queue clearing; stable icon and scroll slots; contextual dial permissions (source wiring)")

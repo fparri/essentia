@@ -7,8 +7,8 @@ android {
         applicationId 'it.essentia.launcher'
         minSdk 26
         targetSdk 36
-        versionCode 45
-        versionName '0.9.35'
+        versionCode 48
+        versionName '0.9.38'
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' } }

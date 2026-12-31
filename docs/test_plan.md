@@ -309,3 +309,17 @@ Con contatti/media sintetici, senza effettuare chiamate:
 - Altre funzioni: cambiare pagina, orientamento, dimensione font e fallback.
 - Preferiti: duplicati stesso package, ordine, app non disponibile, backup e ripristino.
 - Revoca camera mentre in background; dialoghi colonne/scala, TouchGuard e HoldPress.
+
+## 0.9.36 — Native Reliability (collaudo Android aperto)
+
+- Con pulsanti scroll disattivi (default) verificare che l'intero viewport sia disponibile; attivarli, aprire impostazioni, Tutte le app, rubrica e notifiche. Liste vuote/brevi non devono riservare slot; lista lunga deve scorrere di una pagina e mantenere stabile il viewport ai singoli limiti.
+- Filtrare una lista lunga fino a farla rientrare nel viewport, poi cancellare la ricerca; ripetere su schermo stretto e font grandi. Controllare ancora iniziale, frecce, navigazione e protezione pressione prolungata; verificare anche la soglia al limite esatto.
+- Scorrere rapidamente rubriche e app, con icone lente, quindi cambiare filtro e tornare indietro: nessuna foto associata alla riga sbagliata, nessuno spostamento delle etichette causato dall'icona; anteprime scartate possono restare segnaposto fino al successivo binding.
+- Aprire preferiti o tastierino mentre molte miniature sono in coda, mettere in pausa/riprendere senza cambiare schermo, verificare che i dati con chiave arrivino o siano ricaricati; cambiare pagina e controllare che i risultati obsoleti siano scartati.
+- Tastierino con suggerimenti attivi: accesso rubrica non concesso (nessuna area vuota), poi concedere da sistema e tornare, verificare suggerimenti, revocare e ritornare, nessun accesso o contenuto residuo. Non attivare suggerimenti se disattivati nelle impostazioni. Nessuna chiamata reale necessaria.
+- Regressione su Home, contatori e filtri notifiche, chiamate perse, separazione selettori e JSON backup; nessuna modifica al formato o ai permessi.
+- Eseguire CI JDK17/SDK36, R8, Lint, firma, test aggiornamento con la chiave permanente, A32 GSI e POCO F6. Non dichiarare prestazioni migliorate prima di misure comparabili.
+
+## 0.9.37 — Native Refinement
+
+Eseguire i casi di collaudo aperti in `native_refinement_0.9.37.md` oltre ai gate precedenti.

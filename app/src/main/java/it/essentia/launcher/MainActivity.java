@@ -74,7 +74,7 @@ public class MainActivity extends Activity {
     private boolean resultCurrent(LinearLayout target,ScreenReads.Ticket ticket){return !isDestroyed()&&!isFinishing()&&body==target&&(ticket==null||ticket.valid());}
     private <T> void submit(java.util.concurrent.Callable<T> task,java.util.function.Consumer<T> done,boolean report,ScreenReads.Ticket ticket){
         LinearLayout target=body;
-        java.util.concurrent.ExecutorService executor=report?worker:photoWorker;
+        java.util.concurrent.ExecutorService executor=ScreenReads.optionalPreview(report,ticket)?photoWorker:worker;
         if(executor.isShutdown())return;
         Runnable action=()->{
             CancellationSignal signal=ticket!=null?new CancellationSignal():null;
@@ -196,6 +196,7 @@ public class MainActivity extends Activity {
         SettingsTransfer.repairScalars(prefs);
         setTheme("contrast".equals(prefs.getString("theme","dark")) ? R.style.AppThemeContrast : isDark() ? R.style.AppThemeDark : R.style.AppTheme);
         super.onCreate(b);
+        if(prefs.getBoolean("portrait_lock",false))setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         if((getApplicationInfo().flags&ApplicationInfo.FLAG_DEBUGGABLE)!=0){
             StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectNetwork().penaltyLog().build());
         }
@@ -229,9 +230,10 @@ public class MainActivity extends Activity {
     
     @Override
     protected void onPause() {
-        gallery.pauseRequest();resumed=false;controls.stopAudioWatch();unwatchBattery();unwatchStatus();gallery.suspendThumbnails();
-        // Home has at most six favorite portraits; let these bounded reads finish
-        // if the same Home is reused. Replacing a screen still cancels its reads.
+        controls.stopSpeech();gallery.pauseRequest();resumed=false;controls.stopAudioWatch();unwatchBattery();unwatchStatus();gallery.suspendThumbnails();
+        // Only optional, unkeyed visual previews use this queue.
+        // Keyed screen data reads must survive a pause; screen replacement cancels them.
+        // Keep bounded Home portraits if the same Home is reused.
         if(!"home".equals(screen))photoWorker.getQueue().clear();
         HoldPress.cancelAll();network.stop(); touchGuard.stop(); controls.disconnect();NoticeService.unobserve(noticeObserver);handler.removeCallbacks(noticeRefresh);
         suspendVideo();
@@ -367,6 +369,7 @@ public class MainActivity extends Activity {
     
     private void updateHomeObservers(){if(!resumed)return;if("home".equals(screen)){watchBattery();watchStatus();if(network.supported()&&prefs.getBoolean("show_network",true))network.ensureStarted();else network.stop();}else{if("controls".equals(screen)){watchBattery();watchStatus();}else{unwatchBattery();unwatchStatus();}network.stop();}}
     void start(String name, String title) {
+        controls.stopSpeech();
         if("apps".equals(screen)&&appList!=null&&appsReady){appFirst=appList.first();appTop=appList.top();}
         appList=null;appsReady=false;
         screenReads.reset();worker.getQueue().removeIf(ScreenReads::obsolete);
@@ -791,7 +794,7 @@ public class MainActivity extends Activity {
                     int pos = Math.max(0, n.getSelectionStart());
                     int end = Math.max(pos, n.getSelectionEnd());
                     n.getText().replace(pos, end, k);
-                    if (prefs.getBoolean("dial_sound",true)) controls.dialTone(k);
+                    controls.dialFeedback(k);
                 });
                 design.keypad(b);b.setSoundEffectsEnabled(false);b.setTextSize(Typography.DIGIT * scale);
                 b.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
@@ -858,7 +861,11 @@ public class MainActivity extends Activity {
                     if("quick_settings".equals(screen))people.configureQuick();else people.showFavorites();
                 } else {
                     String k = request == PICK_SOS1 ? "sos1" : "sos2";
-                    prefs.edit().putString(k, name + "\n" + number).apply();
+                    SharedPreferences.Editor edit=prefs.edit();
+                    if(request==PICK_SOS1&&prefs.getString("sos1","").isEmpty()&&!prefs.getString("sos2","").isEmpty()){
+                        edit.putString("sos1",prefs.getString("sos2","")).putString("sos2",name+"\n"+number);
+                    }else edit.putString(k,name+"\n"+number);
+                    edit.apply();
                     sos();
                 }
             }
@@ -873,7 +880,7 @@ public class MainActivity extends Activity {
     // A locale fallback is only for visual dial formatting, never for contact identity or WhatsApp.
     String phoneRegion(){String region=people.phoneRegion();if(!region.isEmpty())return region;Locale systemLocale=Build.VERSION.SDK_INT>=33?getSystemService(LocaleManager.class).getSystemLocales().get(0):android.content.res.Resources.getSystem().getConfiguration().getLocales().get(0);String c=systemLocale.getCountry();return c.isEmpty()?"ZZ":c;}
     private String verifiedEmergencyNumber(){
-        if(Build.VERSION.SDK_INT>=29)try{android.telephony.TelephonyManager tm=getSystemService(android.telephony.TelephonyManager.class);if(tm!=null&&"it".equalsIgnoreCase(tm.getNetworkCountryIso())&&tm.isEmergencyNumber("112"))return "112";}catch(RuntimeException ignored){}
+        if(Build.VERSION.SDK_INT>=29)try{android.telephony.TelephonyManager tm=getSystemService(android.telephony.TelephonyManager.class);if(tm!=null&&UsabilityLogic.general112(tm.getNetworkCountryIso())&&tm.isEmergencyNumber("112"))return "112";}catch(RuntimeException ignored){}
         return "";
     }
     void sos() {
@@ -893,8 +900,10 @@ public class MainActivity extends Activity {
                 primary(getString(R.string.ui_call_4ca746) + x[0], ()->dial(x[1]));
                 action(getString(R.string.ui_edit_or_remove_contact_eb4b04) + i, ()->dialog().setItems(new String[]{getString(R.string.ui_choose_from_contacts_ea530f), getString(R.string.ui_remove_9b4acd)}, (d,w)->{
                     if (w == 0) pick(index == 1 ? PICK_SOS1 : PICK_SOS2); else {
-                        prefs.edit().remove(k).apply();
-                        sos();
+                        SharedPreferences.Editor edit=prefs.edit();
+                        String next=prefs.getString("sos2","");
+                        if(index==1&&!next.isEmpty())edit.putString("sos1",next).remove("sos2");else edit.remove(k);
+                        edit.apply();sos();
                     }
                 }).show());
             } else action(getString(R.string.ui_set_contact_d3ce8f) + i, ()->pick(index == 1 ? PICK_SOS1 : PICK_SOS2));
@@ -1146,12 +1155,16 @@ public class MainActivity extends Activity {
         setting(R.string.ui_restore_full_home_23a73c,null,()->confirmTilePreset(R.string.ui_restore_full_home_23a73c,FULL_TILES));
         if(canUndoTiles())action(R.string.ess_undo_home_layout,this::undoTileOrder);
     }
-    private void phoneSettings(){start("phone_settings",getString(R.string.ui_phone_398dc6));toggle(getString(R.string.dial_suggestions),"dial_suggestions",true);}
+    private void phoneSettings(){start("phone_settings",getString(R.string.ui_phone_398dc6));toggle(getString(R.string.dial_suggestions),"dial_suggestions",true);
+        String[] modes={getString(R.string.ui_off_7cb66d),getString(R.string.ess_dial_tones),getString(R.string.ess_dial_voice)};
+        int selected=prefs.getBoolean("dial_voice",false)?2:prefs.getBoolean("dial_sound",true)?1:0;
+        setting(R.string.ui_dial_pad_sound_dc01c4,modes[selected],()->chooseOption(R.string.ui_dial_pad_sound_dc01c4,modes,selected,w->{prefs.edit().putBoolean("dial_sound",w!=0).putBoolean("dial_voice",w==2).apply();phoneSettings();}));
+    }
     void returnDial(String number){restoredDial=number;dialer();}
     private void soundSettings(){start("sound_settings",getString(R.string.ui_sounds_and_vibration_eee0c5));
         toggle(getString(R.string.ui_button_vibration_266025),"haptic",true);
         toggle(getString(R.string.ui_button_sound_37d2cd),"sound",false);
-        toggle(getString(R.string.ui_dial_pad_sound_dc01c4),"dial_sound",true);
+
     }
 
     private int scaleIndex(){return scale>1.2f?2:scale>1.05f?1:0;}
@@ -1167,6 +1180,7 @@ public class MainActivity extends Activity {
         setting(R.string.ui_contact_photo_size_2a4a48,photoNames[photoIndex],()->dialog().setTitle(getString(R.string.ui_contact_photos_b0f1ac)).setSingleChoiceItems(photoNames,photoIndex,(d,w)->{prefs.edit().putInt("contact_photo_size",new int[]{48,64,80}[w]).apply();d.dismiss();appearanceSettings();}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show());
         if(Build.VERSION.SDK_INT>=31&&!highContrast())toggle(getString(R.string.ui_android_dynamic_colors_caced9),"dynamic_colors",false);
         toggle(getString(R.string.nav_labels),"nav_labels",false);
+        setting(R.string.ess_portrait_lock,getString(prefs.getBoolean("portrait_lock",false)?R.string.ess_portrait_lock:R.string.ui_system_c00416),()->chooseOption(R.string.ess_portrait_lock,new String[]{getString(R.string.ui_system_c00416),getString(R.string.ess_portrait_lock)},prefs.getBoolean("portrait_lock",false)?1:0,w->{prefs.edit().putBoolean("portrait_lock",w==1).apply();setRequestedOrientation(w==1?android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT:android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);appearanceSettings();}));
         setting(R.string.senior_preview,null,this::previewHomeFromAppearance);
     }
     private void protectionSettings(){

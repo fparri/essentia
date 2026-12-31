@@ -34,6 +34,32 @@ final class ScreenReadsTest {
         ScreenReads.Ticket b=scope.ticket(null), c=scope.ticket("another");
         check(b.attach(callback));check(c.attach(callback));scope.reset();check(canceled.get()==3);
         check(!b.attach(callback));check(!c.attach(callback));
-        System.out.println("ScreenReadsTest: queue, lifecycle and cancellation checks passed");
+        // A quiet data refresh must not share the discardable preview queue.
+        ScreenReads.Ticket refresh=scope.ticket("favorite_contacts");
+        ScreenReads.Ticket preview=scope.ticket(null);
+        check(!ScreenReads.optionalPreview(false,refresh));
+        check(!ScreenReads.optionalPreview(true,refresh));
+        check(!ScreenReads.optionalPreview(true,preview));
+        check(!ScreenReads.optionalPreview(true,null));
+        check(!ScreenReads.optionalPreview(false,null));
+        check(ScreenReads.optionalPreview(false,preview));
+        LinkedBlockingQueue<Runnable> dataQueue=new LinkedBlockingQueue<>();
+        LinkedBlockingQueue<Runnable> previewQueue=new LinkedBlockingQueue<>();
+        AtomicInteger rendered=new AtomicInteger();
+        for(ScreenReads.Ticket t:new ScreenReads.Ticket[]{refresh,preview}) {
+            (ScreenReads.optionalPreview(false,t)?previewQueue:dataQueue)
+                    .add(new ScreenReads.Task(t,rendered::incrementAndGet));
+        }
+        check(dataQueue.size()==1&&previewQueue.size()==1);
+        previewQueue.clear(); // the real Activity does this on pause outside Home
+        check(dataQueue.size()==1);
+        dataQueue.remove().run();
+        check(rendered.get()==1);
+        ScreenReads.Ticket obsoleteRefresh=scope.ticket("favorite_contacts");
+        dataQueue.add(new ScreenReads.Task(obsoleteRefresh,rendered::incrementAndGet));
+        scope.ticket("favorite_contacts");
+        dataQueue.removeIf(ScreenReads::obsolete);
+        check(dataQueue.isEmpty());
+        System.out.println("ScreenReadsTest: queue, lifecycle, cancellation and preview separation checks passed");
     }
 }

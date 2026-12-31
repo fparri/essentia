@@ -409,4 +409,7 @@
     <string name="scroll_buttons">스크롤 버튼</string>
     <string name="scroll_up">위로 스크롤</string>
     <string name="scroll_down">아래로 스크롤</string>
+    <string name="ess_dial_tones">신호음</string>
+    <string name="ess_dial_voice">숫자 읽기</string>
+    <string name="ess_portrait_lock">세로 모드만</string>
 </resources>

@@ -409,4 +409,7 @@
     <string name="scroll_buttons">滚动按钮</string>
     <string name="scroll_up">向上滚动</string>
     <string name="scroll_down">向下滚动</string>
+    <string name="ess_dial_tones">按键音</string>
+    <string name="ess_dial_voice">语音数字</string>
+    <string name="ess_portrait_lock">仅竖屏</string>
 </resources>

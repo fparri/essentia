@@ -415,4 +415,7 @@
     <string name="scroll_buttons">Przyciski przewijania</string>
     <string name="scroll_up">Przewiń w górę</string>
     <string name="scroll_down">Przewiń w dół</string>
+    <string name="ess_dial_tones">Tony</string>
+    <string name="ess_dial_voice">Odczyt cyfr</string>
+    <string name="ess_portrait_lock">Tylko pionowo</string>
 </resources>

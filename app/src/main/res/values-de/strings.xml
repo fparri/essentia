@@ -411,4 +411,7 @@
     <string name="scroll_buttons">Scrolltasten</string>
     <string name="scroll_up">Nach oben scrollen</string>
     <string name="scroll_down">Nach unten scrollen</string>
+    <string name="ess_dial_tones">Töne</string>
+    <string name="ess_dial_voice">Gesprochene Ziffern</string>
+    <string name="ess_portrait_lock">Nur Hochformat</string>
 </resources>

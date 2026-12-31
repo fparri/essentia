@@ -409,4 +409,7 @@
     <string name="scroll_buttons">Tombol gulir</string>
     <string name="scroll_up">Gulir ke atas</string>
     <string name="scroll_down">Gulir ke bawah</string>
+    <string name="ess_dial_tones">Nada</string>
+    <string name="ess_dial_voice">Angka diucapkan</string>
+    <string name="ess_portrait_lock">Hanya potret</string>
 </resources>

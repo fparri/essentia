@@ -413,4 +413,7 @@
     <string name="scroll_buttons">Botões de rolagem</string>
     <string name="scroll_up">Rolar para cima</string>
     <string name="scroll_down">Rolar para baixo</string>
+    <string name="ess_dial_tones">Tons</string>
+    <string name="ess_dial_voice">Dígitos falados</string>
+    <string name="ess_portrait_lock">Apenas retrato</string>
 </resources>

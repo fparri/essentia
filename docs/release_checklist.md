@@ -3,9 +3,10 @@
 Questa è una beta: non spuntare i controlli non eseguiti.
 
 ## Verifiche locali
-- [x] Controlli statici XML, manifest, risorse e policy (0.9.33; non compilazione Android)
-- [x] 19 gruppi Java senza librerie (0.9.33; JDK21 --release 17), incluso RingerCycle e NativeConsolidation (573 asserzioni)
+- [x] Controlli statici XML, manifest, risorse e policy (0.9.37; non compilazione Android)
+- [x] 20 gruppi Java senza librerie (0.9.37; JDK21 --release 17), incluso RingerCycle e NativeConsolidation (573 asserzioni)
 - [x] Nessuna dipendenza applicativa dichiarata e nessun permesso Internet
+- [x] Integrità wrapper e pinned Actions; traduzioni strict 380 chiavi/24 tag; parsing sintattico dei 51 sorgenti Java (non verifica tipi Android)
 
 - [ ] Raffronto esatto CI JDK17 / Android SDK36: non eseguito localmente.
 
@@ -40,3 +41,7 @@ I test automatizzati di avvio non coprono le operazioni con provider e permessi 
 - [ ] Verificare ciclo suoneria/vibrazione/silenzioso con e senza accesso a Non disturbare, concessione/negazione/revoca, DND manuale o programmato, alternativa esplicita, volume fisso, assenza vibratore e ritorno dalle impostazioni senza cambio automatico; verificare anche nuovo simbolo Altre funzioni e indice alfabetico app (ricerca, caratteri accentati, RTL, font grandi).
 
 - [ ] Rubrica grande (>4096 righe), modifiche da app esterna, revoca/riacquisizione, ricerca veloce e indice, ritorno/rebuild, video pausa durante preparazione/errore/uscita, foto EXIF API26/28/29+, controlli audio da tasti e pannello di sistema (vedi test_plan.md).
+
+- [ ] 0.9.36: verificare scroll opzionale off/on, liste brevi/lunghe e filtri, icone che arrivano in ritardo, sospensione/ripresa con rubrica e tastierino, autorizzazione rubrica negata/concessa/revocata e contatori notifiche invariati.
+
+- [ ] 0.9.37: eseguire il collaudo specifico in `native_refinement_0.9.37.md`.

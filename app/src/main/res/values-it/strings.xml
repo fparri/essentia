@@ -413,4 +413,7 @@
     <string name="scroll_buttons">Pulsanti di scorrimento</string>
     <string name="scroll_up">Scorri verso l’alto</string>
     <string name="scroll_down">Scorri verso il basso</string>
+    <string name="ess_dial_tones">Toni</string>
+    <string name="ess_dial_voice">Cifre vocali</string>
+    <string name="ess_portrait_lock">Solo verticale</string>
 </resources>

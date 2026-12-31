@@ -32,7 +32,7 @@ Dalla 0.9.28 il registro chiamate mostra gruppi giornalieri e carica le chiamate
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.35 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.38 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -45,7 +45,7 @@ Puoi tornare alla Home precedente dalle impostazioni delle app predefinite di An
 
 La lingua viene selezionata automaticamente in base alle impostazioni Android. Da Android 13 puoi anche scegliere una lingua specifica per Essentia nelle impostazioni di sistema. Il catalogo dei testi è disponibile in 20 lingue: italiano, inglese, spagnolo, portoghese, francese, tedesco, cinese semplificato e tradizionale, hindi, arabo, russo, indonesiano, giapponese, bengalese, urdu, turco, coreano, vietnamita, polacco, thailandese e ucraino.
 
-Tutte le 377 risorse traducibili sono presenti in ciascuna lingua. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Essentia utilizza la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/translations.md).
+Tutte le 380 risorse traducibili sono coperte per ogni lingua, anche tramite ereditarietà delle varianti regionali. Le traduzioni sono ancora in beta e non sono state revisionate da madrelingua o collaudate su tutti i dispositivi Android. Per le lingue non supportate viene utilizzato l’inglese. Arabo e urdu prevedono l’orientamento da destra a sinistra, ancora da verificare graficamente. Essentia utilizza la tastiera Android che preferisci. Sono incluse anche alcune varianti regionali. [Aiutaci a migliorare una traduzione](docs/translations.md).
 
 ## Rispetto della tua privacy
 
@@ -72,3 +72,9 @@ Impostazioni → Backup e ripristino riunisce esportazione e importazione. Le au
 **0.9.33 — Native Streamlining:** stima ricarica asincrona, ordine scorciatoie deterministico, riuso misure pagine e snapshot backup coerente. Build Android e collaudo aperti.
 
 **0.9.35 — Native Accessibility:** pulsanti di scorrimento opzionali, frecce contestuali e spaziatura della data in Home.
+
+**0.9.37 — Native Refinement:** Selezione dei numeri in rubrica, etichette degli altri numeri, gestione torcia e gesti galleria. Collaudo Android aperto.
+
+**0.9.36 — Native Reliability:** letture dati rubrica separate dalle anteprime sacrificabili; etichette delle liste stabili mentre si caricano le icone, pulsanti di scorrimento che liberano spazio quando non servono e suggerimenti del tastierino coerenti con il permesso rubrica. Build Android e collaudo su dispositivo ancora da effettuare.
+
+**0.9.38 — Native Usability:** Verifica del 112 in UE, ordine SOS, pronuncia locale opzionale delle cifre e blocco verticale. Collaudo Android aperto.

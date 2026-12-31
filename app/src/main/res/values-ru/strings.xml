@@ -415,4 +415,7 @@
     <string name="scroll_buttons">Кнопки прокрутки</string>
     <string name="scroll_up">Прокрутить вверх</string>
     <string name="scroll_down">Прокрутить вниз</string>
+    <string name="ess_dial_tones">Тоны</string>
+    <string name="ess_dial_voice">Озвучивание цифр</string>
+    <string name="ess_portrait_lock">Только портрет</string>
 </resources>

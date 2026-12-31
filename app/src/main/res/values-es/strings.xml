@@ -413,4 +413,7 @@
     <string name="scroll_buttons">Botones de desplazamiento</string>
     <string name="scroll_up">Desplazar hacia arriba</string>
     <string name="scroll_down">Desplazar hacia abajo</string>
+    <string name="ess_dial_tones">Tonos</string>
+    <string name="ess_dial_voice">Cifras habladas</string>
+    <string name="ess_portrait_lock">Solo vertical</string>
 </resources>

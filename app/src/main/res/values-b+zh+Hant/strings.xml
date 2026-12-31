@@ -409,4 +409,7 @@
     <string name="scroll_buttons">捲動按鈕</string>
     <string name="scroll_up">向上捲動</string>
     <string name="scroll_down">向下捲動</string>
+    <string name="ess_dial_tones">按鍵音</string>
+    <string name="ess_dial_voice">語音數字</string>
+    <string name="ess_portrait_lock">僅直向</string>
 </resources>

@@ -413,4 +413,7 @@
     <string name="scroll_buttons">Boutons de défilement</string>
     <string name="scroll_up">Défiler vers le haut</string>
     <string name="scroll_down">Défiler vers le bas</string>
+    <string name="ess_dial_tones">Tonalités</string>
+    <string name="ess_dial_voice">Chiffres prononcés</string>
+    <string name="ess_portrait_lock">Portrait uniquement</string>
 </resources>

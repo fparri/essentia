@@ -419,4 +419,7 @@
     <string name="scroll_buttons">أزرار التمرير</string>
     <string name="scroll_up">التمرير لأعلى</string>
     <string name="scroll_down">التمرير لأسفل</string>
+    <string name="ess_dial_tones">نغمات</string>
+    <string name="ess_dial_voice">أرقام منطوقة</string>
+    <string name="ess_portrait_lock">عمودي فقط</string>
 </resources>

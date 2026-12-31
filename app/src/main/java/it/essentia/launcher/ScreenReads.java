@@ -57,6 +57,11 @@ final class ScreenReads {
         Task(Ticket ticket, Runnable action) { this.ticket = ticket; this.action = action; }
         @Override public void run() { if (ticket.valid()) action.run(); }
     }
+    /** Only unkeyed, silent visual previews may be dropped under load or on pause.
+     * Keyed reads refresh screen data; silent error handling is independent of scheduling. */
+    static boolean optionalPreview(boolean report, Ticket ticket) {
+        return !report && ticket != null && ticket.parent == null;
+    }
     static boolean obsolete(Runnable task) {
         return task instanceof Task && !((Task) task).ticket.valid();
     }

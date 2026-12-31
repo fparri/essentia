@@ -414,4 +414,7 @@
     <string name="scroll_buttons">Scroll buttons</string>
     <string name="scroll_up">Scroll up</string>
     <string name="scroll_down">Scroll down</string>
+    <string name="ess_dial_tones">Tones</string>
+    <string name="ess_dial_voice">Spoken digits</string>
+    <string name="ess_portrait_lock">Portrait only</string>
 </resources>

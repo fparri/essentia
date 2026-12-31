@@ -409,4 +409,7 @@
     <string name="scroll_buttons">スクロールボタン</string>
     <string name="scroll_up">上にスクロール</string>
     <string name="scroll_down">下にスクロール</string>
+    <string name="ess_dial_tones">トーン</string>
+    <string name="ess_dial_voice">数字の読み上げ</string>
+    <string name="ess_portrait_lock">縦向きのみ</string>
 </resources>

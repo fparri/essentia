@@ -28,13 +28,46 @@ final class ControlsModule {
     private Button ringerButton;
     private final java.util.List<Runnable> valueReaders=new java.util.ArrayList<>();
     ControlsModule(MainActivity activity){a=activity;}
-    private CameraManager manager;private String flashId;private Button torchButton;private boolean available,pendingTorch;
-    private final CameraManager.TorchCallback callback=new CameraManager.TorchCallback(){@Override public void onTorchModeChanged(String id,boolean enabled){if(manager!=null&&id.equals(flashId)){available=true;torch=enabled;refreshTorch();if(pendingTorch){pendingTorch=false;applyTorch();}}}@Override public void onTorchModeUnavailable(String id){if(manager!=null&&id.equals(flashId)){available=false;pendingTorch=false;refreshTorch();}}};
-    private void refreshTorch(){if(torchButton!=null&&torchButton.isAttachedToWindow()){torchButton.setText(torch?a.getString(R.string.ui_turn_off_flashlight_1735ae):a.getString(R.string.ui_turn_on_flashlight_cd24e3));torchButton.setEnabled(available||a.checkSelfPermission(Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED);}}
+    private CameraManager manager;private String flashId;private boolean available,waitingInitial;
+    private Boolean requestedTorch;
+    private final android.os.Handler torchHandler=new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable torchTimeout=()->{if(waitingInitial||requestedTorch!=null){waitingInitial=false;requestedTorch=null;a.unavailable();}};
+    private void clearTorchRequest(){waitingInitial=false;requestedTorch=null;torchHandler.removeCallbacks(torchTimeout);}
+    private void armTorchTimeout(){torchHandler.removeCallbacks(torchTimeout);torchHandler.postDelayed(torchTimeout,1500);}
+    private final CameraManager.TorchCallback callback=new CameraManager.TorchCallback(){
+        @Override public void onTorchModeChanged(String id,boolean enabled){if(manager!=null&&id.equals(flashId)){available=true;torch=enabled;if(waitingInitial){clearTorchRequest();applyTorch();}else if(requestedTorch!=null&&requestedTorch==enabled)clearTorchRequest();}}
+        @Override public void onTorchModeUnavailable(String id){if(manager!=null&&id.equals(flashId)){available=false;boolean pending=waitingInitial||requestedTorch!=null;clearTorchRequest();if(pending)a.unavailable();}}
+    };
     void connect(){if(manager!=null||a.checkSelfPermission(Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED)return;try{CameraManager cm=a.getSystemService(CameraManager.class);if(cm==null)return;String fallback=null,rear=null;for(String id:cm.getCameraIdList()){try{CameraCharacteristics c=cm.getCameraCharacteristics(id);if(!Boolean.TRUE.equals(c.get(CameraCharacteristics.FLASH_INFO_AVAILABLE)))continue;if(fallback==null)fallback=id;if(Integer.valueOf(CameraCharacteristics.LENS_FACING_BACK).equals(c.get(CameraCharacteristics.LENS_FACING))){rear=id;break;}}catch(CameraAccessException|RuntimeException ignored){}}flashId=rear!=null?rear:fallback;if(flashId==null)return;manager=cm;cm.registerTorchCallback(callback,new android.os.Handler(android.os.Looper.getMainLooper()));}catch(CameraAccessException|RuntimeException ignored){manager=null;}}
-    void disconnect(){batteryRequest++;if(manager!=null){try{manager.unregisterTorchCallback(callback);}catch(RuntimeException ignored){}manager=null;}available=false;pendingTorch=false;}
-    void toggleTorch(){if(!a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_FLASH)){a.unavailable();return;}if(!a.permit(Manifest.permission.CAMERA,205))return;connect();if(manager==null){Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_089310),Toast.LENGTH_SHORT).show();return;}if(!available){pendingTorch=true;new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(()->{if(pendingTorch){pendingTorch=false;Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_try_again_1d5d7d),Toast.LENGTH_SHORT).show();}},1500);return;}applyTorch();}
-    private void applyTorch(){if(manager==null||!available)return;try{manager.setTorchMode(flashId,!torch);}catch(Exception e){a.unavailable();}}
+    void disconnect(){batteryRequest++;clearTorchRequest();if(manager!=null){try{manager.unregisterTorchCallback(callback);}catch(RuntimeException ignored){}manager=null;}available=false;}
+    void toggleTorch(){if(!a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_FLASH)){a.unavailable();return;}if(!a.permit(Manifest.permission.CAMERA,205))return;connect();if(manager==null){Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_089310),Toast.LENGTH_SHORT).show();return;}if(waitingInitial||requestedTorch!=null)return;if(!available){waitingInitial=true;armTorchTimeout();return;}applyTorch();}
+    private void applyTorch(){if(manager==null||!available)return;requestedTorch=!torch;armTorchTimeout();try{manager.setTorchMode(flashId,requestedTorch);}catch(CameraAccessException|RuntimeException e){clearTorchRequest();a.unavailable();}}
+    private android.speech.tts.TextToSpeech speech;
+    private boolean speechReady;
+    private int speechGeneration;
+    void stopSpeech(){
+        speechGeneration++;speechReady=false;
+        if(speech!=null){speech.stop();speech.shutdown();speech=null;}
+    }
+    void dialFeedback(String key){
+        if(!a.prefs.getBoolean("dial_sound",true))return;
+        if(!a.prefs.getBoolean("dial_voice",false)){dialTone(key);return;}
+        AudioManager audio=a.getSystemService(AudioManager.class);
+        android.view.accessibility.AccessibilityManager access=a.getSystemService(android.view.accessibility.AccessibilityManager.class);
+        if(audio==null||audio.getRingerMode()!=AudioManager.RINGER_MODE_NORMAL||access!=null&&access.isTouchExplorationEnabled())return;
+        if(key.length()!=1||!"0123456789".contains(key)){dialTone(key);return;}
+        if(speech==null){
+            int generation=++speechGeneration;
+            try{speech=new android.speech.tts.TextToSpeech(a,status->a.runOnUiThread(()->{
+                if(generation!=speechGeneration||speech==null)return;
+                if(status==android.speech.tts.TextToSpeech.SUCCESS){
+                    try{speech.setLanguage(a.locale());android.speech.tts.Voice voice=speech.getVoice();speechReady=voice!=null&&!voice.isNetworkConnectionRequired()&&voice.getLocale().getLanguage().equals(a.locale().getLanguage());}catch(RuntimeException ignored){speechReady=false;}
+                }
+            }));}catch(RuntimeException ignored){speech=null;}
+        }
+        if(speechReady){try{if(speech.speak(key,android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"digit")==android.speech.tts.TextToSpeech.SUCCESS)return;}catch(RuntimeException ignored){}}
+        dialTone(key);
+    }
     void dialTone(String key){int index="0123456789*#".indexOf(key);if(index<0)return;AudioManager audio=a.getSystemService(AudioManager.class);if(audio==null||audio.getRingerMode()!=AudioManager.RINGER_MODE_NORMAL)return;try{ToneGenerator t=new ToneGenerator(AudioManager.STREAM_DTMF,45);t.startTone(index,100);a.getWindow().getDecorView().postDelayed(t::release,180);}catch(RuntimeException ignored){}}
     int ringerMode(){AudioManager am=a.getSystemService(AudioManager.class);return am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();}
     String ringerLabel(){return ringerLabel(ringerMode());}

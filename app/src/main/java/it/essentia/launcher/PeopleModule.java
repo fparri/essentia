@@ -19,7 +19,7 @@ final class PeopleModule {
     private final MainActivity a;
     private static final Uri PHONES=ContactsContract.CommonDataKinds.Phone.CONTENT_URI;
     PeopleModule(MainActivity activity){a=activity;}
-    static final class Person { private final String name,number,photo,lookup;private final long id;private long dataId=-1,rawId=-1;private String phoneLabel="";private String normalizedName,digits,numberKey;String phoneLabel(){return phoneLabel;} Person(String n,String p,String f,String l,long i){name=n;number=p;photo=f;lookup=l;id=i;}String name(){return name;}String number(){return number;}String photo(){return photo;}String lookup(){return lookup;}long id(){return id;} }
+    static final class Person { private final String name,number,photo,lookup;private final long id;private long dataId=-1,rawId=-1;private String phoneLabel="";private String accountType;private int phoneType;private String normalizedName,digits,numberKey;String phoneLabel(){return phoneLabel;} Person(String n,String p,String f,String l,long i){name=n;number=p;photo=f;lookup=l;id=i;}String name(){return name;}String number(){return number;}String photo(){return photo;}String lookup(){return lookup;}long id(){return id;} }
     List<Person> favorites(){
         ArrayList<Person> rows=new ArrayList<>();
         for(Map.Entry<String,?> e:a.prefs.getAll().entrySet())if(e.getKey().startsWith("fav_")&&!e.getKey().equals("fav_order")&&e.getValue() instanceof String){String[] x=((String)e.getValue()).split("\n",2);if(x.length==2)rows.add(new Person(x[0],x[1],"",e.getKey(),-1));}
@@ -44,7 +44,7 @@ final class PeopleModule {
         List<Person> rows = new ArrayList<>();
         PhoneIdentity.Normalizer numbers = normalizer();
         try (Cursor c = a.getContentResolver().query(PHONES,
-                new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id","data2","data3"},
+                new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id","data2","data3","account_type"},
                 null,null,"display_name COLLATE NOCASE, _id ASC",a.readSignal())) {
             if(c==null)throw new IllegalStateException("No contact cursor");
             // Home only needs matching favorites. Do not materialize a huge book for six portraits.
@@ -57,7 +57,7 @@ final class PeopleModule {
                 if(!complete&&!wanted.contains(numberKey))continue;
                 Person row=new Person(n==null?number:n,number,c.getString(2),c.getString(3),c.getLong(4));
                 row.dataId=c.getLong(5);row.rawId=c.getLong(6);
-                row.phoneLabel=ContactsContract.CommonDataKinds.Phone.getTypeLabel(a.getResources(),c.getInt(7),c.getString(8)).toString();
+                readPhoneMetadata(row,c);
                 row.normalizedName=ContactMatch.normalize(n);
                 row.digits=NativeLogic.phoneDigits(number);
                 row.numberKey=numberKey;
@@ -74,7 +74,7 @@ final class PeopleModule {
     void cancelContactReads(){
         a.cancelRead("contacts");a.cancelRead("favorite_contacts");a.cancelRead("dial_contacts");
     }
-    private List<Person> numbersFor(long id){List<Person> rows=new ArrayList<>();if(!canRead()||id<0)return rows;try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id"},"contact_id=?",new String[]{Long.toString(id)},"_id ASC",a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String n=c.getString(0),p=c.getString(1);if(p==null||p.isEmpty())continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);rows.add(row);}}return rows;}
+    private List<Person> numbersFor(long id){List<Person> rows=new ArrayList<>();if(!canRead()||id<0)return rows;try(Cursor c=a.getContentResolver().query(PHONES,new String[]{"display_name","data1","photo_thumb_uri","lookup","contact_id","_id","raw_contact_id","data2","data3","account_type"},"contact_id=?",new String[]{Long.toString(id)},"_id ASC",a.readSignal())){if(c!=null)while(c.moveToNext()){a.checkRead();String n=c.getString(0),p=c.getString(1);if(p==null||p.isEmpty())continue;Person row=new Person(n==null?p:n,p,c.getString(2),c.getString(3),c.getLong(4));row.dataId=c.getLong(5);row.rawId=c.getLong(6);readPhoneMetadata(row,c);rows.add(row);}}return rows;}
     private List<Person> favoriteMatches(List<Person> favorites){
         List<Person> matches=new ArrayList<>();
         if(!canRead()||favorites.isEmpty())return matches;
@@ -90,7 +90,12 @@ final class PeopleModule {
     private String norm(String number){String canonical=international(number);return canonical!=null?canonical:PhoneIdentity.localKey(number);}
     private PhoneIdentity.Normalizer normalizer(){return new PhoneIdentity.Normalizer(phoneRegion,android.telephony.PhoneNumberUtils::formatNumberToE164);}
 
-    private List<Person> displayNumbers(List<Person> original){PhoneIdentity.Normalizer numbers=normalizer();Map<String,Person> unique=new LinkedHashMap<>();for(Person p:original){a.checkRead();String number=p.numberKey!=null?p.numberKey:numbers.key(p.number());String key=p.id()+"\n"+(number.isEmpty()?p.number():number);Person old=unique.get(key);if(old==null||((old.photo()==null||old.photo().isEmpty())&&p.photo()!=null&&!p.photo().isEmpty()))unique.put(key,p);}return new ArrayList<>(unique.values());}
+    private void readPhoneMetadata(Person row,Cursor c){
+        row.phoneType=c.getInt(7);row.accountType=c.getString(9);
+        row.phoneLabel=ContactsContract.CommonDataKinds.Phone.getTypeLabel(a.getResources(),row.phoneType,c.getString(8)).toString();
+    }
+    private static int numberRank(Person p){return PhonePreference.rank(p.accountType,p.phoneType==ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE,p.photo()!=null&&!p.photo().isEmpty());}
+    private List<Person> displayNumbers(List<Person> original){PhoneIdentity.Normalizer numbers=normalizer();Map<String,Person> unique=new LinkedHashMap<>();for(Person p:original){a.checkRead();String number=p.numberKey!=null?p.numberKey:numbers.key(p.number());String key=p.id()+"\n"+(number.isEmpty()?p.number():number);Person old=unique.get(key);if(old==null||numberRank(p)>numberRank(old))unique.put(key,p);}return new ArrayList<>(unique.values());}
     private Person withPhoto(Person p,List<Person> all){PhoneIdentity.Normalizer numbers=normalizer();Person found=null;String key=numbers.key(p.number()),name=ContactMatch.normalize(p.name());for(Person q:all)if((q.numberKey!=null?q.numberKey:numbers.key(q.number())).equals(key)&&ContactMatch.normalize(q.name()).equals(name)){if(found!=null&&found.id()!=q.id())return p;found=q;}if(found!=null){Person q=found;Person match=new Person(p.name(),p.number(),q.photo(),p.lookup(),q.id());match.dataId=q.dataId;match.rawId=q.rawId;return match;}return p;}
     private final android.util.LruCache<String,Bitmap> photoCache=new android.util.LruCache<String,Bitmap>(2*1024*1024){@Override protected int sizeOf(String key,Bitmap b){return b.getByteCount();}};
     private long photoGeneration;
@@ -305,7 +310,7 @@ final class PeopleModule {
         if(packageInstalled("com.whatsapp")||packageInstalled("com.whatsapp.w4b"))a.action(R.string.ui_open_whatsapp_chat_b05cb2,()->{String number=international(p.number());if(number==null){a.info(a.getString(R.string.ui_whatsapp_needs_a_number_with_an_internatio_b17b5e));return;}Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://wa.me/"+number.substring(1))).setPackage("com.whatsapp");if(!a.launch(i))a.external(new Intent(Intent.ACTION_VIEW,i.getData()).setPackage("com.whatsapp.w4b"));});
         a.heading(a.getString(R.string.ui_manage_contacts_9e0313));
         if(p.lookup()!=null&&p.lookup().startsWith("fav_"))a.action(R.string.ui_remove_from_favorites_7f61db,()->{a.prefs.edit().remove(p.lookup()).apply();backToList();});else a.action(R.string.ui_add_to_favorites_b5037a,()->{for(Person f:favorites())if(norm(f.number()).equals(norm(p.number()))){backToList();return;}addFavorite(p.name(),p.number());backToList();});
-        if(p.id()>=0){a.action(R.string.ui_edit_contact_06cfca,()->editContact(p));if(canRead())a.loadRead(()->numbersFor(p.id()),rows->{List<Person> numbers=new ArrayList<>();Set<String> used=new HashSet<>();for(Person q:rows)if(q.id()==p.id()&&used.add(norm(q.number())))numbers.add(q);if(numbers.size()>1){a.heading(a.getString(R.string.ui_other_numbers_71e379));for(Person q:numbers)if(!norm(q.number()).equals(norm(p.number())))a.action(q.number(),()->detail(q));}});}a.action(R.string.ui_call_history_for_this_contact_6174b1,()->history(p));
+        if(p.id()>=0){a.action(R.string.ui_edit_contact_06cfca,()->editContact(p));if(canRead())a.loadRead(()->numbersFor(p.id()),rows->{List<Person> numbers=displayNumbers(rows);String current=norm(p.number());numbers.removeIf(q->q.id()!=p.id()||norm(q.number()).equals(current));if(!numbers.isEmpty()){a.heading(a.getString(R.string.ui_other_numbers_71e379));for(Person q:numbers)a.action(q.phoneLabel().isEmpty()?q.number():q.number()+" · "+q.phoneLabel(),()->detail(q));}});}a.action(R.string.ui_call_history_for_this_contact_6174b1,()->history(p));
     }
     private boolean packageInstalled(String name){try{return a.getPackageManager().getApplicationInfo(name,0).enabled;}catch(android.content.pm.PackageManager.NameNotFoundException|RuntimeException e){return false;}}
     void duplicatesPermissionResult(){if("duplicates".equals(a.screen)&&canRead())duplicates(false);}

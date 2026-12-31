@@ -411,4 +411,7 @@
     <string name="scroll_buttons">Kaydırma düğmeleri</string>
     <string name="scroll_up">Yukarı kaydır</string>
     <string name="scroll_down">Aşağı kaydır</string>
+    <string name="ess_dial_tones">Tonlar</string>
+    <string name="ess_dial_voice">Sesli rakamlar</string>
+    <string name="ess_portrait_lock">Yalnızca dikey</string>
 </resources>

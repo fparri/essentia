@@ -409,4 +409,7 @@
     <string name="scroll_buttons">ปุ่มเลื่อน</string>
     <string name="scroll_up">เลื่อนขึ้น</string>
     <string name="scroll_down">เลื่อนลง</string>
+    <string name="ess_dial_tones">เสียงปุ่ม</string>
+    <string name="ess_dial_voice">อ่านตัวเลข</string>
+    <string name="ess_portrait_lock">แนวตั้งเท่านั้น</string>
 </resources>

@@ -409,4 +409,7 @@
     <string name="scroll_buttons">Nút cuộn</string>
     <string name="scroll_up">Cuộn lên</string>
     <string name="scroll_down">Cuộn xuống</string>
+    <string name="ess_dial_tones">Âm báo</string>
+    <string name="ess_dial_voice">Đọc chữ số</string>
+    <string name="ess_portrait_lock">Chỉ chiều dọc</string>
 </resources>
