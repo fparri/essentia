@@ -32,7 +32,7 @@ Dalla 0.9.28 il registro chiamate mostra gruppi giornalieri e carica le chiamate
 
 La galleria scorre in modo continuo, riutilizza le righe e carica miniature adatte alla risoluzione del display. I comandi sono rappresentati da icone; la navigazione occupa una sola riga. Il microfono richiama l’assistente vocale di sistema, se compatibile, senza scegliere un fornitore dentro Essentia. Imposta Essentia come Home predefinita per cercare e aggiungere scorciatoie native in Impostazioni → Pulsanti Home → App personalizzate → Scorciatoie. Le azioni disponibili dipendono dalle app installate. È possibile provare e personalizzare nome, simbolo, colore e posizione. Non viene inviato automaticamente un testo al servizio vocale.
 
-Essentia è progettato per Android 8.0 e versioni successive. La **0.9.38 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
+Essentia è progettato per Android 8.0 e versioni successive. La **0.9.40 è una beta internazionale**, non una versione definitiva. L’APK installabile sarà disponibile nella sezione **Releases** del repository quando sarà compilato, firmato e collaudato. Questo archivio contiene il sorgente, non l’APK.
 
 1. Scarica l’APK firmato da una release attendibile, quando disponibile.
 2. Aprilo sul telefono e segui le indicazioni Android. Potrebbe essere necessario autorizzare l’installazione da quella fonte.
@@ -76,5 +76,7 @@ Impostazioni → Backup e ripristino riunisce esportazione e importazione. Le au
 **0.9.37 — Native Refinement:** Selezione dei numeri in rubrica, etichette degli altri numeri, gestione torcia e gesti galleria. Collaudo Android aperto.
 
 **0.9.36 — Native Reliability:** letture dati rubrica separate dalle anteprime sacrificabili; etichette delle liste stabili mentre si caricano le icone, pulsanti di scorrimento che liberano spazio quando non servono e suggerimenti del tastierino coerenti con il permesso rubrica. Build Android e collaudo su dispositivo ancora da effettuare.
+
+**0.9.40 — Native Interaction:** tastierino riprogettato, suggerimenti dopo i comandi di chiamata, editor contatti Android, spaziature uniformate nelle schermate secondarie, gerarchia liste e controlli contestuali. VersionCode 50. Collaudo Android aperto.
 
 **0.9.38 — Native Usability / TTS hotfix:** Verifica del 112 in UE, ordine SOS, pronuncia locale opzionale delle cifre e blocco verticale. Le prime cifre attendono il TTS asincrono senza ripiegare prematuramente sui toni. Collaudo Android aperto.

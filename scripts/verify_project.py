@@ -301,7 +301,8 @@ assert "child.setTag(null);" in ux_list and "resetScrollControls.run();" in ux_l
 assert re.search(r"if\s*\(!before && !after\)\s*\{[^}]*up\.setVisibility\(View\.GONE\);[^}]*down\.setVisibility\(View\.GONE\);",scroll_source)
 dial_source=(ux_root / "DialSuggestions.java").read_text()
 assert 'if(!a.prefs.getBoolean("dial_suggestions",true))return;' in dial_source
-assert 'panel.setVisibility(permitted?View.VISIBLE:View.GONE);if(!permitted)return;' in dial_source
+assert 'if(!a.people.canRead()){panel.setVisibility(View.GONE);return;}' in dial_source
+assert 'panel.setVisibility(results.isEmpty()?View.GONE:View.VISIBLE)' in dial_source
 print("OK: keyed reads survive preview queue clearing; stable icon and scroll slots; contextual dial permissions (source wiring)")
 
 # 0.9.38 TTS hotfix: source wiring only; engine behavior needs a device.
@@ -319,3 +320,21 @@ for method in ("protected void onPause()", "protected void onDestroy()", "void s
 assert "android.permission.INTERNET" not in permissions
 assert "torchTimeout=this::onTorchTimeout" in controls
 print("OK: offline TTS initialization, pending digits, lifecycle and preserved torch hotfix (source wiring)")
+
+# 0.9.40: source wiring for stable keypad and shared spacing; not a UI runtime test.
+dial=ux_main.split("private void dialer()",1)[1].split("void pick(",1)[0]
+assert dial.index("add(core,callButton,12)")<dial.index("dialSuggestions=new DialSuggestions(this,n)")
+assert "add(keypad,row,i==3?0:8)" in dial and "lp.setMarginStart(j==0?0:dp(8))" in dial
+assert "NativeLogic.dialKeyHeight(viewport.getHeight()" in dial
+assert "keypad.setLayoutDirection(View.LAYOUT_DIRECTION_LTR)" in dial
+assert "n.setTextDirection(View.TEXT_DIRECTION_LTR)" in dial
+assert "scaledDensity" not in re.sub(r"//[^\n]*","",dial)
+assert "TextToSpeech" not in dial and "controls.dialFeedback(key)" in dial
+assert "Intent.ACTION_INSERT_OR_EDIT" in dial and "ContactsContract.Intents.Insert.PHONE" in dial
+assert "for(int i=0;i<Math.min(2,results.size());i++)" in dial_source
+assert "new View(a)" not in dial_source
+assert "NativeLogic.controlGap(margin)" in ux_main
+assert "view.setDividerHeight(a.dp(8))" in ux_list
+assert "NativeLogic.KEY_FILL" in design and "void callAction(Button b)" in design
+assert "bar.setContentDescription(name)" in controls
+print("OK: adaptive keypad, no placeholder suggestions, native contact editor and shared spacing (source wiring)")

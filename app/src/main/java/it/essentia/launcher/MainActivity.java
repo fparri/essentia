@@ -346,7 +346,11 @@ public class MainActivity extends Activity {
     Button button(String s,int fill,int fg,Runnable run){return design.button(s,fill,fg,run);}
     Button button(int label,int fill,int fg,Runnable run){return design.button(label,fill,fg,run);}
     void action(int label,Runnable run){add(body,button(label,surface,ink,run),8);}
-    void primary(int label,Runnable run){add(body,button(label,accent,onAccent,run),12);}
+    void primary(int label,Runnable run){
+        Button b=button(label,accent,onAccent,run);
+        if(label==R.string.ui_call_727b37)design.callAction(b);
+        add(body,b,12);
+    }
     private void setting(int label,String value,Runnable run){
         Button b=button(label,surface,ink,run);
         if(value!=null&&!value.isEmpty()){
@@ -402,7 +406,7 @@ public class MainActivity extends Activity {
             return in;
         });
         bar = horizontal();bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(12), dp(4), dp(12), dp(4));
+        bar.setPadding(dp("home".equals(name)||"more".equals(name)?12:16), dp(4), dp("home".equals(name)||"more".equals(name)?12:16), dp(4));
         
         TextView titleView = text(title, Typography.TITLE, ink, true);
         if (Build.VERSION.SDK_INT >= 28) titleView.setAccessibilityHeading(true);
@@ -421,10 +425,10 @@ public class MainActivity extends Activity {
         }
         LinearLayout.LayoutParams barParams=new LinearLayout.LayoutParams(-1,-2);barParams.gravity=Gravity.CENTER_HORIZONTAL;root.addView(bar,barParams);
         boolean fixedHome="home".equals(name);
-        boolean fixed=fixedHome||(("photo_view".equals(name)||"video".equals(name))&&getResources().getConfiguration().screenHeightDp>=Math.ceil(570+Math.max(0,scale*getResources().getConfiguration().fontScale-1)*180))||("phone".equals(name)&&NativeLogic.fullDialLayout(getResources().getConfiguration().screenHeightDp,scale,getResources().getConfiguration().fontScale,prefs.getBoolean("dial_suggestions",true)&&people.canRead()))||Arrays.asList("more","apps","favorites","notifications","dial_matches","photo","trash","native_shortcuts","shortcut_picker").contains(name)||("contacts".equals(name)&&permissions.has(Manifest.permission.READ_CONTACTS))||(("recent".equals(name)||"contact_history".equals(name))&&permissions.has(Manifest.permission.READ_CALL_LOG));
+        boolean fixed=fixedHome||(("photo_view".equals(name)||"video".equals(name))&&getResources().getConfiguration().screenHeightDp>=Math.ceil(570+Math.max(0,scale*getResources().getConfiguration().fontScale-1)*180))||Arrays.asList("more","apps","favorites","notifications","dial_matches","photo","trash","native_shortcuts","shortcut_picker").contains(name)||("contacts".equals(name)&&permissions.has(Manifest.permission.READ_CONTACTS))||(("recent".equals(name)||"contact_history".equals(name))&&permissions.has(Manifest.permission.READ_CALL_LOG));
         body = vertical();
         boolean mediaGrid="photo".equals(name)||"trash".equals(name);
-        body.setPadding(dp(mediaGrid?6:fixedHome?12:18), dp(4), dp(mediaGrid?6:fixedHome?12:18), dp(mediaGrid?4:fixedHome?4:16));
+        body.setPadding(dp(mediaGrid?8:fixedHome?12:16), dp(4), dp(mediaGrid?8:fixedHome?12:16), dp(mediaGrid?4:fixedHome?4:16));
         FrameLayout centered=new FrameLayout(this);
         int contentWidth=NativeLogic.contentWidth(getResources().getConfiguration().screenWidthDp,fixedHome);
         FrameLayout.LayoutParams contentParams=new FrameLayout.LayoutParams(contentWidth==0?-1:dp(contentWidth),fixed?-1:-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL);
@@ -437,7 +441,7 @@ public class MainActivity extends Activity {
             else root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
         }
         if(!fixedHome&&!"more".equals(name)){
-            LinearLayout nav=horizontal();bottomNav=nav;nav.setPadding(dp(10),dp(3),dp(10),dp(4));
+            LinearLayout nav=horizontal();bottomNav=nav;nav.setPadding(dp(16),dp(8),dp(16),dp(4));
             nav.addView(navButton(R.string.ui_back_83c968,R.drawable.ic_back,false,this::navigateBack),navParams(0));
             nav.addView(navButton(R.string.ui_home_70f8bb,R.drawable.ic_home,true,this::home),navParams(6));
             LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(contentWidth==0?-1:dp(contentWidth),-2);np.gravity=Gravity.CENTER_HORIZONTAL;root.addView(nav,np);
@@ -448,13 +452,13 @@ public class MainActivity extends Activity {
         root.requestApplyInsets();
     }
     
-    LinearLayout.LayoutParams navParams(int margin){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));return p;}
+    LinearLayout.LayoutParams navParams(int margin){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(NativeLogic.controlGap(margin)));return p;}
     Button navButton(int label,int icon,boolean home,Runnable action){Button b=button(getString(label),surface,ink,action);design.navigation(b,home);compactControl(b,icon,getString(label),prefs.getBoolean("nav_labels",false));return b;}
     void compactControl(Button b,int icon,String label,boolean showLabel){b.setContentDescription(label);b.setText(showLabel?label:"");b.setMinLines(0);b.setMaxLines(2);b.setTextSize(showLabel?Typography.LABEL*scale:0);b.setIncludeFontPadding(showLabel);b.setMinHeight(dp(52));b.setMinimumHeight(dp(52));b.setMinWidth(dp(48));b.setMinimumWidth(dp(48));b.setPadding(dp(4),dp(5),dp(4),dp(5));b.setGravity(Gravity.CENTER);Drawable d=ColorfulArt.command(this,icon,b.getCurrentTextColor());if(b instanceof TileButton)((TileButton)b).tile=true;d.setBounds(0,0,dp(28),dp(28));b.setCompoundDrawablesRelative(null,null,null,null);b.setCompoundDrawables(null,d,null,null);b.setCompoundDrawablePadding(showLabel?dp(2):0);}
     void mediaNavigation(Runnable previous,Runnable next){if(bottomNav==null)return;Button p=navButton(R.string.ui_previous_4dfefd,R.drawable.ic_chevron_left,false,previous==null?()->{}:previous);Button n=navButton(R.string.ui_next_07f968,R.drawable.ic_chevron_right,false,next==null?()->{}:next);p.setEnabled(previous!=null);n.setEnabled(next!=null);p.setVisibility(previous!=null?View.VISIBLE:View.INVISIBLE);n.setVisibility(next!=null?View.VISIBLE:View.INVISIBLE);bottomNav.addView(p,1,navParams(6));bottomNav.addView(n,2,navParams(6));}
     void addNav(LinearLayout row,Button button,int margin){
         button.setPadding(dp(6),dp(8),dp(6),dp(8));button.setMinHeight(dp(56));button.setMinimumHeight(dp(56));
-        button.setTextSize(Typography.LABEL*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(margin));row.addView(button,p);
+        button.setTextSize(Typography.LABEL*scale);LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMarginStart(dp(NativeLogic.controlGap(margin)));row.addView(button,p);
     }
     private void refreshClock() {
         if(clock!=null){String time=android.text.format.DateFormat.getTimeFormat(this).format(new Date());if(!time.contentEquals(clock.getText()))clock.setText(time);}
@@ -768,72 +772,124 @@ public class MainActivity extends Activity {
     
     private void dialer() {
         start("phone", getString(R.string.ui_phone_398dc6));
-        EditText n = new EditText(this);dialField=n;
-        n.setSingleLine(true);
-        n.setTextSize(Typography.NUMBER * scale);
-        n.setTextColor(ink);
+        final ScrollView viewport=scrollHost;
+        LinearLayout core=vertical();
+        add(body,core,0);
+        EditText n=new EditText(this);dialField=n;
         n.setInputType(InputType.TYPE_CLASS_PHONE);
+        n.setSingleLine(true);
         n.setShowSoftInputOnFocus(false);
+        styleInput(n);
+        n.setTextSize(Typography.NUMBER*scale);
         n.setHint(getString(R.string.ui_phone_number_13d97f));
-        n.setHintTextColor(muted);
-        n.setContentDescription(getString(R.string.ui_phone_number_13d97f));
+        // The native editable node supplies both text and its localized hint to accessibility.
+        n.setTextDirection(View.TEXT_DIRECTION_LTR);
         n.setGravity(Gravity.CENTER);
-        n.setPadding(dp(8), dp(5), dp(8), dp(5));
-        n.setMinHeight(dp(56));
-        n.setBackground(shape(surface, line, 18));
+        // Keep the native single-line editor, horizontal scrolling and selection handles.
+        n.setHorizontallyScrolling(true);
         if(!restoredDial.isEmpty()){n.setText(restoredDial);n.setSelection(n.length());restoredDial="";}
-        add(body, n, 4);
-        dialSuggestions=new DialSuggestions(this,n);
-        boolean fill=scrollHost==null;
-        String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"};
-        for (int i = 0; i < 4; i++) {
-            LinearLayout r = horizontal();
-            for (int j = 0; j < 3; j++) {
-                String k = keys[i * 3 + j];
-                Button b = button(k, surface, ink, ()->{
-                    int pos = Math.max(0, n.getSelectionStart());
-                    int end = Math.max(pos, n.getSelectionEnd());
-                    n.getText().replace(pos, end, k);
-                    controls.dialFeedback(k);
+        add(core,n,12);
+
+        LinearLayout keypad=vertical();
+        // Telephone digit positions stay conventional in RTL locales.
+        keypad.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        add(core,keypad,12);
+        List<Button> digitButtons=new ArrayList<>(12);
+        String[] keys={"1","2","3","4","5","6","7","8","9","*","0","#"};
+        for(int i=0;i<4;i++){
+            LinearLayout row=horizontal();
+            for(int j=0;j<3;j++){
+                String key=keys[i*3+j];
+                Button digit=button(key,surface,ink,()->{
+                    replaceDialSelection(n,key);
+                    controls.dialFeedback(key);
                 });
-                design.keypad(b);b.setSoundEffectsEnabled(false);b.setTextSize(Typography.DIGIT * scale);
-                b.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-                    int width = right - left, height = bottom - top;
-                    if (width > 0 && height > 0) {
-                        float px = Math.min(height * 0.53f, width * 0.55f);
-                        float density = getResources().getDisplayMetrics().scaledDensity;
-                        float min = 22 * scale * density;
-                        float desired = Math.max(min, Math.min(px, 40 * scale * density));
-                        if (Math.abs(b.getTextSize() - desired) > 1) {
-                            b.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, desired);
-                        }
-                    }
-                });
-                b.setMinHeight(dp(56));b.setMinimumHeight(dp(56));b.setPadding(dp(8),dp(6),dp(8),dp(6));
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, fill?-1:-2, 1);
-                if (j > 0) p.setMarginStart(dp(10));
-                r.addView(b, p);
+                design.keypad(digit);
+                digit.setSoundEffectsEnabled(false);
+                // sp, not scaledDensity or geometry-driven pixel text resizing.
+                digit.setTextSize(Typography.DIGIT*scale);
+                digit.setMinHeight(dp(56));digit.setMinimumHeight(dp(56));
+                digit.setMinWidth(0);digit.setMinimumWidth(0);
+                digit.setPadding(dp(6),dp(6),dp(6),dp(6));
+                LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+                lp.setMarginStart(j==0?0:dp(8));
+                row.addView(digit,lp);
+                digitButtons.add(digit);
             }
-            if(fill){LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,0,1);rp.bottomMargin=dp(4);body.addView(r,rp);}else add(body,r,4);
+            add(keypad,row,i==3?0:8);
         }
-        LinearLayout editRow=horizontal();Button plus=button("+",surface,ink,()->n.append("+"));plus.setContentDescription(getString(R.string.ui_enter_international_prefix_125c95));addNav(editRow,plus,0);
-        Button erase=button(R.string.ui_delete_digit_cbd489,surface,ink, ()->{
-            int s = n.getSelectionStart();
-            int e = n.getSelectionEnd();
-            if (s >= 0 && e > s) n.getText().delete(s,e);else if(s>0){int from=s-1;while(from>0&&"0123456789+*#".indexOf(n.getText().charAt(from))<0)from--;n.getText().delete(from,s);}
-        });erase.setContentDescription(getString(R.string.ui_delete_digit_cbd489));erase.setText("");addNav(editRow,erase,8);add(body,editRow,2);
-        n.addTextChangedListener(new TextWatcher(){boolean busy;public void beforeTextChanged(CharSequence s,int st,int c,int af){}public void onTextChanged(CharSequence s,int st,int before,int count){}public void afterTextChanged(Editable e){if(busy||!e.toString().matches("[+0-9 ()*#-]*"))return;String raw=BigLogic.dialDigits(e.toString());if(!raw.matches("\\+?[0-9]+"))return;String formatted=android.telephony.PhoneNumberUtils.formatNumber(raw,phoneRegion());if(formatted!=null&&!formatted.equals(e.toString())){int count=BigLogic.dialDigits(e.subSequence(0,Math.min(e.length(),Math.max(0,n.getSelectionStart()))).toString()).length();busy=true;e.replace(0,e.length(),formatted);n.setSelection(BigLogic.cursorAfterDigits(formatted,count));busy=false;}}});
-        Button callButton=button(R.string.ui_call_727b37,accent,onAccent, ()->{
-            String num = n.getText().toString().trim();
-            if (NativeLogic.validDialInput(num)) dial(num); else message(getString(R.string.ui_check_number_1d216a),getString(R.string.ui_enter_a_phone_number_before_calling_3b46c4));
+
+        LinearLayout editRow=horizontal();
+        Button plus=button("+",surface,ink,()->{if(n.getText().toString().indexOf('+')<0)n.getText().insert(0,"+");});
+        plus.setContentDescription(getString(R.string.ui_enter_international_prefix_125c95));
+        addNav(editRow,plus,0);
+        plus.setTextSize(Typography.DIGIT*scale);
+        Button erase=button(R.string.ui_delete_digit_cbd489,surface,ink,()->{
+            int s=n.getSelectionStart(),e=n.getSelectionEnd();
+            if(s<0||e<0)return;
+            int from=Math.min(s,e),to=Math.max(s,e);
+            if(from<to)n.getText().delete(from,to);
+            else if(from>0){int index=from-1;while(index>0&&"0123456789+*#".indexOf(n.getText().charAt(index))<0)index--;n.getText().delete(index,from);}
         });
-        add(body,callButton,0);
+        addNav(editRow,erase,8);
+        compactControl(erase,R.drawable.ic_erase,getString(R.string.ui_delete_digit_cbd489),false);
+        erase.setMinHeight(dp(56));erase.setMinimumHeight(dp(56));
+        plus.getLayoutParams().height=ViewGroup.LayoutParams.MATCH_PARENT;
+        erase.getLayoutParams().height=ViewGroup.LayoutParams.MATCH_PARENT;
+        add(core,editRow,12);
+        n.addTextChangedListener(new TextWatcher(){boolean busy;public void beforeTextChanged(CharSequence s,int st,int c,int af){}public void onTextChanged(CharSequence s,int st,int before,int count){}public void afterTextChanged(Editable e){if(busy||!e.toString().matches("[+0-9 ()*#-]*"))return;String raw=BigLogic.dialDigits(e.toString());if(!raw.matches("\\+?[0-9]+"))return;String formatted=android.telephony.PhoneNumberUtils.formatNumber(raw,phoneRegion());if(formatted!=null&&!formatted.equals(e.toString())){int count=BigLogic.dialDigits(e.subSequence(0,Math.min(e.length(),Math.max(0,n.getSelectionStart()))).toString()).length();busy=true;e.replace(0,e.length(),formatted);n.setSelection(BigLogic.cursorAfterDigits(formatted,count));busy=false;}}});
+        Button callButton=button(R.string.ui_call_727b37,design.callFill(),design.callInk(),()->{
+            String num=n.getText().toString().trim();
+            if(NativeLogic.validDialInput(num))dial(num);
+            else message(getString(R.string.ui_check_number_1d216a),getString(R.string.ui_enter_a_phone_number_before_calling_3b46c4));
+        });
+        design.callAction(callButton);
+        add(core,callButton,12);
+
+        // Suggestions and optional save action only follow the stable dialing controls.
+        // No invisible placeholder rows. On a small viewport, scroll to the results.
+        dialSuggestions=new DialSuggestions(this,n);
+        Button save=button(R.string.ui_save_contact_921501,surface,ink,()->{
+            String number=n.getText().toString().trim();
+            if(!NativeLogic.validPhone(number))return;
+            Intent edit=new Intent(Intent.ACTION_INSERT_OR_EDIT);
+            edit.setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE);
+            edit.putExtra(ContactsContract.Intents.Insert.PHONE,number);
+            external(edit);
+        });
+        add(body,save,8);
+        Runnable saveVisibility=()->save.setVisibility(NativeLogic.validPhone(n.getText().toString())?View.VISIBLE:View.GONE);
+        n.addTextChangedListener(new TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int st,int c,int af){}
+            public void onTextChanged(CharSequence s,int st,int before,int count){}
+            public void afterTextChanged(Editable e){saveVisibility.run();}
+        });
+        saveVisibility.run();
+
+        // The size budget is independent of the number of matches and their loading.
+        // Use the actually laid-out viewport and minimum native button height; large
+        // text can expand wrap_content rows and fall back to scrolling.
+        final int suggestionBudget=prefs.getBoolean("dial_suggestions",true)&&people.canRead()?dp(72):0;
+        Runnable fitKeys=()->{
+            if(dialField!=n||viewport==null||viewport.getHeight()<=0||core.getHeight()<=0)return;
+            int nonKeys=core.getHeight()-keypad.getHeight()+dp(24)+body.getPaddingTop()+body.getPaddingBottom();
+            int height=NativeLogic.dialKeyHeight(viewport.getHeight(),nonKeys,suggestionBudget,dp(56),dp(100));
+            for(Button key:digitButtons)if(key.getMinimumHeight()!=height){key.setMinHeight(height);key.setMinimumHeight(height);}
+        };
+        if(viewport!=null){
+            viewport.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->fitKeys.run());
+            viewport.post(fitKeys);
+        }
         controls.prepareDialSpeech();
-        
-        
-        
     }
-    
+
+    private void replaceDialSelection(EditText field,String value){
+        int a=field.getSelectionStart(),b=field.getSelectionEnd();
+        int start=a<0||b<0?field.length():Math.min(a,b);
+        int end=a<0||b<0?field.length():Math.max(a,b);
+        field.getText().replace(start,end,value);
+    }
+
     void pick(int code) {
         try {
             startActivityForResult(new Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI), code);
@@ -1079,7 +1135,7 @@ public class MainActivity extends Activity {
         LocaleContactIndex index=new LocaleContactIndex(locale());
         LinearLayout searchRow=horizontal();searchRow.addView(search,new LinearLayout.LayoutParams(0,-2,1));
         Button az=button(R.string.ui_az_20ec7e,surface,accent,()->{});az.setContentDescription(getString(R.string.ui_choose_a_letter_7b69ab));az.setEnabled(false);
-        LinearLayout.LayoutParams azp=new LinearLayout.LayoutParams(-2,-2);azp.setMarginStart(dp(6));searchRow.addView(az,azp);add(body,searchRow,8);
+        LinearLayout.LayoutParams azp=new LinearLayout.LayoutParams(-2,-2);azp.setMarginStart(dp(8));searchRow.addView(az,azp);add(body,searchRow,8);
         NativeList listView=new NativeList(this,body);appList=listView;
         Runnable alphabet=()->{if(!"apps".equals(screen)||appList!=listView||!appsReady||appSections.isEmpty())return;
             AlphabetPicker.show(this,search,index.labels(),new LinkedHashMap<>(appSections),null,", "+getString(R.string.ui_no_apps_found_987d1c),letter->{Integer at=appSections.get(letter);if(appList==listView&&appsReady&&at!=null)listView.jump(at);});};

@@ -20,7 +20,7 @@ final class NativeDesign {
         if(!a.highContrast())v.setElevation(a.dp(2));
     }
     void background(View v,int fill,int border,int radius){
-        if(a.highContrast()){StateListDrawable states=new StateListDrawable();states.addState(new int[]{-android.R.attr.state_enabled},shape(a.surface,a.muted,radius));states.addState(new int[]{android.R.attr.state_pressed},shape(fill,a.accent,radius));states.addState(new int[]{},shape(fill,border==0?a.line:border,radius));v.setBackground(states);return;}
+        if(a.highContrast()){StateListDrawable states=new StateListDrawable();states.addState(new int[]{-android.R.attr.state_enabled},shape(a.surface,a.muted,radius));states.addState(new int[]{android.R.attr.state_pressed},shape(fill,a.accent,radius));states.addState(new int[]{android.R.attr.state_focused},shape(fill,fill==a.accent?a.onAccent:a.accent,radius));states.addState(new int[]{},shape(fill,border==0?a.line:border,radius));v.setBackground(states);return;}
         // Preserve the established Home palette and classic tile appearance.
         if("home".equals(a.screen)||"more".equals(a.screen)||"home_preview".equals(a.screen)){
             if(fill==a.surface)states(v,a.darkStyle()?0xff24476B:0xffffffff,a.darkStyle()?0xff132C49:0xffDCEAF8,a.line,radius);
@@ -28,9 +28,10 @@ final class NativeDesign {
             return;
         }
         // Secondary surfaces are flat, with a bounded native ripple and disabled state.
-        int stroke=fill==a.surface?0:border;
+        int stroke=fill==a.surface?a.line:border;
         StateListDrawable content=new StateListDrawable();
         content.addState(new int[]{-android.R.attr.state_enabled},shape(a.surface,a.line,radius));
+        content.addState(new int[]{android.R.attr.state_focused},shape(fill,NativeLogic.contrast(fill,a.accent)>=3?a.accent:IconColor.text(fill),radius));
         content.addState(new int[]{},shape(fill,stroke,radius));
         int ripple=NativeLogic.contrast(fill,Color.WHITE)>=4.5?0x30ffffff:0x24000000;
         v.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple),content,shape(Color.WHITE,0,radius)));
@@ -41,11 +42,29 @@ final class NativeDesign {
     void navigation(Button b,boolean home){if(!a.highContrast()){background(b,home?a.accent:a.surface,0,14);b.setTextColor(home?a.onAccent:a.ink);icon(b,home?R.drawable.ic_home:R.drawable.ic_back,b.getCurrentTextColor());}}
     void emergency(Button b){if(!a.highContrast())states(b,0xffB51D32,0xff781323,0xffFFB4AB,18);Drawable d=ColorfulArt.command(a,R.drawable.ic_sos,a.highContrast()?a.danger:Color.WHITE);d.setBounds(0,0,a.dp(38),a.dp(38));b.setCompoundDrawables(null,d,null,null);b.setContentDescription(a.getString(R.string.ui_sos_help_b82a5c));}
     void hero(View v){if(a.highContrast())v.setBackground(shape(a.surface,a.line,20));else v.setBackground(gradient(0xff1265AD,0xff103C72,0xff72B5F4,20));}
-    void keypad(Button b){if(a.highContrast())return;states(b,0xffffffff,0xffD3E5FA,0xffB7D1EB,16);b.setTextColor(0xff102C51);b.setTypeface(Typeface.DEFAULT_BOLD);}
+    void keypad(Button b){
+        if(!a.highContrast()){
+            background(b,NativeLogic.KEY_FILL,0,14);
+            b.setTextColor(NativeLogic.KEY_INK);
+        }else background(b,a.surface,a.line,14);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+    }
+    int callFill(){return a.highContrast()||a.prefs.getBoolean("dynamic_colors",false)?a.accent:NativeLogic.CALL_FILL;}
+    int callInk(){return a.highContrast()||a.prefs.getBoolean("dynamic_colors",false)?a.onAccent:NativeLogic.CALL_INK;}
+    void callAction(Button b){
+        background(b,callFill(),0,14);
+        b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{a.muted,callInk()}));
+        Drawable d=ColorfulArt.command(a,R.drawable.ic_phone,callInk());
+        d.setBounds(0,0,a.dp(24),a.dp(24));
+        b.setCompoundDrawablesRelative(null,d,null,null);
+        b.setCompoundDrawablePadding(a.dp(4));
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(a.dp(12),a.dp(8),a.dp(12),a.dp(8));
+    }
     void row(Button b){background(b,a.surface,a.line,12);b.setPadding(a.dp(16),a.dp(12),a.dp(16),a.dp(12));}
     void setting(Button b){row(b);b.setSingleLine(false);b.setMaxLines(Integer.MAX_VALUE);b.setEllipsize(null);b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);Drawable arrow=ColorfulArt.command(a,R.drawable.ic_chevron_right,a.muted);arrow.setBounds(0,0,a.dp(24),a.dp(24));Drawable leading=b.getCompoundDrawablesRelative()[0];b.setCompoundDrawablesRelative(leading,null,arrow,null);b.setCompoundDrawablePadding(a.dp(12));}
     TextView text(String value,float size,int color,boolean bold){TextView t=new TextView(a);t.setText(value);t.setTextSize(size*a.scale);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));return t;}
-    Button button(String label,int fill,int fg,Runnable run){Button b=new TileButton(a);b.setText(label);b.setAllCaps(false);b.setTextSize(Typography.LABEL*a.scale);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{a.muted,fg}));b.setMinHeight(a.dp(64));b.setMinimumHeight(a.dp(64));b.setPadding(a.dp(15),a.dp(12),a.dp(15),a.dp(12));b.setGravity(Gravity.CENTER);background(b,fill,fill==a.surface?a.line:0,18);b.setStateListAnimator(null);b.setSoundEffectsEnabled(a.prefs.getBoolean("sound",false));bind(b,run);a.installHold(b);return b;}
+    Button button(String label,int fill,int fg,Runnable run){Button b=new TileButton(a);b.setText(label);b.setAllCaps(false);b.setTextSize(Typography.LABEL*a.scale);b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setTextColor(new ColorStateList(new int[][]{new int[]{-android.R.attr.state_enabled},new int[]{}},new int[]{a.muted,fg}));b.setMinHeight(a.dp(64));b.setMinimumHeight(a.dp(64));b.setPadding(a.dp(15),a.dp(12),a.dp(15),a.dp(12));b.setGravity(Gravity.CENTER);background(b,fill,fill==a.surface?a.line:0,("home".equals(a.screen)||"more".equals(a.screen)||"home_preview".equals(a.screen))?18:14);b.setStateListAnimator(null);b.setSoundEffectsEnabled(a.prefs.getBoolean("sound",false));bind(b,run);a.installHold(b);return b;}
     void icon(Button b,int id,int color){Drawable d="home".equals(a.screen)||"more".equals(a.screen)?ColorfulArt.icon(a,id,color):ColorfulArt.command(a,id,color);d.setBounds(0,0,a.dp(28),a.dp(28));b.setCompoundDrawablesRelative(d,null,null,null);b.setCompoundDrawablePadding(a.dp(8));}
     Button button(int label,int fill,int fg,Runnable run){
         Button b=button(a.getString(label),fill,fg,run);

@@ -2,7 +2,17 @@
 package it.essentia.launcher;
 final class NativeLogic {
     private NativeLogic(){}
-    static boolean fullDialLayout(int height,float scale,float fontScale,boolean suggestions){return height>=Math.ceil((suggestions?650:530)+Math.max(0,scale*fontScale-1)*180);}
+    // All values use the same units (px in the View, arbitrary units in unit tests).
+    // Only the viewport and a session-stable budget determine the keypad size.
+    static int dialKeyHeight(int viewport,int fixed,int suggestionRow,int min,int max){
+        int available=Math.max(0,viewport-fixed);
+        int slack=Math.max(0,available-4*min);
+        int reserve=suggestionRow<=0?0:Math.min(2,slack/suggestionRow)*suggestionRow;
+        return Math.max(min,Math.min(max,(available-reserve)/4));
+    }
+    static int controlGap(int requested){return requested<=0?0:Math.max(8,requested);}
+    static final int KEY_FILL=0xffe1edf9, KEY_INK=0xff102c51, CALL_FILL=0xff216e45, CALL_INK=0xffffffff;
+
     static int iconOnlySize(int width,int height,int horizontalPadding,int verticalPadding,int cap){return Math.max(1,Math.min(cap,Math.min(width-horizontalPadding,height-verticalPadding)));}
     static int homeRows(int available,int rowHeight,int gap){if(available<=0||rowHeight<=0||gap<0)return 0;return (int)(available/((long)rowHeight+gap));}
     // Preserve the caller-provided order, including an optional favorites-first layout.

@@ -28,7 +28,7 @@ The dial pad fills available space and suggests matching contacts after three di
 
 The gallery uses continuous scrolling, recycled rows and display-sized thumbnails. Compact icon controls and a single navigation row leave more room for photos. The microphone requests the Android system voice assistant, without a provider selector in Essentia. Set Essentia as default Home to search and add native shortcuts in Settings → Home buttons → Custom home apps → Shortcuts. Availability depends on installed apps. Test and customize the shortcut name, icon, color and position.
 
-Essentia is intended for Android 8.0 and later. This is **version 0.9.38, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
+Essentia is intended for Android 8.0 and later. This is **version 0.9.40, an international beta**, not a certified or final release. An installable APK will be available from the repository's **Releases** section after it has been compiled, signed and tested. This source archive alone is not an APK.
 
 1. Download the signed APK from a release you trust, if available.
 2. Open it on your phone and follow Android's installation instructions. Android may ask you to allow installation from that source.
@@ -76,5 +76,7 @@ Call history groups consecutive calls by day and loads older calls on demand. Du
 **0.9.37 — Native Refinement:** Improved contact number selection, alternate number labels, torch request handling and gallery gestures. Android validation pending.
 
 **0.9.36 — Native Reliability:** quiet contact data reads are separated from discardable icon previews; list labels keep their position as icons load, optional scroll controls release space when not needed, and dial suggestions respect contacts access on resume. Android build and device validation are pending.
+
+**0.9.40 — Native Interaction:** refinements to the dialpad, contextual suggestions below dialing controls, native contact editor, shared spacing in secondary screens, list hierarchy and contextual control labels. VersionCode 50. Android validation pending.
 
 **0.9.38 — Native Usability / TTS hotfix:** EU emergency-number verification, SOS order, optional offline dialpad speech and portrait lock. First digits wait for asynchronous speech initialization instead of playing tones prematurely. Android validation pending.

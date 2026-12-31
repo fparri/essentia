@@ -135,10 +135,10 @@ final class GalleryModule {
         Button videos=control(filters,R.string.ui_videos_bc17c1,R.drawable.ic_video,videoFilter,()->switchType(true));
         a.compactControl(photos,R.drawable.ic_image,a.getString(R.string.ui_photos_0f5e4f),!compact);
         a.compactControl(videos,R.drawable.ic_video,a.getString(R.string.ui_videos_bc17c1),!compact);
-        photos.setSelected(!videoFilter);videos.setSelected(videoFilter);a.add(toolBar,filters,4);
+        photos.setSelected(!videoFilter);videos.setSelected(videoFilter);a.add(toolBar,filters,8);
         LinearLayout tools=compact?filters:a.horizontal();Button albums=control(tools,R.string.gallery_albums,R.drawable.ic_folder,false,this::chooseAlbum);albums.setEnabled(false);
         if(Build.VERSION.SDK_INT>=30&&(trashEnabled()||!tracked().isEmpty()))control(tools,R.string.ui_trash_c5f731,R.drawable.ic_trash,false,this::trash);
-        control(tools,R.string.gallery_options,R.drawable.ic_sliders,false,this::options);if(!compact)a.add(toolBar,tools,4);
+        control(tools,R.string.gallery_options,R.drawable.ic_sliders,false,this::options);if(!compact)a.add(toolBar,tools,8);
         String album=albumFilter==null?a.getString(R.string.ui_all_items_8d6302):albumFilter;
         TextView albumLabel=a.text((compact?a.getString(videoFilter?R.string.ui_videos_bc17c1:R.string.ui_photos_0f5e4f)+" · ":"")+album,Typography.SECONDARY,a.ink,true);a.add(toolBar,albumLabel,4);a.add(a.body,toolBar,3);
         selectionBar=a.horizontal();control(selectionBar,R.string.ui_cancel_6c3de5,R.drawable.ic_close,false,()->setSelecting(false));selectionCount=a.text("0",20,a.ink,true);selectionCount.setGravity(Gravity.CENTER);selectionCount.setMinHeight(a.dp(52));selectionBar.addView(selectionCount,new LinearLayout.LayoutParams(0,-2,1));shareSelection=control(selectionBar,R.string.ui_share_525fa6,R.drawable.ic_share,false,this::shareSelected);deleteSelection=Build.VERSION.SDK_INT>=30?control(selectionBar,R.string.ui_delete_6b177b,R.drawable.ic_delete,false,this::deleteSelected):null;a.add(a.body,selectionBar,3);updateSelectionBar();
@@ -154,14 +154,17 @@ final class GalleryModule {
     private void renderGrid(List<Item> items,int ignored,boolean bin){
         thumbnails.getQueue().clear();if(items.isEmpty()){TextView empty=a.text(a.getString(R.string.ui_no_items_0afbcf),Typography.LABEL,a.muted,false);empty.setGravity(Gravity.CENTER);android.graphics.drawable.Drawable symbol=ColorfulArt.command(a,bin?R.drawable.ic_trash:videoFilter?R.drawable.ic_video:R.drawable.ic_image,a.muted);symbol.setBounds(0,0,a.dp(72),a.dp(72));empty.setCompoundDrawables(null,symbol,null,null);empty.setCompoundDrawablePadding(a.dp(12));a.body.addView(empty,new LinearLayout.LayoutParams(-1,0,1));return;}
         int widthDp=a.getResources().getConfiguration().screenWidthDp;int availableDp=NativeLogic.contentWidth(widthDp,false);if(availableDp==0)availableDp=widthDp;
-        final int cols=NativeLogic.adaptiveColumns(availableDp>=360?3:2,Math.max(48,availableDp-12),96);final int size=Math.max(a.dp(48),(a.dp(availableDp)-a.dp(12+4*(cols-1)))/cols);
+        int availablePx=a.body.getWidth()>0?a.body.getWidth()-a.body.getPaddingStart()-a.body.getPaddingEnd():a.dp(availableDp-16);
+        int innerDp=Math.max(48,Math.round(availablePx/a.getResources().getDisplayMetrics().density));
+        final int cols=NativeLogic.adaptiveColumns(innerDp>=344?3:2,innerDp,96);
+        final int size=Math.max(a.dp(48),(availablePx-a.dp(8*(cols-1)))/cols);
         java.text.DateFormat dates=java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM,a.locale());
         final List<MediaRows.Row<Item>> rows=MediaRows.group(items,cols,bin||sortMode!=2,i->dates.format(new Date(i.date()*1000)));
         ListView list=new ListView(a);grid=list;list.setDivider(null);list.setDividerHeight(0);list.setSelector(android.R.color.transparent);list.setCacheColorHint(android.graphics.Color.TRANSPARENT);list.setClipToPadding(false);list.setPadding(0,0,0,a.dp(4));list.setMotionEventSplittingEnabled(false);list.setItemsCanFocus(true);
         list.setRecyclerListener(view->{if(view instanceof LinearLayout){LinearLayout row=(LinearLayout)view;for(int j=0;j<row.getChildCount();j++)if(row.getChildAt(j) instanceof MediaCell)((MediaCell)row.getChildAt(j)).unbind();}});
         list.setAdapter(new BaseAdapter(){public int getCount(){return rows.size();}public Object getItem(int i){return rows.get(i);}public long getItemId(int i){return i;}public int getViewTypeCount(){return 2;}public int getItemViewType(int i){return rows.get(i).header!=null?0:1;}public boolean areAllItemsEnabled(){return false;}public boolean isEnabled(int i){return false;}
             public View getView(int i,View old,ViewGroup parent){MediaRows.Row<Item> r=rows.get(i);if(r.header!=null){TextView date=old instanceof TextView?(TextView)old:a.text("",15,a.ink,true);date.setText(r.header);date.setPadding(a.dp(4),a.dp(6),0,a.dp(4));date.setLayoutParams(new AbsListView.LayoutParams(-1,-2));return date;}
-                LinearLayout row;if(old instanceof LinearLayout)row=(LinearLayout)old;else{row=a.horizontal();row.setPadding(0,0,0,a.dp(4));row.setLayoutParams(new AbsListView.LayoutParams(-1,-2));for(int j=0;j<cols;j++){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,size,1);lp.setMarginStart(j==0?0:a.dp(4));row.addView(new MediaCell(bin),lp);}}
+                LinearLayout row;if(old instanceof LinearLayout)row=(LinearLayout)old;else{row=a.horizontal();row.setPadding(0,0,0,a.dp(8));row.setLayoutParams(new AbsListView.LayoutParams(-1,-2));for(int j=0;j<cols;j++){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,size,1);lp.setMarginStart(j==0?0:a.dp(8));row.addView(new MediaCell(bin),lp);}}
                 for(int j=0;j<cols;j++){MediaCell cell=(MediaCell)row.getChildAt(j);cell.bind(j<r.items.size()?r.items.get(j):null,size);}return row;}});
         a.body.addView(list,new LinearLayout.LayoutParams(-1,0,1));list.setSelectionFromTop(Math.min(bin?trashFirst:firstRow,rows.size()-1),bin?trashTop:firstTop);
     }

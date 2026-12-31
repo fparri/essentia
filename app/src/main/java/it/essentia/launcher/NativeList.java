@@ -43,7 +43,7 @@ final class NativeList {
         this.a=a;
         view=new ListView(a);
         view.setDivider(new ColorDrawable(a.bg));
-        view.setDividerHeight(a.dp(5));
+        view.setDividerHeight(a.dp(8));
         view.setClipToPadding(false);
         view.setPadding(0,0,0,a.dp(4));
         resetScrollControls=ScrollButtons.add(a,parent,view);
@@ -69,7 +69,12 @@ final class NativeList {
                 HoldPress.cancel(b);
                 Object tag=new Object();
                 b.setTag(tag);
-                b.setText(row.label);
+                int lineBreak=row.label==null?-1:row.label.indexOf('\n');
+                if(lineBreak>0){
+                    android.text.SpannableString label=new android.text.SpannableString(row.label);
+                    label.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD),0,lineBreak,android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    b.setText(label);
+                }else b.setText(row.label);
                 b.setEnabled(true);
                 a.design.row(b);
                 b.setTextColor(row.color);

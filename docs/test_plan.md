@@ -332,3 +332,15 @@ Eseguire i casi di collaudo aperti in `native_refinement_0.9.37.md` oltre ai gat
 - Durante inizializzazione con cifre in attesa, uscire subito, spegnere schermo o ruotare: nessun audio tardivo, nessuna riemissione automatica del numero ripristinato. Rientrare e verificare una nuova sessione.
 - Verificare suono disattivato, modalità toni, * e #, silenzioso, vibrazione, TalkBack/esplorazione tattile (nessun TTS aggiuntivo), cambio profilo durante inizializzazione; nessun cambiamento a chiamata, formattazione e suggerimenti.
 - Ripetere con italiano e almeno un'altra lingua installata; verifica su A32 GSI e POCO F6. Controllare logcat senza dati personali, errori di binding e lifecycle; nessuna chiamata reale e niente pubblicazione.
+
+
+## 0.9.40 — Native Interaction (device gate open)
+
+- Aprire Telefono con suggerimenti disattivi, con permesso negato/revocato, con zero/una/due/più corrispondenze. Nessuna riga vuota prima dei tasti; 1–9, *, 0, # e Chiama rimangono nella stessa posizione mentre arrivano risultati, nessuna chiamata automatica. Se viewport piccolo, scorrere fino ai suggerimenti.
+- Controllare spaziatura effettiva 8 dp tra tasti e 12 dp tra gruppi, assenza di sovrapposizioni e tasti di almeno 48 dp su telefoni usuali. Misurare viewport reale a tema chiaro, scuro, contrasto, dinamico, orientamento, font app massimo e font sistema fino al 200% ove supportato; verificare RTL (ordine numeri convenzionale, testo numero LTR), navigazione gestuale/a tre pulsanti, tastierino leggibile e scroll quando necessario. Il numero lungo deve restare accessibile, selezionabile e scorrevole orizzontalmente.
+- Premere + a numero vuoto e già inserito, ripetere +, selezione anche inversa, cancella carattere o intervallo, incolla, formattazione nazionale/internazionale e codici * / #. Non chiamare numeri reali. Con numero valido usare Salva contatto; verificare scelta nuovo/esistente e annullamento nell'editor di sistema, senza richiesta di permessi aggiuntiva né chiamata.
+- Ripetere tutti i casi del TTS hotfix e pressione protetta HoldPress; suoni/voce/silenzioso/TalkBack, prima cifra e ordine in modalità aereo. Verificare pressione ripetuta e drag/scroll senza azioni accidentali.
+- Home/Altre funzioni: identità visiva, tile, badge, ordine, ritorno da app esterne, ruoli e preferenze invariati. Secondarie: misurare spazi tra righe, pulsanti e frecce opzionali; focus/contrasto, font e stato vuoto non cliccabile.
+- Rubrica: foto, nome/numero lunghi, ricerca senza risultati distinta da permesso negato; scheda profilo informativa, azioni chiamata/SMS/WhatsApp/modifica e storico presenti. Notifiche: stessa logica e contatori, riga vuota non azionabile; cancellazione solo con conferma.
+- Controlli rapidi: SeekBar con nome accessibile, più/meno in modalità pressione lunga, stato suoneria/DND e luminosità con permesso negato/consentito; valori effettivi e nessun cambio non richiesto.
+- Galleria: griglia 8 dp a 2/3 colonne, portrait/landscape/inset, toolbar compatta, foto e video, selezione, cestino e conferme invariati, posizione dopo ritorno. Test su media sacrificabili. Nessuna pubblicazione.

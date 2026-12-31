@@ -1,3 +1,7 @@
+# Essentia 0.9.40 — Native Interaction (beta)
+
+VersionCode 50. Combines UX polish and interaction refinement directly from the 0.9.38 private TTS hotfix; no intermediate 0.9.39 release. Adaptive flat keypad, stable dialing controls, contextual contact editor, shared touch spacing, list hierarchy and accessible slider labels. 23 Java test groups pass; Android build and device validation pending. See [report](native_interaction_0.9.40.md).
+
 # Essentia 0.9.38 — Native Usability (beta)
 
 VersionCode 48. Private TTS hotfix: initialize on opening/resume, queue early digits, reject stale callbacks and release resources. See [TTS hotfix report](tts_hotfix_0.9.38.md) and [original report](native_usability_0.9.38.md). Android validation pending.

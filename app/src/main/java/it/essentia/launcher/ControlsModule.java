@@ -291,7 +291,7 @@ final class ControlsModule {
         }
         a.heading(a.getString(R.string.ui_brightness_bcb582));
         TextView localOnly=a.text(a.getString(R.string.ui_this_changes_brightness_only_in_essentia_t_5dafc4),Typography.SECONDARY,a.muted,false);a.add(a.body,localOnly,8);valueReaders.add(()->localOnly.setVisibility(Settings.System.canWrite(a)?android.view.View.GONE:android.view.View.VISIBLE));
-        slider(255,this::currentBrightness,n->previewBrightness(Math.max(10,n)),this::finishBrightness);
+        slider(a.getString(R.string.ui_brightness_bcb582),255,this::currentBrightness,n->previewBrightness(Math.max(10,n)),this::finishBrightness);
         Button automatic=a.button(R.string.ui_automatic_brightness_11b580,a.surface,a.ink,()->{previewBrightness(-1);finishBrightness();refreshValues();});
         a.add(a.body,automatic,12);
         valueReaders.add(()->{
@@ -340,10 +340,10 @@ final class ControlsModule {
     private void volume(AudioManager am,String name,int stream){
         int max=am.getStreamMaxVolume(stream);if(max<=0)return;
         a.heading(name);
-        slider(max,()->am.getStreamVolume(stream),n->{try{am.setStreamVolume(stream,n,0);}catch(RuntimeException e){Toast.makeText(a,a.getString(R.string.ui_adjustment_not_allowed_9523c7),Toast.LENGTH_SHORT).show();}},()->{});
+        slider(name,max,()->am.getStreamVolume(stream),n->{try{am.setStreamVolume(stream,n,0);}catch(RuntimeException e){Toast.makeText(a,a.getString(R.string.ui_adjustment_not_allowed_9523c7),Toast.LENGTH_SHORT).show();}},()->{});
     }
     interface Change{void set(int n);}
-    private void slider(int max,java.util.function.IntSupplier read,Change change,Runnable finished){
+    private void slider(String name,int max,java.util.function.IntSupplier read,Change change,Runnable finished){
         LinearLayout panel=a.vertical();panel.setPadding(a.dp(12),a.dp(8),a.dp(12),a.dp(8));panel.setBackground(a.design.shape(a.surface,a.highContrast()?a.line:0,16));
         TextView label=a.text("",Typography.LABEL,a.ink,true);label.setGravity(android.view.Gravity.CENTER);
         java.text.NumberFormat percent=java.text.NumberFormat.getPercentInstance(a.locale());
@@ -351,13 +351,16 @@ final class ControlsModule {
         int value=Math.max(0,Math.min(max,read.getAsInt()));show.accept(value);
         if(a.prefs.getInt("hold_ms",0)>0){
             LinearLayout row=a.horizontal();int step=Math.max(1,max/10);
-            a.addNav(row,a.button("−",a.surface,a.ink,()->{change.set(Math.max(0,read.getAsInt()-step));finished.run();refreshValues();scheduleAudioRefresh();}),0);
-            label.setMinHeight(a.dp(48));label.setGravity(android.view.Gravity.CENTER);row.addView(label,new LinearLayout.LayoutParams(0,-2,1));
-            a.addNav(row,a.button("+",a.surface,a.ink,()->{change.set(Math.min(max,read.getAsInt()+step));finished.run();refreshValues();scheduleAudioRefresh();}),0);
+            Button minus=a.button("−",a.surface,a.ink,()->{change.set(Math.max(0,read.getAsInt()-step));finished.run();refreshValues();scheduleAudioRefresh();});
+            minus.setContentDescription(name+" −");a.addNav(row,minus,0);
+            label.setMinHeight(a.dp(48));label.setGravity(android.view.Gravity.CENTER);
+            LinearLayout.LayoutParams valueParams=new LinearLayout.LayoutParams(0,-2,1);valueParams.setMarginStart(a.dp(8));row.addView(label,valueParams);
+            Button plus=a.button("+",a.surface,a.ink,()->{change.set(Math.min(max,read.getAsInt()+step));finished.run();refreshValues();scheduleAudioRefresh();});
+            plus.setContentDescription(name+" +");a.addNav(row,plus,8);
             a.add(panel,row,0);valueReaders.add(()->show.accept(read.getAsInt()));
         }else{
             a.add(panel,label,0);
-            SeekBar bar=new SeekBar(a);bar.setMax(max);bar.setProgress(value);bar.setMinimumHeight(a.dp(60));
+            SeekBar bar=new SeekBar(a);bar.setContentDescription(name);bar.setMax(max);bar.setProgress(value);bar.setMinimumHeight(a.dp(60));
             bar.setProgressTintList(android.content.res.ColorStateList.valueOf(a.accent));bar.setThumbTintList(android.content.res.ColorStateList.valueOf(a.accent));
             boolean[] tracking={false};
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){

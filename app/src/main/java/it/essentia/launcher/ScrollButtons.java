@@ -22,9 +22,11 @@ final class ScrollButtons {
         Button down = button(a, content, 1, R.string.scroll_down, R.drawable.ic_chevron_down);
         up.setVisibility(View.GONE);
         down.setVisibility(View.GONE);
-        parent.addView(up, new LinearLayout.LayoutParams(-1, -2));
-        parent.addView(content, new LinearLayout.LayoutParams(-1, 0, 1));
-        parent.addView(down, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams upParams=new LinearLayout.LayoutParams(-1,-2);upParams.bottomMargin=a.dp(8);
+        LinearLayout.LayoutParams downParams=new LinearLayout.LayoutParams(-1,-2);downParams.topMargin=a.dp(8);
+        parent.addView(up,upParams);
+        parent.addView(content,new LinearLayout.LayoutParams(-1,0,1));
+        parent.addView(down,downParams);
 
         Runnable update = () -> {
             if (!content.isAttachedToWindow() || content.getHeight() <= 0 || parent.isLayoutRequested()) return;

@@ -21,10 +21,12 @@ final class DialGalleryTest {
         check(DialMatchLogic.score("333",Arrays.asList("333","3331234567"))==2);
         check(DialMatchLogic.score("333",Arrays.asList("3471234567"))==0);
         check(DialMatchLogic.key("+39 (333) 123-4567").equals("+393331234567"));
-        check(NativeLogic.fullDialLayout(720,1,1,true));
-        check(NativeLogic.fullDialLayout(580,1,1,false));
-        check(!NativeLogic.fullDialLayout(580,1,1,true));
-        check(!NativeLogic.fullDialLayout(720,1.3f,1.5f,true));
+        // Replaces device-height cutoff tests: actual viewport and a fixed
+        // session budget determine the key minimum; compact windows can scroll.
+        check(NativeLogic.dialKeyHeight(720,240,72,56,100)==84);
+        check(NativeLogic.dialKeyHeight(580,240,0,56,100)==85);
+        check(NativeLogic.dialKeyHeight(580,240,72,56,100)==67);
+        check(NativeLogic.dialKeyHeight(420,240,72,56,100)==56);
         String uri="content://media/external_primary/images/media/123";
         String id=TrashIdentity.record(uri,100,200);
         check(TrashIdentity.uri(id).equals(uri));
