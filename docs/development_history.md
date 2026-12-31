@@ -1,3 +1,7 @@
+# Essentia 0.9.38 — Private TTS hotfix (beta)
+
+Retains VersionCode 48 and the prior torch compile hotfix. Corrects first-digit feedback during asynchronous TTS initialization; 22 Java test groups, source checks and strict translations pass. Android build/device gates pending. See [report](tts_hotfix_0.9.38.md).
+
 # Essentia 0.9.37 — Native Refinement (beta)
 
 Display-only phone ranking, consistent alternate-number labels, shared TouchGuard haptic gate, callback-confirmed torch requests and gallery tap reset. VersionCode 47; 20 Java groups pass; Android build and device validation pending. See [report](native_refinement_0.9.37.md).

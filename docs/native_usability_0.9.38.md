@@ -2,6 +2,8 @@
 
 Beta sorgente, VersionCode 48. Base: archivio completo 0.9.37. Confronto con changelog Neo e sorgenti SOS/PhoneNumberUtils. Non importato codice Neo: il suo fallback universale 112 e primo numero della lista non sono adottati.
 
+**Nota storica:** il comportamento TTS iniziale descritto sotto è stato sostituito dal [TTS hotfix privato](tts_hotfix_0.9.38.md); consultare il nuovo report per lo stato attuale.
+
 ## Interventi
 - 112 precompilato solo con rete UE e conferma TelephonyManager API29+; altrove o in errore, tastierino di sistema senza numero. Nessuna chiamata automatica.
 - Due slot SOS conservati, compattazione alla rimozione del primo, inserimento dopo il contatto già presente se esiste un buco legacy.

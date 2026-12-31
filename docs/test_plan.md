@@ -323,3 +323,12 @@ Con contatti/media sintetici, senza effettuare chiamate:
 ## 0.9.37 — Native Refinement
 
 Eseguire i casi di collaudo aperti in `native_refinement_0.9.37.md` oltre ai gate precedenti.
+
+
+## 0.9.38 — TTS hotfix (test Android da eseguire su dispositivo isolato)
+
+- Voce selezionata, profilo normale, voce italiana offline installata, modalità aereo: aprire Telefono a freddo e premere subito 7; deve sentirsi 7 una volta, senza tono iniziale. Ripetere dopo ritorno a Home, pausa/ripresa e ricreazione Activity.
+- Toccare 7, 7, 0 rapidamente durante OnInit; ordine e ripetizioni mantenuti, nessun tono prematuro. Ripetere a motore pronto. Testare con motore rallentato, assente, lingua non presente, voce non installata o di rete: a errore/timeout fallback tono, nessun tentativo di sintesi online. Non chiamare numeri reali.
+- Durante inizializzazione con cifre in attesa, uscire subito, spegnere schermo o ruotare: nessun audio tardivo, nessuna riemissione automatica del numero ripristinato. Rientrare e verificare una nuova sessione.
+- Verificare suono disattivato, modalità toni, * e #, silenzioso, vibrazione, TalkBack/esplorazione tattile (nessun TTS aggiuntivo), cambio profilo durante inizializzazione; nessun cambiamento a chiamata, formattazione e suggerimenti.
+- Ripetere con italiano e almeno un'altra lingua installata; verifica su A32 GSI e POCO F6. Controllare logcat senza dati personali, errori di binding e lifecycle; nessuna chiamata reale e niente pubblicazione.

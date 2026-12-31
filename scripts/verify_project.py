@@ -303,3 +303,19 @@ dial_source=(ux_root / "DialSuggestions.java").read_text()
 assert 'if(!a.prefs.getBoolean("dial_suggestions",true))return;' in dial_source
 assert 'panel.setVisibility(permitted?View.VISIBLE:View.GONE);if(!permitted)return;' in dial_source
 print("OK: keyed reads survive preview queue clearing; stable icon and scroll slots; contextual dial permissions (source wiring)")
+
+# 0.9.38 TTS hotfix: source wiring only; engine behavior needs a device.
+assert "speechHandler.post(() -> onSpeechInitialized(generation, status))" in controls
+assert "speechState.isInitializing(generation)" in controls
+assert "case INITIALIZING: speechState.enqueue(key); break;" in controls
+assert "TextToSpeech.QUEUE_ADD" in controls and "TextToSpeech.QUEUE_FLUSH" not in controls
+assert "isNetworkConnectionRequired()" in controls and "KEY_FEATURE_NOT_INSTALLED" in controls
+assert "isTouchExplorationEnabled()" in controls and "old.shutdown()" in controls
+assert "speechHandler.removeCallbacks(speechTimeout)" in controls
+assert "controls.prepareDialSpeech()" in ux_main.split("private void dialer()", 1)[1].split("void pick(", 1)[0]
+assert "controls.prepareDialSpeech()" in ux_main.split("protected void onResume()", 1)[1].split("protected void onPause()", 1)[0]
+for method in ("protected void onPause()", "protected void onDestroy()", "void start(String name, String title)"):
+    assert "controls.stopSpeech()" in ux_main.split(method, 1)[1][:150]
+assert "android.permission.INTERNET" not in permissions
+assert "torchTimeout=this::onTorchTimeout" in controls
+print("OK: offline TTS initialization, pending digits, lifecycle and preserved torch hotfix (source wiring)")

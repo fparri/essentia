@@ -1,6 +1,6 @@
 # Essentia 0.9.38 — Native Usability (beta)
 
-VersionCode 48. See [report](native_usability_0.9.38.md).
+VersionCode 48. Private TTS hotfix: initialize on opening/resume, queue early digits, reject stale callbacks and release resources. See [TTS hotfix report](tts_hotfix_0.9.38.md) and [original report](native_usability_0.9.38.md). Android validation pending.
 
 # Essentia 0.9.37 — Native Refinement (beta)
 

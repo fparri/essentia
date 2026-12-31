@@ -10,6 +10,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.BatteryManager;
 import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.view.WindowManager;
 import android.widget.*;
 
@@ -43,31 +45,125 @@ final class ControlsModule {
     void disconnect(){batteryRequest++;clearTorchRequest();if(manager!=null){try{manager.unregisterTorchCallback(callback);}catch(RuntimeException ignored){}manager=null;}available=false;}
     void toggleTorch(){if(!a.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_FLASH)){a.unavailable();return;}if(!a.permit(Manifest.permission.CAMERA,205))return;connect();if(manager==null){Toast.makeText(a,a.getString(R.string.ui_flashlight_unavailable_089310),Toast.LENGTH_SHORT).show();return;}if(waitingInitial||requestedTorch!=null)return;if(!available){waitingInitial=true;armTorchTimeout();return;}applyTorch();}
     private void applyTorch(){if(manager==null||!available)return;requestedTorch=!torch;armTorchTimeout();try{manager.setTorchMode(flashId,requestedTorch);}catch(CameraAccessException|RuntimeException e){clearTorchRequest();a.unavailable();}}
-    private android.speech.tts.TextToSpeech speech;
-    private boolean speechReady;
-    private int speechGeneration;
-    void stopSpeech(){
-        speechGeneration++;speechReady=false;
-        if(speech!=null){speech.stop();speech.shutdown();speech=null;}
+    private TextToSpeech speech;
+    private final DialSpeechState speechState = new DialSpeechState();
+    private final android.os.Handler speechHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable speechTimeout = this::onSpeechTimeout;
+    private long utteranceId;
+
+    private boolean voiceAllowed() {
+        if (!a.isResumed() || !"phone".equals(a.screen) ||
+                !a.prefs.getBoolean("dial_sound", true) || !a.prefs.getBoolean("dial_voice", false)) return false;
+        AudioManager audio = a.getSystemService(AudioManager.class);
+        android.view.accessibility.AccessibilityManager access =
+                a.getSystemService(android.view.accessibility.AccessibilityManager.class);
+        return audio != null && audio.getRingerMode() == AudioManager.RINGER_MODE_NORMAL &&
+                (access == null || !access.isTouchExplorationEnabled());
     }
-    void dialFeedback(String key){
-        if(!a.prefs.getBoolean("dial_sound",true))return;
-        if(!a.prefs.getBoolean("dial_voice",false)){dialTone(key);return;}
-        AudioManager audio=a.getSystemService(AudioManager.class);
-        android.view.accessibility.AccessibilityManager access=a.getSystemService(android.view.accessibility.AccessibilityManager.class);
-        if(audio==null||audio.getRingerMode()!=AudioManager.RINGER_MODE_NORMAL||access!=null&&access.isTouchExplorationEnabled())return;
-        if(key.length()!=1||!"0123456789".contains(key)){dialTone(key);return;}
-        if(speech==null){
-            int generation=++speechGeneration;
-            try{speech=new android.speech.tts.TextToSpeech(a,status->a.runOnUiThread(()->{
-                if(generation!=speechGeneration||speech==null)return;
-                if(status==android.speech.tts.TextToSpeech.SUCCESS){
-                    try{speech.setLanguage(a.locale());android.speech.tts.Voice voice=speech.getVoice();speechReady=voice!=null&&!voice.isNetworkConnectionRequired()&&voice.getLocale().getLanguage().equals(a.locale().getLanguage());}catch(RuntimeException ignored){speechReady=false;}
-                }
-            }));}catch(RuntimeException ignored){speech=null;}
+
+    void prepareDialSpeech() {
+        if (!voiceAllowed() || speechState.phase() != DialSpeechState.Phase.IDLE) return;
+        final int generation = speechState.begin();
+        try {
+            // Always post: a failed OnInit can run before the constructor returns.
+            speech = new TextToSpeech(a, status ->
+                    speechHandler.post(() -> onSpeechInitialized(generation, status)));
+            speechHandler.postDelayed(speechTimeout, 5000);
+        } catch (RuntimeException ignored) {
+            failSpeech(null);
         }
-        if(speechReady){try{if(speech.speak(key,android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"digit")==android.speech.tts.TextToSpeech.SUCCESS)return;}catch(RuntimeException ignored){}}
-        dialTone(key);
+    }
+
+    private void onSpeechInitialized(int generation, int status) {
+        if (!speechState.isInitializing(generation)) return;
+        speechHandler.removeCallbacks(speechTimeout);
+        if (!voiceAllowed()) { stopSpeech(); return; }
+        boolean ready = false;
+        if (status == TextToSpeech.SUCCESS && speech != null) {
+            try {
+                ready = selectOfflineVoice();
+            } catch (RuntimeException ignored) { }
+        }
+        speechState.complete(generation, ready);
+        if (!ready) { failSpeech(null); return; }
+        String digit;
+        while ((digit = speechState.poll()) != null) {
+            if (!voiceAllowed()) { stopSpeech(); return; }
+            if (!speakDigit(digit)) { failSpeech(digit); return; }
+        }
+    }
+
+    private static boolean usableVoice(Voice voice, java.util.Locale locale) {
+        if (voice == null || voice.isNetworkConnectionRequired() ||
+                !voice.getLocale().getLanguage().equals(locale.getLanguage())) return false;
+        java.util.Set<String> features = voice.getFeatures();
+        return features == null || !features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED);
+    }
+
+    private boolean selectOfflineVoice() {
+        java.util.Locale locale = a.locale();
+        Voice current = speech.getVoice();
+        if (usableVoice(current, locale)) return true;
+        // Don't call setLanguage on an unavailable voice: Android may start a data download.
+        java.util.Set<Voice> voices = speech.getVoices();
+        Voice best = null;
+        if (voices != null) for (Voice voice : voices) {
+            if (!usableVoice(voice, locale)) continue;
+            boolean exact = locale.equals(voice.getLocale());
+            boolean bestExact = best != null && locale.equals(best.getLocale());
+            if (best == null || (exact && !bestExact) ||
+                    (exact == bestExact && voice.getName().compareTo(best.getName()) < 0)) best = voice;
+        }
+        return best != null && speech.setVoice(best) == TextToSpeech.SUCCESS &&
+                usableVoice(speech.getVoice(), locale);
+    }
+
+    private void onSpeechTimeout() {
+        if (speechState.phase() != DialSpeechState.Phase.INITIALIZING) return;
+        if (voiceAllowed()) failSpeech(null); else stopSpeech();
+    }
+
+    private boolean speakDigit(String digit) {
+        try {
+            // Do not flush an initial digit when another digit arrives quickly.
+            return speech != null && speech.speak(digit, TextToSpeech.QUEUE_ADD, null,
+                    "digit-" + (++utteranceId)) == TextToSpeech.SUCCESS;
+        } catch (RuntimeException ignored) { return false; }
+    }
+
+    private void releaseSpeech() {
+        speechHandler.removeCallbacks(speechTimeout);
+        TextToSpeech old = speech;
+        speech = null;
+        if (old != null) {
+            try { old.stop(); } catch (RuntimeException ignored) { }
+            try { old.shutdown(); } catch (RuntimeException ignored) { }
+        }
+    }
+
+    private void failSpeech(String digit) {
+        String fallback = speechState.fail(digit);
+        releaseSpeech();
+        if (fallback != null && voiceAllowed()) dialTone(fallback);
+    }
+
+    void stopSpeech() {
+        speechState.reset();
+        releaseSpeech();
+    }
+
+    void dialFeedback(String key) {
+        if (!a.prefs.getBoolean("dial_sound", true)) { stopSpeech(); return; }
+        if (!a.prefs.getBoolean("dial_voice", false)) { stopSpeech(); dialTone(key); return; }
+        if (!voiceAllowed()) { stopSpeech(); return; }
+        if (key.length() != 1 || !"0123456789".contains(key)) { dialTone(key); return; }
+        prepareDialSpeech();
+        switch (speechState.phase()) {
+            case INITIALIZING: speechState.enqueue(key); break;
+            case READY: if (!speakDigit(key)) failSpeech(key); break;
+            case FAILED: dialTone(key); break;
+            default: break;
+        }
     }
     void dialTone(String key){int index="0123456789*#".indexOf(key);if(index<0)return;AudioManager audio=a.getSystemService(AudioManager.class);if(audio==null||audio.getRingerMode()!=AudioManager.RINGER_MODE_NORMAL)return;try{ToneGenerator t=new ToneGenerator(AudioManager.STREAM_DTMF,45);t.startTone(index,100);a.getWindow().getDecorView().postDelayed(t::release,180);}catch(RuntimeException ignored){}}
     int ringerMode(){AudioManager am=a.getSystemService(AudioManager.class);return am==null?AudioManager.RINGER_MODE_NORMAL:am.getRingerMode();}

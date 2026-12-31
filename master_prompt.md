@@ -2,9 +2,9 @@
 
 **VersionName:** 0.9.38  
 **VersionCode:** 48  
-**Release:** Native Usability (beta, non stabile; consolida Native Refinement)  
+**Release:** Native Usability — TTS hotfix (beta, non stabile; consolida build hotfix)  
 **Baseline compilata documentata:** 0.9.29 SDK36 Hotfix, Android CI #21, commit `ad885eb`  
-**Sorgente di riferimento:** `essentia-0.9.38-native-usability-github.zip` (base 0.9.37 SHA-256 `92ca84b11ed22028ecf3c18467122dd69cf2764ce0b9debdd10f5d53ef0ce5e9`)
+**Sorgente di riferimento:** `essentia-0.9.38-tts-hotfix-github.zip` (base `essentia-0.9.38-build-hotfix-github.zip`, SHA-256 `00924dd730b38c2b902c109897f9f6ab225c28806b03a0c5db89093aa086c14f`). Versione e VersionCode invariati per hotfix privato esplicitamente autorizzato.
 **Consolidamento:** 31 dicembre 2026
 
 ## 1. Mandato e continuità
@@ -180,7 +180,7 @@ python3 scripts/measure_performance.py --cold-starts 3
 
 Windows CMD: `python scripts\measure_performance.py --cold-starts 3`. Per smoke su ambiente isolato con APK release firmato per il test: `python3 scripts/smoke_device.py percorso.apk`. Non usare smoke automatico sul telefono personale senza verificare operazioni: può cambiare configurazioni e installare app. Workflow manuale `.github/workflows/smoke.yml` API 26, 30, 36, chiave effimera dedicata, R8, emulatore e UI Automator, mapping e log/screenshot di test. Non usare chiave effimera per aggiornare il telefono personale. Non inserire API37 nelle matrici operative fino alla verifica di disponibilità. Eventuale controllo permessi APK con apkanalyzer e `python3 scripts/verify_apk_permissions.py app/build/reports/apk-permissions.txt`; firma secondo `docs/signing.md` e CI, `apksigner verify --verbose --print-certs` sull'APK effettivo. Non eseguire shell che esponga secret. `scripts/apk_report.py` produce report dimensione/checksum/dex/native libraries dopo build.
 
-Test Java attuali (21 gruppi): ContactMatch, NativeLogic, NeoLogic, ParetoLogic, BigLogic, AlphabetLogic, HoldTiming, SeniorLayout, DialGallery, MediaRows, ShortcutSearch, AssistantLaunchPolicy, RingerCycle, ScreenReads, IconColor, NativeRefinement, NativeEfficiency, NativeConsolidation, NativeStreamlining, PhonePreference, UsabilityLogic. Test sintetici: normalizzazione/grouping, ordine/ancore, identità trash, cache, paging, timing e layout; non equivalgono a provider, Canvas o UI Android. Parsing sintattico non equivale a javac contro android.jar, resource linking, Lint, R8 o test Android. Non dichiarare CI eseguita solo perché esiste YAML, né estendere risultati di una build a commit differente.
+Test Java attuali (22 gruppi): ContactMatch, NativeLogic, NeoLogic, ParetoLogic, BigLogic, AlphabetLogic, HoldTiming, SeniorLayout, DialGallery, MediaRows, ShortcutSearch, AssistantLaunchPolicy, RingerCycle, ScreenReads, IconColor, NativeRefinement, NativeEfficiency, NativeConsolidation, NativeStreamlining, PhonePreference, UsabilityLogic, DialSpeechState. Test sintetici: normalizzazione/grouping, ordine/ancore, identità trash, cache, paging, timing e layout; non equivalgono a provider, Canvas o UI Android. Parsing sintattico non equivale a javac contro android.jar, resource linking, Lint, R8 o test Android. Non dichiarare CI eseguita solo perché esiste YAML, né estendere risultati di una build a commit differente.
 
 ### Gate prima della 1.0 (stato iniziale: aperto)
 
@@ -200,3 +200,10 @@ Fornire ZIP sorgente completo pronto per GitHub, ZIP incrementale dalla baseline
 ### 0.9.38 Native Usability
 
 112 solo rete UE e verifica Android API29+, altrimenti tastierino di sistema senza numero precompilato. SOS mantiene due slot e compatta alla rimozione; nessuna chiamata automatica. Audio tastierino in Telefono: off, toni, voce locale TTS (fallback toni, esclusa esplorazione tattile); arresto su pausa/cambio schermata. Blocco verticale opzionale, soggetto alle regole Android per schermi grandi. Backup JSON v1: nuovi booleani dial_voice e portrait_lock, import precedente supportato, import inverso non garantito. Query TTS nel Manifest, nessun nuovo permesso. Test Android e verifica lingue su dispositivo aperti.
+
+
+### 0.9.38 TTS hotfix (privato)
+
+Preservato build hotfix della torcia (method reference, nessuna modifica toolchain). Il TTS viene preparato solo in Telefono con voce e suono attivi, profilo normale, senza esplorazione tattile, su apertura/ripresa; la prima cifra non cade nei toni durante OnInit. Callback sempre postata sul main thread e validata per generazione. FIFO in RAM di massimo 16 cifre in attesa, preserva ordine e ripetizioni, scarta la più vecchia solo a saturazione. QUEUE_ADD anche per pressioni successive, senza interrompere la prima cifra. Timeout di inizializzazione 5 s, solo come recupero da callback mancante; errore o voce locale installata non disponibile: un solo tono per l'ultima cifra in attesa e toni successivi fino a nuova sessione. Preferire voce corrente compatibile offline; altrimenti voce installata della lingua, preferenza locale esatto. Non invocare setLanguage per caricare dati mancanti. Stop/shutdown, cancellazione coda e invalidazione callback a cambio schermata, pausa e distruzione; nessuna riproduzione automatica delle cifre ripristinate da Bundle. Il motore TTS è esterno: non certificare offline o correttezza udibile finché non provati su dispositivo. La coda del motore dopo inizializzazione non è limitata dall'app; stop al cambio schermata. Non aggiungere dipendenze, permessi, nuove preferenze o registrazione audio.
+
+Verifiche locali: 22 gruppi Java (JDK 21, compiler module con -source 17 -target 17; ct.sym/javac launcher non disponibili), gate statici e traduzioni strict. Gradle wrapper bloccato da rete indisponibile, SDK Android assente: compilazione Android, Lint, R8, installazione, firma e ascolto aperti. Report in `docs/tts_hotfix_0.9.38.md`. Nessuna distribuzione pubblica.

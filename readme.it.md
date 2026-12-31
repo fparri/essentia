@@ -77,4 +77,4 @@ Impostazioni → Backup e ripristino riunisce esportazione e importazione. Le au
 
 **0.9.36 — Native Reliability:** letture dati rubrica separate dalle anteprime sacrificabili; etichette delle liste stabili mentre si caricano le icone, pulsanti di scorrimento che liberano spazio quando non servono e suggerimenti del tastierino coerenti con il permesso rubrica. Build Android e collaudo su dispositivo ancora da effettuare.
 
-**0.9.38 — Native Usability:** Verifica del 112 in UE, ordine SOS, pronuncia locale opzionale delle cifre e blocco verticale. Collaudo Android aperto.
+**0.9.38 — Native Usability / TTS hotfix:** Verifica del 112 in UE, ordine SOS, pronuncia locale opzionale delle cifre e blocco verticale. Le prime cifre attendono il TTS asincrono senza ripiegare prematuramente sui toni. Collaudo Android aperto.

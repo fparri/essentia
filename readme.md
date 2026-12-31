@@ -77,4 +77,4 @@ Call history groups consecutive calls by day and loads older calls on demand. Du
 
 **0.9.36 — Native Reliability:** quiet contact data reads are separated from discardable icon previews; list labels keep their position as icons load, optional scroll controls release space when not needed, and dial suggestions respect contacts access on resume. Android build and device validation are pending.
 
-**0.9.38 — Native Usability:** EU emergency-number verification, SOS order, optional offline dialpad speech and portrait lock. Android validation pending.
+**0.9.38 — Native Usability / TTS hotfix:** EU emergency-number verification, SOS order, optional offline dialpad speech and portrait lock. First digits wait for asynchronous speech initialization instead of playing tones prematurely. Android validation pending.
