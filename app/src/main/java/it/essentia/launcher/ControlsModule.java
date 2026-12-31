@@ -31,7 +31,8 @@ final class ControlsModule {
     private CameraManager manager;private String flashId;private boolean available,waitingInitial;
     private Boolean requestedTorch;
     private final android.os.Handler torchHandler=new android.os.Handler(android.os.Looper.getMainLooper());
-    private final Runnable torchTimeout=()->{if(waitingInitial||requestedTorch!=null){waitingInitial=false;requestedTorch=null;a.unavailable();}};
+    private final Runnable torchTimeout=this::onTorchTimeout;
+    private void onTorchTimeout(){if(waitingInitial||requestedTorch!=null){waitingInitial=false;requestedTorch=null;a.unavailable();}}
     private void clearTorchRequest(){waitingInitial=false;requestedTorch=null;torchHandler.removeCallbacks(torchTimeout);}
     private void armTorchTimeout(){torchHandler.removeCallbacks(torchTimeout);torchHandler.postDelayed(torchTimeout,1500);}
     private final CameraManager.TorchCallback callback=new CameraManager.TorchCallback(){
