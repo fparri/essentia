@@ -3,10 +3,10 @@
 Questa è una beta: non spuntare i controlli non eseguiti.
 
 ## Verifiche locali
-- [x] Controlli statici XML, manifest, risorse e policy (0.9.37; non compilazione Android)
-- [x] 20 gruppi Java senza librerie (0.9.37; JDK21 --release 17), incluso RingerCycle e NativeConsolidation (573 asserzioni)
+- [x] Controlli statici XML, manifest, risorse e policy (0.9.41; non compilazione Android)
+- [x] 23 gruppi Java senza librerie (0.9.41; JDK21 -source/-target 17), incluso RingerCycle, NativeConsolidation e NativeInteraction (458 asserzioni)
 - [x] Nessuna dipendenza applicativa dichiarata e nessun permesso Internet
-- [x] Integrità wrapper e pinned Actions; traduzioni strict 380 chiavi/24 tag; parsing sintattico dei 51 sorgenti Java (non verifica tipi Android)
+- [x] Integrità wrapper e pinned Actions; traduzioni strict 383 chiavi/24 tag; parsing sintattico dei 54 sorgenti Java (non verifica tipi Android)
 
 - [ ] Raffronto esatto CI JDK17 / Android SDK36: non eseguito localmente.
 

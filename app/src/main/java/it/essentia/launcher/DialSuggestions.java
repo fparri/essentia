@@ -11,12 +11,22 @@ import android.widget.*;
 import java.util.*;
 /** Local contact snapshot, contextual results after the dialing controls, explicit completion only. */
 final class DialSuggestions {
-    private final MainActivity a;private final EditText number;private LinearLayout panel;private List<Entry> entries=Collections.emptyList();
+    private final MainActivity a;private final EditText number;private LinearLayout panel;private List<Entry> entries=Collections.emptyList();private Runnable onUpdate;
     private static final class Entry {final PeopleModule.Person person;final Set<String> variants;final boolean favorite;final int frequency;Entry(PeopleModule.Person p,Set<String> v,boolean f,int c){person=p;variants=v;favorite=f;frequency=c;}}
     DialSuggestions(MainActivity a,EditText number){this.a=a;this.number=number;if(!a.prefs.getBoolean("dial_suggestions",true))return;
         panel=a.vertical();a.add(a.body,panel,8);render();
         number.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int af){}public void onTextChanged(CharSequence s,int st,int before,int count){}public void afterTextChanged(Editable e){render();}});
         reload();
+    }
+    void setOnUpdate(Runnable task){onUpdate=task;}
+    boolean visible(){return panel!=null&&panel.getVisibility()==View.VISIBLE;}
+    PeopleModule.Person exactMatch(){
+        if(!a.people.canRead())return null;
+        String q=number.getText().toString();
+        if(DialMatchLogic.key(q).replace("+","").length()<2)return null;
+        Entry best=null;
+        for(Entry e:entries)if(DialMatchLogic.score(q,e.variants)==2&&(best==null||(e.favorite&&!best.favorite)||(e.favorite==best.favorite&&e.frequency>best.frequency)))best=e;
+        return best==null?null:best.person;
     }
     void invalidate(){boolean changed=!entries.isEmpty();entries=Collections.emptyList();if(panel!=null&&a.isResumed()&&(changed||!a.people.canRead()))render();}
     void reload(){
@@ -39,6 +49,10 @@ final class DialSuggestions {
     private String canonical(Set<String> values){for(String v:values)if(v.startsWith("+"))return v;return values.iterator().next();}
     private List<Entry> matches(){String q=number.getText().toString();List<Entry> out=new ArrayList<>();if(!a.people.canRead()||DialMatchLogic.key(q).replace("+","").length()<3)return out;for(Entry e:entries)if(DialMatchLogic.score(q,e.variants)>0)out.add(e);java.text.Collator collator=java.text.Collator.getInstance(a.locale());out.sort(Comparator.<Entry>comparingInt(e->DialMatchLogic.score(q,e.variants)).reversed().thenComparing(e->!e.favorite).thenComparing(Comparator.comparingInt((Entry e)->e.frequency).reversed()).thenComparing(e->e.person.name(),collator).thenComparing(e->e.person.number()));return out;}
     private void render(){
+        renderRows();
+        if(onUpdate!=null)onUpdate.run();
+    }
+    private void renderRows(){
         if(panel==null)return;
         panel.removeAllViews();
         if(!a.people.canRead()){panel.setVisibility(View.GONE);return;}

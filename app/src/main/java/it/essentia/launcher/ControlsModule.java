@@ -244,24 +244,34 @@ final class ControlsModule {
             return;
         }
         int alternative=offerAlternative?RingerCycle.alternative(actual,requested,hasVibrator()):-1;
-        java.util.List<String> labels=new java.util.ArrayList<>();
-        java.util.List<Runnable> actions=new java.util.ArrayList<>();
-        labels.add(a.getString(R.string.ess_dnd_access));
-        actions.add(()->{
+        LinearLayout panel=a.vertical();panel.setPadding(a.dp(16),a.dp(8),a.dp(16),0);
+        android.app.AlertDialog dialog=a.dialog().setTitle(ringerLabel(requested)).setView(panel)
+                .setNegativeButton(R.string.ui_close_a3be8a,null).create();
+        addChoice(panel,a.getString(R.string.ess_dnd_access),R.drawable.ic_shield,()->{
+            dialog.dismiss();
             if(!a.launch(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)))openSoundSettings();
         });
         if(alternative>=0){
-            labels.add(ringerLabel(alternative));
-            actions.add(()->{
+            int altIcon=alternative==AudioManager.RINGER_MODE_SILENT?R.drawable.ic_silent:alternative==AudioManager.RINGER_MODE_VIBRATE?R.drawable.ic_vibrate:R.drawable.ic_sound;
+            addChoice(panel,ringerLabel(alternative),altIcon,()->{
+                dialog.dismiss();
                 try{requestRinger(am,alternative,false);}catch(RuntimeException e){a.unavailable();}
             });
         }
-        labels.add(a.getString(R.string.ui_sound_settings_14ca65));
-        actions.add(this::openSoundSettings);
+        addChoice(panel,a.getString(R.string.ui_sound_settings_14ca65),R.drawable.ic_sliders,()->{
+            dialog.dismiss();
+            openSoundSettings();
+        });
         // Explicit choice: never turn sound on automatically after a rejected silent request.
-        a.dialog().setTitle(R.string.ui_android_may_require_do_not_disturb_access_15e511)
-                .setItems(labels.toArray(new String[0]),(d,w)->actions.get(w).run())
-                .setNegativeButton(R.string.ui_close_a3be8a,null).show();
+        dialog.show();
+    }
+    private void addChoice(LinearLayout panel,String label,int icon,Runnable action){
+        Button b=a.button(label,a.surface,a.ink,action);
+        b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+        b.setPadding(a.dp(14),a.dp(10),a.dp(14),a.dp(10));
+        b.setCompoundDrawablePadding(a.dp(12));
+        a.design.icon(b,icon,a.ink);
+        a.add(panel,b,8);
     }
     private void openSoundSettings(){a.external(new Intent(Settings.ACTION_SOUND_SETTINGS));}
     void leaveScreen(){batteryRequest++;disconnect();valueReaders.clear();batteryInfo=null;ringerButton=null;}

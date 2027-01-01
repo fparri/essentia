@@ -14,7 +14,21 @@ final class SettingsTransfer {
     private static final Set<String> FLAGS=new HashSet<>(Arrays.asList("confirm_tiles","dial_voice","portrait_lock","dial_sound","dynamic_colors","edge_guard","haptic","nav_labels","scroll_buttons","show_audio_mode","show_network","show_sos","sound","touch_guard","favorite_first","show_app_labels","dial_suggestions","gallery_trash"));
     private static final Set<String> STRINGS=new HashSet<>(Arrays.asList("tiles","fav_order","sos1","sos2"));
     private final MainActivity a;SettingsTransfer(MainActivity a){this.a=a;}
-    void show(){a.dialog().setTitle(a.getString(R.string.ess_backup_restore)).setItems(new String[]{a.getString(R.string.senior_backup),a.getString(R.string.senior_restore)},(d,w)->{if(w==0)exportFile();else importFile();}).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).show();}
+    void show(){
+        android.widget.LinearLayout panel=a.vertical();panel.setPadding(a.dp(16),a.dp(8),a.dp(16),0);
+        android.app.AlertDialog dialog=a.dialog().setTitle(a.getString(R.string.ess_backup_restore)).setView(panel).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).create();
+        addChoice(panel,a.getString(R.string.senior_backup),R.drawable.ic_save,()->{dialog.dismiss();exportFile();});
+        addChoice(panel,a.getString(R.string.senior_restore),R.drawable.ic_restore,()->{dialog.dismiss();importFile();});
+        dialog.show();
+    }
+    private void addChoice(android.widget.LinearLayout panel,String label,int icon,Runnable action){
+        android.widget.Button b=a.button(label,a.surface,a.ink,action);
+        b.setGravity(android.view.Gravity.START|android.view.Gravity.CENTER_VERTICAL);
+        b.setPadding(a.dp(14),a.dp(10),a.dp(14),a.dp(10));
+        b.setCompoundDrawablePadding(a.dp(12));
+        a.design.icon(b,icon,a.ink);
+        a.add(panel,b,8);
+    }
     void exportFile(){a.dialog().setTitle(a.getString(R.string.senior_backup)).setIcon(R.drawable.art_shield).setMessage(a.getString(R.string.senior_backup_warning)).setNegativeButton(a.getString(R.string.ui_cancel_6c3de5),null).setPositiveButton(a.getString(R.string.ui_save_c5965d),(d,w)->pick(true)).show();}
     void importFile(){pick(false);}
     private void pick(boolean write){Intent i=new Intent(write?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT).setType("application/json").addCategory(Intent.CATEGORY_OPENABLE);if(write)i.putExtra(Intent.EXTRA_TITLE,"essentia-settings.json");try{a.startActivityForResult(i,write?EXPORT:IMPORT);}catch(RuntimeException e){a.unavailable();}}

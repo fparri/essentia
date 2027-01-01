@@ -1,11 +1,11 @@
 # Essentia — MASTER_PROMPT
 
-**VersionName:** 0.9.40  
-**VersionCode:** 50  
-**Release:** Native Interaction (beta, non stabile; integra Native UX Polish e Native Interaction)  
+**VersionName:** 0.9.41  
+**VersionCode:** 51  
+**Release:** Native Visual Polish (beta, non stabile)  
 **Baseline compilata documentata:** 0.9.29 SDK36 Hotfix, Android CI #21, commit `ad885eb`  
-**Sorgente di riferimento:** `essentia-0.9.40-native-interaction-github.zip` (base `essentia-0.9.38-tts-hotfix-github.zip`, SHA-256 `f3ea986c1c79544c4f51149dacdeb3eceb4c3560bc74125192d0155943474c5b`). Salto 0.9.39 / 49 autorizzato: le due fasi UX e interazione confluiscono nella 0.9.40 / 50; nessuna 0.9.39 distribuita.
-**Consolidamento:** 31 dicembre 2026
+**Sorgente di riferimento:** `essentia-0.9.40` (commit `1eee4b4`, base di sviluppo per `0.9.41` da schermate reali su dispositivo).  
+**Consolidamento:** 1 gennaio 2027
 
 ## 1. Mandato e continuità
 
@@ -39,7 +39,8 @@ Java 17; min/compile/target SDK **26/36/36**; AGP **9.5.1**; Gradle **9.6.1**; B
 
 ### Dispositivi e prove
 
-- **0.9.40 Native Interaction:** incorpora la fase UX senza rilascio intermedio 0.9.39. 23 gruppi Java PASS, nuovo NativeInteractionTest 458 asserzioni; parser sintattico 54 sorgenti, gate statici/integrità/traduzioni strict PASS (383 chiavi, 24 tag). JDK21 modulo compiler, -source 17 -target 17, non --release 17 (ct.sym/launcher assenti). SDK/ADB assenti e Gradle Wrapper impossibilitato a scaricare (Network is unreachable), quindi build/Lint/R8/firma/UI reali aperti. Manifest, workflow, traduzioni, backup, regole notifiche e TTS hotfix preservati; report `docs/native_interaction_0.9.40.md`. Nessuna distribuzione pubblica.
+- **0.9.41 Native Visual Polish:** interventi basati su 18 schermate reali della 0.9.40 (tema scuro, testo Grande). Dialogo suoneria/DND visuale con icone senza troncamento titolo, tastierino bilanciato con modifica diretta contatto esistente (`ACTION_EDIT`), barra Galleria con Foto/Video compatti solo-icona e Seleziona/Ordina diretti, Sveglie 2×2 visuale, icone su tutte le Impostazioni e Backup/Ripristino, intestazione Sistema, credits Fabio Parri e BaldPhone Neo. 23 gruppi Java PASS, gate statici/integrità/traduzioni strict PASS (383 chiavi, 24 tag); build Android/Lint/R8/firma/UI reali aperti; report `docs/native_visual_polish_0.9.41.md`.
+- **0.9.40 Native Interaction (storica):** incorpora la fase UX senza rilascio intermedio 0.9.39. 23 gruppi Java PASS, nuovo NativeInteractionTest 458 asserzioni; parser sintattico 54 sorgenti, gate statici/integrità/traduzioni strict PASS (383 chiavi, 24 tag). JDK21 modulo compiler, -source 17 -target 17, non --release 17 (ct.sym/launcher assenti). SDK/ADB assenti e Gradle Wrapper impossibilitato a scaricare (Network is unreachable), quindi build/Lint/R8/firma/UI reali aperti. Manifest, workflow, traduzioni, backup, regole notifiche e TTS hotfix preservati; report `docs/native_interaction_0.9.40.md`. Nessuna distribuzione pubblica.
 
 - **0.9.37 Native Refinement (storica):** 20 gruppi Java PASS con JDK21 --release 17, policy, wrapper e traduzioni strict PASS. Confronto Neo 15.2.3 disponibile. Ranking visivo numeri, scheda altri numeri, gate aptico, torcia pendente e reset doppio tap. Nessun SDK Android/ADB, build e collaudo aperti. Report `docs/native_refinement_0.9.37.md`.
 - **0.9.36 Native Reliability (storico):** baseline 0.9.35 verificata; 19 gruppi Java PASS con compilatore OpenJDK 21, `-source 17 -target 17` perché mancano il launcher javac e ct.sym; 10 nuove verifiche deterministiche in ScreenReadsTest. Parsing Java 51 file, policy/XML, integrità wrapper e traduzioni strict PASS (380 chiavi, 24 tag effettivi). Nessun SDK/ADB, build Android, Lint, R8, APK, firma o collaudo dispositivo eseguiti; nessun benchmark reale. Distingue letture quiet con chiave da anteprime sacrificabili, slot scroll e icone stabili, panel suggerimenti coerente con accesso rubrica. Report `docs/native_reliability_0.9.36.md`. Lo snapshot BaldPhoneNeo-master(2).zip citato nella conversazione precedente non è accessibile: nessuna nuova differenza upstream attribuita o importata; recuperare lo snapshot e le proposte specifiche prima del confronto.

@@ -163,7 +163,8 @@ public class MainActivity extends Activity {
     boolean permit(String permission,int request) {return permissions.request(request,permission);}
     @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){super.onRequestPermissionsResult(r,p,g);if(g.length==0){if(r==203)gallery.permissionResult(p);return;} switch(r){case 219: String number=pendingCall;pendingCall=null;if(number!=null){if(g[0]==PackageManager.PERMISSION_GRANTED)dial(number);else systemDial(number);}break;case 220:if(g[0]==PackageManager.PERMISSION_GRANTED)people.confirmClearCalls();else permissionDenied(r,p);break;case 221:if(g[0]==PackageManager.PERMISSION_GRANTED){if("home".equals(screen)&&prefs.getBoolean("show_network",true)){network.start();refreshNetwork();}}else permissionDenied(r,p);break;case 201: if(g[0]==PackageManager.PERMISSION_GRANTED){if("contacts".equals(screen))people.show(false);}else permissionDenied(r,p);break;case 202:if(g[0]==PackageManager.PERMISSION_GRANTED){if("recent".equals(screen)||"contact_history".equals(screen))people.callsPermissionResult();}else permissionDenied(r,p);break;case 203: gallery.permissionResult(p);break;case 205:if(g[0]==PackageManager.PERMISSION_GRANTED)controls.toggleTorch();else permissionDenied(r,p);break;case 213:if(g[0]==PackageManager.PERMISSION_GRANTED)gallery.retryLegacy();else permissionDenied(r,p);break;case 215:people.permissionResult(g[0]==PackageManager.PERMISSION_GRANTED);break;case 218:people.linkPermissionResult(g[0]==PackageManager.PERMISSION_GRANTED);break;case 222:if(g[0]==PackageManager.PERMISSION_GRANTED)people.duplicatesPermissionResult();else permissionDenied(r,p);break;default:break;}}
     private void permissionDenied(int request,String[] requested){permissions.denied(request,requested);}
-    private void toggle(String label,String key,boolean def){Switch v=new Switch(this);v.setText(label);v.setTextColor(ink);v.setTextSize(Typography.LABEL*scale);v.setMinHeight(dp(64));v.setPadding(dp(12),dp(8),dp(12),dp(8));background(v,surface,line,14);v.setChecked(prefs.getBoolean(key,def));v.setOnCheckedChangeListener((b,c)->{prefs.edit().putBoolean(key,c).apply();if("show_network".equals(key)&&c&&network.supported()&&!permissions.has(Manifest.permission.READ_PHONE_STATE))permit(Manifest.permission.READ_PHONE_STATE,221);if("touch_guard".equals(key))touchGuard.start();});installHold(v);add(body,v,8);}
+    private void toggle(String label,String key,boolean def){toggle(label,key,def,0);}
+    private void toggle(String label,String key,boolean def,int icon){Switch v=new Switch(this);v.setText(label);v.setTextColor(ink);v.setTextSize(Typography.LABEL*scale);v.setMinHeight(dp(64));v.setPadding(dp(12),dp(8),dp(12),dp(8));background(v,surface,line,14);if(icon!=0){Drawable d=ColorfulArt.command(this,icon,accent);d.setBounds(0,0,dp(24),dp(24));v.setCompoundDrawablesRelative(d,null,null,null);v.setCompoundDrawablePadding(dp(12));}v.setChecked(prefs.getBoolean(key,def));v.setOnCheckedChangeListener((b,c)->{prefs.edit().putBoolean(key,c).apply();if("show_network".equals(key)&&c&&network.supported()&&!permissions.has(Manifest.permission.READ_PHONE_STATE))permit(Manifest.permission.READ_PHONE_STATE,221);if("touch_guard".equals(key))touchGuard.start();});installHold(v);add(body,v,8);}
     void installHold(View b){HoldPress.bind(b,()->prefs.getInt("hold_ms",0),accent);if(b instanceof CompoundButton)HoldPress.setHaptic(b,()->prefs.getBoolean("haptic",true));}
     private void orderTiles(){
         start("home_order",getString(R.string.ui_reorder_home_ca2ffb));
@@ -345,14 +346,17 @@ public class MainActivity extends Activity {
     
     Button button(String s,int fill,int fg,Runnable run){return design.button(s,fill,fg,run);}
     Button button(int label,int fill,int fg,Runnable run){return design.button(label,fill,fg,run);}
-    void action(int label,Runnable run){add(body,button(label,surface,ink,run),8);}
+    void action(int label,Runnable run){action(label,0,run);}
+    void action(int label,int icon,Runnable run){Button b=button(label,surface,ink,run);if(icon!=0){Drawable d=ColorfulArt.command(this,icon,accent);d.setBounds(0,0,dp(24),dp(24));b.setCompoundDrawablesRelative(d,null,null,null);b.setCompoundDrawablePadding(dp(12));b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);b.setPadding(dp(14),dp(10),dp(14),dp(10));}add(body,b,8);}
     void primary(int label,Runnable run){
         Button b=button(label,accent,onAccent,run);
         if(label==R.string.ui_call_727b37)design.callAction(b);
         add(body,b,12);
     }
-    private void setting(int label,String value,Runnable run){
+    private void setting(int label,String value,Runnable run){setting(label,value,0,run);}
+    private void setting(int label,String value,int icon,Runnable run){
         Button b=button(label,surface,ink,run);
+        if(icon!=0){Drawable d=ColorfulArt.command(this,icon,accent);d.setBounds(0,0,dp(24),dp(24));b.setCompoundDrawablesRelative(d,null,null,null);}
         if(value!=null&&!value.isEmpty()){
             String name=getString(label), combined=name+"\n"+value;
             android.text.SpannableString text=new android.text.SpannableString(combined);
@@ -411,7 +415,7 @@ public class MainActivity extends Activity {
         TextView titleView = text(title, Typography.TITLE, ink, true);
         if (Build.VERSION.SDK_INT >= 28) titleView.setAccessibilityHeading(true);
         titleView.setPadding(dp(4), 0, dp(6), 0);
-        int titleIcon=0;switch(name){case "phone":titleIcon=R.drawable.ic_phone;break;case "contacts":case "favorites":titleIcon=R.drawable.ic_contacts;break;case "recent":case "contact_history":titleIcon=R.drawable.ic_recent;break;case "notifications":titleIcon=R.drawable.ic_notification;break;case "more":titleIcon=R.drawable.ic_more_functions;break;case "apps":titleIcon=R.drawable.ic_apps;break;case "notification_diagnostics":titleIcon=R.drawable.ic_notification;break;case "settings":titleIcon=R.drawable.ic_settings;break;case "controls":titleIcon=R.drawable.ic_sliders;break;case "photo":case "album":titleIcon=R.drawable.ic_photo;break;default:break;}
+        int titleIcon=0;switch(name){case "phone":case "phone_settings":titleIcon=R.drawable.ic_phone;break;case "contacts":case "favorites":titleIcon=R.drawable.ic_contacts;break;case "recent":case "contact_history":titleIcon=R.drawable.ic_recent;break;case "notifications":case "notification_diagnostics":titleIcon=R.drawable.ic_notification;break;case "more":titleIcon=R.drawable.ic_more_functions;break;case "apps":titleIcon=R.drawable.ic_apps;break;case "clock":titleIcon=R.drawable.ic_clock;break;case "settings":titleIcon=R.drawable.ic_settings;break;case "appearance_settings":titleIcon=R.drawable.ic_palette;break;case "home_settings":titleIcon=R.drawable.ic_home;break;case "protection_settings":titleIcon=R.drawable.ic_shield;break;case "sound_settings":titleIcon=R.drawable.ic_sound;break;case "gallery_settings":case "photo":case "album":titleIcon=R.drawable.ic_photo;break;case "controls":case "advanced_settings":titleIcon=R.drawable.ic_sliders;break;default:break;}
         if("home".equals(name)&&!highContrast()&&!classicIcons()){Drawable leaf=getDrawable(R.drawable.art_leaf).mutate();leaf.setBounds(0,0,dp(30),dp(30));titleView.setCompoundDrawablesRelative(leaf,null,null,null);titleView.setCompoundDrawablePadding(dp(6));}
         if(titleIcon!=0){Drawable symbol=ColorfulArt.icon(this,titleIcon,accent);symbol.setBounds(0,0,dp(32),dp(32));titleView.setCompoundDrawablesRelative(symbol,null,null,null);titleView.setCompoundDrawablePadding(dp(8));}
         bar.addView(titleView, new LinearLayout.LayoutParams(0, -2, 1));
@@ -852,13 +856,22 @@ public class MainActivity extends Activity {
         Button save=button(R.string.ui_save_contact_921501,surface,ink,()->{
             String number=n.getText().toString().trim();
             if(!NativeLogic.validPhone(number))return;
+            PeopleModule.Person existing=dialSuggestions.exactMatch();
+            if(existing!=null){
+                external(new Intent(Intent.ACTION_EDIT,ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI,existing.id())));
+                return;
+            }
             Intent edit=new Intent(Intent.ACTION_INSERT_OR_EDIT);
             edit.setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE);
             edit.putExtra(ContactsContract.Intents.Insert.PHONE,number);
             external(edit);
         });
         add(body,save,8);
-        Runnable saveVisibility=()->save.setVisibility(NativeLogic.validPhone(n.getText().toString())?View.VISIBLE:View.GONE);
+        Runnable saveVisibility=()->{
+            boolean valid=NativeLogic.validPhone(n.getText().toString());
+            save.setVisibility(valid?View.VISIBLE:View.GONE);
+            if(valid)save.setText(dialSuggestions.exactMatch()!=null?R.string.ui_edit_contact_06cfca:R.string.ui_save_contact_921501);
+        };
         n.addTextChangedListener(new TextWatcher(){
             public void beforeTextChanged(CharSequence s,int st,int c,int af){}
             public void onTextChanged(CharSequence s,int st,int before,int count){}
@@ -869,13 +882,15 @@ public class MainActivity extends Activity {
         // The size budget is independent of the number of matches and their loading.
         // Use the actually laid-out viewport and minimum native button height; large
         // text can expand wrap_content rows and fall back to scrolling.
-        final int suggestionBudget=prefs.getBoolean("dial_suggestions",true)&&people.canRead()?dp(72):0;
         Runnable fitKeys=()->{
             if(dialField!=n||viewport==null||viewport.getHeight()<=0||core.getHeight()<=0)return;
-            int nonKeys=core.getHeight()-keypad.getHeight()+dp(24)+body.getPaddingTop()+body.getPaddingBottom();
-            int height=NativeLogic.dialKeyHeight(viewport.getHeight(),nonKeys,suggestionBudget,dp(56),dp(100));
+            int suggestionBudget=dialSuggestions.visible()?dp(72):0;
+            int saveSpace=save.getVisibility()==View.VISIBLE?save.getHeight()+dp(8):0;
+            int nonKeys=core.getHeight()-keypad.getHeight()+dp(16)+saveSpace+body.getPaddingTop()+body.getPaddingBottom();
+            int height=NativeLogic.dialKeyHeight(viewport.getHeight(),nonKeys,suggestionBudget,dp(56),dp(128));
             for(Button key:digitButtons)if(key.getMinimumHeight()!=height){key.setMinHeight(height);key.setMinimumHeight(height);}
         };
+        dialSuggestions.setOnUpdate(()->{saveVisibility.run();if(viewport!=null)viewport.post(fitKeys);});
         if(viewport!=null){
             viewport.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->fitKeys.run());
             viewport.post(fitKeys);
@@ -1098,11 +1113,25 @@ public class MainActivity extends Activity {
     
     private void alarms() {
         start("clock", getString(R.string.ui_alarms_2d4937));
-        info(getString(R.string.ui_alarms_and_timers_are_managed_by_the_andro_66661a));
-        primary(R.string.ui_set_alarm_c9ffb5, ()->external(new Intent(AlarmClock.ACTION_SET_ALARM)));
-        action(R.string.ui_set_timer_f74eb8, ()->external(new Intent(AlarmClock.ACTION_SET_TIMER)));
-        action(R.string.ui_show_alarms_95be32, ()->external(new Intent(AlarmClock.ACTION_SHOW_ALARMS)));
-        action(R.string.ui_open_clock_and_stopwatch_e54d2b, this::openClockApp);
+        LinearLayout row1=horizontal();
+        row1.addView(alarmTile(R.string.ui_set_alarm_c9ffb5,R.drawable.ic_clock,true,()->external(new Intent(AlarmClock.ACTION_SET_ALARM))),navParams(0));
+        row1.addView(alarmTile(R.string.ui_set_timer_f74eb8,R.drawable.ic_recent,false,()->external(new Intent(AlarmClock.ACTION_SET_TIMER))),navParams(8));
+        add(body,row1,12);
+        LinearLayout row2=horizontal();
+        row2.addView(alarmTile(R.string.ui_show_alarms_95be32,R.drawable.ic_notification,false,()->external(new Intent(AlarmClock.ACTION_SHOW_ALARMS))),navParams(0));
+        row2.addView(alarmTile(R.string.ui_open_clock_and_stopwatch_e54d2b,R.drawable.ic_more_functions,false,this::openClockApp),navParams(8));
+        add(body,row2,12);
+    }
+    private Button alarmTile(int label,int icon,boolean primary,Runnable task){
+        Button b=button(label,primary?accent:surface,primary?onAccent:ink,task);
+        Drawable d=ColorfulArt.icon(this,icon,primary?onAccent:accent);
+        d.setBounds(0,0,dp(36),dp(36));
+        b.setCompoundDrawables(null,d,null,null);
+        b.setCompoundDrawablePadding(dp(10));
+        b.setGravity(Gravity.CENTER);
+        b.setMinHeight(dp(120));b.setMinimumHeight(dp(120));
+        b.setPadding(dp(12),dp(16),dp(12),dp(16));
+        return b;
     }
     
     // Use the public alarm intent to identify the clock app, then open its main screen
@@ -1158,14 +1187,14 @@ public class MainActivity extends Activity {
 
     private void settings() {
         start("settings",getString(R.string.ui_settings_8f710a));
-        setting(R.string.ui_appearance_2e7c5b,null,this::appearanceSettings);
-        setting(R.string.ui_home_buttons_b667b2,null,this::homeSettings);
-        setting(R.string.ui_protection_and_accessibility_a8ec37,null,this::protectionSettings);
-        setting(R.string.ui_sounds_and_vibration_eee0c5,null,this::soundSettings);
-        setting(R.string.ui_phone_398dc6,null,this::phoneSettings);
-        setting(R.string.ui_photos_and_videos_501fcb,null,gallery::settings);
-        setting(R.string.ess_backup_restore,null,()->new SettingsTransfer(this).show());
-        setting(R.string.ui_advanced_settings_17abc6,null,this::advancedSettings);
+        setting(R.string.ui_appearance_2e7c5b,null,R.drawable.ic_palette,this::appearanceSettings);
+        setting(R.string.ui_home_buttons_b667b2,null,R.drawable.ic_home,this::homeSettings);
+        setting(R.string.ui_protection_and_accessibility_a8ec37,null,R.drawable.ic_shield,this::protectionSettings);
+        setting(R.string.ui_sounds_and_vibration_eee0c5,null,R.drawable.ic_sound,this::soundSettings);
+        setting(R.string.ui_phone_398dc6,null,R.drawable.ic_phone,this::phoneSettings);
+        setting(R.string.ui_photos_and_videos_501fcb,null,R.drawable.ic_photo,gallery::settings);
+        setting(R.string.ess_backup_restore,null,R.drawable.ic_restore,()->new SettingsTransfer(this).show());
+        setting(R.string.ui_advanced_settings_17abc6,null,R.drawable.ic_sliders,this::advancedSettings);
         restoreScroll();
     }
     private String undoTiles,undoExpected;
@@ -1194,33 +1223,51 @@ public class MainActivity extends Activity {
     private String columnLabel(){return columnNames()[Math.max(0,Math.min(2,prefs.getInt("columns",2)-1))];}
     private void chooseColumns(Runnable done){chooseOption(R.string.ui_home_columns_c6ec13,columnNames(),Math.max(0,Math.min(2,prefs.getInt("columns",2)-1)),w->{prefs.edit().putInt("columns",w+1).apply();invalidateHome();done.run();});}
     private void chooseOption(int title,String[] names,int selected,java.util.function.IntConsumer apply){dialog().setTitle(title).setSingleChoiceItems(names,selected,(d,w)->{d.dismiss();apply.accept(w);}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show();}
+    private void chooseVisual(int title,String[] names,int[] icons,int selected,java.util.function.IntConsumer apply){
+        LinearLayout panel=vertical();panel.setPadding(dp(16),dp(8),dp(16),0);
+        android.app.AlertDialog d=dialog().setTitle(title).setView(panel).setNegativeButton(R.string.ui_cancel_6c3de5,null).create();
+        for(int i=0;i<names.length;i++){
+            final int index=i;
+            boolean active=i==selected;
+            Button b=button(names[i],active?accent:surface,active?onAccent:ink,()->{d.dismiss();apply.accept(index);});
+            Drawable icon=ColorfulArt.command(this,icons[i],active?onAccent:accent);
+            icon.setBounds(0,0,dp(24),dp(24));
+            b.setCompoundDrawablesRelative(icon,null,null,null);
+            b.setCompoundDrawablePadding(dp(12));
+            b.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+            b.setPadding(dp(14),dp(10),dp(14),dp(10));
+            add(panel,b,8);
+        }
+        d.show();
+    }
     void homeSettings(){
         start("home_settings",getString(R.string.ui_home_buttons_b667b2));
-        setting(R.string.senior_preview,null,this::previewHome);
-        toggle(getString(R.string.show_app_labels),"show_app_labels",true);
-        setting(R.string.ui_home_columns_c6ec13,columnLabel(),()->chooseColumns(this::homeSettings));
-        setting(R.string.ui_choose_home_functions_c74fc7,null,this::editTiles);
-        setting(R.string.ui_custom_home_apps_1437b5,null,shortcuts::manage);
-        setting(R.string.ui_reorder_home_buttons_9a11c2,null,this::orderTiles);
-        setting(R.string.ui_quick_contacts_on_home_9852ef,null,people::configureQuick);
-        toggle(getString(R.string.senior_fav_first),"favorite_first",false);
-        toggle(getString(R.string.ui_show_sos_on_home_68a578),"show_sos",false);
-        toggle(getString(R.string.ui_show_ringtone_mode_on_home_af89b4),"show_audio_mode",true);
-        if(network.supported())toggle(getString(R.string.ess_signal),"show_network",true);
-        if(prefs.getInt("hold_ms",0)==0)toggle(getString(R.string.confirm_tiles),"confirm_tiles",false);
-        setting(R.string.ui_essential_home_8_functions_ca03f0,null,()->confirmTilePreset(R.string.ui_essential_home_8_functions_ca03f0,DEFAULT_TILES));
-        setting(R.string.ui_restore_full_home_23a73c,null,()->confirmTilePreset(R.string.ui_restore_full_home_23a73c,FULL_TILES));
-        if(canUndoTiles())action(R.string.ess_undo_home_layout,this::undoTileOrder);
+        setting(R.string.senior_preview,null,R.drawable.ic_home,this::previewHome);
+        toggle(getString(R.string.show_app_labels),"show_app_labels",true,R.drawable.ic_text);
+        setting(R.string.ui_home_columns_c6ec13,columnLabel(),R.drawable.ic_apps,()->chooseColumns(this::homeSettings));
+        setting(R.string.ui_choose_home_functions_c74fc7,null,R.drawable.ic_more_functions,this::editTiles);
+        setting(R.string.ui_custom_home_apps_1437b5,null,R.drawable.ic_shortcut,shortcuts::manage);
+        setting(R.string.ui_reorder_home_buttons_9a11c2,null,R.drawable.ic_sort,this::orderTiles);
+        setting(R.string.ui_quick_contacts_on_home_9852ef,null,R.drawable.ic_contacts,people::configureQuick);
+        toggle(getString(R.string.senior_fav_first),"favorite_first",false,R.drawable.ic_star);
+        toggle(getString(R.string.ui_show_sos_on_home_68a578),"show_sos",false,R.drawable.ic_sos);
+        toggle(getString(R.string.ui_show_ringtone_mode_on_home_af89b4),"show_audio_mode",true,R.drawable.ic_sound);
+        if(network.supported())toggle(getString(R.string.ess_signal),"show_network",true,R.drawable.ic_wifi);
+        if(prefs.getInt("hold_ms",0)==0)toggle(getString(R.string.confirm_tiles),"confirm_tiles",false,R.drawable.ic_shield);
+        setting(R.string.ui_essential_home_8_functions_ca03f0,null,R.drawable.ic_home,()->confirmTilePreset(R.string.ui_essential_home_8_functions_ca03f0,DEFAULT_TILES));
+        setting(R.string.ui_restore_full_home_23a73c,null,R.drawable.ic_restore,()->confirmTilePreset(R.string.ui_restore_full_home_23a73c,FULL_TILES));
+        if(canUndoTiles())action(R.string.ess_undo_home_layout,R.drawable.ic_back,this::undoTileOrder);
     }
-    private void phoneSettings(){start("phone_settings",getString(R.string.ui_phone_398dc6));toggle(getString(R.string.dial_suggestions),"dial_suggestions",true);
+    private void phoneSettings(){start("phone_settings",getString(R.string.ui_phone_398dc6));toggle(getString(R.string.dial_suggestions),"dial_suggestions",true,R.drawable.ic_contacts);
         String[] modes={getString(R.string.ui_off_7cb66d),getString(R.string.ess_dial_tones),getString(R.string.ess_dial_voice)};
+        int[] icons={R.drawable.ic_silent,R.drawable.ic_sound,R.drawable.ic_voice};
         int selected=prefs.getBoolean("dial_voice",false)?2:prefs.getBoolean("dial_sound",true)?1:0;
-        setting(R.string.ui_dial_pad_sound_dc01c4,modes[selected],()->chooseOption(R.string.ui_dial_pad_sound_dc01c4,modes,selected,w->{prefs.edit().putBoolean("dial_sound",w!=0).putBoolean("dial_voice",w==2).apply();phoneSettings();}));
+        setting(R.string.ui_dial_pad_sound_dc01c4,modes[selected],R.drawable.ic_sound,()->chooseVisual(R.string.ui_dial_pad_sound_dc01c4,modes,icons,selected,w->{prefs.edit().putBoolean("dial_sound",w!=0).putBoolean("dial_voice",w==2).apply();phoneSettings();}));
     }
     void returnDial(String number){restoredDial=number;dialer();}
     private void soundSettings(){start("sound_settings",getString(R.string.ui_sounds_and_vibration_eee0c5));
-        toggle(getString(R.string.ui_button_vibration_266025),"haptic",true);
-        toggle(getString(R.string.ui_button_sound_37d2cd),"sound",false);
+        toggle(getString(R.string.ui_button_vibration_266025),"haptic",true,R.drawable.ic_vibrate);
+        toggle(getString(R.string.ui_button_sound_37d2cd),"sound",false,R.drawable.ic_sound);
 
     }
 
@@ -1229,40 +1276,36 @@ public class MainActivity extends Activity {
     private void chooseScale(Runnable done){chooseOption(R.string.ui_text_size_516474,scaleNames(),scaleIndex(),w->{prefs.edit().putFloat("scale",new float[]{1f,1.15f,1.3f}[w]).apply();invalidateHome();done.run();});}
     private void appearanceSettings(){
         start("appearance_settings",getString(R.string.ui_appearance_2e7c5b));
-        setting(R.string.ui_theme_6ae1bc,themeLabel(),()->choose(getString(R.string.ui_theme_6ae1bc),new String[]{getString(R.string.ui_system_c00416),getString(R.string.ui_light_0e54e6),getString(R.string.ui_dark_396cdd),getString(R.string.ui_high_contrast_2c657a)},new String[]{"system","light","dark","contrast"},"theme","dark",true));
-        setting(R.string.senior_icon_style,getString(classicIcons()?R.string.senior_classic:R.string.senior_illustrated),()->choose(getString(R.string.senior_icon_style),new String[]{getString(R.string.senior_illustrated),getString(R.string.senior_classic)},new String[]{"illustrated","classic"},"icon_style","illustrated",false));
-        setting(R.string.ui_text_size_516474,scaleNames()[scaleIndex()],()->chooseScale(this::appearanceSettings));
+        setting(R.string.ui_theme_6ae1bc,themeLabel(),R.drawable.ic_palette,()->choose(getString(R.string.ui_theme_6ae1bc),new String[]{getString(R.string.ui_system_c00416),getString(R.string.ui_light_0e54e6),getString(R.string.ui_dark_396cdd),getString(R.string.ui_high_contrast_2c657a)},new String[]{"system","light","dark","contrast"},"theme","dark",true));
+        setting(R.string.senior_icon_style,getString(classicIcons()?R.string.senior_classic:R.string.senior_illustrated),R.drawable.ic_apps,()->choose(getString(R.string.senior_icon_style),new String[]{getString(R.string.senior_illustrated),getString(R.string.senior_classic)},new String[]{"illustrated","classic"},"icon_style","illustrated",false));
+        setting(R.string.ui_text_size_516474,scaleNames()[scaleIndex()],R.drawable.ic_text,()->chooseScale(this::appearanceSettings));
         String[] photoNames={getString(R.string.ui_standard_2dfa66),getString(R.string.ui_large_4e81c7),getString(R.string.ui_very_large_5a16c2)};
         int photoSize=prefs.getInt("contact_photo_size",48),photoIndex=photoSize>=80?2:photoSize>=64?1:0;
-        setting(R.string.ui_contact_photo_size_2a4a48,photoNames[photoIndex],()->dialog().setTitle(getString(R.string.ui_contact_photos_b0f1ac)).setSingleChoiceItems(photoNames,photoIndex,(d,w)->{prefs.edit().putInt("contact_photo_size",new int[]{48,64,80}[w]).apply();d.dismiss();appearanceSettings();}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show());
-        if(Build.VERSION.SDK_INT>=31&&!highContrast())toggle(getString(R.string.ui_android_dynamic_colors_caced9),"dynamic_colors",false);
-        toggle(getString(R.string.nav_labels),"nav_labels",false);
-        setting(R.string.ess_portrait_lock,getString(prefs.getBoolean("portrait_lock",false)?R.string.ess_portrait_lock:R.string.ui_system_c00416),()->chooseOption(R.string.ess_portrait_lock,new String[]{getString(R.string.ui_system_c00416),getString(R.string.ess_portrait_lock)},prefs.getBoolean("portrait_lock",false)?1:0,w->{prefs.edit().putBoolean("portrait_lock",w==1).apply();setRequestedOrientation(w==1?android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT:android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);appearanceSettings();}));
-        setting(R.string.senior_preview,null,this::previewHomeFromAppearance);
+        setting(R.string.ui_contact_photo_size_2a4a48,photoNames[photoIndex],R.drawable.ic_photo,()->dialog().setTitle(getString(R.string.ui_contact_photos_b0f1ac)).setSingleChoiceItems(photoNames,photoIndex,(d,w)->{prefs.edit().putInt("contact_photo_size",new int[]{48,64,80}[w]).apply();d.dismiss();appearanceSettings();}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show());
+        if(Build.VERSION.SDK_INT>=31&&!highContrast())toggle(getString(R.string.ui_android_dynamic_colors_caced9),"dynamic_colors",false,R.drawable.ic_palette);
+        toggle(getString(R.string.nav_labels),"nav_labels",false,R.drawable.ic_back);
+        setting(R.string.ess_portrait_lock,getString(prefs.getBoolean("portrait_lock",false)?R.string.ess_portrait_lock:R.string.ui_system_c00416),R.drawable.ic_phone,()->chooseOption(R.string.ess_portrait_lock,new String[]{getString(R.string.ui_system_c00416),getString(R.string.ess_portrait_lock)},prefs.getBoolean("portrait_lock",false)?1:0,w->{prefs.edit().putBoolean("portrait_lock",w==1).apply();setRequestedOrientation(w==1?android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT:android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);appearanceSettings();}));
+        setting(R.string.senior_preview,null,R.drawable.ic_home,this::previewHomeFromAppearance);
     }
     private void protectionSettings(){
         start("protection_settings",getString(R.string.ui_protection_and_accessibility_a8ec37));
         String[] names={getString(R.string.ui_off_7cb66d),getString(R.string.ui_0_5_seconds_c1b640),getString(R.string.ui_1_second_4bd971),getString(R.string.ui_1_5_seconds_07055e)};
         int selected=Math.max(0,Math.min(3,prefs.getInt("hold_ms",0)/500));
-        setting(R.string.ui_hold_buttons_to_activate_e76353,names[selected],()->dialog().setTitle(getString(R.string.ui_hold_duration_a0ee71)).setSingleChoiceItems(names,selected,(d,w)->{prefs.edit().putInt("hold_ms",new int[]{0,500,1000,1500}[w]).apply();d.dismiss();protectionSettings();}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show());
+        setting(R.string.ui_hold_buttons_to_activate_e76353,names[selected],R.drawable.ic_shield,()->dialog().setTitle(getString(R.string.ui_hold_duration_a0ee71)).setSingleChoiceItems(names,selected,(d,w)->{prefs.edit().putInt("hold_ms",new int[]{0,500,1000,1500}[w]).apply();d.dismiss();protectionSettings();}).setNegativeButton(R.string.ui_cancel_6c3de5,null).show());
         android.hardware.SensorManager sensors=getSystemService(android.hardware.SensorManager.class);
-        if(sensors!=null&&sensors.getDefaultSensor(android.hardware.Sensor.TYPE_PROXIMITY)!=null)toggle(getString(R.string.ui_smart_touch_protection_home_75574e),"touch_guard",false);
-        toggle(getString(R.string.ui_protect_home_edges_5b2c1f),"edge_guard",false);
-        toggle(getString(R.string.scroll_buttons),"scroll_buttons",false);
+        if(sensors!=null&&sensors.getDefaultSensor(android.hardware.Sensor.TYPE_PROXIMITY)!=null)toggle(getString(R.string.ui_smart_touch_protection_home_75574e),"touch_guard",false,R.drawable.ic_shield);
+        toggle(getString(R.string.ui_protect_home_edges_5b2c1f),"edge_guard",false,R.drawable.ic_home);
+        toggle(getString(R.string.scroll_buttons),"scroll_buttons",false,R.drawable.ic_chevron_down);
     }
     private void advancedSettings(){start("advanced_settings",getString(R.string.ui_advanced_settings_17abc6));
-        heading(getString(R.string.ui_phone_398dc6));
-        action(R.string.ui_set_as_home_screen_68f796, this::setDefaultHome);
-        
-        
-        
-        
-        action(R.string.ui_general_android_settings_8aada8, ()->external(new Intent(Settings.ACTION_SETTINGS)));
-        action(R.string.ui_android_accessibility_settings_4db01a, ()->external(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        action(R.string.notification_diagnostics,this::notificationDiagnostics);
+        heading(getString(R.string.ui_system_c00416));
+        action(R.string.ui_set_as_home_screen_68f796, R.drawable.ic_home, this::setDefaultHome);
+        action(R.string.ui_general_android_settings_8aada8, R.drawable.ic_settings, ()->external(new Intent(Settings.ACTION_SETTINGS)));
+        action(R.string.ui_android_accessibility_settings_4db01a, R.drawable.ic_shield, ()->external(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        action(R.string.notification_diagnostics, R.drawable.ic_notification, this::notificationDiagnostics);
         heading(getString(R.string.ui_privacy_cf0148));
         info(getString(R.string.ui_no_telemetry_no_accounts_no_direct_interne_40be84));
-        action(R.string.ui_about_and_license_4c2dd2, ()->dialog().setTitle(getString(R.string.app_name)+" "+installedVersion()).setMessage(getString(R.string.ui_independent_reimplementation_inspired_by_b_9e331b)).setPositiveButton(getString(R.string.ui_close_a3be8a), null).setNeutralButton("Apache 2.0",(d,w)->showLicense()).show());
+        action(R.string.ui_about_and_license_4c2dd2, R.drawable.ic_text, ()->dialog().setTitle(getString(R.string.app_name)+" "+installedVersion()).setMessage(getString(R.string.ui_independent_reimplementation_inspired_by_b_9e331b)+"\n\nEssentia — Fabio Parri\nBaldPhone Neo — Damian Kuzmiak").setPositiveButton(getString(R.string.ui_close_a3be8a), null).setNeutralButton("Apache 2.0",(d,w)->showLicense()).show());
     }
     
     private void notificationDiagnostics(){

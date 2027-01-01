@@ -1,3 +1,7 @@
+# Essentia 0.9.41 — Native Visual Polish (beta)
+
+VersionCode 51. Based on real-device feedback on 0.9.40: visual DND/ringer dialog with dedicated icons, balanced dialpad vertical sizing and existing-contact editing, direct Select/Sort gallery toolbar with compact icon-only Photo/Video toggles, 2x2 visual Alarms grid, icons across all Settings screens and Backup/Restore, and Fabio Parri + BaldPhone Neo credits. 23 Java test groups and static/translation gates pass; Android build and device validation pending. See [report](native_visual_polish_0.9.41.md).
+
 # Essentia 0.9.40 — Native Interaction (beta)
 
 VersionCode 50. Combines UX polish and interaction refinement directly from the 0.9.38 private TTS hotfix; no intermediate 0.9.39 release. Adaptive flat keypad, stable dialing controls, contextual contact editor, shared touch spacing, list hierarchy and accessible slider labels. 23 Java test groups pass; Android build and device validation pending. See [report](native_interaction_0.9.40.md).
