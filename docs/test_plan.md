@@ -344,3 +344,15 @@ Eseguire i casi di collaudo aperti in `native_refinement_0.9.37.md` oltre ai gat
 - Rubrica: foto, nome/numero lunghi, ricerca senza risultati distinta da permesso negato; scheda profilo informativa, azioni chiamata/SMS/WhatsApp/modifica e storico presenti. Notifiche: stessa logica e contatori, riga vuota non azionabile; cancellazione solo con conferma.
 - Controlli rapidi: SeekBar con nome accessibile, più/meno in modalità pressione lunga, stato suoneria/DND e luminosità con permesso negato/consentito; valori effettivi e nessun cambio non richiesto.
 - Galleria: griglia 8 dp a 2/3 colonne, portrait/landscape/inset, toolbar compatta, foto e video, selezione, cestino e conferme invariati, posizione dopo ritorno. Test su media sacrificabili. Nessuna pubblicazione.
+
+## 0.9.42 — Messaggi e tastierino
+- Test su dispositivo: con SMS predefinito disponibile, aprire Messaggi dalla Home; verificare lista conversazioni quando l’app parte da stato iniziale; ripetere da conversazione già aperta e registrare il comportamento OEM. Nessun SMS inviato. Provare app SMS alternativa e assenza/indisponibilità su emulatore separato; nessun compositore vuoto forzato da Essentia. Da rubrica il destinatario deve essere presente; annullare. Ritornare alla Home; contatori esistenti invariati.
+- Tastierino: vuoto, cifra, numero valido, suggerimenti attivi/disattivi; 8 dp tra tasti, quattro righe uniformi, pulsanti leggibili anche con font grandi/rotazione, nessun controllo sovrapposto; scorrimento se necessario. Verifica visiva reale da acquisire.
+
+## 0.9.43 — Lifecycle e prestazioni
+- Galleria: scorrere rapidamente, uscire durante caricamento, ruotare e rientrare; verificare miniature coerenti, assenza crash e nessuna nuova attività dopo distruzione. Ripetere con revoca del permesso e accesso parziale. Nessuna cancellazione di foto reali.
+- ADB: raccogliere meminfo/gfxinfo/batterystats, confermare version_name/version_code in run.json, capture-status.json vuoto quanto a errori; confrontare stessa ROM, font, dataset, stato batteria e modalità. Dati locali da rivedere prima di condividerli. Tre scenari simulati verificano il report, non le prestazioni.
+
+## 1.0.0-rc.1 — Gate pre-release
+- Smoke API 26/30/36: eseguire il workflow manuale su emulatore dedicato, che cancella dati Essentia e logcat; mai sul telefono personale. Al viewport 1080x2160/440dpi verificare 12 controlli 4×3, spazi minimi 8 dp e altezza minima 56 dp tramite bounds UI Automator. Casi sintetici separati con test helper non dimostrano rendering Android.
+- Per promozione stable: report Android CI della versione esatta, APK firmato con chiave permanente, impronta indipendentemente fidata, checksum, lint report, permessi e runtime; aggiornare sul dispositivo da 0.9.41 senza disinstallare, backup prima, verificare matrice e uso quotidiano. Misure ADB in condizioni comparabili. Nessun bug critico aperto e approvazione esplicita del committente.

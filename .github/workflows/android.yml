@@ -42,6 +42,10 @@ jobs:
         run: python3 scripts/verify_project.py
       - name: Translation catalog and placeholders
         run: python3 scripts/check_translations.py --strict
+      - name: Local report and smoke geometry tests
+        run: |
+          python3 tests/test_measure_performance.py
+          python3 tests/test_smoke_geometry.py
       - name: Native Java logic tests
         run: bash scripts/test_logic.sh
       - name: Verify runtime, lint and build optimized release

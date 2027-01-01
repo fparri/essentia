@@ -705,6 +705,22 @@ public class MainActivity extends Activity {
         unavailable();
     }
     
+    /** Open the SMS app as from Home, not an empty compose intent. */
+    private void openMessages() {
+        try {
+            String sms = Telephony.Sms.getDefaultSmsPackage(this);
+            if (sms != null) {
+                Intent main = getPackageManager().getLaunchIntentForPackage(sms);
+                if (main != null && launch(main)) return;
+            }
+        } catch (RuntimeException ignored) {
+            // OEM/package availability may change between lookup and launch.
+        }
+        // Public Android messaging category; no SMS permission or compose fallback.
+        external(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MESSAGING)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
+
     void openFeature(String key) {
         switch (key) {
         case "phone":
@@ -716,7 +732,7 @@ public class MainActivity extends Activity {
             break;
         
         case "message":
-            external(new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")));
+            openMessages();
             break;
         
         case "chat":
@@ -886,13 +902,18 @@ public class MainActivity extends Activity {
             if(dialField!=n||viewport==null||viewport.getHeight()<=0||core.getHeight()<=0)return;
             int suggestionBudget=dialSuggestions.visible()?dp(72):0;
             int saveSpace=save.getVisibility()==View.VISIBLE?save.getHeight()+dp(8):0;
-            int nonKeys=core.getHeight()-keypad.getHeight()+dp(16)+saveSpace+body.getPaddingTop()+body.getPaddingBottom();
+            int nonKeys=core.getHeight()-keypad.getHeight()+3*dp(8)+saveSpace+body.getPaddingTop()+body.getPaddingBottom();
             int height=NativeLogic.dialKeyHeight(viewport.getHeight(),nonKeys,suggestionBudget,dp(56),dp(128));
             for(Button key:digitButtons)if(key.getMinimumHeight()!=height){key.setMinHeight(height);key.setMinimumHeight(height);}
         };
         dialSuggestions.setOnUpdate(()->{saveVisibility.run();if(viewport!=null)viewport.post(fitKeys);});
         if(viewport!=null){
             viewport.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->fitKeys.run());
+            // The body can resize independently of the viewport when the save
+            // action appears, including when dial suggestions are disabled.
+            body.addOnLayoutChangeListener((v,l,t,r,b,ol,ot,or,ob)->{
+                if (b-t != ob-ot) viewport.post(fitKeys);
+            });
             viewport.post(fitKeys);
         }
         controls.prepareDialSpeech();

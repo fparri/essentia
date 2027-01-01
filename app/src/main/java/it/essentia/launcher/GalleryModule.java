@@ -106,7 +106,14 @@ final class GalleryModule {
     void open(){recoverPending();boolean entering=!"photo".equals(a.screen);if(entering){resetAlbum();videoFilter=false;albumFilter=null;firstRow=firstTop=0;}if(!allowed()){a.start("photo",a.getString(R.string.ui_photos_and_videos_501fcb));if(entering)ask();return;}reload();}
     void resetAlbum(){selecting=false;selected.clear();fromAlbum=false;showingTrash=false;currentItems=Collections.emptyList();firstRow=firstTop=0;grid=null;thumbnails.getQueue().clear();}
     void invalidateCache(){thumbnails.getQueue().clear();markChanged();resetAlbum();}
-    void close(){thumbnails.shutdownNow();thumbCache.evictAll();}
+    void close(){
+        // Revoke outstanding bindings and provider requests before shutting
+        // down workers. Invalidate the generation so late results cannot
+        // repopulate the cache after eviction.
+        suspendThumbnails();
+        thumbnails.shutdownNow();
+        markChanged();
+    }
     synchronized void markChanged(){cacheGeneration++;thumbCache.evictAll();}
     private synchronized boolean cacheThumbnail(String key,Bitmap bitmap,long generation){if(generation!=cacheGeneration)return false;thumbCache.put(key,bitmap);return true;}
     void trimCache(){markChanged();}

@@ -1,10 +1,10 @@
 # Gate per la 1.0
 
-Questa è una beta: non spuntare i controlli non eseguiti.
+Questa è una candidata privata (1.0.0-rc.1, 54), non una stable: non spuntare i controlli non eseguiti.
 
 ## Verifiche locali
-- [x] Controlli statici XML, manifest, risorse e policy (0.9.41; non compilazione Android)
-- [x] 23 gruppi Java senza librerie (0.9.41; JDK21 -source/-target 17), incluso RingerCycle, NativeConsolidation e NativeInteraction (458 asserzioni)
+- [x] Controlli statici XML, manifest, risorse e policy (1.0.0-rc.1; non compilazione Android)
+- [x] 23 gruppi Java senza librerie (1.0.0-rc.1; JDK21 -source/-target 17), incluso RingerCycle, NativeConsolidation e NativeInteraction (458 asserzioni)
 - [x] Nessuna dipendenza applicativa dichiarata e nessun permesso Internet
 - [x] Integrità wrapper e pinned Actions; traduzioni strict 383 chiavi/24 tag; parsing sintattico dei 54 sorgenti Java (non verifica tipi Android)
 
@@ -45,3 +45,12 @@ I test automatizzati di avvio non coprono le operazioni con provider e permessi 
 - [ ] 0.9.36: verificare scroll opzionale off/on, liste brevi/lunghe e filtri, icone che arrivano in ritardo, sospensione/ripresa con rubrica e tastierino, autorizzazione rubrica negata/concessa/revocata e contatori notifiche invariati.
 
 - [ ] 0.9.37: eseguire il collaudo specifico in `native_refinement_0.9.37.md`.
+
+- [ ] 0.9.42: Home Messaggi apre app predefinita; verifica stato iniziale OEM, fallback, SMS con destinatario da rubrica, ritorno Home e badge invariati. Tastierino con/senza suggerimenti, font grandi e comparsa Salva/Modifica.
+
+- [x] 0.9.43: tre scenari simulati di report prestazionale (non misure ADB reali).
+- [ ] 0.9.43: uscita/rotazione della Galleria durante caricamento miniature, ritorno, revoca accesso e segnalazione errori ADB su dispositivo.
+
+- [x] 1.0.0-rc.1: test sintetici geometria (accettazione e due rifiuti); nessun rendering effettivo.
+- [ ] 1.0.0-rc.1: acquisire report Android CI della build esatta, smoke API 26/30/36 e validazioni utente prima della promozione.
+- [ ] Solo dopo gate completati: VersionName 1.0.0, VersionCode almeno 55, ricompilare, firmare e verificare la build finale. Non taggare o pubblicare senza autorizzazione.

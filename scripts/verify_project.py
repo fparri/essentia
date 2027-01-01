@@ -338,3 +338,24 @@ assert "view.setDividerHeight(a.dp(8))" in ux_list
 assert "NativeLogic.KEY_FILL" in design and "void callAction(Button b)" in design
 assert "bar.setContentDescription(name)" in controls
 print("OK: adaptive keypad, no placeholder suggestions, native contact editor and shared spacing (source wiring)")
+
+# Home messages must launch the messaging app, while contact SMS still composes.
+messages=ux_main.split("private void openMessages()",1)[1].split("void openFeature",1)[0]
+assert "Telephony.Sms.getDefaultSmsPackage(this)" in messages
+assert "getLaunchIntentForPackage(sms)" in messages
+assert "Intent.CATEGORY_APP_MESSAGING" in messages
+assert "ACTION_SENDTO" not in messages and "smsto:" not in messages
+assert re.search(r'case "message":\s*openMessages\(\);',ux_main)
+assert any(i.find("action") is not None and
+           i.find("action").get(ns+"name") == "android.provider.Telephony.SMS_DELIVER"
+           for i in manifest.find("queries").findall("intent"))
+assert 'Intent.ACTION_SENDTO,Uri.fromParts("smsto",p.number(),null)' in (main/'java/it/essentia/launcher/PeopleModule.java').read_text()
+assert "body.addOnLayoutChangeListener" in dial and "3*dp(8)" in dial
+print("OK: default messaging entry, recipient-specific SMS and keypad relayout (source wiring)")
+
+# Destruction must cancel provider thumbnail loads and invalidate cached generations.
+gallery_source=(main/'java/it/essentia/launcher/GalleryModule.java').read_text()
+close=gallery_source.split("void close(){",1)[1].split("}",1)[0]
+assert close.index("suspendThumbnails()") < close.index("thumbnails.shutdownNow()") < close.index("markChanged()")
+assert "generation!=cacheGeneration" in gallery_source
+print("OK: gallery shutdown cancels outstanding thumbnail bindings and invalidates cache (source wiring)")

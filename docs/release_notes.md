@@ -1,3 +1,15 @@
+# Essentia 1.0.0-rc.1 — private pre-release candidate
+
+VersionCode 54. Cumulative 0.9.42/0.9.43 with feature freeze and stronger dialpad smoke geometry checks. All local gates PASS; actual Android build, Lint, signing, emulator and device validation open. Not stable; no public distribution. [Report](release_candidate_1.0.0-rc.1.md).
+
+# Essentia 0.9.43 — Native Stability & Efficiency (beta)
+
+VersionCode 53; cancels gallery thumbnail requests and invalidates cache at destruction. Local ADB measurement provenance and failure reporting; three mocked Python test scenarios. Local gates PASS; Android/device validation pending. [Report](native_stability_0.9.43.md).
+
+# Essentia 0.9.42 — Native Usability Refinement (beta)
+
+VersionCode 52. Opens the default SMS application instead of a blank compose screen. Preserves contact SMS; keypad recalculates on body height changes and accounts for actual row gaps. Local gates PASS; Android/device validation pending. [Report](native_usability_0.9.42.md).
+
 # Essentia 0.9.41 — Native Visual Polish (beta)
 
 VersionCode 51. Visual DND/ringer dialog with dedicated icons, balanced dialpad vertical sizing with direct existing-contact editing (`ACTION_EDIT`), icon-only Photo/Video filter buttons and direct Select/Sort gallery toolbar controls, 2x2 visual Alarms tile grid, icons across Settings screens and Backup/Restore dialog, `System` section heading in Advanced settings, and Fabio Parri + BaldPhone Neo credits. 23 Java test groups, strict translations, and policy checks pass; Android build and device validation pending. See [report](native_visual_polish_0.9.41.md).

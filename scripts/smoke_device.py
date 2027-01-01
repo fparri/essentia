@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Non-destructive smoke test on a dedicated Android emulator. Standard Python only."""
+"""Smoke test on a dedicated disposable emulator: clears Essentia data and logcat. Standard Python only."""
 import argparse
 import re
 import subprocess
@@ -100,6 +100,28 @@ def verify_secondary_pages():
         tap('Next page','content-desc')
     raise AssertionError('Secondary pages did not terminate')
 
+def dial_geometry(root, density):
+    """Check positions and visible touch gaps at the standard smoke viewport."""
+    grid = []
+    for row in ('123', '456', '789', '*0#'):
+        cells = []
+        for digit in row:
+            nodes = [n for n in root.iter('node') if n.get('package') == PACKAGE
+                     and n.get('text') == digit and n.get('clickable') == 'true']
+            assert len(nodes) == 1, f'Missing or duplicate digit {digit}'
+            cells.append(tuple(map(int, re.findall(r'\d+', nodes[0].attrib['bounds']))))
+        grid.append(cells)
+    minimum_gap = round(8 * density / 160) - 1
+    minimum_height = round(56 * density / 160) - 1
+    for cells in grid:
+        assert len({c[1] for c in cells}) == 1 and len({c[3] for c in cells}) == 1, cells
+        for c in cells:
+            assert c[2] > c[0] and c[3] - c[1] >= minimum_height, c
+        assert all(right[0] - left[2] >= minimum_gap for left, right in zip(cells, cells[1:])), cells
+    for upper, lower in zip(grid, grid[1:]):
+        assert lower[0][1] - upper[0][3] >= minimum_gap, (upper, lower)
+    assert max(c[3]-c[1] for row in grid for c in row) - min(c[3]-c[1] for row in grid for c in row) <= 1
+
 def snapshot(path):
     with path.open('wb') as out:
         subprocess.run(['adb','exec-out','screencap','-p'],stdout=out,check=True,timeout=20)
@@ -136,7 +158,7 @@ def main():
         tap('Refresh report');wait_node('Copy diagnostic report')
         # Read-only: do not activate assistant, clipboard or grant notification access.
         tap('Back','content-desc');wait_node('Advanced settings');tap('Back','content-desc');tap('Home','content-desc');wait_node('Settings','content-desc')
-        tap('Phone');wait_node('Phone number','content-desc');wait_node('1');snapshot(args.out/'phone.png')
+        tap('Phone');wait_node('Phone number','content-desc');wait_node('1');dial_geometry(tree(),440);snapshot(args.out/'phone.png')
         tap('1');tap('2');assert wait_node('Phone number','content-desc').get('text')=='12', 'Dialer input mismatch'
         tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text')=='1', 'Dialer erase mismatch'
         tap('Delete digit','content-desc');assert wait_node('Phone number','content-desc').get('text') in ('','Phone number'), 'Dialer erase mismatch'
