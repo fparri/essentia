@@ -3,6 +3,7 @@ import hashlib, zipfile, json
 root=Path(__file__).resolve().parents[1]
 reports=[]
 for p in sorted(root.glob('app/build/outputs/apk/**/*.apk')):
+    assert p.name == p.name.lower(), f'APK filename must be lowercase: {p.name}'
     with zipfile.ZipFile(p) as z:
         libs=[n for n in z.namelist() if n.startswith('lib/') and n.endswith('.so')]
         assert not libs, f'Unexpected native libraries: {libs}'

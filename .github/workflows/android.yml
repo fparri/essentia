@@ -112,8 +112,8 @@ jobs:
           signer="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           release=app/build/outputs/apk/release
           version=$(sed -n "s/.*versionName '\([^']*\)'.*/\1/p" app/build.gradle)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]] || { echo '::error::Invalid or missing versionName in app/build.gradle'; exit 1; }
-          apk="$release/Essentia-$version.apk"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][a-z0-9.-]+)?$ ]] || { echo '::error::Invalid or missing versionName in app/build.gradle'; exit 1; }
+          apk="$release/essentia-$version.apk"
           # apksigner selects the alias automatically when there is only one signing key.
           "$signer" sign --ks "$key" --ks-type PKCS12 --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$apk" "$release/app-release-unsigned.apk"
           unset KS_PASS
@@ -127,7 +127,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Essentia-build-reports
+          name: essentia-build-reports
           path: |
             app/build/reports/apk-report.json
             app/build/reports/runtime-dependencies.txt
@@ -141,14 +141,14 @@ jobs:
         if: success() && steps.sign.outputs.signed != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Essentia-unsigned
+          name: essentia-unsigned
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error
       - name: Upload signed release APK
         if: steps.sign.outputs.signed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: Essentia-signed
+          name: essentia-signed
           path: ${{ steps.sign.outputs.apk_path }}
           if-no-files-found: error
   publish:
@@ -169,7 +169,7 @@ jobs:
           [[ "$GITHUB_REF_NAME" == "$expected" ]] || { echo "::error::Tag must match $expected"; exit 1; }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: Essentia-signed
+          name: essentia-signed
           path: release
       - name: Publish signed APK and checksum
         env:
@@ -177,9 +177,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk="release/Essentia-${GITHUB_REF_NAME#v}.apk"
+          apk="release/essentia-${GITHUB_REF_NAME#v}.apk"
           test -f "$apk"
-          (cd release && sha256sum "$(basename "$apk")" > SHA256SUMS.txt)
+          (cd release && sha256sum "$(basename "$apk")" > sha256sums.txt)
           args=(--verify-tag --title "Essentia ${GITHUB_REF_NAME}" --notes-file docs/release_notes.md)
           if [[ "$GITHUB_REF_NAME" == v0.* || "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" "$apk" release/SHA256SUMS.txt "${args[@]}"
+          gh release create "$GITHUB_REF_NAME" "$apk" release/sha256sums.txt "${args[@]}"

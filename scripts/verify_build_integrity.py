@@ -27,7 +27,13 @@ def wrapper():
     for workflow in (ROOT / '.github/workflows').glob('*.yml'):
         for action in re.findall(r'(?m)^\s*(?:-\s*)?uses:\s*(\S+)', workflow.read_text()):
             require(re.fullmatch(r'[^@]+@[a-f0-9]{40}', action) is not None, f'Unpinned action: {action}')
+        # Artifact upload/download names are under "with:", unlike display labels.
+        for name in re.findall(r'(?m)^ {10}name: (\S[^\n]*)$', workflow.read_text()):
+            # Ignore GitHub expressions when checking literal name characters.
+            literal = re.sub(r'\$\{\{.*?\}\}', '', name)
+            require(literal == literal.lower(), f'Artifact name must be lowercase: {name}')
     print('OK: official Gradle wrapper, pinned distribution and action commits')
+    print('OK: lowercase workflow artifact names')
 
 
 def normalize(value):

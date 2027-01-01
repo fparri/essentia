@@ -12,6 +12,7 @@ import android.os.BatteryManager;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
+import android.view.Gravity;
 import android.view.WindowManager;
 import android.widget.*;
 

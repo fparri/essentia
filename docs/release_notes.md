@@ -2,6 +2,8 @@
 
 VersionCode 51. Visual DND/ringer dialog with dedicated icons, balanced dialpad vertical sizing with direct existing-contact editing (`ACTION_EDIT`), icon-only Photo/Video filter buttons and direct Select/Sort gallery toolbar controls, 2x2 visual Alarms tile grid, icons across Settings screens and Backup/Restore dialog, `System` section heading in Advanced settings, and Fabio Parri + BaldPhone Neo credits. 23 Java test groups, strict translations, and policy checks pass; Android build and device validation pending. See [report](native_visual_polish_0.9.41.md).
 
+Hotfix della stessa versione (51): ripristinati gli import Android mancanti per Drawable e Gravity, uniformati in minuscolo APK, artefatti CI e checksum. Verifiche locali PASS; build Android ancora da confermare. [Report hotfix](build_hotfix_0.9.41.md).
+
 # Essentia 0.9.40 — Native Interaction (beta)
 
 VersionCode 50. Combines UX polish and interaction refinement directly from the 0.9.38 private TTS hotfix; no intermediate 0.9.39 release. Adaptive flat keypad, stable dialing controls, contextual contact editor, shared touch spacing, list hierarchy and accessible slider labels. 23 Java test groups pass; Android build and device validation pending. See [report](native_interaction_0.9.40.md).

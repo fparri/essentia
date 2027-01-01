@@ -30,7 +30,7 @@ Keep the original `.p12`. Do not generate a replacement if you already have a pe
 
 ## Build and release
 
-Go to Actions > Android CI > Run workflow. With both secrets configured, the workflow signs the optimized APK and verifies the result before uploading `Essentia-signed`. Use this artifact for installation and updates. Debug APKs may use a different certificate. A partially configured pair of secrets fails the build; with neither secret, untagged builds still produce an unsigned release artifact; debug builds are available in the manual emulator workflow. Pull requests do not receive signing credentials through this step.
+Go to Actions > Android CI > Run workflow. With both secrets configured, the workflow signs the optimized APK and verifies the result before uploading `essentia-signed`. Use this artifact for installation and updates. Debug APKs may use a different certificate. A partially configured pair of secrets fails the build; with neither secret, untagged builds still produce an unsigned release artifact; debug builds are available in the manual emulator workflow. Pull requests do not receive signing credentials through this step.
 
 After testing the signed APK, publish by creating and pushing a version tag that matches `versionName`:
 
@@ -44,4 +44,4 @@ The publish job uses the signed artifact only and adds the APK and SHA-256 check
 
 ## Independent certificate pin (0.9.29+)
 
-The two signing secrets remain unchanged. Set the optional repository **variable** `EXPECTED_APK_CERT_SHA256` (Settings > Secrets and variables > Actions > Variables) to the SHA-256 certificate fingerprint of an independently trusted, already installed/released signed Essentia APK. This is a public certificate digest, not a private key, password or APK file hash. Obtain it with `apksigner verify --print-certs Essentia-0.9.28.apk` and copy `Signer #1 certificate SHA-256 digest`. The workflow fails before upload on a mismatch. Without the variable it verifies the signature, records the fingerprint and warns that the signing identity is not independently pinned. The digest is included in `reports/apk-signing-certificate.txt`.
+The two signing secrets remain unchanged. Set the optional repository **variable** `EXPECTED_APK_CERT_SHA256` (Settings > Secrets and variables > Actions > Variables) to the SHA-256 certificate fingerprint of an independently trusted, already installed/released signed Essentia APK. This is a public certificate digest, not a private key, password or APK file hash. Obtain it with `apksigner verify --print-certs essentia-0.9.41.apk` and copy `Signer #1 certificate SHA-256 digest`. The workflow fails before upload on a mismatch. Without the variable it verifies the signature, records the fingerprint and warns that the signing identity is not independently pinned. The digest is included in `reports/apk-signing-certificate.txt`.
